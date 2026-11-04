@@ -19,9 +19,14 @@ namespace TurnZero
         {
             bool starting = view.Phase == BattlePhase.TurnStart;
 
-            gameObject.SetActive(starting);
+            bool phaseStarting = view.Phase == BattlePhase.Resolving && session.ShowingPhaseIntro;
+            gameObject.SetActive(starting || phaseStarting);
 
-            if (starting)
+            if (phaseStarting)
+            {
+                phaseBannerText.text = $"TURN {view.Turn:00}\n<size=45%>{BattlePlayback.PhaseTitle(session.PlaybackPhase)}</size>";
+            }
+            else if (starting)
             {
                 phaseBannerText.text = $"TURN {view.Turn:00}\n<size=35%>+{session.Rules.TurnIncome} AP  /  PLAN YOUR NEXT MOVE</size>";
             }

@@ -1,0 +1,303 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using Object = UnityEngine.Object;
+
+namespace TurnZero.Tests
+{
+    public sealed class BattlePlaybackTests
+    {
+        private BattleSession session;
+        private BattleConfiguration configuration;
+        private float timeScale;
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            timeScale = Time.timeScale;
+            yield return SceneManager.LoadSceneAsync(GameDefinitions.LocalBattleScenePath);
+            session = Object.FindAnyObjectByType<BattleSession>();
+            configuration = Object.Instantiate(session.Configuration);
+            configuration.TurnStartSeconds = 0;
+            configuration.PlanningSeconds = 60;
+            configuration.PhaseIntroSeconds = 0;
+            configuration.ActionLeadSeconds = 0;
+            configuration.ResultHoldSeconds = 0;
+            configuration.ActionSeconds = 0.08f;
+            configuration.MoveStepGapSeconds = 0;
+            configuration.MoveSeconds = 0.05f;
+            session.Initialize(configuration);
+            session.Events.AutoDeploy();
+            yield return WaitFor(() => session.Match.Phase == BattlePhase.Planning);
+            session.Events.Pause();
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            Time.timeScale = timeScale;
+            Object.Destroy(session.gameObject);
+            Object.Destroy(configuration);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator EveryPhaseIsIntroducedOnceBeforeItsVisibleActions()
+        {
+            configuration.PhaseIntroSeconds = 0.08f;
+            BattleEvents events = new BattleEvents();
+            BattlePlayback replay = new BattlePlayback(configuration, events);
+            BattleTimeline timeline = AttackTimeline(3, 2);
+            MatchState initial = timeline.Steps[0].Before;
+            timeline.Steps.InsertRange(0, Enumerable.Range(0, 3).Select(phase => new ResolutionStep
+            {
+                Before = initial.Copy(),
+                After = initial.Copy(),
+                Phase = phase
+            }));
+            MatchState final = timeline.Final;
+
+            for (int phase = 4; phase <= GameDefinitions.TurnWrapPhase; phase++)
+            {
+                timeline.Steps.Add(new ResolutionStep { Before = final.Copy(), After = final.Copy(), Phase = phase });
+            }
+
+            List<int> phases = new List<int>();
+            float phaseStart = 0;
+            events.Changed += () =>
+            {
+                if (replay.PhaseStarting && (phases.Count == 0 || phases[phases.Count - 1] != replay.Phase))
+                {
+                    phases.Add(replay.Phase);
+                    phaseStart = Time.unscaledTime;
+                }
+            };
+            events.CueRequested += cue =>
+            {
+                Assert.That(replay.PhaseStarting, Is.False);
+                Assert.That(Time.unscaledTime - phaseStart, Is.GreaterThanOrEqualTo(0.06f));
+            };
+
+            yield return replay.Play(timeline, session.Rules, 0, false, message => { });
+            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5 }, phases);
+            Assert.That(replay.Phase, Is.EqualTo(-1));
+            Assert.That(replay.PhaseStarting, Is.False);
+            Assert.That(replay.Display, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator HitsUpdateHealthAtImpactAndHoldEachResultBeforeTheNextAttack()
+        {
+            configuration.ActionLeadSeconds = 0.06f;
+            configuration.ActionSeconds = 0.16f;
+            configuration.ResultHoldSeconds = 0.1f;
+            BattleEvents events = new BattleEvents();
+            BattlePlayback replay = new BattlePlayback(configuration, events);
+            BattleTimeline timeline = AttackTimeline(3, 2);
+            int initialHealth = timeline.Steps[0].Before.Units.Find(unit => unit.Id == 6).Health;
+            List<float> starts = new List<float>();
+            List<float> impacts = new List<float>();
+            List<int> health = new List<int>();
+            events.CueRequested += cue =>
+            {
+                starts.Add(Time.unscaledTime);
+                Assert.That(replay.Display.Units.Find(unit => unit.Id == 6).Health,
+                    Is.EqualTo(initialHealth - (starts.Count == 1 ? 0 : 3)));
+            };
+            events.HitRequested += cue =>
+            {
+                impacts.Add(Time.unscaledTime);
+                health.Add(replay.Display.Units.Find(unit => unit.Id == 6).Health);
+            };
+
+            Time.timeScale = 0;
+            yield return replay.Play(timeline, session.Rules, 0, false, message => { });
+            Assert.That(starts.Count, Is.EqualTo(2));
+            Assert.That(impacts.Count, Is.EqualTo(2));
+            Assert.That(impacts[0] - starts[0], Is.GreaterThanOrEqualTo(0.06f));
+            Assert.That(starts[1] - impacts[0], Is.GreaterThanOrEqualTo(0.2f));
+            CollectionAssert.AreEqual(new[] { initialHealth - 3, initialHealth - 5 }, health);
+            Assert.That(timeline.Steps[0].Before.Units.Find(unit => unit.Id == 6).Health, Is.EqualTo(initialHealth));
+        }
+
+        [UnityTest]
+        public IEnumerator MissesHiddenTargetsAndAlreadyDepletedTargetsDoNotEmitHits()
+        {
+            BattleTimeline timeline = AttackTimeline(3, 3, 0);
+            timeline.Steps[0].Before.Units.Find(unit => unit.Id == 6).Health = 1;
+            timeline.Steps[0].After.Units.Find(unit => unit.Id == 6).Health = 0;
+            timeline.Steps[0].After.Units.Find(unit => unit.Id == 6).DefeatPending = true;
+            BattleEvents events = new BattleEvents();
+            BattlePlayback replay = new BattlePlayback(configuration, events);
+            List<string> messages = new List<string>();
+            int hits = 0;
+            events.HitRequested += cue => hits++;
+            yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
+            Assert.That(hits, Is.EqualTo(1));
+            Assert.That(messages.Any(message => message.Contains("1 DAMAGE")), Is.True);
+            Assert.That(messages.Count(message => message.Contains("NO VISIBLE HIT")), Is.EqualTo(2));
+
+            timeline = AttackTimeline(3);
+            BattleUnit hidden = timeline.Steps[0].After.Units.Find(unit => unit.Id == 6);
+            BattleStatusEffects.Apply(hidden, GameDefinitions.Stealth, timeline.Final.Turn, hidden.Id);
+            Assert.That(timeline.Steps[0].VisibleCues(session.Rules, 0, false).Single().UnitDamage, Is.Empty);
+            hits = 0;
+            yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
+            Assert.That(hits, Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator FastForwardSkipsNewWaitsAndKeepsTheSameOrderedDamage()
+        {
+            configuration.PhaseIntroSeconds = 30;
+            configuration.ActionLeadSeconds = 30;
+            configuration.ActionSeconds = 30;
+            configuration.ResultHoldSeconds = 30;
+            BattleEvents events = new BattleEvents();
+            BattlePlayback replay = new BattlePlayback(configuration, events);
+            BattleTimeline timeline = AttackTimeline(3, 2);
+            int expected = timeline.Final.Units.Find(unit => unit.Id == 6).Health;
+            int actual = -1;
+            int hits = 0;
+            events.HitRequested += cue =>
+            {
+                hits++;
+                actual = replay.Display.Units.Find(unit => unit.Id == 6).Health;
+            };
+            events.Changed += () => replay.FastForward = true;
+            float started = Time.unscaledTime;
+            yield return replay.Play(timeline, session.Rules, 0, false, message => { });
+            Assert.That(Time.unscaledTime - started, Is.LessThan(3));
+            Assert.That(hits, Is.EqualTo(2));
+            Assert.That(actual, Is.EqualTo(expected));
+        }
+
+        [UnityTest]
+        public IEnumerator SessionShowsPhaseBannerAndHeaderThenClearsThemAfterResolution()
+        {
+            configuration.PhaseIntroSeconds = 0.08f;
+            LocalTurnBannerView banner = session.GetComponentInChildren<LocalTurnBannerView>(true);
+            TMP_Text header = session.GetComponentsInChildren<TMP_Text>(true).Single(text => text.name == "Phase");
+            List<int> phases = new List<int>();
+            Action observe = () =>
+            {
+                if (session.ShowingPhaseIntro && (phases.Count == 0 || phases[phases.Count - 1] != session.PlaybackPhase))
+                {
+                    phases.Add(session.PlaybackPhase);
+                    Assert.That(banner.gameObject.activeSelf, Is.True);
+                    Assert.That(banner.GetComponentInChildren<TMP_Text>().text,
+                        Does.Contain(BattlePlayback.PhaseTitle(session.PlaybackPhase)));
+                    Assert.That(header.text, Does.Contain(BattlePlayback.PhaseTitle(session.PlaybackPhase)));
+                }
+            };
+
+            session.Events.Changed += observe;
+            session.Events.Resolve();
+            yield return WaitFor(() => !session.Running);
+            session.Events.Changed -= observe;
+            yield return WaitFor(() => session.Match.Phase == BattlePhase.Planning);
+            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5 }, phases);
+            Assert.That(session.PlaybackPhase, Is.EqualTo(-1));
+            Assert.That(session.ShowingPhaseIntro, Is.False);
+            Assert.That(banner.gameObject.activeSelf, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator VisibleHitShakesTheCameraAndRestartClearsPlaybackAndShake()
+        {
+            configuration.ActionSeconds = 0.24f;
+            configuration.ResultHoldSeconds = 0.5f;
+            configuration.HitShakeSeconds = 0.2f;
+            configuration.HitShakeStrength = 0.3f;
+            LocalBattleCamera camera = session.GetComponentInChildren<LocalBattleCamera>();
+            Vector3 focus = camera.FocusPoint;
+            float zoom = camera.Zoom;
+            bool hit = false;
+            session.Events.HitRequested += cue => hit = true;
+            session.Events.Select(5);
+            session.Events.SetAction(BattleAction.Skill);
+            session.Events.Tile(session.Match.DebugSnapshot().Units.Find(unit => unit.Id == 6).Cell);
+            Assert.That(session.View.Orders.Count, Is.EqualTo(1), session.Message);
+            session.Events.Resolve();
+            yield return WaitFor(() => hit);
+            yield return null;
+            Assert.That(camera.ShakeOffset.sqrMagnitude, Is.GreaterThan(0));
+            Vector3 originalPosition = camera.Camera.transform.position -
+                camera.Camera.transform.right * camera.ShakeOffset.x - camera.Camera.transform.up * camera.ShakeOffset.y;
+            camera.enabled = false;
+            Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
+            Assert.That(Vector3.Distance(camera.Camera.transform.position, originalPosition), Is.LessThan(0.0001f));
+            camera.enabled = true;
+            session.Events.Hit(new BattleCue { Kind = CueKind.Skill });
+            yield return new WaitForSecondsRealtime(0.25f);
+            Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
+            configuration.HitShakeSeconds = 0;
+            session.Events.Hit(new BattleCue { Kind = CueKind.Attack });
+            yield return null;
+            Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
+            configuration.HitShakeSeconds = 0.2f;
+            configuration.HitShakeStrength = 0;
+            session.Events.Hit(new BattleCue { Kind = CueKind.Attack });
+            yield return null;
+            Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
+            session.Events.Restart();
+            yield return null;
+            Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
+            Assert.That(camera.Zoom, Is.EqualTo(zoom));
+            Assert.That(camera.FocusPoint, Is.EqualTo(focus));
+            Assert.That(session.PlaybackPhase, Is.EqualTo(-1));
+            Assert.That(session.Running, Is.False);
+            Assert.That(session.ShowingPhaseIntro, Is.False);
+            Assert.That(session.History, Is.Empty);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        private BattleTimeline AttackTimeline(params int[] damages)
+        {
+            MatchState before = session.Match.DebugSnapshot();
+            BattleUnit source = before.Units.Find(unit => unit.Id == 1);
+            BattleUnit target = before.Units.Find(unit => unit.Id == 6);
+            target.Cell = new GridCell(source.Cell.X, source.Cell.Y + 1);
+            ResolutionStep step = new ResolutionStep { Before = before, After = before.Copy(), Phase = 3 };
+
+            foreach (int damage in damages)
+            {
+                BattleCue cue = new BattleCue
+                {
+                    Kind = CueKind.Attack,
+                    ActorId = 1,
+                    Owner = 0,
+                    Source = source.Cell,
+                    Target = target.Cell,
+                    Damage = damage,
+                    Label = "TEST ATTACK"
+                };
+                cue.UnitDamage[6] = damage;
+                step.Cues.Add(cue);
+                step.ApplyCue(step.After, cue, session.Rules);
+            }
+
+            BattleTimeline timeline = new BattleTimeline { Final = step.After.Copy() };
+            timeline.Steps.Add(step);
+            return timeline;
+        }
+
+        private static IEnumerator WaitFor(Func<bool> condition)
+        {
+            float deadline = Time.unscaledTime + 8;
+
+            while (!condition() && Time.unscaledTime < deadline)
+            {
+                yield return null;
+            }
+
+            Assert.That(condition(), Is.True, "Playback did not reach the expected state.");
+        }
+    }
+}

@@ -16,6 +16,9 @@ namespace TurnZero
         public bool IsBotMatch => Mode == LocalBattleMode.HumanVsBot;
         public BattleBotPlan BotPlan => bot?.LastPlan;
         public int BotPlanningCount => bot?.PlanningCount ?? 0;
+        public int PlaybackPhase => replay?.Phase ?? -1;
+        public bool ShowingPhaseIntro => replay?.PhaseStarting ?? false;
+        public bool IsFastForwarding => replay?.FastForward ?? false;
 
         public BattleView View
         {

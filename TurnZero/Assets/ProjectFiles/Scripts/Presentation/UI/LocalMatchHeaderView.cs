@@ -29,6 +29,8 @@ namespace TurnZero
                 ? "DEPLOY BASE"
                 : view.Phase == BattlePhase.UnitPlacement
                 ? $"DEPLOY {view.PlacementSlot + 1} / 5"
+                : view.Phase == BattlePhase.Resolving
+                ? $"TURN {view.Turn:00}  /  {BattlePlayback.PhaseTitle(session.PlaybackPhase)}"
                 : $"TURN {view.Turn:00}  /  {view.Phase.ToString().ToUpperInvariant()}";
             perspectiveText.text = $"P{view.Player + 1} PERSPECTIVE" + (session.IsBotMatch ? " / VS BOT" : "") + (session.RevealAll ? "  /  DEBUG VISION" : "");
             baseText.text = $"P{view.Player + 1}  {view.OwnBase.Health}/{rules.BaseHealth}     VS     P{2 - view.Player}  " + (view.EnemyBase == null

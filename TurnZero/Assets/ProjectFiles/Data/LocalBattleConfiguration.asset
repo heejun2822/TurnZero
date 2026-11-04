@@ -39,8 +39,14 @@ MonoBehaviour:
   TurnStartSeconds: 2
   PlanningSeconds: 30
   RandomSeed: 2471
-  MoveSeconds: 0.12
-  ActionSeconds: 0.45
+  MoveSeconds: 0.45
+  MoveStepGapSeconds: 0.2
+  ActionSeconds: 1.2
+  PhaseIntroSeconds: 1.1
+  ActionLeadSeconds: 0.4
+  ResultHoldSeconds: 0.7
+  HitShakeSeconds: 0.25
+  HitShakeStrength: 0.18
   CameraPitch: 56
   MinimumZoom: 0.35
   MaximumZoom: 1.1

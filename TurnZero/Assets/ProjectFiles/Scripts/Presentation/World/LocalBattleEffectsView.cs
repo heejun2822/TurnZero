@@ -45,6 +45,7 @@ namespace TurnZero
         private IEnumerator Effect(BattleCue cue)
         {
             GameObject projectile = null;
+            float duration = session.Configuration.ActionSeconds * 0.5f;
 
             if (cue.SourceVisible && cue.Source != cue.Target)
             {
@@ -52,9 +53,8 @@ namespace TurnZero
                 effects.Add(projectile);
 
                 float elapsed = 0;
-                float duration = Mathf.Max(0.05f, session.Configuration.ActionSeconds * 0.5f);
 
-                while (elapsed < duration)
+                while (!session.IsFastForwarding && elapsed < duration)
                 {
                     elapsed += Time.unscaledDeltaTime;
                     projectile.transform.position = Vector3.Lerp(map.Position(cue.Source) + Vector3.up, map.Position(cue.Target) + Vector3.up * 0.2f, elapsed / duration);
@@ -63,6 +63,10 @@ namespace TurnZero
 
                 effects.Remove(projectile);
                 Destroy(projectile);
+            }
+            else
+            {
+                yield return Delay(duration);
             }
 
             List<GameObject> area = new List<GameObject>();
@@ -76,7 +80,7 @@ namespace TurnZero
                 area.Add(effect);
             }
 
-            yield return new WaitForSecondsRealtime(Mathf.Max(0.05f, session.Configuration.ActionSeconds * 0.5f));
+            yield return Delay(duration);
 
             foreach (GameObject effect in area)
             {
@@ -86,6 +90,17 @@ namespace TurnZero
                 {
                     Destroy(effect);
                 }
+            }
+        }
+
+        private IEnumerator Delay(float seconds)
+        {
+            float elapsed = 0;
+
+            while (!session.IsFastForwarding && elapsed < seconds)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                yield return null;
             }
         }
     }

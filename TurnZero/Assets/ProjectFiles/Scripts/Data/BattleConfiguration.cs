@@ -28,9 +28,14 @@ namespace TurnZero
         public int RandomSeed = 2471;
         public LocalBattleMode DefaultMode = LocalBattleMode.TwoPlayers;
         [Header("Presentation and camera")]
-        public float MoveSeconds = 0.12f;
-        [Header("Presentation and camera")]
-        public float ActionSeconds = 0.45f;
+        public float MoveSeconds = 0.45f;
+        public float MoveStepGapSeconds = 0.2f;
+        public float ActionSeconds = 1.2f;
+        public float PhaseIntroSeconds = 1.1f;
+        public float ActionLeadSeconds = 0.4f;
+        public float ResultHoldSeconds = 0.7f;
+        public float HitShakeSeconds = 0.25f;
+        public float HitShakeStrength = 0.18f;
         public float CameraPitch = 56;
         public float MinimumZoom = 0.35f;
         public float MaximumZoom = 1.1f;
@@ -83,7 +88,13 @@ namespace TurnZero
             }
 
             if (MoveSeconds < 0 ||
+                MoveStepGapSeconds < 0 ||
                 ActionSeconds < 0 ||
+                PhaseIntroSeconds < 0 ||
+                ActionLeadSeconds < 0 ||
+                ResultHoldSeconds < 0 ||
+                HitShakeSeconds < 0 ||
+                HitShakeStrength < 0 ||
                 MinimumZoom <= 0 ||
                 MaximumZoom < MinimumZoom ||
                 InitialZoom < MinimumZoom ||

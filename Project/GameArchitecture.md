@@ -234,6 +234,14 @@ GameRules·ActionSpec·CharacterSpec·EquipmentSpec은 규칙 데이터다. Matc
 
 ActionSpec.Priority와 BattleCommands.Priority의 기존 코드 식별자는 직렬화/호출 호환을 위해 유지하며 의미는 **행동 페이즈**다. BattlePhase는 경기의 큰 턴 단계를 나타낸다. 쿨다운은 ReadyOn의 재사용 가능 턴으로 저장하고 UI에서 현재 턴과의 차이를 표시한다.
 
+### 3.1. 페이즈 안내와 명중 반응
+
+BattlePlayback은 현재 페이즈·안내 중 여부와 공개 큐의 예고/실행/결과 시간을 관리한다. BattleSession은 그 표시 상태를 제공하고 LocalTurnBannerView와 LocalMatchHeaderView가 안내·현재 페이즈를 표시한다. 빈 페이즈도 타임라인의 종료 스텝으로 안내한다.
+
+공격/스킬은 실행 시간의 중간에 공개된 큐의 실제 감소 가능한 HP를 집계하고 ApplyCue로 피해를 반영한다. 감소량이 있을 때만 BattleEvents.HitRequested를 발행한다. LocalBattleCamera가 수신해 감쇠하는 위치 오프셋을 적용하며 경기 RNG나 판정 상태를 바꾸지 않는다. 카메라 대상 추적은 전투 전 수동 줌으로 돌아가고, 재생 완료/새 경기/비활성화 때 흔들림을 지운다.
+
+LocalBattleEffectsView는 같은 실행 시간 전반에 투사체를 이동시키고 명중 시점에 범위 효과를 표시한다. 숨은 공격자는 투사체를 생략하고 같은 명중 시점까지 기다린다. 빠른 재생에서는 표현 대기와 흔들림을 생략하며, 재시작/씬 종료 시 기존 세션의 코루틴·이벤트 수명을 따른다. 기본 표현 수치는 DevelopmentPlan.md 5.6.1과 BattleConfiguration에서 관리한다.
+
 ## 4. 기능별 수정 지점
 
 | 명세 시스템 | 주로 확인할 코드 |

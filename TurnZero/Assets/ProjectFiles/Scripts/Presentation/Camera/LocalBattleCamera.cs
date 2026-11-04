@@ -16,10 +16,12 @@ namespace TurnZero
         private bool resolution;
         private Vector3 manualTarget;
         private float manualZoom;
+        private float shakeStartedAt = float.NegativeInfinity;
 
         public Camera Camera => cameraView;
         public Vector3 FocusPoint => target;
         public float Zoom => zoom;
+        public Vector2 ShakeOffset { get; private set; }
         public bool ManualEnabled => session != null && session.CanUseCamera && !session.ShowHelp;
 
         public void Bind(BattleSession value, LocalBattleWorld board)
@@ -33,6 +35,7 @@ namespace TurnZero
             session.Events.FocusRequested += Focus;
             session.Events.Changed += Refresh;
             session.Events.MovementRequested += ShowMovement;
+            session.Events.HitRequested += Shake;
             Refresh();
         }
 
@@ -53,6 +56,11 @@ namespace TurnZero
 
             bool newMatch = match != session.Match;
             match = session.Match;
+
+            if (newMatch || !session.Running)
+            {
+                ClearShake();
+            }
 
             if (newMatch)
             {
@@ -93,8 +101,48 @@ namespace TurnZero
             float fit = Mathf.Max(boardHeight * Mathf.Sin(pitch * Mathf.Deg2Rad) / (2 * vertical), boardWidth / (2 * vertical * aspect)) + boardHeight * Mathf.Cos(pitch * Mathf.Deg2Rad) / 2;
             float distance = fit * zoom * 1.07f;
 
-            cameraView.transform.position = focus - cameraView.transform.forward * distance;
+            ShakeOffset = HitOffset();
+            cameraView.transform.position = focus - cameraView.transform.forward * distance +
+                cameraView.transform.right * ShakeOffset.x + cameraView.transform.up * ShakeOffset.y;
             cameraView.farClipPlane = distance + boardHeight * 3;
+        }
+
+        private void Shake(BattleCue cue)
+        {
+            if (!session.IsFastForwarding && (cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill))
+            {
+                shakeStartedAt = Time.unscaledTime;
+            }
+        }
+
+        private Vector2 HitOffset()
+        {
+            float duration = session.Configuration.HitShakeSeconds;
+            float elapsed = Time.unscaledTime - shakeStartedAt;
+
+            if (duration <= 0 || elapsed >= duration)
+            {
+                return Vector2.zero;
+            }
+
+            float strength = session.Configuration.HitShakeStrength * (1 - elapsed / duration);
+            return new Vector2(Mathf.Sin(elapsed * 80 + 1.2f), Mathf.Cos(elapsed * 103)) * strength;
+        }
+
+        private void OnDisable()
+        {
+            ClearShake();
+        }
+
+        private void ClearShake()
+        {
+            if (cameraView != null)
+            {
+                cameraView.transform.position -= cameraView.transform.right * ShakeOffset.x + cameraView.transform.up * ShakeOffset.y;
+            }
+
+            shakeStartedAt = float.NegativeInfinity;
+            ShakeOffset = Vector2.zero;
         }
 
         private void ShowMovement()
@@ -134,6 +182,11 @@ namespace TurnZero
 
         private void Focus(GridCell cell, bool immediate)
         {
+            if (session.Running)
+            {
+                zoom = manualZoom;
+            }
+
             target = world.Position(cell);
             Clamp();
 
@@ -172,6 +225,7 @@ namespace TurnZero
             session.Events.Changed -= Refresh;
 
             session.Events.MovementRequested -= ShowMovement;
+            session.Events.HitRequested -= Shake;
         }
     }
 }

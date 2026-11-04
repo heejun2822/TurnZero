@@ -80,6 +80,12 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 
 경기 설정의 Initial Zoom은 시작 거리 비율, Zoom Sensitivity는 휠/핀치 감도다. 현재 기본값은 0.45와 1.2이며 Minimum/Maximum Zoom으로 제한한다. 이 값은 구현 설정이며 확정된 전체 게임 밸런스/입력 목표가 아니다.
 
+#### 시뮬레이션 재생 조정
+
+각 페이즈 시작에 번호와 역할을 표시하고, 상단에서 현재 페이즈를 확인할 수 있다. 공격/스킬은 대상 추적 → 실행 → 공개 명중·HP 결과 → 다음 행동 순서다. 명중 때만 짧게 카메라가 흔들린다. 이동의 동시 스텝과 기존 공격 순서는 유지한다.
+
+LocalBattleConfiguration의 Move Seconds는 기본 0.45, Action Seconds는 1.2다. Phase Intro Seconds 1.1, Action Lead Seconds 0.4, Result Hold Seconds 0.7로 안내·예고·결과 대기를 조정한다. Hit Shake Seconds 0.25와 Hit Shake Strength 0.18로 흔들림을 조정하며 어느 쪽이든 0이면 반응이 사라진다. 재생 중 SPACE/RESOLVE는 빠른 재생으로 전환한다.
+
 ### 3.1. 필드 저작
 
 현재 필드는 Local Battle > World > Field / 12 x 20 > Field Grid 아래 **Allied Field / Neutral Field / Enemy Field** Tilemap으로 구성한다. 바닥 크기 2×2, 간격 2.2, XZY 좌표이며 아군 Y=0~7·중립 Y=8~11·적군 Y=12~19다.
