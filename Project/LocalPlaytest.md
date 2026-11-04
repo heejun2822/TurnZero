@@ -143,4 +143,4 @@ dotnet run --project Tools/Checks/TurnZero.Checks.csproj
 
 모델 수정 후 **TurnZero → Local Playtest → Update character portraits**로 5종 초상화를 다시 촬영할 수 있다. 모델 외형 일괄 저작과 전체 로컬 콘텐츠 생성에도 같은 촬영 경로가 연결되어 있다.
 
-불타는 지대는 현행 정기 발동 방식이며 이동 접촉 피해를 아직 적용하지 않았다. 검토 내용은 [Development.md 5.7](Development.md#57-불타는-지대의-이동-접촉-피해-검토--미확정미구현)에 있다.
+불타는 지대는 생성 시 및 이후 3페이즈의 판정 시점에 지대 안에 있는 적에게만 피해를 준다. 이동 중 통과 피해가 없으며 해당 판정 전에 벗어나면 피할 수 있다. DEC-152에 따라 현행 유지로 검토를 종료했다. [Development.md 5.7](Development.md#57-불타는-지대-검토-결과)을 따른다.
