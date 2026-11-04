@@ -219,7 +219,7 @@ namespace TurnZero.Editor
             List<TMP_Text> toolbarLabels = new List<TMP_Text>();
 
             string[] toolbarNames = { "Switch perspective", "Pause timer", "Resolve", "Debug vision", "Controls", "Restart" };
-            string[] toolbarTitles = { "TAB / VIEW P2", "P / PAUSE", "SPACE / RESOLVE", "VISION / PLAYER", "F1 / GUIDE", "REMATCH" };
+            string[] toolbarTitles = { "TAB / VIEW P2", "P / PAUSE", "SPACE / RESOLVE", "VISION / PLAYER", "F1 / GUIDE", "LOBBY" };
 
             for (int i = 0; i < 6; i++)
             {
@@ -267,16 +267,6 @@ namespace TurnZero.Editor
 
             banner.gameObject.SetActive(false);
 
-            GameObject setup = BuildSetup(
-                safe,
-                out Button start,
-                out Button auto,
-                out Button mode,
-                out TMP_Text modeLabel,
-                out Button[] fields,
-                out TMP_Text[] fieldLabels,
-                out Button[] decks,
-                out TMP_Text[] deckLabels);
             GameObject help = Modal("Controls guide", safe, out RectTransform helpBody);
 
             Text("Controls title", helpBody, 0.06f, 0.82f, 0.94f, 0.95f, "COMMAND FIELD GUIDE", 28, Color.white);
@@ -287,7 +277,7 @@ namespace TurnZero.Editor
                 0.17f,
                 0.93f,
                 0.80f,
-                "<color=#39D1BE>SELECT & FOCUS</color>\nClick a model or card. 1-5 selects your roster; repeat a key quickly or double-click a card to focus. Click a stacked tile again to cycle observed characters.\n\n<color=#39D1BE>PLAN ONE ACTION</color>\nQ move / W attack / E skill / R equipment / T wait-cancel. Choose an action, then click a tile. Right-click moves immediately. Drag the selected character to draw a manual path. REVIVE appears on defeated ally cards.\n\n<color=#39D1BE>CAMERA & TOUCH</color>\nDrag empty battlefield space to pan. Scroll to zoom. On mobile: drag to pan, pinch to zoom, drag a selected character to draw a path, double-tap a card to focus. Camera controls lock during resolution.\n\n<color=#E7B768>SOLO TESTING</color>\nHUMAN VS BOT provides an automatic opponent. TAB switches teams in LOCAL TWO PLAYER; each sees their own field below. ENTER locks your team; both ready resolves immediately. P pauses the planning clock. SPACE resolves or fast-forwards. VISION toggles clearly marked debug sight. REMATCH returns to setup.\n\nAmber AP is reserved; teal is available. Dark slots are empty. Enemy * values are last observed. Local rule assumptions are recorded in DevelopmentPlan.md and the configuration asset.",
+                "<color=#39D1BE>SELECT & FOCUS</color>\nClick a model or card. 1-5 selects your roster; repeat a key quickly or double-click a card to focus. Click a stacked tile again to cycle observed characters.\n\n<color=#39D1BE>PLAN ONE ACTION</color>\nQ move / W attack / E skill / R equipment / T wait-cancel. Choose an action, then click a tile. Right-click moves immediately. Drag the selected character to draw a manual path. REVIVE appears on defeated ally cards.\n\n<color=#39D1BE>CAMERA & TOUCH</color>\nDrag empty battlefield space to pan. Scroll to zoom. On mobile: drag to pan, pinch to zoom, drag a selected character to draw a path, double-tap a card to focus. Camera controls lock during resolution.\n\n<color=#E7B768>SOLO TESTING</color>\nHUMAN VS BOT provides an automatic opponent. TAB switches teams in LOCAL TWO PLAYER; each sees their own field below. ENTER locks your team; both ready resolves immediately. P pauses the planning clock. SPACE resolves or fast-forwards. VISION toggles clearly marked debug sight. LOBBY returns to deck and field setup.\n\nAmber AP is reserved; teal is available. Dark slots are empty. Enemy * values are last observed. Local rule assumptions are recorded in DevelopmentPlan.md and the configuration asset.",
                 14,
                 muted);
 
@@ -320,7 +310,7 @@ namespace TurnZero.Editor
                 muted,
                 TextAlignmentOptions.Center);
 
-            Button rematch = Button("New local match", resultBody, 0.28f, 0.10f, 0.72f, 0.21f, "SET UP A REMATCH", 17, out _, cyan);
+            Button rematch = Button("New local match", resultBody, 0.28f, 0.10f, 0.72f, 0.21f, "BACK TO LOBBY", 17, out _, cyan);
 
             result.SetActive(false);
 
@@ -377,10 +367,6 @@ namespace TurnZero.Editor
                 ("actionLabels", actionLabels.ToArray()),
                 ("craftButtons", craftButtons.ToArray()),
                 ("craftLabels", craftLabels.ToArray()),
-                ("fieldButtons", fields),
-                ("fieldLabels", fieldLabels),
-                ("deckButtons", decks),
-                ("deckLabels", deckLabels),
                 ("readyButton", ready),
                 ("readyLabel", readyLabel),
                 ("switchButton", toolbarButtons[0]),
@@ -393,15 +379,10 @@ namespace TurnZero.Editor
                 ("revealLabel", toolbarLabels[3]),
                 ("helpButton", toolbarButtons[4]),
                 ("restartButton", toolbarButtons[5]),
-                ("startButton", start),
-                ("autoDeployButton", auto),
-                ("modeButton", mode),
-                ("modeLabel", modeLabel),
                 ("rematchButton", rematch),
                 ("closeHelpButton", closeHelp),
                 ("confirmButton", confirmButton),
                 ("cancelConfirmButton", cancelConfirm),
-                ("setupPanel", setup),
                 ("helpPanel", help),
                 ("resultPanel", result),
                 ("phaseBanner", banner.gameObject),
@@ -428,6 +409,44 @@ namespace TurnZero.Editor
                 ("desktopIntelLabels", new[] { intelHeading.gameObject, intelRule.gameObject, intelFooter.gameObject }));
 
             return hud;
+        }
+
+        public LocalBattleSetupView BuildLobby()
+        {
+            GameObject canvasObject = new GameObject("Lobby HUD", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            canvasObject.transform.SetParent(root.transform, false);
+            canvasObject.layer = LayerMask.NameToLayer("UI");
+            canvasObject.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1600, 900);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            GameObject panel = BuildSetup(
+                canvasObject.transform,
+                out Button start,
+                out Button auto,
+                out Button mode,
+                out TMP_Text modeLabel,
+                out Button[] fields,
+                out TMP_Text[] fieldLabels,
+                out Button[] decks,
+                out TMP_Text[] deckLabels);
+            LocalBattleSetupView view = panel.AddComponent<LocalBattleSetupView>();
+            TMP_Text message = panel.GetComponentsInChildren<TMP_Text>().Single(text => text.name == "Local profile");
+            LocalPlaytestBuilder.Wire(
+                view,
+                ("fieldButtons", fields),
+                ("fieldLabels", fieldLabels),
+                ("deckButtons", decks),
+                ("deckLabels", deckLabels),
+                ("startButton", start),
+                ("autoDeployButton", auto),
+                ("modeButton", mode),
+                ("modeLabel", modeLabel),
+                ("messageText", message),
+                ("rosterTexts", panel.GetComponentsInChildren<TMP_Text>().Where(text => text.name == "Roster list").ToArray()));
+            return view;
         }
 
         internal static void WireViews(LocalBattleHud hud, params (string, object)[] references)
@@ -524,18 +543,6 @@ namespace TurnZero.Editor
                 ("readyButton", fields["readyButton"]),
                 ("readyLabel", fields["readyLabel"]));
 
-            LocalBattleSetupView setup = Attach<LocalBattleSetupView>(
-                Host("setupPanel"),
-                ("fieldButtons", fields["fieldButtons"]),
-                ("fieldLabels", fields["fieldLabels"]),
-                ("deckButtons", fields["deckButtons"]),
-                ("deckLabels", fields["deckLabels"]),
-                ("startButton", fields["startButton"]),
-                ("autoDeployButton", fields["autoDeployButton"]),
-                ("modeButton", fields["modeButton"]),
-                ("modeLabel", fields["modeLabel"]),
-                ("rosterTexts", Host("setupPanel").GetComponentsInChildren<TMP_Text>(true).Where(text => text.name == "Roster list").ToArray()));
-
             LocalBattleHelpView help = Attach<LocalBattleHelpView>(
                 Host("helpPanel"),
                 ("closeHelpButton", fields["closeHelpButton"]));
@@ -561,7 +568,6 @@ namespace TurnZero.Editor
                 ("equipment", equipment),
                 ("toolbar", toolbar),
                 ("ready", ready),
-                ("setup", setup),
                 ("help", help),
                 ("result", result),
                 ("banner", banner),
@@ -726,7 +732,7 @@ namespace TurnZero.Editor
                 "TWO TEAMS. ONE BATTLEFIELD. YOUR TEST BENCH.",
                 12,
                 cyan);
-            Text("Setup title", body, 0.05f, 0.79f, 0.95f, 0.91f, "LOCAL MATCH LAB", 38, Color.white);
+            Text("Setup title", body, 0.05f, 0.79f, 0.95f, 0.91f, "TURNZERO / LOBBY", 38, Color.white);
             Text(
                 "Setup copy",
                 body,
@@ -776,7 +782,7 @@ namespace TurnZero.Editor
                         0.59f,
                         0.33f + i * 0.31f,
                         0.73f,
-                        configuration.Fields[i].DisplayName,
+                        i < configuration.Fields.Length ? configuration.Fields[i].DisplayName : "EMPTY",
                         11,
                         out TMP_Text label);
 
@@ -834,7 +840,7 @@ namespace TurnZero.Editor
                 11,
                 muted,
                 TextAlignmentOptions.Center);
-            start = Button("Start deployment", body, 0.05f, 0.035f, 0.34f, 0.115f, "DEPLOY TEAMS", 17, out _, cyan);
+            start = Button("Start deployment", body, 0.05f, 0.035f, 0.34f, 0.115f, "START MATCH", 17, out _, cyan);
             auto = Button("Quick deploy", body, 0.36f, 0.035f, 0.64f, 0.115f, "QUICK DEPLOY", 17, out _);
             mode = Button("Match mode", body, 0.66f, 0.035f, 0.95f, 0.115f, "LOCAL TWO PLAYER", 14, out modeLabel);
 

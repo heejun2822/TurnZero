@@ -17,7 +17,7 @@ namespace TurnZero
         {
             Unbind();
             session = value;
-            rematchButton.onClick.AddListener(session.Events.Restart);
+            rematchButton.onClick.AddListener(session.Events.Lobby);
         }
 
         public void Render(BattleView view)
@@ -43,7 +43,7 @@ namespace TurnZero
 
             if (rematchButton != null)
             {
-                rematchButton.onClick.RemoveListener(session.Events.Restart);
+                rematchButton.onClick.RemoveListener(session.Events.Lobby);
             }
             session = null;
         }

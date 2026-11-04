@@ -8,6 +8,7 @@ namespace TurnZero
         private Camera cameraView;
         private BattleSession session;
         private LocalBattleWorld world;
+        private LocalBattleMatch match;
         private Vector3 focus;
         private Vector3 target;
         private float zoom;
@@ -50,14 +51,15 @@ namespace TurnZero
                 zoom = manualZoom;
             }
 
-            bool setup = session.Match.Phase == BattlePhase.Setup;
+            bool newMatch = match != session.Match;
+            match = session.Match;
 
-            if (setup)
+            if (newMatch)
             {
                 zoom = session.Configuration.InitialZoom;
             }
 
-            if (session.Player == player && !setup)
+            if (session.Player == player && !newMatch)
             {
                 return;
             }

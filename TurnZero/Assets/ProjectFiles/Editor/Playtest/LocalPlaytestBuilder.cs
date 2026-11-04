@@ -121,11 +121,7 @@ namespace TurnZero.Editor
                 InteractionMode.AutomatedAction);
             EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), GameDefinitions.LocalBattleScenePath);
 
-            List<EditorBuildSettingsScene> scenes = EditorBuildSettings.scenes.Where(s => s.path != GameDefinitions.LocalBattleScenePath).ToList();
-
-            scenes.Insert(0, new EditorBuildSettingsScene(GameDefinitions.LocalBattleScenePath, true));
-
-            EditorBuildSettings.scenes = scenes.ToArray();
+            LocalSceneAuthoring.BuildLobby(configuration);
             AssetDatabase.SaveAssets();
         }
 

@@ -23,7 +23,7 @@ namespace TurnZero
 
         private void Awake()
         {
-            session.Initialize(configuration);
+            session.Initialize(configuration, LocalSceneFlow.GetSetup(configuration));
             world.Bind(session, cameraRig.Camera);
             cameraRig.Bind(session, world);
             hud.Bind(session);

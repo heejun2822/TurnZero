@@ -98,7 +98,7 @@ namespace TurnZero.Tests
 
                 Assert.That(root.GetComponentsInChildren<Text>(true), Is.Empty);
                 Assert.That(root.GetComponentsInChildren<TMP_Text>(true).All(t => t.font != null), Is.True);
-                Assert.That(EditorBuildSettings.scenes.First(s => s.enabled).path, Is.EqualTo("Assets/ProjectFiles/Scenes/LocalBattle.unity"));
+                Assert.That(EditorBuildSettings.scenes.First(s => s.enabled).path, Is.EqualTo(GameDefinitions.LocalLobbyScenePath));
             }
             finally
             {

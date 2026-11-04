@@ -35,7 +35,7 @@ namespace TurnZero
             session = value;
             switchButton.onClick.AddListener(session.Events.Switch);
             resolveButton.onClick.AddListener(session.Events.Resolve);
-            restartButton.onClick.AddListener(session.Events.Restart);
+            restartButton.onClick.AddListener(session.Events.Lobby);
             pauseButton.onClick.AddListener(session.Events.Pause);
             revealButton.onClick.AddListener(session.Events.Reveal);
             helpButton.onClick.AddListener(session.Events.Help);
@@ -66,7 +66,7 @@ namespace TurnZero
 
             if (restartButton != null)
             {
-                restartButton.onClick.RemoveListener(session.Events.Restart);
+                restartButton.onClick.RemoveListener(session.Events.Lobby);
             }
 
             if (pauseButton != null)

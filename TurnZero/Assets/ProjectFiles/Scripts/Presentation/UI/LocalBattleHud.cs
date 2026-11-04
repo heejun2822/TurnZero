@@ -25,8 +25,6 @@ namespace TurnZero
         [SerializeField]
         private LocalReadyButtonView ready;
         [SerializeField]
-        private LocalBattleSetupView setup;
-        [SerializeField]
         private LocalBattleHelpView help;
         [SerializeField]
         private LocalBattleResultView result;
@@ -57,7 +55,6 @@ namespace TurnZero
             confirmation.Bind(value);
             toolbar.Bind(value);
             ready.Bind(value);
-            setup.Bind(value);
             help.Bind(value);
             result.Bind(value);
             banner.Bind(value);
@@ -85,7 +82,6 @@ namespace TurnZero
             confirmation.Render(view);
             toolbar.Render(view);
             ready.Render(view);
-            setup.Render(view);
             help.Render();
             result.Render(view);
             banner.Render(view);

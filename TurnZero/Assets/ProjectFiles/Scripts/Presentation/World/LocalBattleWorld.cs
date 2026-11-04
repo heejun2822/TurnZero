@@ -121,7 +121,7 @@ namespace TurnZero
             markers.Render(view);
             path.Render(view);
 
-            if (view.Phase == BattlePhase.Setup)
+            if (view.Phase == BattlePhase.Setup || view.Phase == BattlePhase.BasePlacement)
             {
                 effects.Clear();
             }

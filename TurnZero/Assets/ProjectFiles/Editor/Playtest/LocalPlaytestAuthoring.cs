@@ -25,7 +25,7 @@ namespace TurnZero.Editor
                 return;
             }
 
-            EditorSceneManager.OpenScene(GameDefinitions.LocalBattleScenePath);
+            EditorSceneManager.OpenScene(GameDefinitions.LocalLobbyScenePath);
         }
 
         [MenuItem("TurnZero/Local Playtest/Build scene and missing defaults")]
@@ -39,8 +39,8 @@ namespace TurnZero.Editor
 
             if (System.IO.File.Exists(GameDefinitions.LocalBattleScenePath) &&
                 !EditorUtility.DisplayDialog(
-                    "Rebuild LocalBattle scene?",
-                    "This rebuilds the generated LocalBattle scene and session prefab. Edited content ScriptableObjects are preserved. Save custom scene edits first.",
+                    "Rebuild local playtest scenes?",
+                    "This rebuilds the generated lobby, battle scenes and session prefabs. Edited content ScriptableObjects are preserved. Save custom scene edits first.",
                     "Rebuild",
                     "Cancel"))
             {

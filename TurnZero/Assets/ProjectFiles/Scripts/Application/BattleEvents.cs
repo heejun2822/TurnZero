@@ -21,17 +21,14 @@ namespace TurnZero
         public event Action SwitchRequested;
         public event Action ResolveRequested;
         public event Action RestartRequested;
-        public event Action DeployRequested;
+        public event Action LobbyRequested;
         public event Action AutoDeployRequested;
         public event Action PauseRequested;
         public event Action RevealRequested;
         public event Action<int, bool> CraftRequested;
-        public event Action<int, int> FieldRequested;
-        public event Action<int, int> DeckRequested;
         public event Action<BattleCue> CueRequested;
         public event Action HelpRequested;
         public event Action MovementRequested;
-        public event Action<LocalBattleMode> ModeRequested;
 
         public void Refresh()
         {
@@ -103,9 +100,9 @@ namespace TurnZero
             RestartRequested?.Invoke();
         }
 
-        public void Deploy()
+        public void Lobby()
         {
-            DeployRequested?.Invoke();
+            LobbyRequested?.Invoke();
         }
 
         public void AutoDeploy()
@@ -128,16 +125,6 @@ namespace TurnZero
             CraftRequested?.Invoke(index, replace);
         }
 
-        public void Field(int player, int index)
-        {
-            FieldRequested?.Invoke(player, index);
-        }
-
-        public void Deck(int player, int slot)
-        {
-            DeckRequested?.Invoke(player, slot);
-        }
-
         public void Cue(BattleCue cue)
         {
             CueRequested?.Invoke(cue);
@@ -153,9 +140,5 @@ namespace TurnZero
             HelpRequested?.Invoke();
         }
 
-        public void Mode(LocalBattleMode mode)
-        {
-            ModeRequested?.Invoke(mode);
-        }
     }
 }

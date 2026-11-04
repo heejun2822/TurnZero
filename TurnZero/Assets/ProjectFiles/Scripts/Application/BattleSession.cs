@@ -54,8 +54,10 @@ namespace TurnZero
         public string Message { get; private set; }
         public GridCell? HoverCell { get; private set; }
         public GridCell? PortalEntrance { get; private set; }
-        public int[] Fields { get; } = new int[GameDefinitions.PlayerCount];
-        public int[][] EquipmentDecks { get; } = new[] { new[] { 0, 1, 2, -1, -1 }, new[] { 0, 1, 2, -1, -1 } };
+        public int[] Fields => setup.Fields;
+        public int[][] EquipmentDecks => setup.EquipmentDecks;
+
+        private LocalMatchSetup setup;
         public List<string> History { get; } = new List<string>();
         public List<GridCell> PathPreview { get; } = new List<GridCell>();
 
@@ -92,10 +94,19 @@ namespace TurnZero
             }
         }
 
-        public void Initialize(BattleConfiguration configuration)
+        public void Initialize(BattleConfiguration configuration, LocalMatchSetup selection = null)
         {
             Configuration = configuration;
-            Mode = configuration.DefaultMode;
+            setup = selection == null
+                ? new LocalMatchSetup { Mode = configuration.DefaultMode }
+                : selection.Copy();
+
+            if (!setup.Validate(configuration.CreateRules(), configuration.Fields.Length, out string error))
+            {
+                throw new ArgumentException(error, nameof(selection));
+            }
+
+            Mode = setup.Mode;
             replay = new BattlePlayback(configuration, Events);
 
             if (Match != null)
@@ -115,15 +126,12 @@ namespace TurnZero
             Events.SwitchRequested += Switch;
             Events.ResolveRequested += Resolve;
             Events.RestartRequested += Restart;
-            Events.DeployRequested += Deploy;
+            Events.LobbyRequested += ReturnToLobby;
             Events.AutoDeployRequested += AutoDeploy;
             Events.PauseRequested += TogglePause;
             Events.RevealRequested += ToggleReveal;
             Events.CraftRequested += Craft;
-            Events.FieldRequested += SetField;
-            Events.DeckRequested += CycleDeck;
             Events.HelpRequested += Help;
-            Events.ModeRequested += SetMode;
             Restart();
         }
 
@@ -179,24 +187,6 @@ namespace TurnZero
             SelectedId = 0;
             Action = BattleAction.Move;
 
-            for (int owner = 0; owner < GameDefinitions.PlayerCount; owner++)
-            {
-                Fields[owner] %= Configuration.Fields.Length;
-
-                for (int slot = 0; slot < GameDefinitions.EquipmentDeckSlots; slot++)
-                {
-                    if (EquipmentDecks[owner][slot] >= Rules.Equipment.Length)
-                    {
-                        EquipmentDecks[owner][slot] = -1;
-                    }
-                }
-            }
-
-            if (IsBotMatch)
-            {
-                SetBotDefaults();
-            }
-
             Armed = false;
             Running = false;
             Paused = false;
@@ -209,25 +199,25 @@ namespace TurnZero
             History.Clear();
 
             PathPreview.Clear();
-            Message = "LOCAL PLAYTEST / Pick each side's field, then deploy a base and five characters.";
+            ApplyDecks();
+            Match.BeginPlacement();
+            Message = "P1 / Place your base on your field. Then deploy five characters inside base vision.";
+
+            if (setup.QuickDeploy)
+            {
+                AutoDeploy();
+            }
+
             Events.Refresh();
         }
 
-        private void Deploy()
+        private void ReturnToLobby()
         {
-            if (Match.Phase != BattlePhase.Setup)
+            if (!LocalSceneFlow.ReturnToLobby(out string error))
             {
-                return;
+                Message = error;
+                Events.Refresh();
             }
-
-            if (!ApplyDecks())
-            {
-                return;
-            }
-
-            Match.BeginPlacement();
-            Message = "P1 / Place your base on your field. Then deploy five characters inside base vision.";
-            Events.Refresh();
         }
 
         private void AutoDeploy()
@@ -262,52 +252,6 @@ namespace TurnZero
             SelectedId = 1;
             Message = "Both teams deployed. The first turn starts with 10 AP.";
             Events.Refresh();
-        }
-
-        private void SetField(int player, int index)
-        {
-            if (Match.Phase != BattlePhase.Setup ||
-                IsBotMatch && player != 0 ||
-                player < 0 ||
-                player >= GameDefinitions.PlayerCount ||
-                index < 0 ||
-                index >= Configuration.Fields.Length)
-            {
-                return;
-            }
-
-            Fields[player] = index;
-            Events.Refresh();
-        }
-
-        private void SetMode(LocalBattleMode mode)
-        {
-            if (Match.Phase != BattlePhase.Setup || !Enum.IsDefined(typeof(LocalBattleMode), mode))
-            {
-                return;
-            }
-
-            Mode = mode;
-            bot = IsBotMatch ? new BattleBotController(Match, 1) : null;
-
-            if (IsBotMatch)
-            {
-                SetBotDefaults();
-            }
-
-            Player = 0;
-            Message = IsBotMatch ? "HUMAN VS BOT / Deploy P1. P2 deploys and plans automatically." : "LOCAL TWO PLAYER / Control both teams.";
-            Events.Refresh();
-        }
-
-        private void SetBotDefaults()
-        {
-            Fields[1] = 0;
-
-            for (int slot = 0; slot < GameDefinitions.EquipmentDeckSlots; slot++)
-            {
-                EquipmentDecks[1][slot] = slot < Rules.Equipment.Length ? slot : -1;
-            }
         }
 
         private void Select(int id, bool focus)
@@ -363,30 +307,6 @@ namespace TurnZero
             }
 
             return true;
-        }
-
-        private void CycleDeck(int player, int slot)
-        {
-            if (Match.Phase != BattlePhase.Setup ||
-                IsBotMatch && player != 0 ||
-                player < 0 ||
-                player >= GameDefinitions.PlayerCount ||
-                slot < 0 ||
-                slot >= GameDefinitions.EquipmentDeckSlots)
-            {
-                return;
-            }
-
-            int candidate = EquipmentDecks[player][slot];
-
-            do
-            {
-                candidate = (candidate + 2) % (Rules.Equipment.Length + 1) - 1;
-            }
-            while (candidate >= 0 && EquipmentDecks[player].Where((_, i) => i != slot).Contains(candidate));
-
-            EquipmentDecks[player][slot] = candidate;
-            Events.Refresh();
         }
 
         private void SelectAction(BattleAction action)
@@ -829,15 +749,12 @@ namespace TurnZero
             Events.SwitchRequested -= Switch;
             Events.ResolveRequested -= Resolve;
             Events.RestartRequested -= Restart;
-            Events.DeployRequested -= Deploy;
+            Events.LobbyRequested -= ReturnToLobby;
             Events.AutoDeployRequested -= AutoDeploy;
             Events.PauseRequested -= TogglePause;
             Events.RevealRequested -= ToggleReveal;
             Events.CraftRequested -= Craft;
-            Events.FieldRequested -= SetField;
-            Events.DeckRequested -= CycleDeck;
             Events.HelpRequested -= Help;
-            Events.ModeRequested -= SetMode;
             bot = null;
         }
     }

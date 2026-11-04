@@ -46,7 +46,7 @@ namespace TurnZero
             renderedPhase = phase;
             renderedSeconds = seconds;
             timerText.text = phase == BattlePhase.Planning
-                ? $"{seconds:00}s"
+                ? $"{seconds / 60:00}:{seconds % 60:00}"
                 : phase == BattlePhase.TurnStart ? "GET READY" : "--";
         }
     }

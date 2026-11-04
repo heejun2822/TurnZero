@@ -19,7 +19,7 @@ namespace TurnZero
 
         private void Refresh()
         {
-            if (session.Match.Phase == BattlePhase.Setup)
+            if (session.Match.Phase == BattlePhase.Setup || session.Match.Phase == BattlePhase.BasePlacement)
             {
                 lastTurn = 0;
             }

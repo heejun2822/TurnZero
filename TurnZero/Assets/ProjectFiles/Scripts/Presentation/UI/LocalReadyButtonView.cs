@@ -22,7 +22,7 @@ namespace TurnZero
 
         public void Render(BattleView view)
         {
-            readyLabel.text = view.Ready ? "READY / CLICK TO UNLOCK" : "ENTER / READY";
+            readyLabel.text = view.Ready ? "UNREADY   /   ENTER" : "READY   /   ENTER";
             readyButton.interactable = view.Phase == BattlePhase.Planning && !session.Running;
         }
 

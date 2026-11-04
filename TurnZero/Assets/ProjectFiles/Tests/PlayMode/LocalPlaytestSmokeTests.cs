@@ -30,7 +30,7 @@ namespace TurnZero.Tests
 #endif
         private static Button Button(string name)
         {
-            return GameObject.Find(name).GetComponent<Button>();
+            return GameObject.Find("Local Battle").GetComponentsInChildren<Button>(true).Single(button => button.name == name);
         }
 
         private static TMP_Text Text(string name)
@@ -99,7 +99,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator SlicedHealthBarsResizeForFullPartialEmptyAndUnknownHealth()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             LocalRosterCard card = GameObject.Find("Own card 1").GetComponent<LocalRosterCard>();
@@ -136,70 +136,18 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator SetupClosesAndBattleRendersFullScreenUnderOverlayHud()
+        public IEnumerator BattleStartsAtDeploymentAndRendersFullScreenWithoutLobbyObjects()
         {
-            GameObject setup = root.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Match setup").gameObject;
+            Assert.That(root.GetComponentInChildren<LocalBattleSetupView>(true), Is.Null);
+            Assert.That(Object.FindAnyObjectByType<LocalLobbySession>(), Is.Null);
+            Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
             Camera camera = root.GetComponentInChildren<LocalBattleCamera>().Camera;
-
-            Assert.That(setup.activeInHierarchy, Is.True);
-
-            Button("Start deployment").onClick.Invoke();
-            yield return null;
-
-            Assert.That(setup.activeInHierarchy, Is.False);
-            Assert.That(camera.rect, Is.EqualTo(new Rect(0, 0, 1, 1)));
-
             session.Events.AutoDeploy();
             yield return Planning();
-            yield return null;
-
-            Assert.That(setup.activeInHierarchy, Is.False);
+            Assert.That(camera.rect, Is.EqualTo(new Rect(0, 0, 1, 1)));
             Assert.That(camera.pixelRect, Is.EqualTo(new Rect(0, 0, Screen.width, Screen.height)));
             Assert.That(camera.clearFlags, Is.EqualTo(CameraClearFlags.SolidColor));
             Assert.That(root.GetComponentInChildren<Canvas>().renderMode, Is.EqualTo(RenderMode.ScreenSpaceOverlay));
-
-            session.Events.Switch();
-            yield return null;
-
-#if UNITY_EDITOR
-            UnityEditor.PlayModeWindow.SetCustomRenderingResolution(900, 1600, "TurnZero QA");
-
-#endif
-            yield return null;
-            yield return null;
-
-            Assert.That(camera.pixelRect, Is.EqualTo(new Rect(0, 0, Screen.width, Screen.height)));
-            Assert.That(setup.GetComponentsInChildren<TMP_Text>(true).All(t => !t.isActiveAndEnabled), Is.True);
-
-            session.Events.Restart();
-            Button("Quick deploy").onClick.Invoke();
-            yield return Planning();
-            yield return null;
-
-            LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
-
-            foreach (BattleUnit unit in session.View.Units.Where(u => u.Owner == session.Player && u.Alive))
-            {
-                Vector2 point = camera.WorldToScreenPoint(world.Position(unit.Cell) + Vector3.up * 0.7f);
-                System.Collections.Generic.List<RaycastResult> hits = new System.Collections.Generic.List<RaycastResult>();
-
-                EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current)
-                {
-                    position = point
-                }, hits);
-                Assert.That(hits, Is.Empty, "Initial allies should be visible between the portrait HUD panels.");
-            }
-
-            session.Events.Restart();
-            yield return null;
-
-            Assert.That(setup.activeInHierarchy, Is.True);
-
-            Button("Quick deploy").onClick.Invoke();
-            yield return Planning();
-            yield return null;
-
-            Assert.That(setup.activeInHierarchy, Is.False);
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -208,7 +156,6 @@ namespace TurnZero.Tests
         {
             yield return Capture("setup-landscape.png");
 
-            Button("Start deployment").onClick.Invoke();
             Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
 
             foreach (int player in new[] { 0, 1 })
@@ -272,9 +219,9 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator AllTurnsCanReachVictoryAndRestartReturnsToSetup()
+        public IEnumerator AllTurnsCanReachVictoryAndResultButtonReturnsToLobby()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             for (int turn = 0; turn < 12 && session.Match.Phase != BattlePhase.Finished; turn++)
@@ -296,18 +243,21 @@ namespace TurnZero.Tests
             Assert.That(Text("Result").text, Does.Contain("PLAYER 1 WINS"));
             yield return Capture("victory-landscape.png");
 
+            BattleSession previous = session;
             Button("New local match").onClick.Invoke();
-            Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.Setup));
-            Assert.That(session.View.AP, Is.Zero);
-
-            Assert.That(session.View.Materials, Is.EqualTo(2));
+            yield return null;
+            yield return null;
+            yield return null;
+            Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(GameDefinitions.LocalLobbyScenePath));
+            Assert.That(previous == null, Is.True);
+            Assert.That(Object.FindAnyObjectByType<LocalLobbySession>(), Is.Not.Null);
             LogAssert.NoUnexpectedReceived();
         }
 
         [UnityTest]
         public IEnumerator KeyboardMousePathDragZoomPanAndUiBlockingUseRealInputEvents()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             Mouse mouse = InputSystem.AddDevice<Mouse>();
@@ -448,7 +398,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator PortraitLayoutAndHelpKeepCommandsAccessible()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
 #if UNITY_EDITOR
@@ -479,7 +429,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator TouchPanPinchAndDoubleTapCardsUseTheSameInputRoutes()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             Touchscreen touch = InputSystem.AddDevice<Touchscreen>();
@@ -607,7 +557,6 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator ClickingAnAlreadyDeployedModelPlacesTheNextCharacterOnItsTile()
         {
-            Button("Start deployment").onClick.Invoke();
             Mouse mouse = InputSystem.AddDevice<Mouse>();
 
             try
@@ -660,7 +609,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator DragPathsStopAtMovementRangeAllowBacktrackingAndUseStealthSkillRange()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
@@ -811,7 +760,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator CloseInitialZoomAndTenfoldSensitivityApplyWithinLimitsAndResetForRematch()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
             yield return null;
 
@@ -967,7 +916,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator ReadyCanBeUnlockedThroughTheHudWithoutRestartingPlanning()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             session.Events.Select(1);
@@ -996,7 +945,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator SimultaneousMovesStartOnTheSameFrameAndRestoreTheManualCamera()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             configuration.MoveSeconds = 0.15f;
@@ -1041,7 +990,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator KillRewardFlashesTheActualApIncreaseThroughTheReplay()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             int rewards = 0;
@@ -1090,7 +1039,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator CompletelyHiddenMovementDoesNotStartACameraTransition()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             MatchState before = session.Match.DebugSnapshot();
@@ -1144,7 +1093,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator ViewSnapshotsAreSharedUntilMatchOrPerspectiveChanges()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             BattleView initial = session.View;
@@ -1201,7 +1150,7 @@ namespace TurnZero.Tests
 
             session.Events.Restart();
 
-            Assert.That(session.View.Phase, Is.EqualTo(BattlePhase.Setup));
+            Assert.That(session.View.Phase, Is.EqualTo(BattlePhase.BasePlacement));
             Assert.That(session.View.Player, Is.Zero);
         }
 
@@ -1212,7 +1161,7 @@ namespace TurnZero.Tests
 
             hud.Bind(session);
             hud.Bind(session);
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             Button("Ready").onClick.Invoke();
@@ -1298,7 +1247,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator PinchUsesFirstTwoTouchesWithoutRedrawingAnEmptyPreview()
         {
-            Button("Quick deploy").onClick.Invoke();
+            session.Events.AutoDeploy();
             yield return Planning();
 
             LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
@@ -1361,17 +1310,10 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator BotModePreservesHumanDeploymentAndLocksBotSetupControls()
+        public IEnumerator BotModePreservesHumanDeploymentAfterLobbySetup()
         {
-            Button("Match mode").onClick.Invoke();
+            session.Initialize(configuration, new LocalMatchSetup { Mode = LocalBattleMode.HumanVsBot });
             Assert.That(session.Mode, Is.EqualTo(LocalBattleMode.HumanVsBot));
-            int field = session.Fields[1];
-            int deck = session.EquipmentDecks[1][0];
-            session.Events.Field(1, (field + 1) % session.Configuration.Fields.Length);
-            session.Events.Deck(1, 0);
-            Assert.That(session.Fields[1], Is.EqualTo(field));
-            Assert.That(session.EquipmentDecks[1][0], Is.EqualTo(deck));
-            Button("Start deployment").onClick.Invoke();
             session.Events.Tile(new GridCell(3, 3));
 
             for (int i = 0; i < 5; i++)
@@ -1386,15 +1328,14 @@ namespace TurnZero.Tests
             Assert.That(session.BotPlanningCount, Is.EqualTo(1));
             Assert.That(session.BotPlan.Decisions.All(decision => decision.Accepted), Is.True);
             Assert.That(session.Match.View(1, 0).Ready, Is.True);
-            session.Events.Mode(LocalBattleMode.TwoPlayers);
             Assert.That(session.IsBotMatch, Is.True);
         }
 
         [UnityTest]
         public IEnumerator BotPlanIgnoresHumanEditsDebugVisionAndRepeatedRefreshes()
         {
-            Button("Match mode").onClick.Invoke();
-            Button("Quick deploy").onClick.Invoke();
+            session.Initialize(configuration, new LocalMatchSetup { Mode = LocalBattleMode.HumanVsBot });
+            session.Events.AutoDeploy();
             yield return Planning();
             session.Events.Pause();
             BattleBotPlan plan = session.BotPlan;
@@ -1421,8 +1362,8 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator ExportedBotObservationAndSeedReproduceEveryDecision()
         {
-            Button("Match mode").onClick.Invoke();
-            Button("Quick deploy").onClick.Invoke();
+            session.Initialize(configuration, new LocalMatchSetup { Mode = LocalBattleMode.HumanVsBot });
+            session.Events.AutoDeploy();
             yield return Planning();
             BattleBotPlan saved = JsonUtility.FromJson<BattleBotPlan>(JsonUtility.ToJson(session.BotPlan));
             BattleBotPlan replay = new BattleBotPlanner().Plan(saved.Observation, saved.Seed);
@@ -1439,19 +1380,18 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator RematchClearsTheBotPlanAndCanReturnToLocalTwoPlayerMode()
+        public IEnumerator RestartClearsBotRuntimeStateAndReinitializationUsesNewMode()
         {
-            Button("Match mode").onClick.Invoke();
-            Button("Quick deploy").onClick.Invoke();
+            session.Initialize(configuration, new LocalMatchSetup { Mode = LocalBattleMode.HumanVsBot });
+            session.Events.AutoDeploy();
             yield return Planning();
             session.Events.Restart();
             Assert.That(session.IsBotMatch, Is.True);
-            Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.Setup));
+            Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
             Assert.That(session.BotPlan, Is.Null);
             Assert.That(session.BotPlanningCount, Is.Zero);
-            Button("Match mode").onClick.Invoke();
-            Assert.That(session.IsBotMatch, Is.False);
-            Button("Quick deploy").onClick.Invoke();
+            session.Initialize(configuration, new LocalMatchSetup { Mode = LocalBattleMode.TwoPlayers });
+            session.Events.AutoDeploy();
             yield return Planning();
             session.Events.Switch();
             Assert.That(session.Player, Is.EqualTo(1));
@@ -1461,8 +1401,8 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator SoloMatchEndsWithoutManuallyControllingTheOpponent()
         {
-            Button("Match mode").onClick.Invoke();
-            Button("Quick deploy").onClick.Invoke();
+            session.Initialize(configuration, new LocalMatchSetup { Mode = LocalBattleMode.HumanVsBot });
+            session.Events.AutoDeploy();
             yield return Planning();
             float timeout = Time.realtimeSinceStartup + 45;
 
@@ -1485,7 +1425,7 @@ namespace TurnZero.Tests
             Assert.That(session.View.Winner, Is.EqualTo(BattleWinner.PlayerTwo));
             Assert.That(GameObject.Find("Match result"), Is.Not.Null);
             session.Events.Restart();
-            Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.Setup));
+            Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
             Assert.That(session.BotPlan, Is.Null);
         }
     }
