@@ -101,7 +101,13 @@ namespace TurnZero
 
                     if (stackCount > 1)
                     {
-                        offset = new Vector3(Mathf.Cos(index * Mathf.PI * 2 / stackCount), 0, Mathf.Sin(index * Mathf.PI * 2 / stackCount)) * map.Spacing * 0.31f;
+                        int columns = Mathf.CeilToInt(Mathf.Sqrt(stackCount));
+                        int rows = Mathf.CeilToInt((float)stackCount / columns);
+                        float spacing = map.Spacing / columns;
+                        offset = new Vector3(
+                            (index % columns - (columns - 1) * 0.5f) * spacing,
+                            0,
+                            (index / columns - (rows - 1) * 0.5f) * spacing);
                         showLabel = unit.Id == session.SelectedId || !selectedInStack && index == 0;
                     }
                 }
@@ -125,8 +131,9 @@ namespace TurnZero
                     LocalBattleWorld.Team(unit?.Owner ?? 0),
                     unit?.Id == session.SelectedId,
                     false,
-                    showLabel,
-                    stackCount > 1 ? 0.62f : 1);
+                    showLabel);
+                actor.RenderHealth(unit?.Health ?? 0, unit == null ? 0 : rules.Characters[unit.Slot].Health,
+                    unit != null && unit.Owner == view.Player ? new Color(0.1f, 0.83f, 0.83f) : new Color(0.95f, 0.32f, 0.33f));
             }
 
             foreach (LocalActorView ghost in ghosts)

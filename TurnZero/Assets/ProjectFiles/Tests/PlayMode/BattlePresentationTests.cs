@@ -160,6 +160,120 @@ namespace TurnZero.Tests
             }
         }
 
+        [UnityTest]
+        public IEnumerator WorldHealthTracksHealthPerspectiveVisibilityAndFullSizeStacks()
+        {
+            session.Events.Reveal();
+            LocalActorsView actors = session.GetComponentInChildren<LocalActorsView>();
+            LocalActorView first = actors.FindActor(1);
+            LocalActorView opponent = actors.FindActor(6);
+            Image ownFill = first.transform.Find("World HP/HP fill").GetComponent<Image>();
+            Image enemyFill = opponent.transform.Find("World HP/HP fill").GetComponent<Image>();
+            Assert.That(ownFill.color.g, Is.GreaterThan(ownFill.color.r));
+            Assert.That(enemyFill.color.r, Is.GreaterThan(enemyFill.color.g));
+            Vector3 scale = first.transform.Find("Model").localScale;
+            BattleView view = session.View;
+            view.FindUnit(1).Health = 7;
+            GridCell shared = view.FindUnit(1).Cell;
+            view.FindUnit(2).Cell = shared;
+            view.FindUnit(3).Cell = shared;
+            actors.Render(view);
+            Assert.That(ownFill.rectTransform.anchorMax.x, Is.EqualTo(0.5f));
+            view.FindUnit(1).Health = 0;
+            view.FindUnit(1).DefeatPending = true;
+            actors.Render(view);
+            Assert.That(ownFill.enabled, Is.False);
+            Assert.That(first.transform.Find("Model").localScale, Is.EqualTo(scale));
+            Assert.That(Vector3.Distance(first.transform.position, actors.FindActor(2).transform.position), Is.GreaterThan(1));
+            Assert.That(Vector3.Distance(first.transform.position, actors.FindActor(3).transform.position), Is.GreaterThan(1));
+            session.Events.Switch();
+            Assert.That(ownFill.color.r, Is.GreaterThan(ownFill.color.g));
+            Assert.That(enemyFill.color.g, Is.GreaterThan(enemyFill.color.r));
+            session.Events.Switch();
+            session.Events.Reveal();
+            Assert.That(opponent.gameObject.activeSelf, Is.False);
+            Assert.That(opponent.GetComponentInChildren<LocalActorHealthView>(true).gameObject.activeInHierarchy, Is.False);
+            LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
+            Assert.That(map.Spacing, Is.EqualTo(3));
+            Assert.That(map.WorldToCell(map.Position(shared)), Is.EqualTo(shared));
+            yield return null;
+            yield return null;
+            RectTransform marker = session.GetComponentInChildren<LocalOrderMarkersView>().transform.Find("World order 1").GetComponent<RectTransform>();
+            Vector3[] corners = new Vector3[4];
+            marker.GetWorldCorners(corners);
+            Vector2 markerBottom = RectTransformUtility.WorldToScreenPoint(null, corners[0]);
+            Vector3 barPosition = Camera.main.WorldToScreenPoint(first.transform.Find("World HP").position);
+            Assert.That(markerBottom.y, Is.GreaterThan(barPosition.y + 5));
+        }
+
+        [UnityTest]
+        public IEnumerator DeathDimsBothRostersShowsOneReviveAndRetainsHiddenEnemyDeathUntilObserved()
+        {
+            fragile = Object.Instantiate(configuration.Characters[0]);
+            fragile.Values = fragile.Values.Copy();
+            fragile.Values.Health = 1;
+            configuration.Characters[0] = fragile;
+            session.Initialize(configuration);
+            LocalRosterCard own = session.GetComponentsInChildren<LocalRosterCard>(true).Single(card => card.name == "Own card 1");
+            Assert.That(own.transform.Find("Portrait/Death mark").gameObject.activeSelf, Is.False);
+            session.Events.AutoDeploy();
+            yield return Planning();
+            GridCell ownTarget = session.View.FindUnit(1).Cell;
+            session.Events.Select(5);
+            session.Events.SetAction(BattleAction.Attack);
+            session.Events.Tile(session.Match.DebugSnapshot().Units.Find(unit => unit.Id == 6).Cell);
+            session.Events.Switch();
+            session.Events.Select(10);
+            session.Events.SetAction(BattleAction.Attack);
+            session.Events.Tile(ownTarget);
+            session.Events.Switch();
+            session.Events.Resolve();
+            yield return Planning();
+            LocalRosterCard enemy = session.GetComponentsInChildren<LocalRosterCard>(true).Single(card => card.name == "Enemy card 1");
+
+            foreach (LocalRosterCard card in new[] { own, enemy })
+            {
+                Assert.That(card.transform.Find("Portrait/Death mark").gameObject.activeSelf, Is.True);
+                Assert.That(card.transform.Find("Portrait").GetComponent<Image>().color.r, Is.LessThan(0.6f));
+                Assert.That(card.transform.Find("HP heart").GetComponent<Image>().color.r, Is.LessThan(0.6f));
+            }
+
+            LocalActionButtonsView actions = session.GetComponentInChildren<LocalActionButtonsView>(true);
+            session.Events.Select(6);
+            Assert.That(actions.GetComponentsInChildren<Button>().Length, Is.EqualTo(1));
+            Assert.That(actions.GetComponentInChildren<Button>().interactable, Is.False);
+            session.Events.Select(1);
+            Button revive = actions.GetComponentInChildren<Button>();
+            Assert.That(revive.interactable, Is.True);
+            Assert.That(session.GetComponentsInChildren<TMPro.TMP_Text>(true).Single(text => text.name == "Selected status").text,
+                Does.Contain("SELECT REVIVE"));
+            Assert.That(((RectTransform)revive.transform).anchorMax.x - ((RectTransform)revive.transform).anchorMin.x, Is.GreaterThan(0.9f));
+            revive.onClick.Invoke();
+            GridCell home = session.View.OwnBase.Cell;
+            session.Events.Tile(new GridCell(home.X - 1, home.Y));
+            Assert.That(session.Armed, Is.False, session.Message);
+            Assert.That(session.View.FindOrder(1).Action, Is.EqualTo(BattleAction.Revive));
+            session.Events.Switch();
+            session.Events.Select(6);
+            session.Events.SetAction(BattleAction.Revive);
+            home = session.View.OwnBase.Cell;
+            session.Events.Tile(new GridCell(home.X + 1, home.Y));
+            session.Events.Switch();
+            session.Events.Resolve();
+            yield return Planning();
+            Assert.That(session.View.FindUnit(1).Alive, Is.True);
+            Assert.That(own.transform.Find("Portrait/Death mark").gameObject.activeSelf, Is.False);
+            Assert.That(enemy.transform.Find("Portrait/Death mark").gameObject.activeSelf, Is.True);
+            session.Events.Select(1);
+            Assert.That(actions.GetComponentsInChildren<Button>().Length, Is.EqualTo(5));
+            MatchState observed = session.Match.DebugSnapshot();
+            observed.Units.Find(unit => unit.Id == 2).Cell = observed.Units.Find(unit => unit.Id == 6).Cell;
+            BattleVisibility.Observe(observed, session.Rules);
+            enemy.Render(BattleVisibility.View(observed, session.Rules, 0, 0));
+            Assert.That(enemy.transform.Find("Portrait/Death mark").gameObject.activeSelf, Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+
         private IEnumerator Planning()
         {
             float deadline = Time.unscaledTime + 10;

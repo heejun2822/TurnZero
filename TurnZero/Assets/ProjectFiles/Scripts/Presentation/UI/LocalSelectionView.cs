@@ -50,7 +50,8 @@ namespace TurnZero
                 : unit.Owner != view.Player && view.FindUnit(unit.Id) == null
                 ? "LAST OBSERVED / READ ONLY"
                 : !unit.Alive
-                ? "DEFEATED / REVIVE NEXT TURN"
+                ? unit.Owner != view.Player ? "DEFEATED / READ ONLY"
+                : unit.DiedTurn >= view.Turn ? "DEFEATED / REVIVE NEXT TURN" : "DEFEATED / SELECT REVIVE"
                 : unit.Rooted(view.Turn)
                 ? "ROOT / CANNOT MOVE"
                 : BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, view.Turn)

@@ -23,6 +23,8 @@ namespace TurnZero
         private GameObject modelPrefab;
         [SerializeField]
         private bool ghostModel;
+        [SerializeField]
+        private LocalActorHealthView healthBar;
         private Camera viewCamera;
         private Coroutine movement;
         private MaterialPropertyBlock block;
@@ -34,6 +36,7 @@ namespace TurnZero
         public void Bind(Camera camera)
         {
             viewCamera = camera;
+            healthBar.Bind(camera);
 
             if (modelRoot != null)
             {
@@ -136,6 +139,11 @@ namespace TurnZero
 
             block.SetColor("_BaseColor", team);
             selection.SetPropertyBlock(block);
+        }
+
+        public void RenderHealth(int health, int maximum, Color color)
+        {
+            healthBar.Render(health, maximum, color);
         }
 
         public void MoveTo(Vector3 target, float seconds)

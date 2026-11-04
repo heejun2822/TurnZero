@@ -59,6 +59,7 @@ namespace TurnZero.Tests
             configuration = Object.Instantiate(session.Configuration);
             configuration.TurnStartSeconds = 0;
             configuration.PlanningSeconds = 30;
+            configuration.MoveStepGapSeconds = 0;
             configuration.MoveSeconds = 0.01f;
             configuration.ActionSeconds = 0.01f;
             configuration.PhaseIntroSeconds = 0;
@@ -151,7 +152,7 @@ namespace TurnZero.Tests
             Assert.That(camera.rect, Is.EqualTo(new Rect(0, 0, 1, 1)));
             Assert.That(camera.pixelRect, Is.EqualTo(new Rect(0, 0, Screen.width, Screen.height)));
             Assert.That(camera.clearFlags, Is.EqualTo(CameraClearFlags.SolidColor));
-            Assert.That(root.GetComponentInChildren<Canvas>().renderMode, Is.EqualTo(RenderMode.ScreenSpaceOverlay));
+            Assert.That(root.GetComponentInChildren<LocalBattleHud>(true).GetComponent<Canvas>().renderMode, Is.EqualTo(RenderMode.ScreenSpaceOverlay));
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -254,8 +255,14 @@ namespace TurnZero.Tests
 
             BattleSession previous = session;
             Button("New local match").onClick.Invoke();
-            yield return null;
-            yield return null;
+            float lobbyDeadline = Time.realtimeSinceStartup + 5;
+
+            while ((SceneManager.GetActiveScene().path != GameDefinitions.LocalLobbyScenePath || LocalSceneFlow.IsLoading) &&
+                Time.realtimeSinceStartup < lobbyDeadline)
+            {
+                yield return null;
+            }
+
             yield return null;
             Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(GameDefinitions.LocalLobbyScenePath));
             Assert.That(previous == null, Is.True);
@@ -959,7 +966,7 @@ namespace TurnZero.Tests
             yield return null;
             Canvas.ForceUpdateCanvases();
 
-            Canvas canvas = root.GetComponentInChildren<Canvas>();
+            Canvas canvas = root.GetComponentInChildren<LocalBattleHud>(true).GetComponent<Canvas>();
             Camera main = root.GetComponentInChildren<LocalBattleCamera>().Camera;
 
             int width = Screen.width;

@@ -17,12 +17,14 @@ namespace TurnZero
         private BattleSession session;
         private Camera viewCamera;
         private LocalActorsView actors;
+        private Canvas canvas;
 
         public void Bind(BattleSession value)
         {
             session = value;
             viewCamera = value.GetComponentInChildren<LocalBattleCamera>().Camera;
             actors = value.GetComponentInChildren<LocalActorsView>();
+            canvas = GetComponentInParent<Canvas>();
         }
 
         public void Render(BattleView view)
@@ -58,7 +60,8 @@ namespace TurnZero
                     unit != null && unit.Alive && unit.Placed && actor != null && actor.gameObject.activeSelf;
                 if (show)
                 {
-                    Vector3 point = viewCamera.WorldToScreenPoint(actor.transform.position + Vector3.up * 1.65f);
+                    Vector3 point = viewCamera.WorldToScreenPoint(actor.transform.position + Vector3.up * 2.8f);
+                    point.y += (markers[i].rect.height * 0.5f + 8) * canvas.scaleFactor;
                     show = point.z > 0 && point.x >= 0 && point.x <= Screen.width && point.y >= 0 && point.y <= Screen.height;
                     if (show && RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, point, null, out Vector2 local))
                     {

@@ -174,6 +174,12 @@ LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원�
 BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리하며 Match.Queue를 호출하지 않는다. SelectionClearRequested도 예약을 유지한다. T/대기는 기존 Queue를 통해 예약 예산을 해제한다. R 미장착은 CraftMenuRequested로 UI 선택창을 열고 실제 제작은 기존 CraftRequested와 교체 확인을 사용한다. 최초 미관측 최대 HP는 캐릭터 정의에서 표시하며 숨은 실제 MatchState를 조회하지 않는다.
 
 
+전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 HP/번호 위에 화면 단위 여백을 더해 예약 배지를 배치하므로 줌 변화에도 HP 바를 가리지 않는다.
+
+LocalRosterCard는 공개 사망 여부에 따라 초상화/HP 밝기와 빨간 X를 갱신한다. LocalActionButtonsView는 생존 시 원래 다섯 버튼, 사망 시 첫 버튼을 영역 전체의 부활 버튼으로 재사용한다. 같은 턴 사망·적 팀·준비 잠금에는 조작을 막으며 부활 후 기존 레이아웃으로 돌아간다.
+
+BattleSession.Submit은 예약 성공에만 지정 상태·미리보기·포털 임시값을 정리한다. 입력 계층은 그 이후 모델 클릭을 새 선택으로 처리한다. 실패와 포털 입구의 중간 단계는 유지한다.
+
 ### 2.2. 반복 입력·표시 경로의 할당 관리
 
 프레임 입력과 반복 표시 경로에는 불필요한 LINQ 조회·정렬·중간 컬렉션 생성을 피한다. 초기화·에디터·작은 고정 목록은 가독성을 함께 고려한다. 전투 실행 순서를 보장하는 정렬과 기록/관측의 독립 복사본은 성능 정리 때문에 생략하지 않는다.
@@ -236,7 +242,7 @@ ActionSpec.Priority와 BattleCommands.Priority의 기존 코드 식별자는 직
 
 ### 3.1. 페이즈 안내와 명중 반응
 
-BattlePlayback은 현재 페이즈·안내 중 여부와 공개 큐의 예고/실행/결과 시간을 관리한다. BattleSession은 그 표시 상태를 제공하고 LocalTurnBannerView와 LocalMatchHeaderView가 안내·현재 페이즈를 표시한다. 빈 페이즈도 타임라인의 종료 스텝으로 안내한다.
+BattlePlayback은 현재 페이즈·안내 중 여부와 공개 큐의 예고/실행/결과 시간을 관리한다. BattleSession은 그 표시 상태를 제공하고 LocalTurnBannerView와 LocalMatchHeaderView가 안내·현재 페이즈를 표시한다. 빈 페이즈도 타임라인의 종료 스텝으로 안내한다. 표시 제목은 PHASE 번호만 사용하며, 보이는 연속 이동 스텝은 도착 상태를 반영한 뒤 MoveStepGapSeconds만큼 기다린다.
 
 공격/스킬은 실행 시간의 중간에 공개된 큐의 실제 감소 가능한 HP를 집계하고 ApplyCue로 피해를 반영한다. 감소량이 있을 때만 BattleEvents.HitRequested를 발행한다. LocalBattleCamera가 수신해 감쇠하는 위치 오프셋을 적용하며 경기 RNG나 판정 상태를 바꾸지 않는다. 카메라 대상 추적은 전투 전 수동 줌으로 돌아가고, 재생 완료/새 경기/비활성화 때 흔들림을 지운다.
 
@@ -307,3 +313,6 @@ LocalBattleMatch.AutoDeploy(player, now, out error)는 한 팀의 남은 고정 
 DefaultMode는 BattleConfiguration의 실행 기본값이며 설정 화면에서 모드를 바꿀 수 있다. 경기 중 모드 변경, 봇 팀 필드/덱 편집·시점 전환은 세션 진입점에서 거절하고 버튼도 비활성화한다. 전장 선택·명령·제작·완료는 계속 기존 플레이어/코어 검증을 따른다. 정상 HUD는 봇의 예약·점수를 렌더링하지 않는다.
 
 재생 중 판단/예약하지 않으며 정상 턴 경계에서 다시 계획한다. 재시작은 선택 모드를 유지하고 새 경기·새 컨트롤러를 만들어 계획·실행 횟수·진단 상태를 초기화한다. 컨트롤러는 비동기 요청이나 전역 구독을 갖지 않는다. 씬 종료 시 세션 참조를 정리한다. 프리팹의 기존 오브젝트 ID·스크립트 GUID는 유지하고 모드 버튼과 직렬화 참조만 추가했다.
+
+
+LocalBattleVisualAuthoring은 기존 세션 프리팹의 ID를 보존하면서 HP 바·사망 표식·Grid/240칸 위치·범위 윤곽·팔레트를 갱신한다. LocalFieldMapBuilder.UpdateGeometry는 이전 논리 칸을 보존해 3×3 Grid에 다시 배치하며 FieldDefinition의 간격과 정합성을 검사한다. LocalCharacterModelAuthoring은 모델 GUID를 유지하고 5종 몸체 재질과 역할별 기본 도형을 저작한다. 기본 씬 재생성도 같은 캐릭터/HP 바와 사망 표식 저작 경로를 사용한다.

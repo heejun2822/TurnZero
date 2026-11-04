@@ -40,6 +40,8 @@ namespace TurnZero
         private Image orderIcon;
         [SerializeField]
         private GameObject observationBadge;
+        [SerializeField]
+        private Image deathMark;
         private BattleSession session;
         private double lastClick = -10;
 
@@ -74,7 +76,9 @@ namespace TurnZero
             BattleUnit known = unit ?? observation?.Unit;
 
             portrait.sprite = definition.Portrait;
-            bool visible = !enemy || unit != null;
+            bool dead = known != null && known.Placed && !known.Alive;
+            bool visible = (!enemy || unit != null) && !dead;
+            deathMark.gameObject.SetActive(dead);
             Color healthColor = visible ? Color.white : new Color(0.435f, 0.482f, 0.518f);
             portrait.color = visible ? Color.white : new Color(0.45f, 0.47f, 0.5f);
             accent.color = session.SelectedId == id
@@ -92,9 +96,9 @@ namespace TurnZero
             healthFill.enabled = healthRatio > 0;
             healthFill.color = visible
                 ? enemy ? new Color(0.95f, 0.32f, 0.33f) : new Color(0.1f, 0.83f, 0.83f)
-                : new Color(0.49f, 0.17f, 0.18f);
+                : enemy ? new Color(0.49f, 0.17f, 0.18f) : new Color(0.045f, 0.3f, 0.3f);
             healthTrack.color = visible ? new Color(0.16f, 0.25f, 0.3f) : new Color(0.094f, 0.153f, 0.192f);
-            observationBadge.SetActive(enemy && !visible);
+            observationBadge.SetActive(enemy && unit == null);
             statusText.text = observation == null ? "-" : $"{Mathf.Max(0, view.Turn - observation.Turn)}T";
             equipmentText.gameObject.SetActive(false);
             BattleOrder order = view.FindOrder(id);

@@ -25,11 +25,23 @@ namespace TurnZero
         private static readonly string[] ActionNames = { "MOVE", "ATTACK", "SKILL", "EQUIPMENT", "WAIT" };
         private BattleSession session;
         private UnityAction[] handlers;
+        private bool layoutStored;
+        private Vector2 moveAnchorMin;
+        private Vector2 moveAnchorMax;
 
         public void Bind(BattleSession value)
         {
             Unbind();
             session = value;
+
+            if (!layoutStored)
+            {
+                RectTransform move = (RectTransform)actionButtons[0].transform;
+                moveAnchorMin = move.anchorMin;
+                moveAnchorMax = move.anchorMax;
+                layoutStored = true;
+            }
+
             handlers = new UnityAction[actionButtons.Length];
 
             for (int i = 0; i < actionButtons.Length; i++)
@@ -47,15 +59,20 @@ namespace TurnZero
             BattleUnit unit = session.Selected;
 
             bool own = unit != null && unit.Owner == view.Player;
+            bool dead = unit != null && unit.Placed && !unit.Alive;
+            RectTransform move = (RectTransform)actionButtons[0].transform;
+            move.anchorMin = dead ? new Vector2(0.005f, 0.02f) : moveAnchorMin;
+            move.anchorMax = dead ? new Vector2(0.995f, 0.98f) : moveAnchorMax;
             bool edit = own && view.Phase == BattlePhase.Planning && !view.Ready && !session.Running;
             BattleAction reserved = unit == null ? BattleAction.Wait : view.FindOrder(unit.Id)?.Action ?? BattleAction.Wait;
 
             for (int i = 0; i < actionButtons.Length; i++)
             {
+                actionButtons[i].gameObject.SetActive(!dead || i == 0);
                 ActionSpec spec = unit == null || i == 4 ? null : BattleCommands.Spec(rules, unit, (BattleAction)i);
-                bool revive = own && !unit.Alive && i == 0;
+                bool revive = dead && i == 0;
                 bool craft = own && unit.Alive && i == 3 && unit.Equipment < 0;
-                bool rooted = unit != null &&
+                bool rooted = unit != null && !dead &&
                     unit.Rooted(view.Turn) &&
                     (i == 0 ||
                     i == 2 &&
@@ -78,7 +95,8 @@ namespace TurnZero
                 bool highlighted = own && (int)reserved == (revive ? (int)BattleAction.Revive : i) && !craft;
                 borders[i].color = highlighted ? new Color(0.96f, 0.69f, 0.21f) : new Color(0.3f, 0.39f, 0.44f);
                 actionIcons[i].color = highlighted ? new Color(0.96f, 0.69f, 0.21f) : Color.white;
-                actionButtons[i].interactable = edit && !rooted && (revive || unit.Alive && (i == 4 || craft || spec != null && unit.ReadyOn[i] <= view.Turn));
+                bool canRevive = revive && own && unit.DiedTurn < view.Turn && view.OwnBase.Health > 0;
+                actionButtons[i].interactable = edit && !rooted && (canRevive || unit.Alive && (i == 4 || craft || spec != null && unit.ReadyOn[i] <= view.Turn));
 
                 if (rooted)
                 {

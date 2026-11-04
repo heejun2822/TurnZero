@@ -107,6 +107,7 @@ namespace TurnZero.Editor
             Inventory(hud, icons);
             CraftPopup(hud, safe);
             OrderMarkers(hud, safe, icons);
+            ApplyDeathMarks(hud);
             foreach (TMP_Text text in hud.GetComponentsInChildren<TMP_Text>(true))
             {
                 text.fontSizeMax = text.fontSize;
@@ -116,6 +117,20 @@ namespace TurnZero.Editor
             commands.gameObject.SetActive(false);
             hud.GetComponent<LocalHudLayout>().RefreshLayout();
             EditorUtility.SetDirty(hud);
+        }
+
+        internal static void ApplyDeathMarks(LocalBattleHud hud)
+        {
+            LocalHudIcons icons = AssetDatabase.LoadAssetAtPath<LocalHudIcons>(GameDefinitions.AssetRoot + "Data/LocalHudIcons.asset");
+
+            foreach (LocalRosterCard card in hud.GetComponentsInChildren<LocalRosterCard>(true))
+            {
+                Image portrait = Find<Image>(card, "Portrait");
+                Image mark = Picture(portrait.transform, "Death mark", icons.Get(HudIcon.Close), 0.12f, 0.12f, 0.88f, 0.88f);
+                mark.color = new Color(1, 0.12f, 0.16f);
+                mark.gameObject.SetActive(false);
+                LocalPlaytestBuilder.Wire(card, ("deathMark", mark));
+            }
         }
 
         private static LocalHudIcons ImportIcons()

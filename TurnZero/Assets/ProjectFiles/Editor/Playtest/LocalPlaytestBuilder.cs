@@ -30,6 +30,7 @@ namespace TurnZero.Editor
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             configuration = LocalGameContent.Create();
+            LocalCharacterModelAuthoring.Apply(configuration);
             rules = configuration.CreateRules();
 
             font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/External/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
@@ -141,7 +142,7 @@ namespace TurnZero.Editor
                 template.transform,
                 PrimitiveType.Cube,
                 new Vector3(0, -0.08f, 0),
-                new Vector3(2, 0.16f, 2),
+                new Vector3(configuration.Fields[0].TileSpacing - 0.2f, 0.16f, configuration.Fields[0].TileSpacing - 0.2f),
                 Color.white,
                 true);
 
@@ -150,7 +151,7 @@ namespace TurnZero.Editor
                 template.transform,
                 PrimitiveType.Cube,
                 new Vector3(0, -0.10f, 0),
-                new Vector3(2.14f, 0.08f, 2.14f),
+                new Vector3(configuration.Fields[0].TileSpacing - 0.06f, 0.08f, configuration.Fields[0].TileSpacing - 0.06f),
                 cyan,
                 false);
 
@@ -241,6 +242,40 @@ namespace TurnZero.Editor
                 ("projectilePrefab", MarkerPrefab("Projectile", PrimitiveType.Sphere, Vector3.one * 0.12f, amber, false)));
 
             return world;
+        }
+
+        internal static void AttachHealthBar(LocalActorView actor)
+        {
+            Transform existing = actor.transform.Find("World HP");
+            GameObject root = existing == null
+                ? new GameObject("World HP", typeof(RectTransform), typeof(Canvas), typeof(Image), typeof(LocalActorHealthView))
+                : existing.gameObject;
+            root.transform.SetParent(actor.transform, false);
+            root.transform.localPosition = Vector3.up * 2.05f;
+            root.transform.localScale = Vector3.one * 0.01f;
+            root.GetComponent<RectTransform>().sizeDelta = new Vector2(72, 10);
+            Canvas canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.WorldSpace;
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = 5;
+            Image track = root.GetComponent<Image>();
+            track.color = new Color(0.025f, 0.045f, 0.06f, 0.95f);
+            track.raycastTarget = false;
+            Transform existingFill = root.transform.Find("HP fill");
+            GameObject fillObject = existingFill == null
+                ? new GameObject("HP fill", typeof(RectTransform), typeof(Image))
+                : existingFill.gameObject;
+            fillObject.transform.SetParent(root.transform, false);
+            Image fill = fillObject.GetComponent<Image>();
+            fill.rectTransform.anchorMin = Vector2.zero;
+            fill.rectTransform.anchorMax = Vector2.one;
+            fill.rectTransform.offsetMin = new Vector2(1, 1);
+            fill.rectTransform.offsetMax = new Vector2(-1, -1);
+            fill.raycastTarget = false;
+            fill.color = new Color(0.1f, 0.83f, 0.83f);
+            Wire(root.GetComponent<LocalActorHealthView>(), ("fill", fill));
+            Wire(actor, ("healthBar", root.GetComponent<LocalActorHealthView>()));
+            root.SetActive(false);
         }
 
         internal static void WireWorldViews(LocalBattleWorld world, params (string, object)[] references)
@@ -355,7 +390,7 @@ namespace TurnZero.Editor
             GameObject labelObject = new GameObject("Unit label", typeof(TextMeshPro));
 
             labelObject.transform.SetParent(actorObject.transform, false);
-            labelObject.transform.localPosition = Vector3.up * (id >= GameDefinitions.FirstBaseId ? 1.9f : 1.7f);
+            labelObject.transform.localPosition = Vector3.up * (id >= GameDefinitions.FirstBaseId ? 1.9f : 2.35f);
 
             TextMeshPro label = labelObject.GetComponent<TextMeshPro>();
 
@@ -369,6 +404,7 @@ namespace TurnZero.Editor
             label.transform.rotation = Quaternion.Euler(56, 0, 0);
 
             LocalActorView actor = actorObject.GetComponent<LocalActorView>();
+            AttachHealthBar(actor);
 
             Wire(
                 actor,

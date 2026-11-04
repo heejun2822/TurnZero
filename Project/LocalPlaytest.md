@@ -82,17 +82,27 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 
 #### 시뮬레이션 재생 조정
 
-각 페이즈 시작에 번호와 역할을 표시하고, 상단에서 현재 페이즈를 확인할 수 있다. 공격/스킬은 대상 추적 → 실행 → 공개 명중·HP 결과 → 다음 행동 순서다. 명중 때만 짧게 카메라가 흔들린다. 이동의 동시 스텝과 기존 공격 순서는 유지한다.
+각 페이즈 시작에 PHASE 0~4처럼 번호만 표시하고, 상단에서 현재 페이즈를 확인할 수 있다. 공격/스킬은 대상 추적 → 실행 → 공개 명중·HP 결과 → 다음 행동 순서다. 명중 때만 짧게 카메라가 흔들린다. 이동의 동시 스텝과 기존 공격 순서는 유지한다.
 
-LocalBattleConfiguration의 Move Seconds는 기본 0.45, Action Seconds는 1.2다. Phase Intro Seconds 1.1, Action Lead Seconds 0.4, Result Hold Seconds 0.7로 안내·예고·결과 대기를 조정한다. Hit Shake Seconds 0.25와 Hit Shake Strength 0.18로 흔들림을 조정하며 어느 쪽이든 0이면 반응이 사라진다. 재생 중 SPACE/RESOLVE는 빠른 재생으로 전환한다.
+LocalBattleConfiguration의 Move Seconds는 기본 0.45, Move Step Gap Seconds는 도착 뒤 다음 스텝 전 0.2, Action Seconds는 1.2다. Phase Intro Seconds 1.1, Action Lead Seconds 0.4, Result Hold Seconds 0.7로 안내·예고·결과 대기를 조정한다. Hit Shake Seconds 0.25와 Hit Shake Strength 0.18로 흔들림을 조정하며 어느 쪽이든 0이면 반응이 사라진다. 재생 중 SPACE/RESOLVE는 빠른 재생으로 전환한다.
+
+#### 선택·HP·사망/부활 표시
+
+유효 타일이나 수동 경로로 예약하면 목표 지정이 자동 종료된다. 다음 모델/카드를 클릭하면 캐릭터 선택으로 처리한다. 실패한 목표는 다시 지정할 수 있으며 포털은 입구 다음 유효 출구까지 골라야 완료한다. 은신 이동을 예약한 뒤 새 드래그는 일반 이동으로 시작한다.
+
+전장의 현재 공개 캐릭터는 머리 위 HP 바를 사용하며 자기 시점의 아군은 청록, 적은 빨강이다. 5종 더미는 청색 방패·보라색 쌍단검·주황색 화염·녹색 구체·황금색 소총으로 구분한다. 중첩은 위치만 분산하며 모델 크기를 줄이지 않는다.
+
+양측 확정 사망 카드는 초상화·HP를 어둡게 하고 빨간 X를 겹쳐 표시한다. 사망 상세의 행동 영역은 큰 부활 버튼 하나로 바뀌며 적은 비활성이다. 숨은 적의 부활은 재관측 전까지 사망 표시를 유지한다.
 
 ### 3.1. 필드 저작
 
-현재 필드는 Local Battle > World > Field / 12 x 20 > Field Grid 아래 **Allied Field / Neutral Field / Enemy Field** Tilemap으로 구성한다. 바닥 크기 2×2, 간격 2.2, XZY 좌표이며 아군 Y=0~7·중립 Y=8~11·적군 Y=12~19다.
+현재 필드는 Local Battle > World > Field / 12 x 20 > Field Grid 아래 **Allied Field / Neutral Field / Enemy Field** Tilemap으로 구성한다. 바닥 크기 2.8×2.8, 간격 3, Grid.cellSize (3, 3, 1)의 XZY 좌표이며 아군 Y=0~7·중립 Y=8~11·적군 Y=12~19다.
 
 LocalFieldMap Inspector의 **Paint … Field**로 Tile Palette/GameObject Brush를 선택한다. 바닥을 바꿀 때 기존 칸을 지우고 새 프리팹을 칠하며 Z=0·셀당 바닥 하나를 유지한다. 씬/프리팹을 저장한다. 게임 내 커스텀 필드 편집 UI나 저장 슬롯의 구현과 구분한다.
 
 ### 3.2. 재생성 도구
+
+**TurnZero > Local Playtest > Apply character and field presentation**는 현재 캐릭터/HP 바·사망 표시와 3×3 필드/팔레트를 적용한다. 원본 편집을 보관한 뒤 저작 도구를 사용한다.
 
 **TurnZero > Local Playtest > Build scene and missing defaults**는 없는 기본 에셋을 만들고 씬·세션 프리팹을 다시 저작한다. 기존 SO 수치는 유지하지만 직접 편집한 씬/프리팹 배치는 재생성 전에 보관한다. 일반 실행에는 Open game을 사용한다.
 
