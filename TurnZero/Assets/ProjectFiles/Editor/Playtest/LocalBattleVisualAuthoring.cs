@@ -40,20 +40,16 @@ namespace TurnZero.Editor
                 {
                     LocalActorView actor = actors[i];
                     actor.transform.position = map.Position(cells[i]);
-                    LocalPlaytestBuilder.AttachHealthBar(actor);
+                    LocalPlaytestBuilder.UpdateActorOverlays(actor);
                     Transform model = actor.transform.Find("Model");
                     LocalPlaytestBuilder.Wire(actor,
                         ("modelParts", model.GetComponentsInChildren<MeshRenderer>(true)),
                         ("teamParts", model.GetComponentsInChildren<MeshRenderer>(true)
                             .Where(renderer => renderer.name.Contains("Scarf") || renderer.name.Contains("Banner")).ToArray()));
-
-                    if (actor.EntityId < GameDefinitions.FirstBaseId)
-                    {
-                        actor.transform.Find("Unit label").localPosition = Vector3.up * 2.35f;
-                    }
                 }
 
                 LocalCompactHudAuthoring.ApplyDeathMarks(root.GetComponentInChildren<LocalBattleHud>(true));
+                LocalCompactHudAuthoring.ResizeWorldOrders(root.GetComponentInChildren<LocalBattleHud>(true));
 
                 if (map.LayoutError() != null)
                 {
@@ -69,6 +65,33 @@ namespace TurnZero.Editor
 
             ResizePalette();
             AssetDatabase.SaveAssets();
+        }
+
+        [MenuItem("TurnZero/Local Playtest/Apply character overlay sizes")]
+        public static void UpdateOverlays()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                throw new InvalidOperationException("Exit Play mode before updating character overlays.");
+            }
+
+            string path = GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab";
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+
+            try
+            {
+                foreach (LocalActorView actor in root.GetComponentsInChildren<LocalActorView>(true))
+                {
+                    LocalPlaytestBuilder.UpdateActorOverlays(actor);
+                }
+
+                LocalCompactHudAuthoring.ResizeWorldOrders(root.GetComponentInChildren<LocalBattleHud>(true));
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
 
         private static void ResizeFloorPrefab()

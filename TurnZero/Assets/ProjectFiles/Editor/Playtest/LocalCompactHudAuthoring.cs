@@ -407,6 +407,17 @@ namespace TurnZero.Editor
             Find<Transform>(hud, "Replace equipment").SetAsLastSibling();
         }
 
+        internal static void ResizeWorldOrders(LocalBattleHud hud)
+        {
+            LocalOrderMarkersView view = hud.GetComponentInChildren<LocalOrderMarkersView>(true);
+
+            foreach (Transform child in view.transform)
+            {
+                ((RectTransform)child).sizeDelta = new Vector2(64, 20);
+                child.GetComponentInChildren<TMP_Text>(true).fontSize = 11;
+            }
+        }
+
         private static void OrderMarkers(LocalBattleHud hud, Transform safe, LocalHudIcons icons)
         {
             RectTransform root = Rect(safe, "World reserved commands", 0, 0, 1, 1);
@@ -417,10 +428,10 @@ namespace TurnZero.Editor
             for (int i = 0; i < markers.Length; i++)
             {
                 markers[i] = Box(root, "World order " + (i + 1), Panel, 0.5f, 0.5f, 0.5f, 0.5f);
-                markers[i].sizeDelta = new Vector2(84, 28);
+                markers[i].sizeDelta = new Vector2(64, 20);
                 markers[i].GetComponent<Image>().raycastTarget = false;
                 pictures[i] = Picture(markers[i], "World order icon", icons.Get(HudIcon.Wait), 0.32f, 0.08f, 0.68f, 0.92f);
-                costs[i] = Label(markers[i], "World order cost", "", 14, 0.42f, 0.02f, 0.98f, 0.98f);
+                costs[i] = Label(markers[i], "World order cost", "", 11, 0.42f, 0.02f, 0.98f, 0.98f);
                 costs[i].alignment = TextAlignmentOptions.Center;
                 markers[i].gameObject.SetActive(false);
             }

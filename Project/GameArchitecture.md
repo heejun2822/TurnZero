@@ -174,7 +174,7 @@ LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원�
 BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리하며 Match.Queue를 호출하지 않는다. SelectionClearRequested도 예약을 유지한다. T/대기는 기존 Queue를 통해 예약 예산을 해제한다. R 미장착은 CraftMenuRequested로 UI 선택창을 열고 실제 제작은 기존 CraftRequested와 교체 확인을 사용한다. 최초 미관측 최대 HP는 캐릭터 정의에서 표시하며 숨은 실제 MatchState를 조회하지 않는다.
 
 
-전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 HP/번호 위에 화면 단위 여백을 더해 예약 배지를 배치하므로 줌 변화에도 HP 바를 가리지 않는다.
+전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 캐릭터 발 위치를 화면 좌표로 바꾸고 아래에 여백을 더해 작은 예약 배지를 배치한다. 머리 위 번호/HP는 기존 약 2배, HP 바는 1.44×0.2 월드 단위이며 모델 크기는 바꾸지 않는다.
 
 LocalRosterCard는 공개 사망 여부에 따라 초상화/HP 밝기와 빨간 X를 갱신한다. LocalActionButtonsView는 생존 시 원래 다섯 버튼, 사망 시 첫 버튼을 영역 전체의 부활 버튼으로 재사용한다. 같은 턴 사망·적 팀·준비 잠금에는 조작을 막으며 부활 후 기존 레이아웃으로 돌아간다.
 

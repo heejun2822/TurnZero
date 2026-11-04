@@ -244,6 +244,22 @@ namespace TurnZero.Editor
             return world;
         }
 
+        internal static void UpdateActorOverlays(LocalActorView actor)
+        {
+            AttachHealthBar(actor);
+
+            if (actor.EntityId >= GameDefinitions.FirstBaseId)
+            {
+                return;
+            }
+
+            TMP_Text label = actor.transform.Find("Unit label").GetComponent<TMP_Text>();
+            bool ghost = new SerializedObject(actor).FindProperty("ghostModel").boolValue;
+            label.transform.localPosition = Vector3.up * 2.65f;
+            label.fontSize = ghost ? 4.4f : 6;
+            label.rectTransform.sizeDelta = new Vector2(5.6f, 1.5f);
+        }
+
         internal static void AttachHealthBar(LocalActorView actor)
         {
             Transform existing = actor.transform.Find("World HP");
@@ -253,7 +269,7 @@ namespace TurnZero.Editor
             root.transform.SetParent(actor.transform, false);
             root.transform.localPosition = Vector3.up * 2.05f;
             root.transform.localScale = Vector3.one * 0.01f;
-            root.GetComponent<RectTransform>().sizeDelta = new Vector2(72, 10);
+            root.GetComponent<RectTransform>().sizeDelta = new Vector2(144, 20);
             Canvas canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.overrideSorting = true;
@@ -269,8 +285,8 @@ namespace TurnZero.Editor
             Image fill = fillObject.GetComponent<Image>();
             fill.rectTransform.anchorMin = Vector2.zero;
             fill.rectTransform.anchorMax = Vector2.one;
-            fill.rectTransform.offsetMin = new Vector2(1, 1);
-            fill.rectTransform.offsetMax = new Vector2(-1, -1);
+            fill.rectTransform.offsetMin = new Vector2(2, 2);
+            fill.rectTransform.offsetMax = new Vector2(-2, -2);
             fill.raycastTarget = false;
             fill.color = new Color(0.1f, 0.83f, 0.83f);
             Wire(root.GetComponent<LocalActorHealthView>(), ("fill", fill));
@@ -404,8 +420,6 @@ namespace TurnZero.Editor
             label.transform.rotation = Quaternion.Euler(56, 0, 0);
 
             LocalActorView actor = actorObject.GetComponent<LocalActorView>();
-            AttachHealthBar(actor);
-
             Wire(
                 actor,
                 ("entityId", id),
@@ -418,6 +432,7 @@ namespace TurnZero.Editor
                 ("teamParts", model.GetComponentsInChildren<MeshRenderer>()
                 .Where(r => r.name.Contains("Scarf") || r.name.Contains("Banner"))
                 .ToArray()));
+            UpdateActorOverlays(actor);
             int owner = id >= GameDefinitions.FirstBaseId
                 ? id - GameDefinitions.FirstBaseId
                 : (id - 1) / GameDefinitions.CharactersPerTeam;

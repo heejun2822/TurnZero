@@ -201,9 +201,9 @@ namespace TurnZero.Tests
             RectTransform marker = session.GetComponentInChildren<LocalOrderMarkersView>().transform.Find("World order 1").GetComponent<RectTransform>();
             Vector3[] corners = new Vector3[4];
             marker.GetWorldCorners(corners);
-            Vector2 markerBottom = RectTransformUtility.WorldToScreenPoint(null, corners[0]);
-            Vector3 barPosition = Camera.main.WorldToScreenPoint(first.transform.Find("World HP").position);
-            Assert.That(markerBottom.y, Is.GreaterThan(barPosition.y + 5));
+            Vector2 markerTop = RectTransformUtility.WorldToScreenPoint(null, corners[1]);
+            Vector3 feetPosition = Camera.main.WorldToScreenPoint(first.transform.position);
+            Assert.That(markerTop.y, Is.LessThan(feetPosition.y - 2));
         }
 
         [UnityTest]
