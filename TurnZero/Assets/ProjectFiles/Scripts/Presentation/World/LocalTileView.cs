@@ -29,7 +29,11 @@ namespace TurnZero
                 block = new MaterialPropertyBlock();
             }
 
-            Color color = sight == Sight.Unknown ? new Color(0.024f, 0.033f, 0.047f) : ground * (sight == Sight.Explored ? 0.32f : 1);
+            Color color = sight == Sight.Unknown
+                ? new Color(0.005f, 0.008f, 0.013f)
+                : sight == Sight.Explored
+                ? Color.Lerp(new Color(0.15f, 0.17f, 0.20f), ground, 0.08f)
+                : Color.Lerp(ground, new Color(0.72f, 0.82f, 0.88f), 0.55f);
 
             color.a = 1;
             block.SetColor("_BaseColor", color);

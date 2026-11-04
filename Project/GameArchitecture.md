@@ -4,7 +4,7 @@
 |---|---|
 | Git 최초 확인 | 2026-10-22, eba3e9b |
 | 직전 마지막 커밋 | 2026-10-23, ed5cc8a. 디렉터리 이전 포함 총 3개 커밋 |
-| 현재 점검 / 갱신 | 2026-11-04, 로비 분리 유지 및 인게임 UI 개편 반영 |
+| 현재 점검 / 갱신 | 2026-11-05, 제작 팝업·모델 초상화·시야 대비 반영 |
 | 역할 / 관리 조건 | 현재 코드의 책임·호출 관계·명세 적용 지점. 구조 변경 시 갱신 |
 | 게임 기준 / 차이 추적 | [DevelopmentPlan.md](DevelopmentPlan.md) / [Development.md](Development.md#2-명세와-현재-구현의-차이) |
 | 이전 판본 | [재편 전 구조 문서](Archive/2026-10-28/GameArchitecture.md) |
@@ -147,7 +147,7 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | Selection header | LocalSelectionView | 선택 캐릭터의 공개 초상·HP·상태·선택 해제. 중복 예약 문구 없음 |
 | Action buttons | LocalActionButtonsView | 행동 선택 버튼과 비용·쿨다운·사용 가능 상태 |
 | Action detail | LocalActionDetailsView / LocalStatTooltip | 3열×2행 아이콘 스펙·효과 설명 / 호버·터치 명칭 표시 |
-| Craft equipment popup / Equipment crafting | LocalEquipmentView | R/재료 슬롯에서 여는 제작 목록·재료·교체 확인 요청 |
+| Craft equipment popup / Equipment crafting | LocalEquipmentView | R/재료 슬롯에서 여는 제작 목록·재료·교체 확인 요청, R 버튼 하단 위치와 안전 영역 보정 |
 | Own base / Enemy base | LocalBaseStatusView | 공개 가능한 기지 HP·아이콘·체력 바 표시 |
 | World reserved commands | LocalOrderMarkersView | 아군 예약 아이콘/비용을 실제 모델 위 화면 좌표에 투영 |
 | Replace equipment | LocalEquipmentConfirmationView | 장비 교체 확인·취소 처리 |
@@ -175,6 +175,10 @@ BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리�
 
 
 전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 캐릭터 발 위치를 화면 좌표로 바꾸고 아래에 여백을 더해 작은 예약 배지를 배치한다. 머리 위 번호/HP는 기존 약 2배, HP 바는 1.44×0.2 월드 단위이며 모델 크기는 바꾸지 않는다.
+
+LocalEquipmentView는 안전 영역 아래의 작은 팝업을 R 버튼의 월드 모서리에 맞춘다. 팝업이 열린 동안 LateUpdate에서 화면 크기/레이아웃 변화에 맞춰 위치를 보정하며 전체 화면 암막은 두지 않는다. 선택 변경·준비 잠금/재생 진입·선택 해제 시 기존 Render 경계에서 닫는다. 실제 제작/교체 확인은 기존 이벤트를 사용한다.
+
+LocalCharacterPortraitAuthoring은 현재 모델 프리팹을 독립 PreviewRenderUtility에서 256×256으로 촬영해 Art/UI/Portraits에 저장하고 CharacterDefinition.Portrait을 갱신한다. 프리뷰·이미지는 finally에서 정리한다. 모델 저작/전체 생성 뒤 같은 경로를 호출하며 LocalGameContent도 새 경로를 우선 사용한다. 로스터와 선택 상세는 동일한 정의를 참조한다. LocalTileView는 기존 Sight 값만 받아 현재/탐색/미탐색의 색 대비를 강화하며 BattleVisibility나 관측 기억을 수정하지 않는다.
 
 LocalRosterCard는 공개 사망 여부에 따라 초상화/HP 밝기와 빨간 X를 갱신한다. LocalActionButtonsView는 생존 시 원래 다섯 버튼, 사망 시 첫 버튼을 영역 전체의 부활 버튼으로 재사용한다. 같은 턴 사망·적 팀·준비 잠금에는 조작을 막으며 부활 후 기존 레이아웃으로 돌아간다.
 
