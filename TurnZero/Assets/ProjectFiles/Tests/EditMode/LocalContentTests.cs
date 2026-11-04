@@ -36,7 +36,7 @@ namespace TurnZero.Tests
             Assert.That(config.Fields.Length, Is.EqualTo(3));
             Assert.That(config.Equipment.Length, Is.EqualTo(3));
 
-            Assert.That(config.Fields.All(f => Mathf.Approximately(f.TileSpacing, 2.2f)), Is.True);
+            Assert.That(config.Fields.All(f => Mathf.Approximately(f.TileSpacing, 3)), Is.True);
 
             rules.Characters[0].Health = 999;
             Assert.That(config.Characters[0].Values.Health, Is.EqualTo(14));
@@ -64,15 +64,15 @@ namespace TurnZero.Tests
                 Assert.That(map.LayoutError(), Is.Null);
 
                 CollectionAssert.AreEqual(new[] { 96, 48, 96 }, map.Fields.Select(f => f.transform.childCount));
-                Assert.That(map.GetComponentInChildren<Grid>().cellSize, Is.EqualTo(new Vector3(2.2f, 2.2f, 1)));
+                Assert.That(map.GetComponentInChildren<Grid>().cellSize, Is.EqualTo(new Vector3(3, 3, 1)));
                 Assert.That(root.GetComponentsInChildren<Tilemap>(true).Length, Is.EqualTo(3));
 
                 foreach (LocalTileView tile in map.Tiles)
                 {
-                    Assert.That(tile.transform.Find("Surface").localScale, Is.EqualTo(new Vector3(2, 0.16f, 2)));
+                    Assert.That(tile.transform.Find("Surface").localScale, Is.EqualTo(new Vector3(2.8f, 0.16f, 2.8f)));
                 }
 
-                Assert.That(root.GetComponentInChildren<Canvas>().renderMode, Is.EqualTo(RenderMode.ScreenSpaceOverlay));
+                Assert.That(root.GetComponentInChildren<LocalBattleHud>(true).GetComponent<Canvas>().renderMode, Is.EqualTo(RenderMode.ScreenSpaceOverlay));
                 Assert.That(root.GetComponentsInChildren<LocalRosterCard>(true).Length, Is.EqualTo(10));
                 Assert.That(root.GetComponentsInChildren<Image>(true).Count(i => i.name.StartsWith("AP slot ")), Is.EqualTo(25));
                 Assert.That(root.GetComponentsInChildren<LocalActorView>(true).Length, Is.EqualTo(22));
@@ -144,7 +144,7 @@ namespace TurnZero.Tests
                 LocalTileView painted = layer.GetComponentsInChildren<LocalTileView>().Single(t => t.Cell == gridCell);
 
                 Assert.That(Vector3.Distance(painted.transform.position, map.Position(gridCell)), Is.LessThan(0.001f));
-                Assert.That(painted.transform.Find("Surface").GetComponent<BoxCollider>().bounds.size.x, Is.EqualTo(2).Within(0.001f));
+                Assert.That(painted.transform.Find("Surface").GetComponent<BoxCollider>().bounds.size.x, Is.EqualTo(2.8f).Within(0.001f));
                 PrefabUtility.SaveAsPrefabAsset(root, path);
                 GameObject reloaded = PrefabUtility.LoadPrefabContents(path);
 

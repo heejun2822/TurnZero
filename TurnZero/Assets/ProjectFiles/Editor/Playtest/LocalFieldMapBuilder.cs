@@ -17,6 +17,35 @@ namespace TurnZero.Editor
 {
     internal static class LocalFieldMapBuilder
     {
+        internal static void UpdateGeometry(LocalFieldMap map)
+        {
+            FieldDefinition field = (FieldDefinition)new SerializedObject(map).FindProperty("definition").objectReferenceValue;
+            LocalTileView[] tiles = map.Tiles;
+            GridCell[] cells = Array.ConvertAll(tiles, tile => tile.Cell);
+            Grid grid = map.AlliedField.layoutGrid;
+            int height = field.HomeHeight * 2 + field.NeutralHeight;
+            float spacing = field.TileSpacing;
+            grid.cellSize = new Vector3(spacing, spacing, 1);
+            grid.transform.localPosition = new Vector3(-field.Width * spacing / 2, 0, -height * spacing / 2);
+
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                tiles[i].transform.position = map.Position(cells[i]);
+                tiles[i].transform.Find("Surface").localScale = new Vector3(spacing - 0.2f, 0.16f, spacing - 0.2f);
+                tiles[i].transform.Find("Range outline").localScale = new Vector3(spacing - 0.06f, 0.08f, spacing - 0.06f);
+            }
+
+            Transform[] boundaries = map.transform.GetComponentsInChildren<Transform>()
+                .Where(part => part.name == "Field boundary").OrderBy(part => part.localPosition.z).ToArray();
+
+            for (int i = 0; i < boundaries.Length; i++)
+            {
+                int row = field.HomeHeight + i * field.NeutralHeight;
+                boundaries[i].localPosition = new Vector3(0, 0.01f, (row - height * 0.5f) * spacing);
+                boundaries[i].localScale = new Vector3(field.Width * spacing, 0.025f, 0.045f);
+            }
+        }
+
         public static LocalFieldMap Build(GameObject board, GameObject tilePrefab, FieldDefinition field, GameRules rules)
         {
             Grid grid = new GameObject("Field Grid", typeof(Grid)).GetComponent<Grid>();
