@@ -29,6 +29,24 @@ namespace TurnZero
         public event Action<BattleCue> CueRequested;
         public event Action HelpRequested;
         public event Action MovementRequested;
+        public event Action TargetCancelRequested;
+        public event Action SelectionClearRequested;
+        public event Action CraftMenuRequested;
+
+        public void CancelTarget()
+        {
+            TargetCancelRequested?.Invoke();
+        }
+
+        public void ClearSelection()
+        {
+            SelectionClearRequested?.Invoke();
+        }
+
+        public void OpenCraftMenu()
+        {
+            CraftMenuRequested?.Invoke();
+        }
 
         public void Refresh()
         {

@@ -1,0 +1,1488 @@
+{
+  "version": 6,
+  "method": "Deterministic local PNG normalization and direct asset compositing; explicitly authorized by user",
+  "atlas": "icons-v6-sheet.png",
+  "preview": "icons-v6-preview.png",
+  "atlasSize": [
+    1024,
+    1024
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 4,
+    "originX": 0,
+    "originY": 0,
+    "cellWidth": 256,
+    "cellHeight": 256,
+    "gutter": 0
+  },
+  "icons": [
+    {
+      "id": "ap",
+      "file": "256/ap.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "0F2D6CFE3EE2E8DD147C470A7CB6157459305D37C6CC63C519CF3EEFF219D3A2",
+      "rectTopLeft": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 0,
+        "y": 768,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "phase",
+      "file": "256/phase.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "A8BE1EEC933421D33269761832EDCD3D4D0AF999A290FDF05282A81663336404",
+      "rectTopLeft": {
+        "x": 256,
+        "y": 0,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 256,
+        "y": 768,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "cooldown",
+      "file": "256/cooldown.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "72ACBC2250B9D5EC109B06104BA57A584DF514A75EA21A04BCBD6F94117BBA3F",
+      "rectTopLeft": {
+        "x": 512,
+        "y": 0,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 512,
+        "y": 768,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "damage",
+      "file": "256/damage.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "BA0772C0E5D1CE1B8052188875719C262765D668F8514659AF433CCD6C792B04",
+      "rectTopLeft": {
+        "x": 768,
+        "y": 0,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 768,
+        "y": 768,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "range",
+      "file": "256/range.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "31830285D7397C75124F691D022AA7A57A0BC2068E008E1E6BCB15450AC9586E",
+      "rectTopLeft": {
+        "x": 0,
+        "y": 256,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 0,
+        "y": 512,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "area",
+      "file": "256/area.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "F80F8A6ABE3803230EB857205182BDADAD0800C4A661BE6EFD8702EA3D3F4AA4",
+      "rectTopLeft": {
+        "x": 256,
+        "y": 256,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 256,
+        "y": 512,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "move",
+      "file": "256/move.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "30FA645773F86776B4B46E6CF16ECD0CFF7D5355B9135B03A335BB970F63764E",
+      "rectTopLeft": {
+        "x": 512,
+        "y": 256,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 512,
+        "y": 512,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "attack",
+      "file": "256/attack.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "7DF161D2FE0F71B408EF6CEF117C5365C7CC8220A880D4E8DF355371E2A17618",
+      "rectTopLeft": {
+        "x": 768,
+        "y": 256,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 768,
+        "y": 512,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "skill",
+      "file": "256/skill.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "88E13B4C1D5A5E3B32D3EA28BBE3FDD973BAF58D20F860B1E268E4B540AB136F",
+      "rectTopLeft": {
+        "x": 0,
+        "y": 512,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 0,
+        "y": 256,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "equipment",
+      "file": "256/equipment.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "41E5C1BCD9BB82EBE8EDA52BD3F025D7AF8AEC61676FF8C4260F3860B8DFEDBE",
+      "rectTopLeft": {
+        "x": 256,
+        "y": 512,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 256,
+        "y": 256,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "craft",
+      "file": "256/craft.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "D4A61A7EA60C8DA7698699261FCCC663C2FD20534FB3C5E12F0DE536760BDB76",
+      "rectTopLeft": {
+        "x": 512,
+        "y": 512,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 512,
+        "y": 256,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "wait",
+      "file": "256/wait.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "15C8F02C8E0DD651B289D21D3304B24055DE3CE710EF2C35ADDD46E99AAB7747",
+      "rectTopLeft": {
+        "x": 768,
+        "y": 512,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 768,
+        "y": 256,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "material",
+      "file": "256/material.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "19273B1A3595251169DE1C24227427E096468ADFC4C84FB1AD7E270677C56427",
+      "rectTopLeft": {
+        "x": 0,
+        "y": 768,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 0,
+        "y": 0,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "base",
+      "file": "256/base.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "0B6CF5FF867E1C06653113DB88B5A1622A8791572921728822CEDAFAB1D9E02A",
+      "rectTopLeft": {
+        "x": 256,
+        "y": 768,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 256,
+        "y": 0,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "inventory",
+      "file": "256/inventory.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "84A4A203EF417A6C3E671C045D540618946049BC69B79357AE16CCDBEAF98473",
+      "rectTopLeft": {
+        "x": 512,
+        "y": 768,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 512,
+        "y": 0,
+        "width": 256,
+        "height": 256
+      }
+    },
+    {
+      "id": "close",
+      "file": "256/close.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "0D147300AB544F2A585ED412A96BA6933125F663EA0D79E18882A7FC1DCB0754",
+      "rectTopLeft": {
+        "x": 768,
+        "y": 768,
+        "width": 256,
+        "height": 256
+      },
+      "rectUnityBottomLeft": {
+        "x": 768,
+        "y": 0,
+        "width": 256,
+        "height": 256
+      }
+    }
+  ],
+  "uiPlacements": [
+    {
+      "state": "selected",
+      "role": "enemy-base",
+      "asset": "base",
+      "rect": [
+        22,
+        17,
+        50,
+        50
+      ],
+      "tint": [
+        242,
+        82,
+        83
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-base",
+      "asset": "base",
+      "rect": [
+        22,
+        802,
+        50,
+        50
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "roster-1",
+      "asset": "skill",
+      "rect": [
+        169,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "roster-2",
+      "asset": "move",
+      "rect": [
+        253,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "roster-3",
+      "asset": "attack",
+      "rect": [
+        337,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "roster-4",
+      "asset": "wait",
+      "rect": [
+        441,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "roster-5",
+      "asset": "wait",
+      "rect": [
+        525,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-1",
+      "asset": "skill",
+      "rect": [
+        585,
+        485,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-2",
+      "asset": "move",
+      "rect": [
+        414,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-3",
+      "asset": "attack",
+      "rect": [
+        738,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-4",
+      "asset": "wait",
+      "rect": [
+        912,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-5",
+      "asset": "wait",
+      "rect": [
+        1064,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "enemy-base",
+      "asset": "base",
+      "rect": [
+        22,
+        17,
+        50,
+        50
+      ],
+      "tint": [
+        242,
+        82,
+        83
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-base",
+      "asset": "base",
+      "rect": [
+        22,
+        802,
+        50,
+        50
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "roster-1",
+      "asset": "skill",
+      "rect": [
+        169,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "roster-2",
+      "asset": "move",
+      "rect": [
+        253,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "roster-3",
+      "asset": "attack",
+      "rect": [
+        337,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "roster-4",
+      "asset": "wait",
+      "rect": [
+        441,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "roster-5",
+      "asset": "wait",
+      "rect": [
+        525,
+        891,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-1",
+      "asset": "skill",
+      "rect": [
+        585,
+        485,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-2",
+      "asset": "move",
+      "rect": [
+        414,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-3",
+      "asset": "attack",
+      "rect": [
+        738,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-4",
+      "asset": "wait",
+      "rect": [
+        912,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-5",
+      "asset": "wait",
+      "rect": [
+        1064,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "command-move",
+      "asset": "move",
+      "rect": [
+        1255,
+        175,
+        32,
+        32
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "command-attack",
+      "asset": "attack",
+      "rect": [
+        1339,
+        175,
+        32,
+        32
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "command-skill",
+      "asset": "skill",
+      "rect": [
+        1423,
+        175,
+        32,
+        32
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "command-craft",
+      "asset": "craft",
+      "rect": [
+        1507,
+        175,
+        32,
+        32
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "command-wait",
+      "asset": "wait",
+      "rect": [
+        1591,
+        175,
+        32,
+        32
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "selected-order",
+      "asset": "skill",
+      "rect": [
+        1329,
+        121,
+        22,
+        22
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "craft-material-cost",
+      "asset": "material",
+      "rect": [
+        1505,
+        229,
+        20,
+        20
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "selection-close",
+      "asset": "close",
+      "rect": [
+        1618,
+        69,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-ap",
+      "asset": "ap",
+      "rect": [
+        1270,
+        306,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-phase",
+      "asset": "phase",
+      "rect": [
+        1399,
+        306,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-cooldown",
+      "asset": "cooldown",
+      "rect": [
+        1535,
+        306,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-damage",
+      "asset": "damage",
+      "rect": [
+        1270,
+        353,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-range",
+      "asset": "range",
+      "rect": [
+        1399,
+        353,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-area",
+      "asset": "area",
+      "rect": [
+        1535,
+        353,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "action-title",
+      "asset": "skill",
+      "rect": [
+        1248,
+        263,
+        40,
+        40
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-0",
+      "asset": "ap",
+      "rect": [
+        1475,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-1",
+      "asset": "ap",
+      "rect": [
+        1503,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-2",
+      "asset": "ap",
+      "rect": [
+        1532,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-3",
+      "asset": "ap",
+      "rect": [
+        1560,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-4",
+      "asset": "ap",
+      "rect": [
+        1588,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-5",
+      "asset": "ap",
+      "rect": [
+        1475,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-6",
+      "asset": "ap",
+      "rect": [
+        1503,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-7",
+      "asset": "ap",
+      "rect": [
+        1532,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-8",
+      "asset": "ap",
+      "rect": [
+        1560,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-9",
+      "asset": "ap",
+      "rect": [
+        1588,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-10",
+      "asset": "ap",
+      "rect": [
+        1475,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-11",
+      "asset": "ap",
+      "rect": [
+        1503,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-12",
+      "asset": "ap",
+      "rect": [
+        1532,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-13",
+      "asset": "ap",
+      "rect": [
+        1560,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-14",
+      "asset": "ap",
+      "rect": [
+        1588,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-15",
+      "asset": "ap",
+      "rect": [
+        1475,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-16",
+      "asset": "ap",
+      "rect": [
+        1503,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-17",
+      "asset": "ap",
+      "rect": [
+        1532,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-18",
+      "asset": "ap",
+      "rect": [
+        1560,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-19",
+      "asset": "ap",
+      "rect": [
+        1588,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-20",
+      "asset": "ap",
+      "rect": [
+        1475,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-21",
+      "asset": "ap",
+      "rect": [
+        1503,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-22",
+      "asset": "ap",
+      "rect": [
+        1532,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-23",
+      "asset": "ap",
+      "rect": [
+        1560,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-24",
+      "asset": "ap",
+      "rect": [
+        1588,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "reserved-ap",
+      "asset": "ap",
+      "rect": [
+        1249,
+        618,
+        28,
+        28
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "settings",
+      "asset": "equipment",
+      "rect": [
+        1579,
+        499,
+        26,
+        26
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "both",
+      "role": "inventory",
+      "asset": "inventory",
+      "rect": [
+        1237,
+        684,
+        32,
+        32
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "both",
+      "role": "inventory-material",
+      "asset": "material",
+      "rect": [
+        1296,
+        675,
+        54,
+        54
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    }
+  ],
+  "verification": {
+    "individualCount": 16,
+    "individualSize": [
+      256,
+      256
+    ],
+    "atlasSize": [
+      1024,
+      1024
+    ],
+    "atlasCellsEqualIndividualPngs": true,
+    "mainRect": [
+      1219,
+      490,
+      435,
+      396
+    ],
+    "bothStateMainSha256": "036F43222FB6E5A28F39EEBC61647A9A1641B23A0B8F4FC8CC9105E82D2E7CA4",
+    "bothStateMainPixelIdentical": true
+  },
+  "sourceOfNormalization": "../icons-v5/icons-v5-sheet.png",
+  "normalization": {
+    "alphaFloor": 8,
+    "color": "#E7EDF2",
+    "individualSize": 256,
+    "atlasSize": 1024
+  },
+  "uiImages": [
+    {
+      "file": "../turnzero-ui-selected-v6.png",
+      "sha256": "6BB2738C9366284F1FE5EA5E7B0EED6DD831570A1D3E4F5F2A6A5063CD1E9A72"
+    },
+    {
+      "file": "../turnzero-ui-unselected-v6.png",
+      "sha256": "784D93DA687AE8A62EB171E62DD20B2424CEAEC92CA6B17079327420D5BD2A72"
+    },
+    {
+      "file": "../turnzero-ui-stats-v6.png",
+      "sha256": "8A87CFE438957217CFE153826D51B5314CB0DA7A0128CAB15FBECCB20AEB1C6C"
+    }
+  ]
+}

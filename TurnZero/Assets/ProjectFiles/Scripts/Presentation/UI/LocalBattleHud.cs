@@ -34,6 +34,12 @@ namespace TurnZero
         private LocalRosterCard[] cards;
         [SerializeField]
         private LocalApPanel apPanel;
+        [SerializeField]
+        private GameObject commandPanel;
+        [SerializeField]
+        private LocalBaseStatusView[] bases;
+        [SerializeField]
+        private LocalOrderMarkersView orderMarkers;
         private BattleSession session;
 
         public void Bind(BattleSession value)
@@ -58,6 +64,13 @@ namespace TurnZero
             help.Bind(value);
             result.Bind(value);
             banner.Bind(value);
+            apPanel.Bind(value);
+            orderMarkers.Bind(value);
+
+            foreach (LocalBaseStatusView home in bases)
+            {
+                home.Bind(value);
+            }
 
             foreach (LocalRosterCard card in cards)
             {
@@ -71,6 +84,8 @@ namespace TurnZero
         private void Render()
         {
             BattleView view = session.View;
+            commandPanel.SetActive(session.SelectedId != 0 && view.Phase != BattlePhase.Setup &&
+                view.Phase != BattlePhase.BasePlacement && view.Phase != BattlePhase.UnitPlacement);
 
             header.Render(view);
             timer.Render(view);
@@ -92,6 +107,12 @@ namespace TurnZero
             }
 
             apPanel.Render(view, session.Rules.MaximumAP);
+            orderMarkers.Render(view);
+
+            foreach (LocalBaseStatusView home in bases)
+            {
+                home.Render(view);
+            }
         }
 
         private void Cue(BattleCue cue)

@@ -1,0 +1,516 @@
+using System;
+using System.IO;
+using System.Linq;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace TurnZero.Editor
+{
+    // Reuses the authored HUD and its serialized references while arranging the compact interface.
+    public static class LocalCompactHudAuthoring
+    {
+        private static readonly Color Panel = new Color(0.035f, 0.085f, 0.115f, 0.98f);
+        private static readonly Color Edge = new Color(0.3f, 0.39f, 0.44f);
+
+        [MenuItem("TurnZero/Local Playtest/Apply compact in-game UI")]
+        public static void UpgradePrefab()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                throw new InvalidOperationException("Exit Play mode before upgrading the HUD.");
+            }
+
+            string path = GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab";
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                Apply(root.GetComponentInChildren<LocalBattleHud>(true));
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        public static void Apply(LocalBattleHud hud)
+        {
+            LocalHudIcons icons = ImportIcons();
+            RectTransform safe = Find<RectTransform>(hud, "Safe area");
+            RectTransform main = Find<RectTransform>(hud, "AP and inventory");
+            RectTransform commands = Find<RectTransform>(hud, "Command panel");
+            RectTransform own = Find<RectTransform>(hud, "Your roster");
+            RectTransform enemy = Find<RectTransform>(hud, "Enemy intel");
+            Surface(own, Panel);
+            Surface(enemy, Panel);
+            foreach (string name in new[] { "Intel heading", "Intel rule", "Intel footer", "Build label", "Base health" })
+            {
+                Find<Transform>(hud, name).gameObject.SetActive(false);
+            }
+            Find<Image>(hud, "Match header").color = Color.clear;
+            Find<Transform>(hud, "Accent").gameObject.SetActive(false);
+            Place(Find<RectTransform>(hud, "Brand"), 0, 0.35f, 1, 1);
+            Place(Find<RectTransform>(hud, "Perspective"), 0, 0, 1, 0.34f);
+            Find<Transform>(hud, "Perspective").gameObject.SetActive(true);
+            Find<TMP_Text>(hud, "Brand").alignment = TextAlignmentOptions.Right;
+            Find<TMP_Text>(hud, "Brand").fontSize = 25;
+
+            LocalBaseStatusView[] homes = { Base(own, false, icons), Base(enemy, true, icons) };
+            foreach (LocalRosterCard card in hud.GetComponentsInChildren<LocalRosterCard>(true))
+            {
+                Card(card, card.name.StartsWith("Enemy", StringComparison.Ordinal), icons);
+            }
+
+            TMP_Text phase = Find<TMP_Text>(hud, "Phase");
+            phase.transform.SetParent(main, false);
+            Place(phase.rectTransform, 0.04f, 0.91f, 0.51f, 0.99f);
+            phase.fontSize = 16;
+            phase.alignment = TextAlignmentOptions.Left;
+            TMP_Text timer = Find<TMP_Text>(hud, "Timer");
+            timer.transform.SetParent(main, false);
+            Place(timer.rectTransform, 0.53f, 0.89f, 0.79f, 0.99f);
+            timer.fontSize = 31;
+            RectTransform ready = Find<RectTransform>(hud, "Ready");
+            ready.SetParent(main, false);
+            Place(ready, 0.035f, 0.025f, 0.965f, 0.16f);
+            TMP_Text readyLabel = ready.GetComponentInChildren<TMP_Text>(true);
+            readyLabel.fontSize = 24;
+            readyLabel.fontStyle = FontStyles.Bold;
+
+            Transform tools = Find<Transform>(hud, "Local test toolbar");
+            Transform help = Find<Transform>(hud, "Controls guide");
+            Transform helpBody = help.GetChild(0);
+            // Modal() may include a backdrop sibling before its body; use the title's parent.
+            helpBody = Find<Transform>(hud, "Controls title").parent;
+            tools.SetParent(helpBody, false);
+            Place((RectTransform)tools, 0.025f, 0.13f, 0.975f, 0.19f);
+            Place(Find<RectTransform>(hud, "Controls copy"), 0.07f, 0.22f, 0.93f, 0.80f);
+            Button guide = Find<Button>(hud, "Controls");
+            guide.transform.SetParent(main, false);
+            Place((RectTransform)guide.transform, 0.82f, 0.915f, 0.91f, 0.985f);
+            guide.GetComponentInChildren<TMP_Text>(true).text = "";
+            Picture(guide.transform, "Settings icon", icons.Get(HudIcon.Equipment), 0.17f, 0.17f, 0.83f, 0.83f);
+            for (int i = 0; i < tools.childCount; i++)
+            {
+                Place((RectTransform)tools.GetChild(i), i / 5f + 0.005f, 0, (i + 1) / 5f - 0.005f, 1);
+            }
+            TMP_Text helpCopy = Find<TMP_Text>(hud, "Controls copy");
+            helpCopy.text = helpCopy.text.Replace("T wait-cancel", "T wait. ESC cancels targeting and keeps your reserved command")
+                .Replace("Enemy * values are last observed.", "Dim enemy values are last observed. A dash means never observed.");
+
+            Selection(hud, icons);
+            Actions(hud, icons);
+            Details(hud, icons);
+            Inventory(hud, icons);
+            CraftPopup(hud, safe);
+            OrderMarkers(hud, safe, icons);
+            foreach (TMP_Text text in hud.GetComponentsInChildren<TMP_Text>(true))
+            {
+                text.fontSizeMax = text.fontSize;
+                text.fontSizeMin = Mathf.Min(12, text.fontSize);
+            }
+            LocalPlaytestBuilder.Wire(hud, ("commandPanel", commands.gameObject), ("bases", homes));
+            commands.gameObject.SetActive(false);
+            hud.GetComponent<LocalHudLayout>().RefreshLayout();
+            EditorUtility.SetDirty(hud);
+        }
+
+        private static LocalHudIcons ImportIcons()
+        {
+            string folder = GameDefinitions.AssetRoot + "Art/UI/Icons";
+            Directory.CreateDirectory(folder);
+            Sprite[] sprites = new Sprite[Enum.GetValues(typeof(HudIcon)).Length];
+            foreach (HudIcon icon in Enum.GetValues(typeof(HudIcon)))
+            {
+                string name = icon.ToString().ToLowerInvariant();
+                string destination = folder + "/" + name + ".png";
+                string source = Path.GetFullPath(Path.Combine(Application.dataPath, "../../output/ui-proposal/icons-v10/256/" + name + ".png"));
+                bool changed = !File.Exists(destination);
+                if (changed)
+                {
+                    File.Copy(source, destination, true);
+                    AssetDatabase.ImportAsset(destination);
+                }
+                TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(destination);
+                if (changed || importer.textureType != TextureImporterType.Sprite || importer.mipmapEnabled)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.alphaIsTransparency = true;
+                    importer.mipmapEnabled = false;
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+                    importer.maxTextureSize = 256;
+                    importer.npotScale = TextureImporterNPOTScale.None;
+                    importer.SaveAndReimport();
+                }
+                sprites[(int)icon] = AssetDatabase.LoadAssetAtPath<Sprite>(destination);
+            }
+
+            string path = GameDefinitions.AssetRoot + "Data/LocalHudIcons.asset";
+            LocalHudIcons result = AssetDatabase.LoadAssetAtPath<LocalHudIcons>(path);
+            if (result == null)
+            {
+                result = ScriptableObject.CreateInstance<LocalHudIcons>();
+                AssetDatabase.CreateAsset(result, path);
+            }
+            LocalPlaytestBuilder.Wire(result, ("sprites", sprites));
+            EditorUtility.SetDirty(result);
+            return result;
+        }
+
+        private static void Card(LocalRosterCard card, bool enemy, LocalHudIcons icons)
+        {
+            Image portrait = Find<Image>(card, "Portrait");
+            Image border = Find<Image>(card, "Team accent");
+            Surface(border.rectTransform, Edge);
+            border.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Background.psd");
+            border.fillCenter = false;
+            border.pixelsPerUnitMultiplier = 2;
+            border.GetComponent<Outline>().enabled = false;
+            float bottom = enemy ? 0.31f : 0.53f;
+            Place(border.rectTransform, 0.09f, bottom - 0.012f, 0.91f, 0.98f);
+            border.transform.SetAsFirstSibling();
+            Place(portrait.rectTransform, 0.11f, bottom, 0.89f, 0.965f);
+            Image heart = Picture(card.transform, "HP heart", icons.Get(HudIcon.Health), 0.08f, enemy ? 0.12f : 0.38f, 0.25f, enemy ? 0.27f : 0.49f);
+            TMP_Text health = Find<TMP_Text>(card, "Health");
+            Place(health.rectTransform, 0.27f, enemy ? 0.11f : 0.375f, 0.96f, enemy ? 0.28f : 0.50f);
+            health.fontSize = 15;
+            health.alignment = TextAlignmentOptions.Left;
+            TMP_Text number = Find<TMP_Text>(card, "Character name");
+            Place(number.rectTransform, 0.14f, 0.78f, 0.42f, 0.965f);
+            number.fontSize = 16;
+            number.transform.SetAsLastSibling();
+            RectTransform track = Find<RectTransform>(card, "Health track");
+            Place(track, 0.10f, enemy ? 0.03f : 0.315f, 0.90f, enemy ? 0.09f : 0.36f);
+            RectTransform badge = Box(card.transform, "Observation age", Panel, 0.50f, 0.76f, 0.99f, 0.97f);
+            TMP_Text status = Find<TMP_Text>(card, "Status");
+            status.transform.SetParent(badge, false);
+            Place(status.rectTransform, 0, 0, 1, 1);
+            status.fontSize = 12;
+            status.alignment = TextAlignmentOptions.Center;
+            RectTransform order = Box(card.transform, "Reserved action badge", new Color(0.055f, 0.11f, 0.145f), 0.045f, 0.04f, 0.955f, 0.28f);
+            TMP_Text cost = Find<TMP_Text>(card, "Order");
+            cost.transform.SetParent(order, false);
+            Place(cost.rectTransform, 0.44f, 0.1f, 0.95f, 0.9f);
+            cost.fontSize = 13;
+            cost.alignment = TextAlignmentOptions.Center;
+            Image orderIcon = Picture(order, "Order icon", icons.Get(HudIcon.Wait), 0.3f, 0.1f, 0.7f, 0.9f);
+            LocalPlaytestBuilder.Wire(card, ("icons", icons), ("healthIcon", heart), ("healthTrack", track.GetComponent<Image>()), ("orderIcon", orderIcon), ("observationBadge", badge.gameObject));
+        }
+
+        private static LocalBaseStatusView Base(Transform parent, bool enemy, LocalHudIcons icons)
+        {
+            RectTransform root = Rect(parent, enemy ? "Enemy base" : "Own base", 0.02f, 0.04f, 0.20f, 0.96f);
+            Image icon = Picture(root, "Base icon", icons.Get(HudIcon.Base), 0.18f, enemy ? 0.31f : 0.53f, 0.82f, 0.97f);
+            Picture(root, "Base HP heart", icons.Get(HudIcon.Health), 0.04f, enemy ? 0.12f : 0.38f, 0.23f, enemy ? 0.27f : 0.49f);
+            TMP_Text health = Label(root, "Base HP", "-/-", 15, 0.24f, enemy ? 0.11f : 0.375f, 0.98f, enemy ? 0.28f : 0.5f);
+            RectTransform track = Box(root, "Base health track", new Color(0.16f, 0.25f, 0.3f), 0.09f, enemy ? 0.03f : 0.315f, 0.91f, enemy ? 0.09f : 0.36f);
+            Image fill = Picture(track, "Base health fill", null, 0, 0, 1, 1);
+            fill.preserveAspect = false;
+            LocalBaseStatusView result = root.GetComponent<LocalBaseStatusView>();
+            if (result == null)
+            {
+                result = root.gameObject.AddComponent<LocalBaseStatusView>();
+            }
+            LocalPlaytestBuilder.Wire(result, ("enemy", enemy), ("icon", icon), ("health", health), ("healthFill", fill));
+            return result;
+        }
+
+        private static void Selection(LocalBattleHud hud, LocalHudIcons icons)
+        {
+            LocalSelectionView view = hud.GetComponentInChildren<LocalSelectionView>(true);
+            RectTransform root = (RectTransform)view.transform;
+            Image portrait = Find<Image>(view, "Selected portrait");
+            Place(portrait.rectTransform, 0.005f, 0.08f, 0.21f, 0.94f);
+            RectTransform frame = Box(root, "Selected portrait frame", Edge, 0, 0.065f, 0.215f, 0.955f);
+            frame.GetComponent<Image>().fillCenter = false;
+            frame.GetComponent<Image>().pixelsPerUnitMultiplier = 10;
+            frame.SetAsFirstSibling();
+            Place(Find<TMP_Text>(view, "Selected name").rectTransform, 0.25f, 0.53f, 0.93f, 0.94f);
+            Find<TMP_Text>(view, "Selected name").fontSize = 20;
+            Picture(root, "Selected HP heart", icons.Get(HudIcon.Health), 0.25f, 0.19f, 0.31f, 0.43f);
+            TMP_Text hp = Find<TMP_Text>(view, "Selected HP");
+            Place(hp.rectTransform, 0.33f, 0.16f, 0.53f, 0.46f);
+            hp.fontSize = 18;
+            RectTransform track = Box(root, "Selected health track", Edge, 0.55f, 0.23f, 0.94f, 0.39f);
+            Image fill = Picture(track, "Selected health fill", null, 0, 0, 1, 1);
+            fill.preserveAspect = false;
+            TMP_Text status = Find<TMP_Text>(view, "Selected status");
+            Place(status.rectTransform, 0.25f, 0, 0.95f, 0.15f);
+            Find<TMP_Text>(view, "Reserved order").gameObject.SetActive(false);
+            Button close = Button(root, "Clear selection", 0.94f, 0.68f, 1, 0.99f);
+            Picture(close.transform, "Close icon", icons.Get(HudIcon.Close), 0.1f, 0.1f, 0.9f, 0.9f);
+            LocalPlaytestBuilder.Wire(view, ("healthFill", fill), ("portraitFrame", frame.GetComponent<Image>()), ("closeButton", close));
+        }
+
+        private static void Actions(LocalBattleHud hud, LocalHudIcons icons)
+        {
+            LocalActionButtonsView view = hud.GetComponentInChildren<LocalActionButtonsView>(true);
+            Image[] pictures = new Image[5];
+            Image[] borders = new Image[5];
+            TMP_Text[] costs = new TMP_Text[5];
+            string[] keys = { "Q", "W", "E", "R", "T" };
+            for (int i = 0; i < 5; i++)
+            {
+                Button button = Find<Button>(view, "Action " + (BattleAction)i);
+                Place((RectTransform)button.transform, i / 5f + 0.005f, 0.02f, (i + 1) / 5f - 0.005f, 0.98f);
+                borders[i] = button.GetComponent<Image>();
+                RectTransform inner = Box(button.transform, "Button surface", Panel, 0.025f, 0.02f, 0.975f, 0.98f);
+                inner.SetAsFirstSibling();
+                button.targetGraphic = inner.GetComponent<Image>();
+                TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+                Place(label.rectTransform, 0.02f, 0.25f, 0.98f, 0.47f);
+                label.fontSize = 13;
+                Label(button.transform, "Hotkey", keys[i], 14, 0.08f, 0.78f, 0.35f, 0.98f);
+                pictures[i] = Picture(button.transform, "Action icon", icons.ForAction((BattleAction)i), 0.27f, 0.47f, 0.73f, 0.80f);
+                costs[i] = Label(button.transform, "Action cost", "", 14, 0.03f, 0.035f, 0.97f, 0.25f);
+                costs[i].alignment = TextAlignmentOptions.Center;
+            }
+            LocalPlaytestBuilder.Wire(view, ("actionIcons", pictures), ("borders", borders), ("costs", costs), ("icons", icons));
+            Image material = Picture(Find<Button>(view, "Action Equipment").transform, "Craft material cost", icons.Get(HudIcon.Material), 0.23f, 0.04f, 0.43f, 0.24f);
+            LocalPlaytestBuilder.Wire(view, ("craftMaterial", material));
+        }
+
+        private static void Details(LocalBattleHud hud, LocalHudIcons icons)
+        {
+            LocalActionDetailsView view = hud.GetComponentInChildren<LocalActionDetailsView>(true);
+            Transform root = view.transform;
+            TMP_Text title = Label(root, "Action title", "WAIT", 22, 0.18f, 0.83f, 0.97f, 0.99f);
+            Image icon = Picture(root, "Detail action icon", icons.Get(HudIcon.Wait), 0.025f, 0.83f, 0.13f, 0.99f);
+            TMP_Text[] values = new TMP_Text[6];
+            HudIcon[] symbols = { HudIcon.AP, HudIcon.Phase, HudIcon.Cooldown, HudIcon.Damage, HudIcon.Range, HudIcon.Area };
+            for (int i = 0; i < 6; i++)
+            {
+                float left = (i % 3) / 3f + 0.015f;
+                float bottom = i < 3 ? 0.61f : 0.40f;
+                RectTransform cell = Box(root, "Stat " + symbols[i], new Color(0.035f, 0.09f, 0.12f), left, bottom, left + 0.30f, bottom + 0.20f);
+                Picture(cell, "Stat icon", icons.Get(symbols[i]), 0.07f, 0.16f, 0.42f, 0.84f);
+                values[i] = Label(cell, "Stat value", "-", 22, 0.44f, 0.05f, 0.98f, 0.95f);
+                values[i].alignment = TextAlignmentOptions.Center;
+                RectTransform tooltip = Box(cell, "Tooltip", new Color(0.02f, 0.035f, 0.05f), 0, 0.98f, 1, 1.62f);
+                Label(tooltip, "Tooltip label", symbols[i].ToString().ToUpperInvariant(), 12, 0.03f, 0.02f, 0.97f, 0.98f).alignment = TextAlignmentOptions.Center;
+                LocalStatTooltip target = cell.GetComponent<LocalStatTooltip>();
+                if (target == null)
+                {
+                    target = cell.gameObject.AddComponent<LocalStatTooltip>();
+                }
+                LocalPlaytestBuilder.Wire(target, ("tooltip", tooltip.gameObject));
+                tooltip.gameObject.SetActive(false);
+            }
+            TMP_Text description = Find<TMP_Text>(view, "Action information");
+            Place(description.rectTransform, 0.04f, 0.035f, 0.96f, 0.365f);
+            description.fontSize = 16;
+            description.enableAutoSizing = true;
+            description.fontSizeMin = 12;
+            description.fontSizeMax = 16;
+            description.alignment = TextAlignmentOptions.TopLeft;
+            LocalPlaytestBuilder.Wire(view, ("title", title), ("values", values), ("icon", icon), ("icons", icons));
+        }
+
+        private static void Inventory(LocalBattleHud hud, LocalHudIcons icons)
+        {
+            LocalApPanel view = hud.GetComponentInChildren<LocalApPanel>(true);
+            Transform root = view.transform;
+            TMP_Text available = Find<TMP_Text>(view, "AP available");
+            Place(available.rectTransform, 0.05f, 0.65f, 0.57f, 0.89f);
+            available.fontSize = 65;
+            TMP_Text reserved = Find<TMP_Text>(view, "AP reserved");
+            Place(reserved.rectTransform, 0.12f, 0.535f, 0.25f, 0.64f);
+            reserved.fontSize = 23;
+            Image gem = Picture(root, "Reserved AP icon", icons.Get(HudIcon.AP), 0.035f, 0.54f, 0.105f, 0.63f);
+            gem.color = new Color(0.96f, 0.69f, 0.21f);
+            TMP_Text maximum = Find<TMP_Text>(view, "AP maximum");
+            Place(maximum.rectTransform, 0.29f, 0.535f, 0.55f, 0.64f);
+            maximum.fontSize = 22;
+            Place(Find<TMP_Text>(view, "AP heading").rectTransform, 0.06f, 0.49f, 0.50f, 0.535f);
+            RectTransform grid = Find<RectTransform>(view, "25 AP slots");
+            Place(grid, 0.60f, 0.55f, 0.91f, 0.88f);
+            foreach (Image pip in grid.GetComponentsInChildren<Image>(true))
+            {
+                pip.sprite = icons.Get(HudIcon.AP);
+                pip.preserveAspect = true;
+            }
+            string pipPath = GameDefinitions.AssetRoot + "Prefabs/UI/ApPip.prefab";
+            GameObject pipRoot = PrefabUtility.LoadPrefabContents(pipPath);
+            pipRoot.GetComponent<Image>().sprite = icons.Get(HudIcon.AP);
+            pipRoot.GetComponent<Image>().preserveAspect = true;
+            PrefabUtility.SaveAsPrefabAsset(pipRoot, pipPath);
+            PrefabUtility.UnloadPrefabContents(pipRoot);
+            RectTransform inventory = Rect(root, "Inventory slots", 0.065f, 0.19f, 0.935f, 0.52f);
+            GridLayoutGroup layout = inventory.GetComponent<GridLayoutGroup>();
+            if (layout == null)
+            {
+                layout = inventory.gameObject.AddComponent<GridLayoutGroup>();
+            }
+            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            layout.constraintCount = 4;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.spacing = new Vector2(10, 8);
+            Button material = null;
+            Image materialIcon = null;
+            for (int i = 0; i < 8; i++)
+            {
+                RectTransform slot = Box(inventory, "Inventory slot " + (i + 1), Panel, 0, 0, 1, 1);
+                if (i == 0)
+                {
+                    material = slot.GetComponent<Button>();
+                    if (material == null)
+                    {
+                        material = slot.gameObject.AddComponent<Button>();
+                    }
+                    material.targetGraphic = slot.GetComponent<Image>();
+                    materialIcon = Picture(slot, "Material icon", icons.Get(HudIcon.Material), 0.15f, 0.15f, 0.85f, 0.85f);
+                    TMP_Text quantity = Find<TMP_Text>(view, "Inventory");
+                    quantity.transform.SetParent(slot, false);
+                    Place(quantity.rectTransform, 0.55f, 0.02f, 0.96f, 0.39f);
+                    quantity.fontSize = 19;
+                    quantity.alignment = TextAlignmentOptions.BottomRight;
+                }
+            }
+            LocalPlaytestBuilder.Wire(view, ("materialIcon", materialIcon), ("materialButton", material), ("inventoryGrid", layout));
+        }
+
+        private static void CraftPopup(LocalBattleHud hud, Transform safe)
+        {
+            LocalEquipmentView view = hud.GetComponentInChildren<LocalEquipmentView>(true);
+            RectTransform popup = Box(safe, "Craft equipment popup", new Color(0, 0, 0, 0.76f), 0, 0, 1, 1);
+            RectTransform body = Box(popup, "Craft popup body", Panel, 0.28f, 0.28f, 0.72f, 0.72f);
+            view.transform.SetParent(body, false);
+            Place((RectTransform)view.transform, 0.05f, 0.18f, 0.95f, 0.95f);
+            Find<TMP_Text>(view, "Craft information").fontSize = 18;
+            foreach (Button choice in view.GetComponentsInChildren<Button>(true))
+            {
+                choice.GetComponentInChildren<TMP_Text>(true).fontSize = 16;
+            }
+            Button close = Button(body, "Close crafting", 0.37f, 0.035f, 0.63f, 0.14f);
+            Label(close.transform, "Close crafting label", "CLOSE", 17, 0, 0, 1, 1).alignment = TextAlignmentOptions.Center;
+            LocalPlaytestBuilder.Wire(view, ("popup", popup.gameObject), ("closeButton", close));
+            popup.gameObject.SetActive(false);
+            Find<Transform>(hud, "Replace equipment").SetAsLastSibling();
+        }
+
+        private static void OrderMarkers(LocalBattleHud hud, Transform safe, LocalHudIcons icons)
+        {
+            RectTransform root = Rect(safe, "World reserved commands", 0, 0, 1, 1);
+            root.SetAsFirstSibling();
+            RectTransform[] markers = new RectTransform[GameDefinitions.CharactersPerTeam];
+            Image[] pictures = new Image[markers.Length];
+            TMP_Text[] costs = new TMP_Text[markers.Length];
+            for (int i = 0; i < markers.Length; i++)
+            {
+                markers[i] = Box(root, "World order " + (i + 1), Panel, 0.5f, 0.5f, 0.5f, 0.5f);
+                markers[i].sizeDelta = new Vector2(84, 28);
+                markers[i].GetComponent<Image>().raycastTarget = false;
+                pictures[i] = Picture(markers[i], "World order icon", icons.Get(HudIcon.Wait), 0.32f, 0.08f, 0.68f, 0.92f);
+                costs[i] = Label(markers[i], "World order cost", "", 14, 0.42f, 0.02f, 0.98f, 0.98f);
+                costs[i].alignment = TextAlignmentOptions.Center;
+                markers[i].gameObject.SetActive(false);
+            }
+            LocalOrderMarkersView view = root.GetComponent<LocalOrderMarkersView>();
+            if (view == null)
+            {
+                view = root.gameObject.AddComponent<LocalOrderMarkersView>();
+            }
+            LocalPlaytestBuilder.Wire(view, ("icons", icons), ("markers", markers), ("pictures", pictures), ("costs", costs));
+            LocalPlaytestBuilder.Wire(hud, ("orderMarkers", view));
+        }
+
+        private static T Find<T>(Component root, string name) where T : Component
+        {
+            return root.GetComponentsInChildren<T>(true).First(component => component.name == name);
+        }
+
+        private static RectTransform Rect(Transform parent, string name, float x0, float y0, float x1, float y1)
+        {
+            Transform existing = parent.Find(name);
+            RectTransform result = existing == null ? new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>() : (RectTransform)existing;
+            result.SetParent(parent, false);
+            result.gameObject.layer = LayerMask.NameToLayer("UI");
+            Place(result, x0, y0, x1, y1);
+            return result;
+        }
+
+        private static void Place(RectTransform rect, float x0, float y0, float x1, float y1)
+        {
+            rect.anchorMin = new Vector2(x0, y0);
+            rect.anchorMax = new Vector2(x1, y1);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+        }
+
+        private static Image Surface(RectTransform rect, Color color)
+        {
+            Image image = rect.GetComponent<Image>();
+            if (image == null)
+            {
+                image = rect.gameObject.AddComponent<Image>();
+            }
+            image.sprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+            image.type = Image.Type.Sliced;
+            image.color = color;
+            Outline outline = rect.GetComponent<Outline>();
+            if (outline == null)
+            {
+                outline = rect.gameObject.AddComponent<Outline>();
+            }
+            outline.effectColor = Edge;
+            outline.effectDistance = new Vector2(1, -1);
+            return image;
+        }
+
+        private static RectTransform Box(Transform parent, string name, Color color, float x0, float y0, float x1, float y1)
+        {
+            RectTransform result = Rect(parent, name, x0, y0, x1, y1);
+            Surface(result, color);
+            return result;
+        }
+
+        private static Image Picture(Transform parent, string name, Sprite sprite, float x0, float y0, float x1, float y1)
+        {
+            RectTransform result = Rect(parent, name, x0, y0, x1, y1);
+            Image image = result.GetComponent<Image>();
+            if (image == null)
+            {
+                image = result.gameObject.AddComponent<Image>();
+            }
+            image.sprite = sprite;
+            image.color = Color.white;
+            image.preserveAspect = true;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private static TMP_Text Label(Transform parent, string name, string text, int size, float x0, float y0, float x1, float y1)
+        {
+            RectTransform result = Rect(parent, name, x0, y0, x1, y1);
+            TextMeshProUGUI label = result.GetComponent<TextMeshProUGUI>();
+            if (label == null)
+            {
+                label = result.gameObject.AddComponent<TextMeshProUGUI>();
+            }
+            label.font = parent.GetComponentInParent<LocalBattleHud>().GetComponentsInChildren<TMP_Text>(true).First().font;
+            label.text = text;
+            label.fontSize = size;
+            label.color = Color.white;
+            label.raycastTarget = false;
+            label.alignment = TextAlignmentOptions.MidlineLeft;
+            return label;
+        }
+
+        private static Button Button(Transform parent, string name, float x0, float y0, float x1, float y1)
+        {
+            RectTransform result = Box(parent, name, Panel, x0, y0, x1, y1);
+            Button button = result.GetComponent<Button>();
+            if (button == null)
+            {
+                button = result.gameObject.AddComponent<Button>();
+            }
+            button.targetGraphic = result.GetComponent<Image>();
+            button.navigation = new Navigation { mode = Navigation.Mode.None };
+            return button;
+        }
+    }
+}

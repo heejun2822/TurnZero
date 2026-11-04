@@ -16,14 +16,21 @@ namespace TurnZero
         private TMP_Text craftInfo;
         [SerializeField]
         private LocalEquipmentConfirmationView confirmation;
+        [SerializeField]
+        private GameObject popup;
+        [SerializeField]
+        private Button closeButton;
 
         private BattleSession session;
         private UnityAction[] handlers;
+        private int selectedId;
 
         public void Bind(BattleSession value)
         {
             Unbind();
             session = value;
+            session.Events.CraftMenuRequested += Show;
+            closeButton.onClick.AddListener(Close);
             handlers = new UnityAction[craftButtons.Length];
 
             for (int i = 0; i < craftButtons.Length; i++)
@@ -39,14 +46,18 @@ namespace TurnZero
         {
             GameRules rules = session.Rules;
             BattleUnit unit = session.Selected;
-            bool edit = unit != null && unit.Owner == view.Player && view.Phase == BattlePhase.Planning && !session.Running;
+            bool edit = unit != null && unit.Owner == view.Player && view.Phase == BattlePhase.Planning && !view.Ready && !session.Running;
+            if (!edit || session.SelectedId != selectedId)
+            {
+                Close();
+            }
 
-            craftInfo.text = $"INVENTORY / {view.Materials} CRAFT MATERIALS\nChoose equipment to craft. Replacement destroys the old item.";
+            craftInfo.text = $"CRAFT / {view.Materials} MATERIALS\nOne material, no AP. Replacement destroys the current equipment.";
 
             for (int i = 0; i < craftButtons.Length; i++)
             {
                 craftLabels[i].text = i < rules.Equipment.Length
-                    ? rules.Equipment[i].Name.ToUpperInvariant() + $"\n{rules.Equipment[i].Action.Cost} AP"
+                    ? rules.Equipment[i].Name.ToUpperInvariant() + $"\n<size=75%>{rules.Equipment[i].Action.Description}</size>"
                     : "--";
                 craftButtons[i].interactable = edit &&
                     unit.Alive &&
@@ -58,6 +69,7 @@ namespace TurnZero
 
         private void Craft(int index)
         {
+            Close();
             if (session.Selected?.Equipment >= 0)
             {
                 confirmation.Show(index);
@@ -70,6 +82,11 @@ namespace TurnZero
 
         private void Unbind()
         {
+            if (session != null)
+            {
+                session.Events.CraftMenuRequested -= Show;
+                closeButton.onClick.RemoveListener(Close);
+            }
             if (handlers == null)
             {
                 return;
@@ -89,6 +106,24 @@ namespace TurnZero
         private void OnDestroy()
         {
             Unbind();
+        }
+
+        private void Show()
+        {
+            BattleUnit unit = session.Selected;
+            if (unit == null || unit.Owner != session.Player || !unit.Alive ||
+                session.View.Ready || session.Running || session.View.Phase != BattlePhase.Planning)
+            {
+                return;
+            }
+
+            selectedId = session.SelectedId;
+            popup.SetActive(true);
+        }
+
+        private void Close()
+        {
+            popup.SetActive(false);
         }
     }
 }

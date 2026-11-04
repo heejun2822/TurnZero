@@ -4,7 +4,7 @@
 |---|---|
 | Git 최초 확인 | 2026-10-22, eba3e9b |
 | 직전 마지막 커밋 | 2026-10-23, ed5cc8a. 디렉터리 이전 포함 총 3개 커밋 |
-| 현재 점검 / 갱신 | 2026-10-29, 로컬 봇 판단·세션/설정·진단 연결 반영 |
+| 현재 점검 / 갱신 | 2026-11-04, 로비 분리 유지 및 인게임 UI 개편 반영 |
 | 역할 / 관리 조건 | 현재 코드의 책임·호출 관계·명세 적용 지점. 구조 변경 시 갱신 |
 | 게임 기준 / 차이 추적 | [DevelopmentPlan.md](DevelopmentPlan.md) / [Development.md](Development.md#2-명세와-현재-구현의-차이) |
 | 이전 판본 | [재편 전 구조 문서](Archive/2026-10-28/GameArchitecture.md) |
@@ -59,8 +59,8 @@ Scripts/
     Timeline/       BattleTimeline, ResolutionStep, BattleCue
     LocalBattleMatch.cs
     TurnZero.Domain.asmdef
-  Application/      BattleBootstrap, BattleSession, BattleEvents, BattlePlayback
-  Data/             Unity의 경기·캐릭터·장비·필드 설정 에셋 타입
+  Application/      LocalLobbySession, LocalSceneFlow, BattleBootstrap, BattleSession, BattleEvents, BattlePlayback
+  Data/             LocalMatchSetup, Unity의 경기·캐릭터·장비·필드 설정 에셋 타입
   Input/            BattleInput
   Presentation/
     Audio/          BattleAudio
@@ -91,7 +91,11 @@ Editor/
 
 ```mermaid
 flowchart LR
-  Data[콘텐츠 SO] --> Bootstrap[BattleBootstrap]
+  Data[콘텐츠 SO] --> Lobby[LocalLobbySession]
+  Lobby --> Setup[LocalMatchSetup 사본]
+  Setup --> Flow[LocalSceneFlow]
+  Flow --> Bootstrap[BattleBootstrap]
+  Data --> Bootstrap
   Bootstrap --> Session[BattleSession]
   Session --> Match[LocalBattleMatch]
   Session --> Bot[BattleBotController]
@@ -118,7 +122,10 @@ flowchart LR
   Events --> Camera[LocalBattleCamera]
 ```
 
-- BattleBootstrap은 Inspector 참조를 조합하고 BattleSession이 경기 수명을 관리한다.
+- LocalLobby.unity가 빌드의 첫 씬이다. LocalLobbySession은 경기 코어를 생성하지 않고 필드·덱·모드 선택과 시작 검증을 관리하며, LocalBattleSetupView가 표시·버튼 구독을 담당한다.
+- LocalSceneFlow는 설정 사본과 구성 SO 참조만 실행 중 보관하고 LoadSceneAsync(Single)로 전환한다. GameObject·BattleSession·이벤트 구독을 씬 사이에 유지하지 않는다. 전환 작업이 끝나기 전 중복 요청을 거부하고 Play 진입 시 정적 값을 초기화한다.
+- BattleBootstrap은 설정 사본과 Inspector 참조를 조합하고 BattleSession이 배치부터 경기 수명을 관리한다. LocalBattle 씬을 직접 실행하면 기본 설정으로 수동 배치부터 시작한다.
+- 로비 복귀 시 이전 씬의 세션·재생 코루틴·리스너가 정리되고 선택 설정만 남는다. 새 시작에는 새 경기와 봇을 만든다. 설정은 디스크에 저장하지 않는다.
 - BattleEvents는 경기 씬에 속하는 요청/알림 채널이다. 정적 전역 버스로 다른 경기 리스너를 공유하지 않는다.
 - 입력/HUD 요청은 세션을 거쳐 코어에서 검증한다. 뷰가 전투 상태를 직접 수정하지 않는다.
 - 표시에는 플레이어별 BattleView와 관측 기록을 사용한다. 숨은 실제 상태를 디버그 스냅샷에서 가져오지 않는다.
@@ -134,17 +141,19 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | 오브젝트 | 컴포넌트 | 책임 |
 |---|---|---|
 | Game HUD | LocalBattleHud | HUD 컴포넌트 연결과 공통 상태·공개 큐 전달 |
-| Match header | LocalMatchHeaderView | 턴 단계·양 팀 기지 HP·관점 표시 |
+| Match header / 메인 창 상단 | LocalMatchHeaderView | 턴 단계·관점/디버그 표시. 기지 HP는 별도 로스터 컴포넌트 |
 | Timer | LocalTurnTimerView | 남은 시간을 읽어 표시 숫자가 바뀔 때 갱신 |
 | Message and log | LocalBattleMessageView | 안내 메시지와 최근 전투 로그 표시 |
-| Selection header | LocalSelectionView | 선택 캐릭터의 초상·HP·상태·예약 표시 |
+| Selection header | LocalSelectionView | 선택 캐릭터의 공개 초상·HP·상태·선택 해제. 중복 예약 문구 없음 |
 | Action buttons | LocalActionButtonsView | 행동 선택 버튼과 비용·쿨다운·사용 가능 상태 |
-| Action detail | LocalActionDetailsView | 선택 행동의 거리·범위·페이즈·설명 표시 |
-| Equipment crafting | LocalEquipmentView | 제작 버튼·보유 재료·교체 확인 요청 |
+| Action detail | LocalActionDetailsView / LocalStatTooltip | 3열×2행 아이콘 스펙·효과 설명 / 호버·터치 명칭 표시 |
+| Craft equipment popup / Equipment crafting | LocalEquipmentView | R/재료 슬롯에서 여는 제작 목록·재료·교체 확인 요청 |
+| Own base / Enemy base | LocalBaseStatusView | 공개 가능한 기지 HP·아이콘·체력 바 표시 |
+| World reserved commands | LocalOrderMarkersView | 아군 예약 아이콘/비용을 실제 모델 위 화면 좌표에 투영 |
 | Replace equipment | LocalEquipmentConfirmationView | 장비 교체 확인·취소 처리 |
-| Local test toolbar / Ready | LocalBattleToolbarView / LocalReadyButtonView | 관점·재생·타이머·가이드·재시작 / 준비·해제 요청 |
-| Match setup | LocalBattleSetupView | 필드·장비 덱 선택과 배치 시작 |
-| Controls guide / Match result / Turn banner | LocalBattleHelpView / LocalBattleResultView / LocalTurnBannerView | 도움말 / 경기 결과·재시작 / 턴 시작 안내 |
+| Local test toolbar / Ready | LocalBattleToolbarView / LocalReadyButtonView | 관점·재생·타이머·가이드·로비 복귀 / 준비·해제 요청 |
+| Lobby HUD / Match setup | LocalBattleSetupView | 로비의 필드·장비 덱·모드 선택과 경기 시작 요청 |
+| Controls guide / Match result / Turn banner | LocalBattleHelpView / LocalBattleResultView / LocalTurnBannerView | 도움말 / 경기 결과·로비 복귀 / 턴 시작 안내 |
 | World | LocalBattleWorld | 전장 컴포넌트 연결과 좌표·선택 조회 제공 |
 | Field / 12 x 20 | LocalTileHighlightsView + 기존 LocalFieldMap·LocalTileView | 배치·이동·공격 범위와 선택 타일 표시 |
 | Characters and bases | LocalActorsView + 기존 LocalActorView | 캐릭터·기지·관측 기억·겹침 배치·이동 큐 표시 |
@@ -152,13 +161,17 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | Items, structures and effects / Field markers | LocalWorldMarkersView | 아이템·설치물·지속 지대와 관측 기억 표시 |
 | Items, structures and effects / Battle effects | LocalBattleEffectsView | 공개 투사체·피격 범위 재생과 재시작 시 정리 |
 
-LocalRosterCard·LocalApPanel·LocalHudLayout은 기존 오브젝트에서 카드·AP·반응형 배치를 계속 담당한다. 버튼 리스너는 각 패널이 등록·해제하며, HUD를 다시 Bind해도 중복 등록하지 않는다. 초기 비활성 팝업도 조합 루트에서 참조하고 Render하므로 상태에 따라 다시 표시할 수 있다.
+LocalRosterCard는 번호·선택 테두리·관측 경과·공개 HP·중앙 예약 배지를, LocalApPanel은 수정 AP와 2×4 정사각 인벤토리를 담당한다. LocalHudLayout은 실행 중 화면/안전 영역 변화에 배치를 갱신한다. 편집 모드에서 매 프레임 씬을 수정하지 않으며 저작 도구가 RefreshLayout을 명시 호출한다. 버튼 리스너는 각 패널이 등록·해제하며 HUD 재연결 때 중복 등록하지 않는다. 초기 비활성 팝업도 루트가 참조하고 Render한다.
 
 BattleSession.View는 경기 Revision, 재생 Revision, 관점, 디버그 공개 여부가 같으면 표시 데이터를 재사용한다. 선택·호버·경로 미리보기 갱신은 기존 데이터를 공유하고, 예약·제작·준비·배치·턴 전환·재생 피해/시야 변화는 새 데이터를 만든다. 현재 시간은 SecondsLeft로 따로 읽으며 타이머 Update에서는 전체 View를 요청하지 않는다. 공유 View의 컬렉션과 캐릭터 상태는 표시 코드에서 수정하지 않는다.
 
 새 경기 변경 경로를 추가할 때 LocalBattleMatch.Revision을 갱신하고, 재생 중 Display를 바꿀 때 BattlePlayback의 Refresh 경계를 사용한다. 이전/이후 재생 기록의 가변 컬렉션을 View 캐시와 공유하거나 시야 밖 실제 상태로 대체하지 않는다.
 
-LocalHudBuilder.WireViews와 LocalPlaytestBuilder.WireWorldViews가 씬 저작 시 같은 구성을 만든다. 현재 세션 프리팹은 기존 오브젝트·배치·모델/텍스트 참조를 유지해 이 구조로 갱신했다.
+LocalHudBuilder.WireViews와 LocalPlaytestBuilder.WireWorldViews가 기본 연결을 만들고 LocalCompactHudAuthoring이 기존 HUD 오브젝트를 재배치·연결한다. Apply compact in-game UI 메뉴는 전체 전장/씬을 재생성하지 않고 세션 프리팹의 HUD를 갱신한다. 기존 전장·모델 참조를 유지한다.
+
+LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원본은 Art/UI/Icons의 256×256 PNG이며 버튼·로스터·전장 예약·AP가 같은 참조를 사용한다. 코드 판정은 아이콘이나 UI 오브젝트를 참조하지 않는다.
+
+BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리하며 Match.Queue를 호출하지 않는다. SelectionClearRequested도 예약을 유지한다. T/대기는 기존 Queue를 통해 예약 예산을 해제한다. R 미장착은 CraftMenuRequested로 UI 선택창을 열고 실제 제작은 기존 CraftRequested와 교체 확인을 사용한다. 최초 미관측 최대 HP는 캐릭터 정의에서 표시하며 숨은 실제 MatchState를 조회하지 않는다.
 
 
 ### 2.2. 반복 입력·표시 경로의 할당 관리

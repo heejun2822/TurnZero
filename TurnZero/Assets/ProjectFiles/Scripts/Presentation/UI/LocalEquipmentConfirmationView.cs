@@ -29,7 +29,7 @@ namespace TurnZero
 
         public void Render(BattleView view)
         {
-            if (view.Phase == BattlePhase.Setup)
+            if (view.Phase == BattlePhase.Setup || view.Phase == BattlePhase.BasePlacement)
             {
                 Cancel();
             }

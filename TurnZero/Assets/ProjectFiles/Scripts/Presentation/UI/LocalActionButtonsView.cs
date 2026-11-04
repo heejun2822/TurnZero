@@ -11,8 +11,18 @@ namespace TurnZero
         private Button[] actionButtons;
         [SerializeField]
         private TMP_Text[] actionLabels;
+        [SerializeField]
+        private Image[] actionIcons;
+        [SerializeField]
+        private Image[] borders;
+        [SerializeField]
+        private TMP_Text[] costs;
+        [SerializeField]
+        private LocalHudIcons icons;
+        [SerializeField]
+        private Image craftMaterial;
 
-        private static readonly string[] ActionNames = { "Q  MOVE", "W  ATTACK", "E  SKILL", "R  EQUIPMENT", "T  WAIT / CANCEL" };
+        private static readonly string[] ActionNames = { "MOVE", "ATTACK", "SKILL", "EQUIPMENT", "WAIT" };
         private BattleSession session;
         private UnityAction[] handlers;
 
@@ -37,12 +47,14 @@ namespace TurnZero
             BattleUnit unit = session.Selected;
 
             bool own = unit != null && unit.Owner == view.Player;
-            bool edit = own && view.Phase == BattlePhase.Planning && !session.Running;
+            bool edit = own && view.Phase == BattlePhase.Planning && !view.Ready && !session.Running;
+            BattleAction reserved = unit == null ? BattleAction.Wait : view.FindOrder(unit.Id)?.Action ?? BattleAction.Wait;
 
             for (int i = 0; i < actionButtons.Length; i++)
             {
                 ActionSpec spec = unit == null || i == 4 ? null : BattleCommands.Spec(rules, unit, (BattleAction)i);
                 bool revive = own && !unit.Alive && i == 0;
+                bool craft = own && unit.Alive && i == 3 && unit.Equipment < 0;
                 bool rooted = unit != null &&
                     unit.Rooted(view.Turn) &&
                     (i == 0 ||
@@ -52,19 +64,30 @@ namespace TurnZero
                     unit.Equipment >= 0 &&
                     rules.Equipment[unit.Equipment].Effect == EquipmentEffect.Swap);
 
-                actionLabels[i].text = revive
-                    ? $"REVIVE / {BattleCommands.Cost(rules, unit, BattleAction.Revive, view.Turn)} AP"
-                    : ActionNames[i] + (i < 4 ? $"\n{(spec == null ? "--" : spec.Cost.ToString())} AP" : "");
-                actionButtons[i].interactable = edit && !rooted && (revive || unit.Alive && (i == 4 || spec != null && unit.ReadyOn[i] <= view.Turn));
+                actionLabels[i].text = revive ? "REVIVE" : craft ? "CRAFT" : ActionNames[i];
+                costs[i].text = revive
+                    ? $"{BattleCommands.Cost(rules, unit, BattleAction.Revive, view.Turn)} AP"
+                    : craft ? "1" : i == 4 ? "0 AP" : spec == null ? "-" : $"{spec.Cost} AP";
+                if (i == 3)
+                {
+                    craftMaterial.enabled = craft;
+                    costs[i].rectTransform.anchorMin = new Vector2(craft ? 0.43f : 0.03f, 0.035f);
+                    costs[i].rectTransform.anchorMax = new Vector2(craft ? 0.85f : 0.97f, 0.25f);
+                }
+                actionIcons[i].sprite = craft ? icons.Get(HudIcon.Craft) : icons.ForAction(revive ? BattleAction.Revive : (BattleAction)i);
+                bool highlighted = own && (int)reserved == (revive ? (int)BattleAction.Revive : i) && !craft;
+                borders[i].color = highlighted ? new Color(0.96f, 0.69f, 0.21f) : new Color(0.3f, 0.39f, 0.44f);
+                actionIcons[i].color = highlighted ? new Color(0.96f, 0.69f, 0.21f) : Color.white;
+                actionButtons[i].interactable = edit && !rooted && (revive || unit.Alive && (i == 4 || craft || spec != null && unit.ReadyOn[i] <= view.Turn));
 
                 if (rooted)
                 {
-                    actionLabels[i].text += " / ROOT";
+                    costs[i].text = "ROOT";
                 }
 
                 if (unit != null && i < 4 && unit.ReadyOn[i] > view.Turn && !revive)
                 {
-                    actionLabels[i].text += $" / {unit.ReadyOn[i] - view.Turn}T";
+                    costs[i].text = $"{unit.ReadyOn[i] - view.Turn}T";
                 }
             }
 

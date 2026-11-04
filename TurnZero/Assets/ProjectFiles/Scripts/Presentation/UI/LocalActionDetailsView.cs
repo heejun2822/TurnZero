@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TurnZero
 {
@@ -7,7 +8,14 @@ namespace TurnZero
     {
         [SerializeField]
         private TMP_Text actionInfo;
-
+        [SerializeField]
+        private TMP_Text title;
+        [SerializeField]
+        private TMP_Text[] values;
+        [SerializeField]
+        private Image icon;
+        [SerializeField]
+        private LocalHudIcons icons;
         private BattleSession session;
 
         public void Bind(BattleSession value)
@@ -17,37 +25,66 @@ namespace TurnZero
 
         public void Render(BattleView view)
         {
-            GameRules rules = session.Rules;
             BattleUnit unit = session.Selected;
-
-            if (unit == null)
+            for (int i = 0; i < values.Length; i++)
             {
-                actionInfo.text = "Select an ally to inspect actions and reserve a command.";
-            }
-            else if (!unit.Alive)
-            {
-                actionInfo.text = "REVIVE / Target your field inside base vision. Requires another living ally. Full HP; no second action this turn.";
-            }
-            else
-            {
-                ActionSpec spec = BattleCommands.Spec(rules, unit, session.Action);
-                bool movement = session.Action == BattleAction.Move ||
-                    session.Action == BattleAction.Skill &&
-                    rules.Characters[unit.Slot].SkillEffect == SkillEffect.StealthMove;
-                bool globalSwap = session.Action == BattleAction.Equipment &&
-                    unit.Equipment >= 0 &&
-                    rules.Equipment[unit.Equipment].Effect == EquipmentEffect.Swap;
-                string scope = spec == null
-                    ? ""
-                    : globalSwap
-                    ? "RANGE GLOBAL / 1 ALLY"
-                    : movement ? $"PATH {spec.Range}" : $"RANGE {spec.Range} / AREA {spec.Area}";
-
-                actionInfo.text = spec == null
-                    ? "Equip an item using a crafting material below. QWER chooses actions; T waits for free."
-                    : $"<color=#E7B768>{spec.Name.ToUpperInvariant()}</color>\n{spec.Cost} AP  /  {scope}\nPHASE {spec.Priority}  /  COOLDOWN {spec.Cooldown} / READY T{((int)session.Action < 4 ? unit.ReadyOn[(int)session.Action] : view.Turn)}\n{spec.Description}";
+                values[i].text = "-";
             }
 
+            if (unit == null || unit.Owner != view.Player)
+            {
+                title.text = "OBSERVATION";
+                icon.sprite = icons.Get(HudIcon.Health);
+                actionInfo.text = "Opponent commands are private. Health and status update only when observed; unseen values are last known.";
+                return;
+            }
+
+            BattleAction action = session.Action;
+            icon.sprite = icons.ForAction(action);
+            if (!unit.Alive)
+            {
+                title.text = "REVIVE";
+                icon.sprite = icons.ForAction(BattleAction.Revive);
+                values[0].text = BattleCommands.Cost(session.Rules, unit, BattleAction.Revive, view.Turn).ToString();
+                values[1].text = "0";
+                actionInfo.text = "Return at full HP on your field inside base vision. Another ally must be alive. This is the character's action for the turn.";
+                return;
+            }
+
+            if (action == BattleAction.Equipment && unit.Equipment < 0)
+            {
+                title.text = "CRAFT EQUIPMENT";
+                icon.sprite = icons.Get(HudIcon.Craft);
+                values[0].text = "0";
+                actionInfo.text = "Choose equipment from your deck. Costs one crafting material, no AP and no turn action. Click the material inventory slot to craft or replace equipment.";
+                return;
+            }
+
+            ActionSpec spec = BattleCommands.Spec(session.Rules, unit, action);
+            if (spec == null || action == BattleAction.Wait)
+            {
+                title.text = "WAIT";
+                values[0].text = "0";
+                actionInfo.text = "Reserve no action for this character. Replaces the previous command and releases its reserved AP.";
+                return;
+            }
+
+            bool movement = action == BattleAction.Move ||
+                action == BattleAction.Skill && session.Rules.Characters[unit.Slot].SkillEffect == SkillEffect.StealthMove;
+            bool global = action == BattleAction.Equipment && unit.Equipment >= 0 &&
+                session.Rules.Equipment[unit.Equipment].Effect == EquipmentEffect.Swap;
+            title.text = spec.Name.ToUpperInvariant();
+            values[0].text = spec.Cost.ToString();
+            values[1].text = spec.Priority.ToString();
+            values[2].text = spec.Cooldown.ToString();
+            values[3].text = spec.Damage > 0 ? spec.Damage.ToString() : "-";
+            values[4].text = global ? "∞" : spec.Range.ToString();
+            values[5].text = !movement && spec.Damage > 0 ? spec.Area.ToString() : "-";
+            actionInfo.text = spec.Description;
+            if ((int)action < GameDefinitions.CooldownActionCount && unit.ReadyOn[(int)action] > view.Turn)
+            {
+                actionInfo.text += $"\nAvailable on turn {unit.ReadyOn[(int)action]}.";
+            }
         }
     }
 }

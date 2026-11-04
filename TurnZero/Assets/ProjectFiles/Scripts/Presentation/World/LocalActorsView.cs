@@ -179,7 +179,7 @@ namespace TurnZero
             return false;
         }
 
-        private LocalActorView FindActor(int id)
+        public LocalActorView FindActor(int id)
         {
             foreach (LocalActorView actor in actors)
             {

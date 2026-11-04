@@ -1,0 +1,1865 @@
+{
+  "version": 10,
+  "method": "User-authorized local alpha extraction, vector-style drawing, PNG rasterization, and deterministic PNG compositing",
+  "atlas": "icons-v10-sheet.png",
+  "preview": "icons-v10-preview.png",
+  "atlasSize": [
+    1024,
+    1024
+  ],
+  "grid": {
+    "cellWidth": 256,
+    "columns": 4,
+    "rows": 4,
+    "cellHeight": 256,
+    "gutter": 0,
+    "originY": 0,
+    "originX": 0
+  },
+  "icons": [
+    {
+      "id": "ap",
+      "file": "256/ap.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 0,
+        "height": 256,
+        "width": 256,
+        "y": 0
+      },
+      "rectUnity": {
+        "x": 0,
+        "height": 256,
+        "width": 256,
+        "y": 768
+      },
+      "sha256": "0F2D6CFE3EE2E8DD147C470A7CB6157459305D37C6CC63C519CF3EEFF219D3A2"
+    },
+    {
+      "id": "phase",
+      "file": "256/phase.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 256,
+        "height": 256,
+        "width": 256,
+        "y": 0
+      },
+      "rectUnity": {
+        "x": 256,
+        "height": 256,
+        "width": 256,
+        "y": 768
+      },
+      "sha256": "A8BE1EEC933421D33269761832EDCD3D4D0AF999A290FDF05282A81663336404"
+    },
+    {
+      "id": "cooldown",
+      "file": "256/cooldown.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 512,
+        "height": 256,
+        "width": 256,
+        "y": 0
+      },
+      "rectUnity": {
+        "x": 512,
+        "height": 256,
+        "width": 256,
+        "y": 768
+      },
+      "sha256": "72ACBC2250B9D5EC109B06104BA57A584DF514A75EA21A04BCBD6F94117BBA3F"
+    },
+    {
+      "id": "damage",
+      "file": "256/damage.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 768,
+        "height": 256,
+        "width": 256,
+        "y": 0
+      },
+      "rectUnity": {
+        "x": 768,
+        "height": 256,
+        "width": 256,
+        "y": 768
+      },
+      "sha256": "BA0772C0E5D1CE1B8052188875719C262765D668F8514659AF433CCD6C792B04"
+    },
+    {
+      "id": "range",
+      "file": "256/range.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 0,
+        "height": 256,
+        "width": 256,
+        "y": 256
+      },
+      "rectUnity": {
+        "x": 0,
+        "height": 256,
+        "width": 256,
+        "y": 512
+      },
+      "sha256": "C954C779A389AF22552AA2A33D1175EC5923C000444B498947895C53FB8ACBB3"
+    },
+    {
+      "id": "area",
+      "file": "256/area.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 256,
+        "height": 256,
+        "width": 256,
+        "y": 256
+      },
+      "rectUnity": {
+        "x": 256,
+        "height": 256,
+        "width": 256,
+        "y": 512
+      },
+      "sha256": "F80F8A6ABE3803230EB857205182BDADAD0800C4A661BE6EFD8702EA3D3F4AA4"
+    },
+    {
+      "id": "move",
+      "file": "256/move.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 512,
+        "height": 256,
+        "width": 256,
+        "y": 256
+      },
+      "rectUnity": {
+        "x": 512,
+        "height": 256,
+        "width": 256,
+        "y": 512
+      },
+      "sha256": "30FA645773F86776B4B46E6CF16ECD0CFF7D5355B9135B03A335BB970F63764E"
+    },
+    {
+      "id": "attack",
+      "file": "256/attack.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 768,
+        "height": 256,
+        "width": 256,
+        "y": 256
+      },
+      "rectUnity": {
+        "x": 768,
+        "height": 256,
+        "width": 256,
+        "y": 512
+      },
+      "sha256": "D7E6BDA8F4203320BD50F60F652015EBF36C6EC7A853C40617C6C2555CA5D1F5"
+    },
+    {
+      "id": "skill",
+      "file": "256/skill.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 0,
+        "height": 256,
+        "width": 256,
+        "y": 512
+      },
+      "rectUnity": {
+        "x": 0,
+        "height": 256,
+        "width": 256,
+        "y": 256
+      },
+      "sha256": "A081ADCB4A65E6FF5A21A1966E4AE14239FAF3B9DD85D26318078A968413D63C"
+    },
+    {
+      "id": "equipment",
+      "file": "256/equipment.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 256,
+        "height": 256,
+        "width": 256,
+        "y": 512
+      },
+      "rectUnity": {
+        "x": 256,
+        "height": 256,
+        "width": 256,
+        "y": 256
+      },
+      "sha256": "41E5C1BCD9BB82EBE8EDA52BD3F025D7AF8AEC61676FF8C4260F3860B8DFEDBE"
+    },
+    {
+      "id": "craft",
+      "file": "256/craft.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 512,
+        "height": 256,
+        "width": 256,
+        "y": 512
+      },
+      "rectUnity": {
+        "x": 512,
+        "height": 256,
+        "width": 256,
+        "y": 256
+      },
+      "sha256": "D4A61A7EA60C8DA7698699261FCCC663C2FD20534FB3C5E12F0DE536760BDB76"
+    },
+    {
+      "id": "wait",
+      "file": "256/wait.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 768,
+        "height": 256,
+        "width": 256,
+        "y": 512
+      },
+      "rectUnity": {
+        "x": 768,
+        "height": 256,
+        "width": 256,
+        "y": 256
+      },
+      "sha256": "15C8F02C8E0DD651B289D21D3304B24055DE3CE710EF2C35ADDD46E99AAB7747"
+    },
+    {
+      "id": "material",
+      "file": "256/material.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 0,
+        "height": 256,
+        "width": 256,
+        "y": 768
+      },
+      "rectUnity": {
+        "x": 0,
+        "height": 256,
+        "width": 256,
+        "y": 0
+      },
+      "sha256": "19273B1A3595251169DE1C24227427E096468ADFC4C84FB1AD7E270677C56427"
+    },
+    {
+      "id": "base",
+      "file": "256/base.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 256,
+        "height": 256,
+        "width": 256,
+        "y": 768
+      },
+      "rectUnity": {
+        "x": 256,
+        "height": 256,
+        "width": 256,
+        "y": 0
+      },
+      "sha256": "0B6CF5FF867E1C06653113DB88B5A1622A8791572921728822CEDAFAB1D9E02A"
+    },
+    {
+      "id": "health",
+      "file": "256/health.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 512,
+        "height": 256,
+        "width": 256,
+        "y": 768
+      },
+      "rectUnity": {
+        "x": 512,
+        "height": 256,
+        "width": 256,
+        "y": 0
+      },
+      "sha256": "25E891C556E94CCD841A7452CE40102F423E6E9BC11134F0786695BF4FCC00B5"
+    },
+    {
+      "id": "close",
+      "file": "256/close.png",
+      "size": [
+        256,
+        256
+      ],
+      "rectTopLeft": {
+        "x": 768,
+        "height": 256,
+        "width": 256,
+        "y": 768
+      },
+      "rectUnity": {
+        "x": 768,
+        "height": 256,
+        "width": 256,
+        "y": 0
+      },
+      "sha256": "0D147300AB544F2A585ED412A96BA6933125F663EA0D79E18882A7FC1DCB0754"
+    }
+  ],
+  "uiPlacements": [
+    {
+      "state": "selected",
+      "role": "enemy-base",
+      "asset": "base",
+      "rect": [
+        43,
+        24,
+        64,
+        64
+      ],
+      "tint": [
+        242,
+        82,
+        83
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "enemy-base-health",
+      "asset": "health",
+      "rect": [
+        40,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "enemy-character-1-health",
+      "asset": "health",
+      "rect": [
+        144,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "enemy-character-2-health",
+      "asset": "health",
+      "rect": [
+        242,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        111,
+        123,
+        132
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "enemy-character-3-health",
+      "asset": "health",
+      "rect": [
+        324,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        111,
+        123,
+        132
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "enemy-character-4-health",
+      "asset": "health",
+      "rect": [
+        422,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        111,
+        123,
+        132
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "enemy-character-5-health",
+      "asset": "health",
+      "rect": [
+        512,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        111,
+        123,
+        132
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-base",
+      "asset": "base",
+      "rect": [
+        43,
+        783,
+        64,
+        64
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-base-health",
+      "asset": "health",
+      "rect": [
+        40,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-character-1-health",
+      "asset": "health",
+      "rect": [
+        144,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-order-1",
+      "asset": "skill",
+      "rect": [
+        148,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-character-2-health",
+      "asset": "health",
+      "rect": [
+        242,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-order-2",
+      "asset": "move",
+      "rect": [
+        238,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-character-3-health",
+      "asset": "health",
+      "rect": [
+        324,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-order-3",
+      "asset": "attack",
+      "rect": [
+        328,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-character-4-health",
+      "asset": "health",
+      "rect": [
+        422,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-order-4",
+      "asset": "wait",
+      "rect": [
+        434,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-character-5-health",
+      "asset": "health",
+      "rect": [
+        512,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "own-order-5",
+      "asset": "wait",
+      "rect": [
+        524,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-1",
+      "asset": "skill",
+      "rect": [
+        585,
+        485,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-3",
+      "asset": "attack",
+      "rect": [
+        738,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "enemy-base",
+      "asset": "base",
+      "rect": [
+        43,
+        24,
+        64,
+        64
+      ],
+      "tint": [
+        242,
+        82,
+        83
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "enemy-base-health",
+      "asset": "health",
+      "rect": [
+        40,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "enemy-character-1-health",
+      "asset": "health",
+      "rect": [
+        144,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "enemy-character-2-health",
+      "asset": "health",
+      "rect": [
+        242,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        111,
+        123,
+        132
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "enemy-character-3-health",
+      "asset": "health",
+      "rect": [
+        324,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        111,
+        123,
+        132
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "enemy-character-4-health",
+      "asset": "health",
+      "rect": [
+        422,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        111,
+        123,
+        132
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "enemy-character-5-health",
+      "asset": "health",
+      "rect": [
+        512,
+        83,
+        18,
+        18
+      ],
+      "tint": [
+        111,
+        123,
+        132
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-base",
+      "asset": "base",
+      "rect": [
+        43,
+        783,
+        64,
+        64
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-base-health",
+      "asset": "health",
+      "rect": [
+        40,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-character-1-health",
+      "asset": "health",
+      "rect": [
+        144,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-order-1",
+      "asset": "skill",
+      "rect": [
+        148,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-character-2-health",
+      "asset": "health",
+      "rect": [
+        242,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-order-2",
+      "asset": "move",
+      "rect": [
+        238,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-character-3-health",
+      "asset": "health",
+      "rect": [
+        324,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-order-3",
+      "asset": "attack",
+      "rect": [
+        328,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-character-4-health",
+      "asset": "health",
+      "rect": [
+        422,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-order-4",
+      "asset": "wait",
+      "rect": [
+        434,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-character-5-health",
+      "asset": "health",
+      "rect": [
+        512,
+        842,
+        18,
+        18
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "own-order-5",
+      "asset": "wait",
+      "rect": [
+        524,
+        881,
+        28,
+        28
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-1",
+      "asset": "skill",
+      "rect": [
+        585,
+        485,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-3",
+      "asset": "attack",
+      "rect": [
+        738,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "selected-character-health",
+      "asset": "health",
+      "rect": [
+        1325,
+        112,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "command-attack",
+      "asset": "attack",
+      "rect": [
+        1339,
+        175,
+        32,
+        32
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "command-skill",
+      "asset": "skill",
+      "rect": [
+        1423,
+        175,
+        32,
+        32
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "action-title",
+      "asset": "skill",
+      "rect": [
+        1248,
+        263,
+        40,
+        40
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-ap",
+      "asset": "ap",
+      "rect": [
+        1270,
+        306,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-phase",
+      "asset": "phase",
+      "rect": [
+        1399,
+        306,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-cooldown",
+      "asset": "cooldown",
+      "rect": [
+        1535,
+        306,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-damage",
+      "asset": "damage",
+      "rect": [
+        1270,
+        353,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-range",
+      "asset": "range",
+      "rect": [
+        1399,
+        353,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "stat-area",
+      "asset": "area",
+      "rect": [
+        1535,
+        353,
+        40,
+        40
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-2",
+      "asset": "move",
+      "rect": [
+        414,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-4",
+      "asset": "wait",
+      "rect": [
+        912,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "world-order-5",
+      "asset": "wait",
+      "rect": [
+        1064,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-2",
+      "asset": "move",
+      "rect": [
+        414,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-4",
+      "asset": "wait",
+      "rect": [
+        912,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "unselected",
+      "role": "world-order-5",
+      "asset": "wait",
+      "rect": [
+        1064,
+        577,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "craft-material-cost",
+      "asset": "material",
+      "rect": [
+        1505,
+        229,
+        20,
+        20
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "selected",
+      "role": "selection-close",
+      "asset": "close",
+      "rect": [
+        1618,
+        69,
+        24,
+        24
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-0",
+      "asset": "ap",
+      "rect": [
+        1475,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-1",
+      "asset": "ap",
+      "rect": [
+        1503,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-2",
+      "asset": "ap",
+      "rect": [
+        1532,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-3",
+      "asset": "ap",
+      "rect": [
+        1560,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-4",
+      "asset": "ap",
+      "rect": [
+        1588,
+        539,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-5",
+      "asset": "ap",
+      "rect": [
+        1475,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        25,
+        212,
+        212
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-6",
+      "asset": "ap",
+      "rect": [
+        1503,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-7",
+      "asset": "ap",
+      "rect": [
+        1532,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-8",
+      "asset": "ap",
+      "rect": [
+        1560,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-9",
+      "asset": "ap",
+      "rect": [
+        1588,
+        563,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-10",
+      "asset": "ap",
+      "rect": [
+        1475,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-11",
+      "asset": "ap",
+      "rect": [
+        1503,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-12",
+      "asset": "ap",
+      "rect": [
+        1532,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-13",
+      "asset": "ap",
+      "rect": [
+        1560,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-14",
+      "asset": "ap",
+      "rect": [
+        1588,
+        587,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-15",
+      "asset": "ap",
+      "rect": [
+        1475,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-16",
+      "asset": "ap",
+      "rect": [
+        1503,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-17",
+      "asset": "ap",
+      "rect": [
+        1532,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-18",
+      "asset": "ap",
+      "rect": [
+        1560,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-19",
+      "asset": "ap",
+      "rect": [
+        1588,
+        611,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-20",
+      "asset": "ap",
+      "rect": [
+        1475,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-21",
+      "asset": "ap",
+      "rect": [
+        1503,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-22",
+      "asset": "ap",
+      "rect": [
+        1532,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-23",
+      "asset": "ap",
+      "rect": [
+        1560,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "ap-pip-24",
+      "asset": "ap",
+      "rect": [
+        1588,
+        635,
+        24,
+        24
+      ],
+      "tint": [
+        83,
+        102,
+        115
+      ]
+    },
+    {
+      "state": "both",
+      "role": "reserved-ap",
+      "asset": "ap",
+      "rect": [
+        1249,
+        618,
+        28,
+        28
+      ],
+      "tint": [
+        246,
+        176,
+        54
+      ]
+    },
+    {
+      "state": "both",
+      "role": "settings",
+      "asset": "equipment",
+      "rect": [
+        1579,
+        499,
+        26,
+        26
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    },
+    {
+      "state": "both",
+      "role": "inventory-material",
+      "asset": "material",
+      "rect": [
+        1296,
+        675,
+        54,
+        54
+      ],
+      "tint": [
+        231,
+        237,
+        242
+      ]
+    }
+  ],
+  "verification": {
+    "individualCount": 16,
+    "individualSize": [
+      256,
+      256
+    ],
+    "atlasSize": [
+      1024,
+      1024
+    ],
+    "atlasCellsEqualIndividualPngs": true,
+    "mainRect": [
+      1219,
+      490,
+      435,
+      396
+    ],
+    "bothStateMainPixelIdentical": true,
+    "bothStateMainSha256": "73176EB49D81168B4FC50A6E22890E43E1D14A0F94C4DB1C2910055522DA13D2",
+    "rosterColumnCenters": [
+      178,
+      268,
+      358,
+      448,
+      538
+    ],
+    "ownOrderBadgeSize": [
+      76,
+      32
+    ],
+    "ownOrderBadgeBottomMargin": 12,
+    "unobservedEnemyHealth": [
+      "10/10",
+      "9/9",
+      "6/6"
+    ],
+    "rangeArcRadius": 112,
+    "previousRangeArcRadius": 136,
+    "rangeArcCenter": [
+      48,
+      208
+    ],
+    "enemyLastSeen": [
+      "visible",
+      "2T",
+      "-",
+      "-",
+      "-"
+    ],
+    "enemyIndicesMatchFriendly": true,
+    "enemyIndexMaxChannelDifference": [
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "enemyPortraitBrightnessRatio": [
+      1.0,
+      0.523,
+      0.522,
+      0.524,
+      0.518
+    ],
+    "enemyHpBrightnessRatioToV9": [
+      1.0,
+      0.718,
+      0.689,
+      0.696,
+      0.696
+    ]
+  },
+  "uiImages": [
+    {
+      "file": "../turnzero-ui-selected-v10.png",
+      "sha256": "87EC5CE14EC21DB38C7A1E077B15EFA761B3B7198F5172A90EC800ACE1C227B0"
+    },
+    {
+      "file": "../turnzero-ui-unselected-v10.png",
+      "sha256": "2784D2D69AA77EF2C86677641842D5A9386CFCE6BB9F58CC62C7EC87E7F11856"
+    },
+    {
+      "file": "../turnzero-ui-roster-v10.png",
+      "sha256": "87586F308E8600FB4AA5BB5A73F4C094850454F7871D9A8EF53907498D4F1109"
+    },
+    {
+      "file": "../turnzero-ui-enemy-roster-v10.png",
+      "sha256": "E31A047D0268BB7FE1DF6E3F6084E62838E3F7CAE148D14948050B274B8B9C2E"
+    },
+    {
+      "file": "../turnzero-ui-detail-v10.png",
+      "sha256": "C3430C4145BE09179F190C6FA7A063D1EED0B7B2A1E969D0FAA1864E8C247486"
+    }
+  ],
+  "changes": [
+    "range: arc radius reduced from 136 to 112 with lower-left center anchored at arrow origin",
+    "unseen enemy HP: dim heart, value, bar fill, and bar track"
+  ]
+}

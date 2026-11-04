@@ -30,6 +30,16 @@ namespace TurnZero
         private TMP_Text equipmentText;
         [SerializeField]
         private TMP_Text orderText;
+        [SerializeField]
+        private LocalHudIcons icons;
+        [SerializeField]
+        private Image healthIcon;
+        [SerializeField]
+        private Image healthTrack;
+        [SerializeField]
+        private Image orderIcon;
+        [SerializeField]
+        private GameObject observationBadge;
         private BattleSession session;
         private double lastClick = -10;
 
@@ -64,38 +74,40 @@ namespace TurnZero
             BattleUnit known = unit ?? observation?.Unit;
 
             portrait.sprite = definition.Portrait;
-            portrait.color = known == null ? new Color(0.18f, 0.23f, 0.27f) : unit == null ? new Color(0.45f, 0.5f, 0.55f) : Color.white;
-
-            accent.color = LocalBattleWorld.Team(owner);
-            background.color = session.SelectedId == id ? new Color(0.12f, 0.26f, 0.29f) : new Color(0.055f, 0.077f, 0.10f);
-            nameText.text = $"{(enemy ? "" : (slot + 1) + "  ")}{definition.Values.Name.ToUpperInvariant()}";
-            healthText.text = known == null ? "? / ?" : $"{known.Health} / {definition.Values.Health}" + (unit == null ? " *" : "");
-            float healthRatio = known == null ? 0 : Mathf.Clamp01((float)known.Health / definition.Values.Health);
+            bool visible = !enemy || unit != null;
+            Color healthColor = visible ? Color.white : new Color(0.435f, 0.482f, 0.518f);
+            portrait.color = visible ? Color.white : new Color(0.45f, 0.47f, 0.5f);
+            accent.color = session.SelectedId == id
+                ? enemy ? new Color(0.95f, 0.32f, 0.33f) : new Color(0.1f, 0.83f, 0.83f)
+                : new Color(0.47f, 0.54f, 0.59f);
+            background.color = Color.clear;
+            nameText.text = (slot + 1).ToString();
+            int health = known?.Health ?? definition.Values.Health;
+            healthText.text = $"{health}/{definition.Values.Health}";
+            healthText.color = healthColor;
+            healthIcon.color = healthColor;
+            float healthRatio = Mathf.Clamp01((float)health / definition.Values.Health);
 
             healthFill.rectTransform.anchorMax = new Vector2(healthRatio, 1);
             healthFill.enabled = healthRatio > 0;
-            healthFill.color = known != null && known.Health <= 0 && !known.DefeatPending ? Color.gray : LocalBattleWorld.Team(owner);
-            statusText.text = known == null
-                ? "UNOBSERVED"
-                : known.Health <= 0 && !known.DefeatPending
-                ? enemy ? "DEFEATED" : "DEFEATED / REVIVE"
-                : unit == null
-                ? $"LAST SEEN {view.Turn - observation.Turn}T AGO"
-                : !unit.Placed
-                ? "DEPLOYING"
-                : unit.Rooted(view.Turn)
-                ? "ROOT"
-                : BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, view.Turn) ? "STEALTH" : "READY";
-            equipmentText.text = known == null || known.Equipment < 0
-                ? "NO EQUIPMENT"
-                : session.Rules.Equipment[known.Equipment].Name.ToUpperInvariant();
+            healthFill.color = visible
+                ? enemy ? new Color(0.95f, 0.32f, 0.33f) : new Color(0.1f, 0.83f, 0.83f)
+                : new Color(0.49f, 0.17f, 0.18f);
+            healthTrack.color = visible ? new Color(0.16f, 0.25f, 0.3f) : new Color(0.094f, 0.153f, 0.192f);
+            observationBadge.SetActive(enemy && !visible);
+            statusText.text = observation == null ? "-" : $"{Mathf.Max(0, view.Turn - observation.Turn)}T";
+            equipmentText.gameObject.SetActive(false);
             BattleOrder order = view.FindOrder(id);
-
-            orderText.text = enemy
+            BattleAction action = order?.Action ?? BattleAction.Wait;
+            orderIcon.sprite = icons.ForAction(action);
+            orderIcon.color = new Color(0.906f, 0.929f, 0.949f);
+            orderIcon.transform.parent.gameObject.SetActive(!enemy);
+            orderText.text = action == BattleAction.Wait || enemy
                 ? ""
-                : order == null
-                ? "WAIT / 0 AP"
-                : $"{order.Action.ToString().ToUpperInvariant()} / {BattleCommands.Cost(session.Rules, known, order.Action, view.Turn)} AP";
+                : $"{BattleCommands.Cost(session.Rules, known, action, view.Turn)} AP";
+            orderText.color = orderIcon.color;
+            orderIcon.rectTransform.anchorMin = new Vector2(action == BattleAction.Wait ? 0.3f : 0.08f, 0.1f);
+            orderIcon.rectTransform.anchorMax = new Vector2(action == BattleAction.Wait ? 0.7f : 0.45f, 0.9f);
             button.interactable = !session.Running && view.Phase != BattlePhase.Setup;
         }
     }

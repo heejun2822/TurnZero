@@ -209,7 +209,10 @@ namespace TurnZero
             {
                 path.Clear();
                 session.Events.PreviewPath(path);
-                session.Events.SetAction(BattleAction.Wait);
+                pressed = false;
+                dragging = false;
+                unitDrag = false;
+                session.Events.CancelTarget();
             }
 
             if (keyboard.f1Key.wasPressedThisFrame)

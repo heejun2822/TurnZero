@@ -408,6 +408,7 @@ namespace TurnZero.Editor
                 ("enemyCards", enemyRects.ToArray()),
                 ("desktopIntelLabels", new[] { intelHeading.gameObject, intelRule.gameObject, intelFooter.gameObject }));
 
+            LocalCompactHudAuthoring.Apply(hud);
             return hud;
         }
 

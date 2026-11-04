@@ -130,7 +130,8 @@ namespace TurnZero.Tests
             Image unknown = enemy.GetComponentsInChildren<Image>(true).Single(i => i.name == "Health fill");
 
             Assert.That(unknown.type, Is.EqualTo(Image.Type.Sliced));
-            Assert.That(unknown.enabled, Is.False);
+            Assert.That(unknown.enabled, Is.True);
+            Assert.That(enemy.transform.Find("Health").GetComponent<TMP_Text>().text, Is.EqualTo("14/14"));
 
             LogAssert.NoUnexpectedReceived();
         }
@@ -176,11 +177,15 @@ namespace TurnZero.Tests
             session.Events.Tile(new GridCell(5, 6));
 
             Assert.That(session.View.ReservedAP, Is.EqualTo(3));
-            Assert.That(Text("AP available").text, Is.EqualTo("07"));
+            Text("AP available").ForceMeshUpdate();
+            Assert.That(Text("AP available").GetParsedText(), Is.EqualTo("7 AP"));
 
             Button("Action Wait").onClick.Invoke();
-            Assert.That(Text("AP available").text, Is.EqualTo("10"));
+            Text("AP available").ForceMeshUpdate();
+            Assert.That(Text("AP available").GetParsedText(), Is.EqualTo("10 AP"));
 
+            Button("Action Equipment").onClick.Invoke();
+            Assert.That(Button("Craft 2").gameObject.activeInHierarchy, Is.True);
             Button("Craft 2").onClick.Invoke();
             Assert.That(session.View.Materials, Is.EqualTo(1));
 
@@ -212,7 +217,8 @@ namespace TurnZero.Tests
             session.Events.Craft(1, false);
             session.Events.SetAction(BattleAction.Equipment);
 
-            Assert.That(Text("Action information").text, Does.Contain("RANGE GLOBAL"));
+            Assert.That(root.GetComponentInChildren<LocalActionDetailsView>().transform.Find("Stat Range/Stat value").GetComponent<TMP_Text>().text,
+                Is.EqualTo("∞"));
 
             yield return Capture("turn-two-landscape.png");
             LogAssert.NoUnexpectedReceived();
@@ -799,6 +805,143 @@ namespace TurnZero.Tests
             LogAssert.NoUnexpectedReceived();
         }
 
+        [UnityTest]
+        public IEnumerator TargetCancelAndSelectionClearKeepReservedCommandsAndMainPanel()
+        {
+            session.Events.AutoDeploy();
+            yield return Planning();
+            session.Events.Select(1);
+            GridCell cell = session.Selected.Cell;
+            session.Events.Tile(new GridCell(cell.X + 1, cell.Y), true);
+            string reservation = JsonUtility.ToJson(session.View.FindOrder(1));
+            int reserved = session.View.ReservedAP;
+            Assert.That(reserved, Is.EqualTo(2));
+            session.Events.SetAction(BattleAction.Attack);
+            Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Escape));
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+                Assert.That(session.Armed, Is.False);
+                Assert.That(JsonUtility.ToJson(session.View.FindOrder(1)), Is.EqualTo(reservation));
+                Assert.That(session.View.ReservedAP, Is.EqualTo(reserved));
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(keyboard);
+            }
+
+            RectTransform main = GameObject.Find("AP and inventory").GetComponent<RectTransform>();
+            Vector2 minimum = main.anchorMin;
+            Vector2 maximum = main.anchorMax;
+            Image worldIcon = root.GetComponentInChildren<LocalOrderMarkersView>().transform.Find("World order 1/World order icon").GetComponent<Image>();
+            Image cardIcon = GameObject.Find("Own card 1").transform.Find("Reserved action badge/Order icon").GetComponent<Image>();
+            Assert.That(worldIcon.sprite, Is.SameAs(cardIcon.sprite));
+            Assert.That(worldIcon.sprite.name, Is.EqualTo("move"));
+            Button("Clear selection").onClick.Invoke();
+            yield return null;
+            Transform panel = root.GetComponentsInChildren<Transform>(true).Single(t => t.name == "Command panel");
+            Assert.That(panel.gameObject.activeSelf, Is.False);
+            Assert.That(session.SelectedId, Is.Zero);
+            Assert.That(session.View.ReservedAP, Is.EqualTo(reserved));
+            Assert.That(main.anchorMin, Is.EqualTo(minimum));
+            Assert.That(main.anchorMax, Is.EqualTo(maximum));
+            Assert.That(Button("Ready").gameObject.activeInHierarchy, Is.True);
+            session.Events.Select(1);
+            Button("Action Wait").onClick.Invoke();
+            Assert.That(session.View.ReservedAP, Is.Zero);
+            Assert.That(cardIcon.sprite.name, Is.EqualTo("wait"));
+            Assert.That(GameObject.Find("Own card 1").transform.Find("Reserved action badge/Order").GetComponent<TMP_Text>().text, Is.Empty);
+            GridLayoutGroup inventory = GameObject.Find("Inventory slots").GetComponent<GridLayoutGroup>();
+            Assert.That(inventory.constraintCount, Is.EqualTo(4));
+            Assert.That(inventory.transform.childCount, Is.EqualTo(8));
+            Assert.That(inventory.cellSize.x, Is.EqualTo(inventory.cellSize.y).Within(0.01f));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator EnemyRosterUsesPublicMaximumAndDimsLastObservedHealth()
+        {
+            session.Events.AutoDeploy();
+            yield return Planning();
+            LocalRosterCard card = GameObject.Find("Enemy card 1").GetComponent<LocalRosterCard>();
+            BattleView view = session.View;
+            view.Units.RemoveAll(unit => unit.Id == 6);
+            view.KnownEnemies.RemoveAll(observation => observation.Unit.Id == 6);
+            view.Turn = 5;
+            card.Render(view);
+            Assert.That(card.transform.Find("Character name").GetComponent<TMP_Text>().text, Is.EqualTo("1"));
+            Assert.That(card.transform.Find("Health").GetComponent<TMP_Text>().text, Is.EqualTo("14/14"));
+            TMP_Text age = card.transform.Find("Observation age/Status").GetComponent<TMP_Text>();
+            Assert.That(age.text, Is.EqualTo("-"));
+            Image fill = card.transform.Find("Health track/Health fill").GetComponent<Image>();
+            Assert.That(fill.rectTransform.anchorMax.x, Is.EqualTo(1));
+            BattleUnit observed = new BattleUnit { Id = 6, Owner = 1, Slot = 0, Health = 5, Placed = true };
+            view.KnownEnemies.Add(new UnitObservation { Unit = observed, Turn = 3 });
+            card.Render(view);
+            Assert.That(age.text, Is.EqualTo("2T"));
+            Assert.That(card.transform.Find("Health").GetComponent<TMP_Text>().text, Is.EqualTo("5/14"));
+            Color dimHealth = card.transform.Find("HP heart").GetComponent<Image>().color;
+            Color dimBar = fill.color;
+            view.Units.Add(observed.Copy());
+            card.Render(view);
+            Assert.That(age.transform.parent.gameObject.activeSelf, Is.False);
+            Assert.That(card.transform.Find("HP heart").GetComponent<Image>().color.r, Is.GreaterThan(dimHealth.r));
+            Assert.That(fill.color.r, Is.GreaterThan(dimBar.r));
+            session.Events.Select(6);
+            Assert.That(session.SelectedId, Is.EqualTo(6));
+            Assert.That(Button("Action Attack").interactable, Is.False);
+            Image frame = card.transform.Find("Team accent").GetComponent<Image>();
+            Assert.That(frame.color.r, Is.GreaterThan(frame.color.g));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator CraftEntryStatsAndHoverTouchTooltipsUseCompactUi()
+        {
+            session.Events.AutoDeploy();
+            yield return Planning();
+            session.Events.Select(1);
+            Button("Action Move").onClick.Invoke();
+            LocalActionDetailsView details = root.GetComponentInChildren<LocalActionDetailsView>(true);
+            Assert.That(details.transform.Find("Stat Damage/Stat value").GetComponent<TMP_Text>().text, Is.EqualTo("-"));
+            Assert.That(details.transform.Find("Stat Area/Stat value").GetComponent<TMP_Text>().text, Is.EqualTo("-"));
+            LocalStatTooltip tooltip = details.GetComponentInChildren<LocalStatTooltip>(true);
+            GameObject bubble = tooltip.transform.Find("Tooltip").gameObject;
+            PointerEventData pointer = new PointerEventData(EventSystem.current) { pointerId = -1 };
+            tooltip.OnPointerEnter(pointer);
+            Assert.That(bubble.activeSelf, Is.True);
+            tooltip.OnPointerExit(pointer);
+            Assert.That(bubble.activeSelf, Is.False);
+            pointer.pointerId = 1;
+            tooltip.OnPointerClick(pointer);
+            Assert.That(bubble.activeSelf, Is.True);
+            tooltip.OnPointerClick(pointer);
+            Assert.That(bubble.activeSelf, Is.False);
+            Button("Action Equipment").onClick.Invoke();
+            Assert.That(Button("Craft 0").gameObject.activeInHierarchy, Is.True);
+            Assert.That(session.Armed, Is.False);
+            int ap = session.View.AP;
+            Button("Craft 0").onClick.Invoke();
+            Assert.That(session.Selected.Equipment, Is.Zero);
+            Assert.That(session.View.Materials, Is.EqualTo(1));
+            Assert.That(session.View.AP, Is.EqualTo(ap));
+            Assert.That(Button("Craft 0").gameObject.activeInHierarchy, Is.False);
+            Button("Action Equipment").onClick.Invoke();
+            Assert.That(session.Armed, Is.True);
+            session.Events.CancelTarget();
+            Button("Inventory slot 1").onClick.Invoke();
+            Button("Craft 1").onClick.Invoke();
+            LocalEquipmentConfirmationView confirmation = root.GetComponentInChildren<LocalEquipmentConfirmationView>(true);
+            Assert.That(confirmation.gameObject.activeSelf, Is.True);
+            Button("Keep equipment").onClick.Invoke();
+            Assert.That(session.Selected.Equipment, Is.Zero);
+            Assert.That(session.View.Materials, Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+
         private IEnumerator Capture(string filename)
         {
             string folder = Environment.GetEnvironmentVariable("TURNZERO_LOCAL_PREVIEWS");
@@ -1032,7 +1175,7 @@ namespace TurnZero.Tests
             session.Events.Restart();
             yield return null;
 
-            Assert.That(Text("AP heading").text, Is.EqualTo("ACTION POINTS"));
+            Assert.That(Text("AP heading").text, Is.Empty);
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -1174,12 +1317,14 @@ namespace TurnZero.Tests
 
             LocalEquipmentConfirmationView confirmation = root.GetComponentInChildren<LocalEquipmentConfirmationView>(true);
 
+            Button("Action Equipment").onClick.Invoke();
             Button("Craft 0").onClick.Invoke();
 
             Assert.That(session.View.Materials, Is.EqualTo(1));
             Assert.That(session.Selected.Equipment, Is.Zero);
             Assert.That(confirmation.gameObject.activeSelf, Is.False);
 
+            Button("Inventory slot 1").onClick.Invoke();
             Button("Craft 1").onClick.Invoke();
 
             Assert.That(confirmation.gameObject.activeSelf, Is.True);
@@ -1189,6 +1334,7 @@ namespace TurnZero.Tests
             Assert.That(confirmation.gameObject.activeSelf, Is.False);
             Assert.That(session.View.Materials, Is.EqualTo(1));
 
+            Button("Inventory slot 1").onClick.Invoke();
             Button("Craft 1").onClick.Invoke();
             Button("Confirm replacement").onClick.Invoke();
 

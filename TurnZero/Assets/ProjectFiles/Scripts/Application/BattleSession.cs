@@ -118,6 +118,8 @@ namespace TurnZero
 
             Events.CharacterRequested += Select;
             Events.ActionRequested += SelectAction;
+            Events.TargetCancelRequested += CancelTarget;
+            Events.SelectionClearRequested += ClearSelection;
             Events.TileRequested += Tile;
             Events.PathRequested += SetPath;
             Events.PathPreviewRequested += PreviewPath;
@@ -149,11 +151,6 @@ namespace TurnZero
 
             if (Match.Tick(clock))
             {
-                if (SelectedId == 0)
-                {
-                    SelectedId = Player * GameDefinitions.CharactersPerTeam + 1;
-                }
-
                 Message = "Plan one action per character. TAB switches player. ENTER readies your team.";
                 if (IsBotMatch)
                 {
@@ -267,7 +264,8 @@ namespace TurnZero
             BattleView view = View;
             BattleUnit unit = view.FindUnit(id) ?? view.FindKnownEnemy(id)?.Unit;
 
-            if (unit == null)
+            if (id < 1 || id > GameDefinitions.PlayerCount * GameDefinitions.CharactersPerTeam ||
+                unit == null && (id - 1) / GameDefinitions.CharactersPerTeam == Player)
             {
                 Message = "This enemy has not been observed.";
                 Events.Refresh();
@@ -279,17 +277,50 @@ namespace TurnZero
             Armed = false;
             PortalEntrance = null;
             HoverCell = null;
+            PathPreview.Clear();
 
-            Action = unit.Alive ? BattleAction.Move : BattleAction.Revive;
+            BattleOrder reserved = view.FindOrder(id);
+            Action = unit != null && !unit.Alive ? BattleAction.Revive : reserved?.Action ?? BattleAction.Wait;
 
-            if (focus && (unit.Owner == Player || unit.Alive))
+            if (focus && unit != null && (unit.Owner == Player || unit.Alive))
             {
                 Events.Focus(unit.Owner == Player && !unit.Alive ? view.OwnBase.Cell : unit.Cell);
             }
 
-            Message = unit.Owner == Player
+            Message = unit != null && unit.Owner == Player
                 ? "Q move / W attack / E skill / R equipment / T wait. Double-click a card to focus."
                 : "Enemy information is limited to the latest observation.";
+            Events.Refresh();
+        }
+
+        private void CancelTarget()
+        {
+            if (!Armed)
+            {
+                return;
+            }
+
+            Armed = false;
+            PortalEntrance = null;
+            HoverCell = null;
+            PathPreview.Clear();
+            Action = View.FindOrder(SelectedId)?.Action ?? BattleAction.Wait;
+            Message = "Target selection canceled. Reserved order kept.";
+            Events.Refresh();
+        }
+
+        private void ClearSelection()
+        {
+            if (Running)
+            {
+                return;
+            }
+
+            SelectedId = 0;
+            Armed = false;
+            PortalEntrance = null;
+            HoverCell = null;
+            PathPreview.Clear();
             Events.Refresh();
         }
 
@@ -324,9 +355,21 @@ namespace TurnZero
                     Action = BattleAction.Wait
                 });
                 Armed = false;
+                Action = BattleAction.Wait;
                 PortalEntrance = null;
+                HoverCell = null;
+                PathPreview.Clear();
                 Events.Refresh();
 
+                return;
+            }
+
+            if (action == BattleAction.Equipment && Selected.Alive && Selected.Equipment < 0)
+            {
+                CancelTarget();
+                Action = BattleAction.Equipment;
+                Events.OpenCraftMenu();
+                Events.Refresh();
                 return;
             }
 
@@ -452,6 +495,10 @@ namespace TurnZero
                 if (next != null)
                 {
                     Select(next.Id, false);
+                }
+                else
+                {
+                    ClearSelection();
                 }
 
                 return;
@@ -741,6 +788,8 @@ namespace TurnZero
 
             Events.CharacterRequested -= Select;
             Events.ActionRequested -= SelectAction;
+            Events.TargetCancelRequested -= CancelTarget;
+            Events.SelectionClearRequested -= ClearSelection;
             Events.TileRequested -= Tile;
             Events.PathRequested -= SetPath;
             Events.PathPreviewRequested -= PreviewPath;

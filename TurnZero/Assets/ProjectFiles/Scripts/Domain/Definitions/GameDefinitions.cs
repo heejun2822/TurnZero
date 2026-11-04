@@ -41,6 +41,26 @@ namespace TurnZero
         Resolving = 5,
         Finished = 6
     }
+    public enum HudIcon
+    {
+        AP,
+        Phase,
+        Cooldown,
+        Damage,
+        Range,
+        Area,
+        Move,
+        Attack,
+        Skill,
+        Equipment,
+        Craft,
+        Wait,
+        Material,
+        Base,
+        Health,
+        Close
+    }
+
     public enum LocalBattleMode
     {
         TwoPlayers = 0,

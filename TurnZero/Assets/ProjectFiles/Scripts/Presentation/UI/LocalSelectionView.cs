@@ -16,25 +16,37 @@ namespace TurnZero
         private Image selectedPortrait;
         [SerializeField]
         private TMP_Text reservedInfo;
+        [SerializeField]
+        private Image healthFill;
+        [SerializeField]
+        private Image portraitFrame;
+        [SerializeField]
+        private Button closeButton;
 
         private BattleSession session;
 
         public void Bind(BattleSession value)
         {
+            if (session != null)
+            {
+                closeButton.onClick.RemoveListener(session.Events.ClearSelection);
+            }
             session = value;
+            closeButton.onClick.AddListener(session.Events.ClearSelection);
         }
 
         public void Render(BattleView view)
         {
-            GameRules rules = session.Rules;
             BattleUnit unit = session.Selected;
-            CharacterDefinition definition = unit == null ? null : session.Configuration.Characters[unit.Slot];
+            int slot = (session.SelectedId - 1) % GameDefinitions.CharactersPerTeam;
+            CharacterDefinition definition = session.SelectedId <= 0 ? null : session.Configuration.Characters[slot];
+            bool enemy = session.SelectedId > 0 && (session.SelectedId - 1) / GameDefinitions.CharactersPerTeam != view.Player;
 
-            selectedName.text = definition == null ? "SELECT A CHARACTER" : definition.Values.Name.ToUpperInvariant();
-            selectedName.color = definition == null ? Color.white : definition.Accent;
-            selectedHealth.text = unit == null ? "-- / -- HP" : $"{unit.Health} / {definition.Values.Health} HP";
+            selectedName.text = definition == null ? "SELECT A CHARACTER" : $"#{slot + 1}  {definition.Values.Name.ToUpperInvariant()}";
+            selectedName.color = Color.white;
+            selectedHealth.text = definition == null ? "-/-" : $"{unit?.Health ?? definition.Values.Health}/{definition.Values.Health}";
             selectedStatus.text = unit == null
-                ? "CLICK A MODEL OR CARD"
+                ? enemy ? "NOT OBSERVED" : ""
                 : unit.Owner != view.Player && view.FindUnit(unit.Id) == null
                 ? "LAST OBSERVED / READ ONLY"
                 : !unit.Alive
@@ -43,17 +55,25 @@ namespace TurnZero
                 ? "ROOT / CANNOT MOVE"
                 : BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, view.Turn)
                 ? "STEALTH / ENEMY CANNOT SEE"
-                : "NO STATUS EFFECTS";
+                : "";
 
             selectedPortrait.sprite = definition?.Portrait;
-            selectedPortrait.color = definition == null ? Color.clear : Color.white;
+            bool stale = enemy && view.FindUnit(session.SelectedId) == null;
+            selectedPortrait.color = definition == null ? Color.clear : stale ? new Color(0.45f, 0.47f, 0.5f) : Color.white;
+            portraitFrame.color = enemy ? new Color(0.95f, 0.32f, 0.33f) : new Color(0.1f, 0.83f, 0.83f);
+            healthFill.rectTransform.anchorMax = new Vector2(definition == null ? 0 : Mathf.Clamp01((float)(unit?.Health ?? definition.Values.Health) / definition.Values.Health), 1);
+            healthFill.color = portraitFrame.color;
+            selectedHealth.color = stale ? new Color(0.435f, 0.482f, 0.518f) : Color.white;
+            reservedInfo.gameObject.SetActive(false);
 
-            BattleOrder selectedOrder = unit == null ? null : view.FindOrder(unit.Id);
+        }
 
-            reservedInfo.text = selectedOrder == null
-                ? "RESERVED  /  WAIT"
-                : $"RESERVED  /  {selectedOrder.Action.ToString().ToUpperInvariant()}  /  {BattleCommands.Cost(rules, unit, selectedOrder.Action, view.Turn)} AP";
-
+        private void OnDestroy()
+        {
+            if (session != null)
+            {
+                closeButton.onClick.RemoveListener(session.Events.ClearSelection);
+            }
         }
     }
 }

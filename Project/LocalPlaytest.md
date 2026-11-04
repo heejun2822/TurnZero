@@ -1,10 +1,10 @@
-# 로컬 인게임 실행 가이드
+# 로컬 로비·인게임 실행 가이드
 
 | 항목 | 내용 |
 |---|---|
 | Git 최초 확인 | 2026-10-22, eba3e9b |
 | 직전 마지막 커밋 | 2026-10-23, ed5cc8a. 총 5개 커밋, 이후 기획 문답에서 작업 트리 수정 |
-| 현재 점검 / 갱신 | 2026-10-29, 로컬 봇 모드·자동 배치·진단/재현 추가 |
+| 현재 점검 / 갱신 | 2026-11-04, 인게임 UI·취소 입력·제작 선택 반영 |
 | 역할 / 관리 조건 | 현재 로컬 씬의 실행·조작·데이터 편집 안내. 실행/입력 변경 시 갱신 |
 | 게임 기준 / 현재 차이 | [DevelopmentPlan.md](DevelopmentPlan.md) / [Development.md](Development.md#2-명세와-현재-구현의-차이) |
 | 구조 / 검증 | [GameArchitecture.md](GameArchitecture.md) / [Verification.md](Verification.md) |
@@ -17,11 +17,13 @@
 ## 1. 실행
 
 1. Unity 6000.3.5f2에서 TurnZero 프로젝트를 연다.
-2. 메뉴 **TurnZero > Local Playtest > Open game** 또는 [LocalBattle.unity](../TurnZero/Assets/ProjectFiles/Scenes/LocalBattle.unity)를 연다. 현재 빌드 설정의 첫 씬이다.
-3. Play를 누르고 설정 화면 오른쪽 아래 **LOCAL TWO PLAYER**를 눌러 **HUMAN VS BOT**으로 바꾸거나 로컬 2인 모드를 유지한다. 봇 대전은 P1이 사람, P2가 봇이며 P2 필드·덱은 기본값으로 고정한다. 로컬 2인은 양측 필드·장비 덱을 선택한다. 장비 UI는 5칸에서 빈칸과 정의된 3종을 순환하며 중복을 건너뛴다. 양측 각각 1종 이상 선택해야 배치를 시작할 수 있다.
-4. **DEPLOY TEAMS**로 P1 기지 → P1 캐릭터 5명을 배치한다. 봇 대전에서는 이후 P2가 자동 배치되고, 로컬 2인에서는 P2 기지 → P2 캐릭터 5명을 직접 배치한다. 캐릭터는 자기 필드의 기지 시야 안에 둔다. **QUICK DEPLOY**는 로컬 빠른 배치 도구다.
+2. 메뉴 **TurnZero > Local Playtest > Open game** 또는 [LocalLobby.unity](../TurnZero/Assets/ProjectFiles/Scenes/LocalLobby.unity)를 연다. 현재 빌드 설정의 첫 씬이다.
+3. Play를 누르고 로비 화면 오른쪽 아래 **LOCAL TWO PLAYER**를 눌러 **HUMAN VS BOT**으로 바꾸거나 로컬 2인 모드를 유지한다. 봇 대전은 P1이 사람, P2가 봇이며 P2 필드·덱은 기본값으로 고정한다. 로컬 2인은 양측 필드·장비 덱을 선택한다. 장비 UI는 5칸에서 빈칸과 정의된 3종을 순환하며 중복을 건너뛴다. 양측 각각 1종 이상 선택해야 배치를 시작할 수 있다.
+4. **START MATCH**를 누르면 별도 [LocalBattle.unity](../TurnZero/Assets/ProjectFiles/Scenes/LocalBattle.unity)로 이동해 P1 기지 → P1 캐릭터 5명을 배치한다. 봇 대전에서는 이후 P2가 자동 배치되고, 로컬 2인에서는 P2 기지 → P2 캐릭터 5명을 직접 배치한다. 캐릭터는 자기 필드의 기지 시야 안에 둔다. **QUICK DEPLOY**는 같은 설정으로 인게임에 진입해 양 팀 배치를 생략하는 개발 도구다.
 5. 턴 안내 후 준비 중 행동을 예약한다. 봇은 준비 진입에 한 번 판단·완료하며 사람이 READY하면 바로 판정/재생한다. 로컬 2인에서는 **TAB / VIEW P2**로 상대도 조작하고 양측 완료 또는 시간 만료에 판정/재생한다.
-6. 종료 후 **SET UP A REMATCH**로 다시 시작한다. 선택한 모드·경기 시드는 유지하고 봇 계획·진단 상태는 초기화한다. 설정 화면에서 모드를 다시 선택할 수 있다.
+6. 경기 중 **LOBBY**, 종료 후 **BACK TO LOBBY**로 로비에 돌아간다. 같은 실행 동안 필드·덱·모드 선택은 유지된다. 다시 시작하면 새 경기·봇 판단 상태로 시작한다. 앱 종료 후 설정 영구 저장은 지원하지 않는다.
+
+LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배치부터 시작한다. 설정 변경과 정상 전체 흐름 검증은 LocalLobby에서 시작한다.
 
 실행 도구 근거: [LocalPlaytestBuilder.cs](../TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalPlaytestBuilder.cs), 입력 근거: [BattleInput.cs](../TurnZero/Assets/ProjectFiles/Scripts/Input/BattleInput.cs)와 [BattleSession.cs](../TurnZero/Assets/ProjectFiles/Scripts/Application/BattleSession.cs).
 
@@ -33,15 +35,18 @@
 | 중첩 타일 선택 | 행동 미선택 상태에서 바닥 반복 클릭, 또는 개별 카드 | 바닥 반복 탭·카드 |
 | 캐릭터 중심 | 카드 더블클릭, 같은 숫자 키 빠르게 2회 | 카드 더블탭 |
 | 이동 | Q 후 타일 클릭, 우클릭, 선택 캐릭터 드래그 경로 | 이동 버튼 후 타일, 선택 캐릭터 드래그 |
-| 공격 / 스킬 / 장비 | W / E / R 후 대상 타일 | 해당 행동 버튼 후 대상 |
-| 대기 / 예약 취소 | T 또는 Esc | WAIT / CANCEL |
+| 공격 / 스킬 | W / E 후 대상 타일 | 해당 행동 버튼 후 대상 |
+| 장비 / 제작 | R: 미장착은 제작 선택, 장착은 사용 목표 지정 | R 버튼. 제작 재료 슬롯으로 제작/교체 선택 |
+| 대기 / 예약 교체 | T | WAIT. 예약을 대기로 교체하고 예약 AP 해제 |
+| 목표 지정 취소 | Esc | 지정/경로/포털 단계만 취소하고 확정 예약 유지 |
+| 선택 해제 | 상세 X 또는 비지정 상태의 빈 전장 클릭 | 같은 닫기/빈 타일. 예약 유지 |
 | 부활 | 사망 아군 카드 → REVIVE → 부활 타일 | 동일 |
 | 카메라 이동 / 줌 | 빈 전장 드래그 / 휠 | 빈 전장 드래그 / 핀치 |
 | 준비 완료 / 해제 | Enter | READY / UNREADY |
 | 시점 전환 | Tab, 로컬 2인에서만 | VIEW P1 / P2. 봇 대전은 VS BOT 표시·전환 비활성 |
 | 타이머 정지 | P | PAUSE / RESUME |
 | 강제 판정 / 재생 넘기기 | Space | RESOLVE / FAST |
-| 조작 안내 | F1 | GUIDE |
+| 조작 안내 / 개발 도구 | F1 | 메인 창 톱니. 도움말 아래 시점·일시정지·강제 판정·시야·로비 복귀 |
 
 - 중첩 모델은 같은 타일 안에서 분산 표시한다. 논리 위치는 같은 타일이며 모델 직접 클릭과 바닥 순환 선택을 구분한다.
 - 행동 지정 중에는 아군/적 모델과 바닥 클릭을 모두 대상 타일로 처리한다. 캐릭터 선택은 행동 미선택 상태의 모델/바닥 또는 카드를 이용한다.
@@ -52,7 +57,11 @@
 - 처치 AP는 턴 마무리의 실제 증가량으로 강조한다. 아이템은 최초/동시 접촉 확정 시 바로 제거하며 회색의 미관측 기억은 재관측 때 갱신한다.
 - **VISION / DEBUG**, 빠른 배치·강제 판정·타이머 정지는 테스트 도구다. 정상 시야와 온라인 정보 공개를 검증할 때 디버그 모드를 끈다.
 - 타이머 정지는 준비 시간만 멈춘다. 준비 완료와 강제 판정은 계속 사용할 수 있다.
-- 최종 단축키·제스처는 Q-18에서 결정한다. 현재 1~5·Q/W/E/R/T 구현만으로 원문 입력 공백을 확정하지 않는다.
+- 1~5·Q/W/E/R/T·Enter·Esc의 의미는 DEC-147로 확정했다. 미정 제스처 충돌·최소 터치 크기·재바인딩·실기기 수용은 Q-18에서 계속 관리한다.
+
+오른쪽 아래 메인 창은 선택 유무와 관계없이 같은 위치/크기다. 선택 상세/명령은 그 위에 나타나며 선택 해제 시 숨긴다. 상대 로스터는 왼쪽 위, 아군 로스터는 왼쪽 아래다. 양측 번호와 하트 HP를 표시하고 아군 예약은 중앙 배지의 아이콘/비용, 대기는 아이콘만 표시한다. 상대 관측 중에는 밝게, 시야 밖에는 초상화와 HP 전체를 어둡게 표시한다. 우상단은 경과 턴, 최초 미관측은 `-`이며 최대 HP를 기본 표시한다.
+
+행동 상세의 3×2 아이콘 표는 위 AP/페이즈/쿨다운, 아래 피해/사거리/범위다. 아이콘에 마우스를 올리거나 터치하면 명칭을 확인한다. 인벤토리 2×4 슬롯은 바로 보이고 제작 재료를 누르면 선택한 아군의 제작/교체 목록이 열린다.
 
 ## 3. 데이터와 씬 편집
 
@@ -64,6 +73,7 @@
 | [Data/Characters](../TurnZero/Assets/ProjectFiles/Data/Characters) | HP·이동/공격/스킬 수치·효과·모델·초상화 |
 | [Data/Equipment](../TurnZero/Assets/ProjectFiles/Data/Equipment) | 장비 행동·설치 HP·포털 기간/거리·아이콘 |
 | [Data/Fields](../TurnZero/Assets/ProjectFiles/Data/Fields) | 같은 크기를 사용하는 필드 프리셋 |
+| [LocalLobby.prefab](../TurnZero/Assets/ProjectFiles/Prefabs/LocalLobby.prefab) | 로비 설정 UI·컨트롤러 연결 |
 | [LocalBattleSession.prefab](../TurnZero/Assets/ProjectFiles/Prefabs/LocalBattleSession.prefab) | 세션 연결·월드/HUD 배치 |
 
 수치 변경 후 새 Play 또는 REMATCH로 상태를 다시 초기화한다. SO 데이터는 경기별 일반 C# 상태로 복사한다. 최종 기획 수치를 바꾸는 작업이라면 DevelopmentPlan.md의 해당 콘텐츠/VAL 표도 함께 갱신한다.
@@ -93,6 +103,8 @@ LocalBattleSession.prefab을 열고 수정할 화면 오브젝트를 선택한�
 - World 아래 Field / 12 x 20·Characters and bases·Planned path와 Items, structures and effects의 하위 그룹에서 범위·모델·경로·필드 표식·일시 효과를 각각 편집한다.
 
 전체 컴포넌트와 책임은 [GameArchitecture.md](GameArchitecture.md#21-오브젝트별-view-구성)에 정리했다. 씬 재생성 도구도 같은 연결을 생성하지만, 일반 표시 수정에 전체 씬 재생성을 사용할 필요는 없다.
+
+**TurnZero > Local Playtest > Apply compact in-game UI**는 기존 세션 프리팹의 HUD만 갱신한다. LocalHudIcons.asset과 Art/UI/Icons의 Sprite를 공통 사용하며 씬·전장·캐릭터 모델을 다시 만들지 않는다. 개별 PNG는 256×256이며 범위·사거리·공격·스킬에 서로 다른 아이콘을 사용한다.
 
 ### 3.4. 봇 판단 진단
 
