@@ -31,6 +31,7 @@ namespace TurnZero.Editor
 
             configuration = LocalGameContent.Create();
             LocalCharacterModelAuthoring.Apply(configuration);
+            LocalCharacterPortraitAuthoring.Apply(configuration);
             rules = configuration.CreateRules();
 
             font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/External/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");

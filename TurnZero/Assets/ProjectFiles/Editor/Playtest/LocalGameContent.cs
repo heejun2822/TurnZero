@@ -98,7 +98,8 @@ namespace TurnZero.Editor
                             slot == 1 ? 1 : 3,
                             slot >= 3 ? 2 : 1)
                     };
-                    asset.Portrait = AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/ProjectFiles/Art/Prototype/{portraits[slot]}CardPortrait.asset");
+                    asset.Portrait = AssetDatabase.LoadAssetAtPath<Sprite>(GameDefinitions.AssetRoot + $"Art/UI/Portraits/CHR-0{slot + 1}.png")
+                        ?? AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/ProjectFiles/Art/Prototype/{portraits[slot]}CardPortrait.asset");
                     asset.Model = Model(names[slot], models[slot]);
                     asset.Accent = new[]
                     {
