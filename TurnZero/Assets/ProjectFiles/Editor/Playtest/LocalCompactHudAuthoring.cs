@@ -388,21 +388,30 @@ namespace TurnZero.Editor
             LocalPlaytestBuilder.Wire(view, ("materialIcon", materialIcon), ("materialButton", material), ("inventoryGrid", layout));
         }
 
-        private static void CraftPopup(LocalBattleHud hud, Transform safe)
+        public static void CraftPopup(LocalBattleHud hud, Transform safe)
         {
             LocalEquipmentView view = hud.GetComponentInChildren<LocalEquipmentView>(true);
-            RectTransform popup = Box(safe, "Craft equipment popup", new Color(0, 0, 0, 0.76f), 0, 0, 1, 1);
-            RectTransform body = Box(popup, "Craft popup body", Panel, 0.28f, 0.28f, 0.72f, 0.72f);
+            RectTransform popup = Box(safe, "Craft equipment popup", Panel, 0.5f, 0.5f, 0.5f, 0.5f);
+            popup.pivot = new Vector2(1, 1);
+            popup.sizeDelta = new Vector2(420, 360);
+            RectTransform body = Box(popup, "Craft popup body", Panel, 0, 0, 1, 1);
             view.transform.SetParent(body, false);
-            Place((RectTransform)view.transform, 0.05f, 0.18f, 0.95f, 0.95f);
-            Find<TMP_Text>(view, "Craft information").fontSize = 18;
-            foreach (Button choice in view.GetComponentsInChildren<Button>(true))
+            Place((RectTransform)view.transform, 0.035f, 0.14f, 0.965f, 0.97f);
+            TMP_Text information = Find<TMP_Text>(view, "Craft information");
+            Place(information.rectTransform, 0, 0.80f, 1, 1);
+            information.fontSize = 18;
+            information.alignment = TextAlignmentOptions.TopLeft;
+            for (int i = 0; i < 3; i++)
             {
+                Button choice = Find<Button>(view, "Craft " + i);
+                float top = 0.76f - i * 0.245f;
+                Place((RectTransform)choice.transform, 0, top - 0.225f, 1, top);
                 choice.GetComponentInChildren<TMP_Text>(true).fontSize = 16;
             }
             Button close = Button(body, "Close crafting", 0.37f, 0.035f, 0.63f, 0.14f);
             Label(close.transform, "Close crafting label", "CLOSE", 17, 0, 0, 1, 1).alignment = TextAlignmentOptions.Center;
-            LocalPlaytestBuilder.Wire(view, ("popup", popup.gameObject), ("closeButton", close));
+            LocalPlaytestBuilder.Wire(view, ("popup", popup.gameObject), ("closeButton", close),
+                ("popupAnchor", (RectTransform)Find<Button>(hud, "Action Equipment").transform));
             popup.gameObject.SetActive(false);
             Find<Transform>(hud, "Replace equipment").SetAsLastSibling();
         }

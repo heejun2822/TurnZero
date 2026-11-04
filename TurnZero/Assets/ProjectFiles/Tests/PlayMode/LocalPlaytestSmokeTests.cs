@@ -932,6 +932,19 @@ namespace TurnZero.Tests
             Assert.That(bubble.activeSelf, Is.False);
             Button("Action Equipment").onClick.Invoke();
             Assert.That(Button("Craft 0").gameObject.activeInHierarchy, Is.True);
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            RectTransform craftPopup = (RectTransform)root.GetComponentsInChildren<RectTransform>(true)
+                .Single(rect => rect.name == "Craft equipment popup");
+            Vector3[] popupCorners = new Vector3[4];
+            Vector3[] buttonCorners = new Vector3[4];
+            craftPopup.GetWorldCorners(popupCorners);
+            ((RectTransform)Button("Action Equipment").transform).GetWorldCorners(buttonCorners);
+            Assert.That(popupCorners[1].y, Is.LessThan(buttonCorners[0].y));
+            Assert.That(popupCorners[0].x, Is.GreaterThanOrEqualTo(Screen.safeArea.xMin));
+            Assert.That(popupCorners[2].x, Is.LessThanOrEqualTo(Screen.safeArea.xMax));
+            Assert.That(popupCorners[0].y, Is.GreaterThanOrEqualTo(Screen.safeArea.yMin));
+            Assert.That(craftPopup.rect.width, Is.LessThan(((RectTransform)craftPopup.parent).rect.width * 0.5f));
             Assert.That(session.Armed, Is.False);
             int ap = session.View.AP;
             Button("Craft 0").onClick.Invoke();

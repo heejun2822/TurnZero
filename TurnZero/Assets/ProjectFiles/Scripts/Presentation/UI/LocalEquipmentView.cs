@@ -20,10 +20,13 @@ namespace TurnZero
         private GameObject popup;
         [SerializeField]
         private Button closeButton;
+        [SerializeField]
+        private RectTransform popupAnchor;
 
         private BattleSession session;
         private UnityAction[] handlers;
         private int selectedId;
+        private readonly Vector3[] anchorCorners = new Vector3[4];
 
         public void Bind(BattleSession value)
         {
@@ -119,6 +122,30 @@ namespace TurnZero
 
             selectedId = session.SelectedId;
             popup.SetActive(true);
+            PositionPopup();
+        }
+
+        private void LateUpdate()
+        {
+            if (popup.activeSelf)
+            {
+                PositionPopup();
+            }
+        }
+
+        private void PositionPopup()
+        {
+            RectTransform panel = (RectTransform)popup.transform;
+            RectTransform parent = (RectTransform)panel.parent;
+            popupAnchor.GetWorldCorners(anchorCorners);
+            Vector3 anchor = parent.InverseTransformPoint(anchorCorners[3]);
+            float width = Mathf.Min(420, parent.rect.width - 16);
+            float height = Mathf.Min(360, parent.rect.height - 16);
+            panel.sizeDelta = new Vector2(width, height);
+            panel.localPosition = new Vector3(
+                Mathf.Clamp(anchor.x, parent.rect.xMin + width + 8, parent.rect.xMax - 8),
+                Mathf.Clamp(anchor.y - 8, parent.rect.yMin + height + 8, parent.rect.yMax - 8),
+                0);
         }
 
         private void Close()
