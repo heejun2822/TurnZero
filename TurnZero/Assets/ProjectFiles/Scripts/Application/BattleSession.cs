@@ -574,7 +574,7 @@ namespace TurnZero
                 return;
             }
 
-            BattleAction action = Action == BattleAction.Skill && Rules.Characters[Selected.Slot].SkillEffect == SkillEffect.StealthMove
+            BattleAction action = Armed && Action == BattleAction.Skill && Rules.Characters[Selected.Slot].SkillEffect == SkillEffect.StealthMove
                 ? BattleAction.Skill
                 : BattleAction.Move;
 
@@ -616,6 +616,14 @@ namespace TurnZero
             }
 
             bool accepted = Match.Queue(Player, View.Turn, order, out string error, clock);
+
+            if (accepted)
+            {
+                Armed = false;
+                PortalEntrance = null;
+                HoverCell = null;
+                PathPreview.Clear();
+            }
 
             Message = accepted
                 ? order.Action == BattleAction.Wait

@@ -47,6 +47,67 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator ValidTargetsFinishTargetingWhileRejectedAndIntermediatePortalTargetsStayArmed()
+        {
+            session.Events.Select(1);
+            GridCell source = session.Selected.Cell;
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Tile(session.View.OwnBase.Cell);
+            Assert.That(session.Armed, Is.True);
+            session.Events.PreviewPath(new List<GridCell> { new GridCell(source.X, source.Y + 1) });
+            session.Events.Tile(new GridCell(source.X, source.Y + 1));
+            Assert.That(session.Armed, Is.False);
+            Assert.That(session.PathPreview, Is.Empty);
+            Assert.That(session.HoverCell, Is.Null);
+            int reserved = session.View.ReservedAP;
+            GridCell second = session.View.FindUnit(2).Cell;
+            session.Events.Tile(second);
+            Assert.That(session.SelectedId, Is.EqualTo(2));
+            Assert.That(session.View.ReservedAP, Is.EqualTo(reserved));
+            session.Events.SetAction(BattleAction.Attack);
+            session.Events.Tile(second);
+            Assert.That(session.Armed, Is.False);
+            session.Events.Select(3);
+            session.Events.SetAction(BattleAction.Skill);
+            session.Events.Tile(session.Selected.Cell);
+            Assert.That(session.Armed, Is.False, session.Message);
+
+            for (int id = 1; id <= 3; id++)
+            {
+                session.Events.Select(id);
+                session.Events.SetAction(BattleAction.Wait);
+            }
+
+            session.Events.Select(4);
+            session.Events.Craft(0, false);
+            GridCell entrance = session.Selected.Cell;
+            session.Events.SetAction(BattleAction.Equipment);
+            session.Events.Tile(entrance);
+            Assert.That(session.Armed, Is.True);
+            Assert.That(session.PortalEntrance, Is.EqualTo(entrance));
+            session.Events.Tile(new GridCell(0, session.Rules.Height - 1));
+            Assert.That(session.Armed, Is.True);
+            Assert.That(session.PortalEntrance, Is.EqualTo(entrance));
+            session.Events.Tile(new GridCell(entrance.X, entrance.Y + 1));
+            Assert.That(session.Armed, Is.False, session.Message);
+            Assert.That(session.PortalEntrance, Is.Null);
+            session.Events.Select(1);
+            session.Events.Path(new List<GridCell> { new GridCell(source.X, source.Y + 1) });
+            Assert.That(session.Armed, Is.False, session.Message);
+            Assert.That(session.View.FindOrder(1).Action, Is.EqualTo(BattleAction.Move));
+            session.Events.Select(2);
+            source = session.Selected.Cell;
+            session.Events.SetAction(BattleAction.Skill);
+            session.Events.Path(new List<GridCell> { new GridCell(source.X, source.Y + 1) });
+            Assert.That(session.View.FindOrder(2).Action, Is.EqualTo(BattleAction.Skill));
+            Assert.That(session.Armed, Is.False);
+            session.Events.Path(new List<GridCell> { new GridCell(source.X + 1, source.Y) });
+            Assert.That(session.View.FindOrder(2).Action, Is.EqualTo(BattleAction.Move));
+            Assert.That(session.Armed, Is.False);
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator MovementCommitsEachStepBeforeItsGapAndKeepsSameStepCuesTogether()
         {
             configuration.MoveStepGapSeconds = 0.16f;
