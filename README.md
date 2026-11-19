@@ -38,7 +38,9 @@ Unity `Assets` 루트에는 게임 제작 파일 `ProjectFiles`, 가져온 에�
 
 ## 검증
 
-Unity Test Runner에서 EditMode와 PlayMode를 실행한다. Unity가 패키지를 가져온 뒤 .NET SDK 8에서도 코어를 확인할 수 있다.
+Unity Test Runner에서 EditMode와 PlayMode를 실행한다. 개발 도구의 .NET SDK는 루트 `global.json`의 10.0.401을 기준으로 하며, Unity가 생성하는 `.slnx` 솔루션을 지원한다. 이 설정은 Unity 게임의 대상 프레임워크를 바꾸지 않는다.
+
+Unity가 패키지를 가져온 뒤 아래 명령으로 코어를 확인할 수 있다. `Tools/Checks`의 대상은 `net8.0`이므로 .NET 8 런타임도 필요하며, SDK 변경 후 첫 실행에는 필요한 타기팅 팩을 복원한다.
 
 ```powershell
 dotnet run --project Tools/Checks/TurnZero.Checks.csproj
