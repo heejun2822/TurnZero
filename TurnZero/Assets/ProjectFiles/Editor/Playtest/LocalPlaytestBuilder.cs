@@ -137,35 +137,13 @@ namespace TurnZero.Editor
 
             board.transform.SetParent(worldObject.transform, false);
 
-            GameObject template = new GameObject("Battle tile", typeof(LocalTileView));
-            GameObject floor = Shape(
-                "Surface",
-                template.transform,
-                PrimitiveType.Cube,
-                new Vector3(0, -0.08f, 0),
-                new Vector3(configuration.Fields[0].TileSpacing - 0.2f, 0.16f, configuration.Fields[0].TileSpacing - 0.2f),
-                Color.white,
-                true);
+            string tilePath = GameDefinitions.AssetRoot + "Prefabs/World/Tile.prefab";
+            GameObject tilePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(tilePath);
 
-            GameObject outline = Shape(
-                "Range outline",
-                template.transform,
-                PrimitiveType.Cube,
-                new Vector3(0, -0.10f, 0),
-                new Vector3(configuration.Fields[0].TileSpacing - 0.06f, 0.08f, configuration.Fields[0].TileSpacing - 0.06f),
-                cyan,
-                false);
-
-            outline.SetActive(false);
-
-            Wire(
-                template.GetComponent<LocalTileView>(),
-                ("surface", floor.GetComponent<Renderer>()),
-                ("outline", outline.GetComponent<Renderer>()));
-
-            GameObject tilePrefab = PrefabUtility.SaveAsPrefabAsset(template, GameDefinitions.AssetRoot + "Prefabs/World/Tile.prefab");
-
-            UnityEngine.Object.DestroyImmediate(template);
+            if (tilePrefab == null)
+            {
+                tilePrefab = CreateTilePrefab(tilePath, configuration.Fields[0].TileSpacing);
+            }
 
             LocalFieldMap map = LocalFieldMapBuilder.Build(board, tilePrefab, configuration.Fields[0], rules);
 
@@ -498,6 +476,44 @@ namespace TurnZero.Editor
                 (cell.X - (rules.Width - 1) * 0.5f) * configuration.Fields[0].TileSpacing,
                 0,
                 (cell.Y - (rules.Height - 1) * 0.5f) * configuration.Fields[0].TileSpacing);
+        }
+
+        private GameObject CreateTilePrefab(string path, float spacing)
+        {
+            GameObject template = new GameObject("Battle tile", typeof(LocalTileView));
+
+            try
+            {
+                GameObject floor = Shape(
+                    "Surface",
+                    template.transform,
+                    PrimitiveType.Cube,
+                    new Vector3(0, -0.08f, 0),
+                    new Vector3(spacing - 0.2f, 0.16f, spacing - 0.2f),
+                    Color.white,
+                    true);
+
+                GameObject outline = Shape(
+                    "Range outline",
+                    template.transform,
+                    PrimitiveType.Cube,
+                    new Vector3(0, -0.10f, 0),
+                    new Vector3(spacing - 0.06f, 0.08f, spacing - 0.06f),
+                    cyan,
+                    false);
+
+                outline.SetActive(false);
+                Wire(
+                    template.GetComponent<LocalTileView>(),
+                    ("surface", floor.GetComponent<Renderer>()),
+                    ("outline", outline.GetComponent<Renderer>()));
+
+                return PrefabUtility.SaveAsPrefabAsset(template, path);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(template);
+            }
         }
 
         private GameObject Shape(

@@ -5,87 +5,198 @@ namespace TurnZero
 {
     public sealed class LocalTileView : MonoBehaviour
     {
+        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+
         [SerializeField]
         private Renderer surface;
         [SerializeField]
         private Renderer outline;
-        private MaterialPropertyBlock block;
-        private Renderer obstacle;
+        [SerializeField]
+        private MeshFilter deckPanel;
+        [SerializeField]
+        private Renderer deckRenderer;
+        private GameObject terrainPrefab;
+        private GameObject terrainObject;
         private TerrainKind terrain;
+
+        private MaterialPropertyBlock block;
+        private Mesh currentDeck;
+        private Renderer[] terrainRenderers;
+        private GridCell gridCell;
+        private bool hasGridCell;
+        private Color groundColor;
+        private Sight tileSight;
+        private Color? tileHighlight;
 
         public GridCell Cell
         {
             get
             {
-                Tilemap tilemap = GetComponentInParent<Tilemap>();
-                Vector3Int cell = tilemap.WorldToCell(transform.position);
+                if (!hasGridCell)
+                {
+                    Tilemap tilemap = GetComponentInParent<Tilemap>();
+                    Vector3Int cell = tilemap.WorldToCell(transform.position);
+                    gridCell = new GridCell(cell.x, cell.y);
+                    hasGridCell = Application.isPlaying;
+                }
 
-                return new GridCell(cell.x, cell.y);
+                return gridCell;
             }
         }
 
-        public void Render(Color ground, Sight sight, Color? highlight, TerrainKind terrainKind = TerrainKind.Ground)
+        public void Render(
+            Color ground,
+            Sight sight,
+            Color? highlight,
+            TerrainKind terrainKind,
+            Mesh deck,
+            GameObject terrainModel)
         {
             if (block == null)
             {
                 block = new MaterialPropertyBlock();
+                terrainRenderers = terrainObject != null ? terrainObject.GetComponentsInChildren<Renderer>() : null;
             }
 
-            Color color = sight == Sight.Unknown
-                ? new Color(0.005f, 0.008f, 0.013f)
-                : sight == Sight.Explored
-                ? Color.Lerp(new Color(0.15f, 0.17f, 0.20f), ground, 0.08f)
-                : Color.Lerp(ground, new Color(0.72f, 0.82f, 0.88f), 0.55f);
-
-            color.a = 1;
-            block.SetColor("_BaseColor", color);
-            surface.SetPropertyBlock(block);
-
-            if (terrain != terrainKind)
+            if (currentDeck == deck && terrain == terrainKind &&
+                terrainPrefab == terrainModel && groundColor == ground && tileSight == sight && tileHighlight == highlight)
             {
-                UpdateTerrain(terrainKind);
+                return;
             }
 
-            if (terrain != TerrainKind.Ground)
+            groundColor = ground;
+            tileSight = sight;
+            tileHighlight = highlight;
+            SetDeck(deck);
+
+            if (currentDeck != null)
             {
-                Color stone = terrain == TerrainKind.Wall ? new Color(0.46f, 0.49f, 0.52f) : new Color(0.58f, 0.45f, 0.28f);
-                block.SetColor("_BaseColor", sight == Sight.Visible ? stone : stone * 0.58f);
-                obstacle.SetPropertyBlock(block);
+                Color tint = sight switch
+                {
+                    Sight.Visible => Color.Lerp(new Color(1.62f, 1.70f, 1.82f), ground * 2.1f, 0.48f),
+                    Sight.Explored => new Color(0.32f, 0.37f, 0.45f),
+                    _ => new Color(0.085f, 0.10f, 0.14f)
+                };
+                Paint(deckRenderer, tint);
+            }
+            else
+            {
+                Color color = sight == Sight.Unknown
+                    ? new Color(0.005f, 0.008f, 0.013f)
+                    : sight == Sight.Explored
+                    ? new Color(0.09f, 0.11f, 0.15f)
+                    : Color.Lerp(ground, new Color(0.78f, 0.87f, 0.93f), 0.65f);
+                Paint(surface, color);
+            }
+
+            if (terrain != terrainKind || terrainKind != TerrainKind.Ground && terrainPrefab != terrainModel)
+            {
+                UpdateTerrain(terrainKind, terrainModel);
+            }
+
+            if (terrainRenderers != null)
+            {
+                Color tint = sight switch
+                {
+                    Sight.Visible => new Color(1.30f, 1.34f, 1.40f),
+                    Sight.Explored => new Color(0.39f, 0.44f, 0.53f),
+                    _ => new Color(0.17f, 0.21f, 0.29f)
+                };
+
+                if (terrainPrefab == null)
+                {
+                    Color stone = terrain == TerrainKind.Wall ? new Color(0.42f, 0.45f, 0.48f) : new Color(0.50f, 0.38f, 0.25f);
+                    tint *= stone;
+                }
+
+                foreach (Renderer renderer in terrainRenderers)
+                {
+                    Paint(renderer, renderer.sharedMaterial.color * tint);
+                }
             }
 
             outline.gameObject.SetActive(highlight.HasValue);
 
             if (highlight.HasValue)
             {
-                block.SetColor("_BaseColor", highlight.Value);
-                outline.SetPropertyBlock(block);
+                Paint(outline, highlight.Value);
             }
         }
-        private void UpdateTerrain(TerrainKind kind)
+
+        private void SetDeck(Mesh deck)
         {
-            terrain = kind;
-            if (kind == TerrainKind.Ground)
+            if (deckPanel == null || deckRenderer == null)
             {
-                obstacle.gameObject.SetActive(false);
                 return;
             }
 
-            if (obstacle == null)
+            bool styled = deck != null;
+            if (currentDeck == deck && deckRenderer.enabled == styled)
             {
-                GameObject model = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                model.transform.SetParent(transform, false);
-                obstacle = model.GetComponent<Renderer>();
-                obstacle.sharedMaterial = surface.sharedMaterial;
+                return;
+            }
+
+            currentDeck = deck;
+            deckPanel.sharedMesh = deck;
+            deckRenderer.enabled = styled;
+            surface.enabled = !styled;
+
+            if (!styled)
+            {
+                return;
+            }
+
+            Bounds bounds = deck.bounds;
+            float width = surface.transform.localScale.x;
+            float depth = surface.transform.localScale.z;
+            Vector3 scale = new Vector3(width / bounds.size.x, 0.55f, depth / bounds.size.z);
+            Vector3 topCenter = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
+            deckPanel.transform.localScale = scale;
+            deckPanel.transform.localPosition = -Vector3.Scale(topCenter, scale) + Vector3.up * 0.01f;
+        }
+
+        private void UpdateTerrain(TerrainKind kind, GameObject prefab)
+        {
+            if (terrainObject != null)
+            {
+                terrainObject.SetActive(false);
+                Destroy(terrainObject);
+                terrainObject = null;
+            }
+
+            terrain = kind;
+            terrainPrefab = prefab;
+            terrainRenderers = null;
+            if (kind == TerrainKind.Ground)
+            {
+                return;
             }
 
             bool wall = kind == TerrainKind.Wall;
-            obstacle.gameObject.name = wall ? "Wall" : "Low obstacle";
-            float height = wall ? 1.7f : 0.42f;
-            float width = surface.transform.localScale.x * (wall ? 0.88f : 0.64f);
-            obstacle.transform.localPosition = new Vector3(0, height * 0.5f, 0);
-            obstacle.transform.localScale = new Vector3(width, height, width);
-            obstacle.gameObject.SetActive(true);
+            if (prefab != null)
+            {
+                terrainObject = Instantiate(prefab, transform, false);
+            }
+            else
+            {
+                terrainObject = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                terrainObject.transform.SetParent(transform, false);
+                float height = wall ? 1.7f : 0.42f;
+                float width = surface.transform.localScale.x * (wall ? 0.88f : 0.64f);
+                terrainObject.transform.localPosition = new Vector3(0, height * 0.5f, 0);
+                terrainObject.transform.localScale = new Vector3(width, height, width);
+                terrainObject.GetComponent<Renderer>().sharedMaterial = surface.sharedMaterial;
+            }
+
+            terrainObject.name = wall ? "Wall" : "Low obstacle";
+            terrainRenderers = terrainObject.GetComponentsInChildren<Renderer>();
         }
 
+        private void Paint(Renderer target, Color color)
+        {
+            color.a = 1;
+            block.SetColor(BaseColor, color);
+            target.SetPropertyBlock(block);
+        }
     }
 }

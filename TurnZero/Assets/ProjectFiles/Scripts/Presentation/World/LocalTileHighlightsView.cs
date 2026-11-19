@@ -25,6 +25,8 @@ namespace TurnZero
         {
             GameRules rules = session.Rules;
             FieldDefinition field = session.Field;
+            FieldAppearance appearance = field.Appearance;
+            map.SetBackdrop(appearance?.Backdrop);
 
             BattleUnit selected = view.FindUnit(session.SelectedId);
             bool planning = view.Phase == BattlePhase.Planning && !view.Ready && selected != null && selected.Owner == view.Player;
@@ -182,10 +184,14 @@ namespace TurnZero
 
                 int owner = cell.Y < rules.HomeHeight ? 0 : cell.Y >= rules.HomeHeight + rules.NeutralHeight ? 1 : -1;
                 Color ground = owner < 0
-                    ? new Color(0.28f, 0.25f, 0.20f)
+                    ? Color.Lerp(new Color(0.28f, 0.25f, 0.20f), field.Ground, 0.35f)
                     : field.TileColor(cell.X, owner == 1 ? rules.Height - 1 - cell.Y : cell.Y);
 
-                tile.Render(ground, view.Sight(cell), highlight, terrain);
+                Mesh deck = owner < 0 && appearance?.NeutralDeck != null ? appearance.NeutralDeck : appearance?.Deck;
+                GameObject terrainModel = terrain == TerrainKind.Wall
+                    ? appearance?.Wall
+                    : terrain == TerrainKind.LowObstacle ? appearance?.LowObstacle : null;
+                tile.Render(ground, view.Sight(cell), highlight, terrain, deck, terrainModel);
             }
 
         }

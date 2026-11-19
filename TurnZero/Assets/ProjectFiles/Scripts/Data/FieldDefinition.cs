@@ -18,6 +18,7 @@ namespace TurnZero
         public int[] HomeTiles = Array.Empty<int>();
         [Tooltip("Full battlefield from the bottom row up. . = ground, o = low obstacle, # = wall.")]
         public string[] TerrainRows = Array.Empty<string>();
+        public FieldAppearance Appearance = new FieldAppearance();
 
         public Color TileColor(int x, int y)
         {

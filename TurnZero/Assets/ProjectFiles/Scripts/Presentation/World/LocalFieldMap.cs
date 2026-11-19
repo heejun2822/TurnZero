@@ -16,6 +16,9 @@ namespace TurnZero
         [SerializeField]
         private Tilemap enemyField;
 
+        private GameObject backdropPrefab;
+        private GameObject backdrop;
+
         public Tilemap AlliedField => alliedField;
         public Tilemap NeutralField => neutralField;
         public Tilemap EnemyField => enemyField;
@@ -40,6 +43,23 @@ namespace TurnZero
             return cell.Y < definition.HomeHeight
                 ? alliedField
                 : cell.Y < definition.HomeHeight + definition.NeutralHeight ? neutralField : enemyField;
+        }
+
+        public void SetBackdrop(GameObject prefab)
+        {
+            if (backdropPrefab == prefab)
+            {
+                return;
+            }
+
+            if (backdrop != null)
+            {
+                backdrop.SetActive(false);
+                Destroy(backdrop);
+            }
+
+            backdropPrefab = prefab;
+            backdrop = prefab != null ? Instantiate(prefab, transform, false) : null;
         }
 
         public string LayoutError()

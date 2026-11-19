@@ -60,6 +60,12 @@ namespace TurnZero.Tests
                 GameRules rules = config.CreateRules(index);
                 string layout = string.Join(";", rules.Walls) + "|" + string.Join(";", rules.LowObstacles);
                 Assert.That(layouts.Add(layout), Is.True, field.DisplayName);
+                Assert.That(AssetDatabase.GetAssetPath(field.Appearance.Deck), Does.StartWith("Assets/External/Synty/"));
+                Assert.That(AssetDatabase.GetAssetPath(field.Appearance.NeutralDeck), Does.StartWith("Assets/External/Synty/"));
+                Assert.That(field.Appearance.Deck, Is.Not.EqualTo(field.Appearance.NeutralDeck));
+                Assert.That(field.Appearance.Wall.GetComponent<BoxCollider>().size.y, Is.GreaterThan(1.5f));
+                Assert.That(field.Appearance.LowObstacle.GetComponent<BoxCollider>().size.y, Is.LessThan(0.65f));
+                Assert.That(field.Appearance.Backdrop.GetComponentsInChildren<Collider>(true), Is.Empty);
 
                 LocalBattleMatch match = new LocalBattleMatch(rules);
                 match.AutoDeploy(0);
