@@ -12,18 +12,33 @@ namespace TurnZero
         private TMP_Text readyLabel;
 
         private BattleSession session;
+        private LocalBattleCamera cameraRig;
 
-        public void Bind(BattleSession value)
+        public void Bind(BattleSession value, LocalBattleCamera camera)
         {
             Unbind();
             session = value;
-            readyButton.onClick.AddListener(session.Events.Ready);
+            cameraRig = camera;
+            readyButton.onClick.AddListener(Click);
         }
 
         public void Render(BattleView view)
         {
-            readyLabel.text = view.Ready ? "UNREADY   /   ENTER" : "READY   /   ENTER";
-            readyButton.interactable = view.Phase == BattlePhase.Planning && !session.Running;
+            bool autoCamera = cameraRig.CanResumeAuto;
+            readyLabel.text = autoCamera ? "AUTO CAMERA   /   C" : view.Ready ? "UNREADY   /   ENTER" : "READY   /   ENTER";
+            readyButton.interactable = autoCamera || view.Phase == BattlePhase.Planning && !session.Running;
+        }
+
+        private void Click()
+        {
+            if (cameraRig.CanResumeAuto)
+            {
+                cameraRig.ResumeAuto();
+            }
+            else
+            {
+                session.Events.Ready();
+            }
         }
 
         private void Unbind()
@@ -35,7 +50,7 @@ namespace TurnZero
 
             if (readyButton != null)
             {
-                readyButton.onClick.RemoveListener(session.Events.Ready);
+                readyButton.onClick.RemoveListener(Click);
             }
             session = null;
         }

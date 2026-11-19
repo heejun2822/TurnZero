@@ -42,7 +42,7 @@ namespace TurnZero
         private LocalOrderMarkersView orderMarkers;
         private BattleSession session;
 
-        public void Bind(BattleSession value)
+        public void Bind(BattleSession value, LocalBattleCamera cameraRig)
         {
             if (session != null)
             {
@@ -60,7 +60,7 @@ namespace TurnZero
             equipment.Bind(value);
             confirmation.Bind(value);
             toolbar.Bind(value);
-            ready.Bind(value);
+            ready.Bind(value, cameraRig);
             help.Bind(value);
             result.Bind(value);
             banner.Bind(value);

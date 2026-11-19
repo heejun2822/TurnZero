@@ -50,6 +50,7 @@ namespace TurnZero
                 BattleCue copy = cue.Copy();
 
                 copy.SourceVisible = source && !cue.Persistent;
+                copy.TargetVisible = target;
 
                 copy.VisibleCells = visibleCells;
 

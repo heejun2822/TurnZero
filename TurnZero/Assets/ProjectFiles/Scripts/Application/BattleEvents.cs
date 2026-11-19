@@ -28,8 +28,9 @@ namespace TurnZero
         public event Action<int, bool> CraftRequested;
         public event Action<BattleCue> CueRequested;
         public event Action<BattleCue> HitRequested;
+        public event Action<BattleCue> ActionFocusRequested;
         public event Action HelpRequested;
-        public event Action MovementRequested;
+        public event Action<IReadOnlyList<BattleCue>, BattleView> MovementRequested;
         public event Action TargetCancelRequested;
         public event Action SelectionClearRequested;
         public event Action CraftMenuRequested;
@@ -154,9 +155,14 @@ namespace TurnZero
             HitRequested?.Invoke(cue);
         }
 
-        public void Movement()
+        public void FocusAction(BattleCue cue)
         {
-            MovementRequested?.Invoke();
+            ActionFocusRequested?.Invoke(cue);
+        }
+
+        public void Movement(IReadOnlyList<BattleCue> cues, BattleView initialView)
+        {
+            MovementRequested?.Invoke(cues, initialView);
         }
 
         public void Help()

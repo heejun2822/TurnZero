@@ -11,15 +11,18 @@ namespace TurnZero
         private LineRenderer pathLine;
 
         private BattleSession session;
+        private LocalMovementHistoryView movement;
         private readonly List<GridCell> points = new List<GridCell>();
 
         public void Bind(BattleSession value)
         {
             session = value;
+            movement ??= new LocalMovementHistoryView(transform.parent, map, pathLine.sharedMaterial);
         }
 
         public void Render(BattleView view)
         {
+            movement.Render(session);
             points.Clear();
             BattleUnit selected = view.FindUnit(session.SelectedId);
 

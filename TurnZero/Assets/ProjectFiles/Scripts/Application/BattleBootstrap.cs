@@ -26,7 +26,7 @@ namespace TurnZero
             session.Initialize(configuration, LocalSceneFlow.GetSetup(configuration));
             world.Bind(session, cameraRig.Camera);
             cameraRig.Bind(session, world);
-            hud.Bind(session);
+            hud.Bind(session, cameraRig);
             input.Bind(session, world, cameraRig);
             audioPlayer.Bind(session);
             session.Events.Refresh();

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
@@ -165,6 +166,8 @@ namespace TurnZero.Tests
             int expected = timeline.Final.Units.Find(unit => unit.Id == 6).Health;
             int actual = -1;
             int hits = 0;
+            int shots = 0;
+            events.ActionFocusRequested += _ => shots++;
             events.HitRequested += cue =>
             {
                 hits++;
@@ -175,6 +178,7 @@ namespace TurnZero.Tests
             yield return replay.Play(timeline, session.Rules, 0, false, message => { });
             Assert.That(Time.unscaledTime - started, Is.LessThan(3));
             Assert.That(hits, Is.EqualTo(2));
+            Assert.That(shots, Is.Zero);
             Assert.That(actual, Is.EqualTo(expected));
         }
 
@@ -209,6 +213,142 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator FastForwardKeepsOnlyEachPlayersObservedMovementEndpoints()
+        {
+            MatchState before = session.Match.DebugSnapshot();
+            int row = session.Rules.Height - 2;
+            GridCell source = new GridCell(0, row);
+            GridCell hidden = new GridCell(1, row);
+            GridCell target = new GridCell(2, row);
+            before.Units.Find(unit => unit.Id == 6).Cell = source;
+            before.Revealed[0].Clear();
+            before.Revealed[0].Add(source);
+
+            MatchState middle = before.Copy();
+            middle.Units.Find(unit => unit.Id == 6).Cell = hidden;
+            middle.Revealed[0].Clear();
+
+            MatchState after = middle.Copy();
+            after.Units.Find(unit => unit.Id == 6).Cell = target;
+            after.Revealed[0].Add(target);
+
+            BattleTimeline timeline = new BattleTimeline { Final = after };
+            timeline.Steps.Add(MovingStep(before, middle, CueKind.Move, source, hidden));
+            timeline.Steps.Add(MovingStep(middle, after, CueKind.Portal, hidden, target));
+            BattlePlayback replay = new BattlePlayback(configuration, new BattleEvents()) { FastForward = true };
+
+            yield return replay.Play(timeline, session.Rules, 0, true, _ => { });
+
+            IReadOnlyList<BattleMovementTrace> observed = replay.MovementHistory(0);
+            Assert.That(observed.Count, Is.EqualTo(2));
+            Assert.That(observed[0].Source, Is.EqualTo(source));
+            Assert.That(observed[0].Target, Is.Null);
+            Assert.That(observed[1].Source, Is.Null);
+            Assert.That(observed[1].Target, Is.EqualTo(target));
+            Assert.That(observed[1].IsPortal, Is.True);
+            Assert.That(replay.MovementHistory(1).All(trace => trace.Source.HasValue && trace.Target.HasValue), Is.True);
+
+            yield return replay.Play(new BattleTimeline(), session.Rules, 0, false, _ => { });
+            Assert.That(replay.MovementHistory(0), Is.Empty);
+            Assert.That(replay.MovementHistory(1), Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator MovementOverviewPrefersAnObservedContactOverMoreAllies()
+        {
+            configuration.PhaseIntroSeconds = 0.4f;
+            LocalBattleCamera camera = session.GetComponentInChildren<LocalBattleCamera>();
+            LocalBattleWorld world = session.GetComponentInChildren<LocalBattleWorld>();
+            GridCell remote = new GridCell(session.Rules.Width - 1, session.Rules.Height - 1);
+            BattleCue[] moves =
+            {
+                new BattleCue { ActorId = 1, Source = new GridCell(0, 0), SourceVisible = true },
+                new BattleCue { ActorId = 2, Source = new GridCell(1, 0), SourceVisible = true },
+                new BattleCue { ActorId = 3, Source = remote, SourceVisible = true }
+            };
+            BattleView initial = new BattleView
+            {
+                Player = 0,
+                Items = new List<GroundItem>(),
+                Visible = new HashSet<GridCell>(),
+                Units = new List<BattleUnit>
+                {
+                    new BattleUnit { Owner = 1, Placed = true, Health = 5, Cell = remote }
+                }
+            };
+
+            session.Events.Resolve();
+            session.Events.Movement(moves, initial);
+            Assert.That(camera.FocusPoint, Is.EqualTo(world.Position(remote)));
+
+            initial.Units.Clear();
+            session.Events.Movement(moves, initial);
+            Vector3 nearby = (world.Position(moves[0].Source) + world.Position(moves[1].Source)) * 0.5f;
+            Assert.That(camera.FocusPoint, Is.EqualTo(nearby));
+            session.Events.Resolve();
+            yield return WaitFor(() => !session.Running);
+        }
+
+        [UnityTest]
+        public IEnumerator PlaybackBlendsIntoThePublicShotAndBackToTheManualPose()
+        {
+            configuration.ActionLeadSeconds = 0.4f;
+            configuration.ResultHoldSeconds = 0.4f;
+            LocalBattleCamera camera = session.GetComponentInChildren<LocalBattleCamera>();
+            CinemachineBrain brain = camera.GetComponent<CinemachineBrain>();
+            LocalBattleWorld world = session.GetComponentInChildren<LocalBattleWorld>();
+            session.Events.Focus(new GridCell(0, 0), true);
+            session.Events.Zoom(0.05f);
+            yield return new WaitForSecondsRealtime(0.45f);
+
+            Vector3 manualPosition = camera.Camera.transform.position;
+            Vector3 manualFocus = camera.FocusPoint;
+            float manualZoom = camera.Zoom;
+            Vector3 shotPosition = manualPosition;
+            BattleCue attack = null;
+            session.Events.ActionFocusRequested += cue => attack = cue;
+            session.Events.CueRequested += cue =>
+            {
+                if (cue.Kind == CueKind.Skill)
+                {
+                    shotPosition = camera.Camera.transform.position;
+                }
+            };
+
+            session.Events.Select(5);
+            session.Events.SetAction(BattleAction.Skill);
+            session.Events.Tile(session.Match.DebugSnapshot().Units.Find(unit => unit.Id == 6).Cell);
+            Assert.That(session.View.Orders.Count, Is.EqualTo(1), session.Message);
+            Time.timeScale = 0;
+            session.Events.Resolve();
+            yield return WaitFor(() => attack != null && brain.IsBlending);
+
+            CinemachineCamera playback = (CinemachineCamera)brain.ActiveVirtualCamera;
+            Assert.That(playback.Name, Is.EqualTo("Playback Camera"));
+            Vector3 finalPosition = playback.Follow.position;
+            yield return new WaitForSecondsRealtime(0.1f);
+            Vector3 blendedPosition = camera.Camera.transform.position;
+            Assert.That(Vector3.Distance(blendedPosition, manualPosition), Is.GreaterThan(0.05f));
+            Assert.That(Vector3.Distance(blendedPosition, finalPosition), Is.GreaterThan(0.05f));
+
+            yield return WaitFor(() => shotPosition != manualPosition);
+            Assert.That(Vector3.Distance(shotPosition, finalPosition), Is.LessThan(0.1f));
+            foreach (GridCell cell in attack.VisibleCells)
+            {
+                Vector3 screen = camera.Camera.WorldToViewportPoint(world.Position(cell));
+                Assert.That(screen.x, Is.InRange(0.1f, 0.9f));
+                Assert.That(screen.y, Is.InRange(0.1f, 0.9f));
+            }
+
+            yield return WaitFor(() => !session.Running && brain.IsBlending);
+            yield return WaitFor(() => !brain.IsBlending);
+            Assert.That(brain.ActiveVirtualCamera.Name, Is.EqualTo("Manual Camera"));
+            Assert.That(camera.FocusPoint, Is.EqualTo(manualFocus));
+            Assert.That(camera.Zoom, Is.EqualTo(manualZoom));
+            Assert.That(Vector3.Distance(camera.Camera.transform.position, manualPosition), Is.LessThan(0.01f));
+        }
+
+        [UnityTest]
         public IEnumerator VisibleHitShakesTheCameraAndRestartClearsPlaybackAndShake()
         {
             configuration.ActionSeconds = 0.24f;
@@ -228,15 +368,19 @@ namespace TurnZero.Tests
             yield return WaitFor(() => hit);
             yield return null;
             Assert.That(camera.ShakeOffset.sqrMagnitude, Is.GreaterThan(0));
-            Vector3 originalPosition = camera.Camera.transform.position -
-                camera.Camera.transform.right * camera.ShakeOffset.x - camera.Camera.transform.up * camera.ShakeOffset.y;
             camera.enabled = false;
             Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
-            Assert.That(Vector3.Distance(camera.Camera.transform.position, originalPosition), Is.LessThan(0.0001f));
             camera.enabled = true;
-            session.Events.Hit(new BattleCue { Kind = CueKind.Skill });
-            yield return new WaitForSecondsRealtime(0.25f);
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.That(camera.GetComponent<CinemachineBrain>().ActiveVirtualCamera.Name, Is.EqualTo("Manual Camera"));
             Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
+
+            session.Events.FocusAction(new BattleCue
+            {
+                Kind = CueKind.Attack,
+                Target = new GridCell(0, 0),
+                VisibleCells = new List<GridCell>()
+            });
             configuration.HitShakeSeconds = 0;
             session.Events.Hit(new BattleCue { Kind = CueKind.Attack });
             yield return null;
@@ -246,6 +390,9 @@ namespace TurnZero.Tests
             session.Events.Hit(new BattleCue { Kind = CueKind.Attack });
             yield return null;
             Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
+            configuration.HitShakeStrength = 0.3f;
+            session.Events.Hit(new BattleCue { Kind = CueKind.Attack });
+            yield return WaitFor(() => camera.ShakeOffset.sqrMagnitude > 0);
             session.Events.Restart();
             yield return null;
             Assert.That(camera.ShakeOffset, Is.EqualTo(Vector2.zero));
@@ -256,6 +403,13 @@ namespace TurnZero.Tests
             Assert.That(session.ShowingPhaseIntro, Is.False);
             Assert.That(session.History, Is.Empty);
             LogAssert.NoUnexpectedReceived();
+        }
+
+        private static ResolutionStep MovingStep(MatchState before, MatchState after, CueKind kind, GridCell source, GridCell target)
+        {
+            ResolutionStep step = new ResolutionStep { Before = before, After = after, Phase = 2, SimultaneousMovement = true };
+            step.Cues.Add(new BattleCue { Kind = kind, ActorId = 6, Owner = 1, Source = source, Target = target, Label = "MOVE" });
+            return step;
         }
 
         private BattleTimeline AttackTimeline(params int[] damages)

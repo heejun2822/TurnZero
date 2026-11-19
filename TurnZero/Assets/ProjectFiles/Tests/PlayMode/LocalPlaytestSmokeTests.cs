@@ -1115,28 +1115,47 @@ namespace TurnZero.Tests
             yield return Planning();
 
             configuration.MoveSeconds = 0.15f;
+            configuration.ActionLeadSeconds = 0.4f;
 
             foreach (int id in new[] { 1, 2 })
             {
                 session.Events.Select(id);
                 session.Events.SetAction(BattleAction.Move);
 
-                session.Events.Tile(new GridCell(session.Selected.Cell.X, session.Selected.Cell.Y + 1));
+                session.Events.Tile(new GridCell(session.Selected.Cell.X, session.Selected.Cell.Y + 2));
             }
 
-            System.Collections.Generic.List<int> frames = new System.Collections.Generic.List<int>();
+            List<int> frames = new List<int>();
+            List<Vector3> shotPositions = new List<Vector3>();
+            LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
             Action<BattleCue> observe = cue =>
             {
                 if (cue.Kind == CueKind.Move)
                 {
                     frames.Add(Time.frameCount);
+                    shotPositions.Add(rig.Camera.transform.position);
                 }
             };
 
-            LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
             Vector3 focus = rig.FocusPoint;
             float zoom = rig.Zoom;
+            LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
+            int framedMoves = 0;
+            int shots = 0;
 
+            session.Events.MovementRequested += (cues, _) =>
+            {
+                Bounds bounds = new Bounds(world.Position(cues[0].Source), Vector3.zero);
+                foreach (BattleCue cue in cues)
+                {
+                    bounds.Encapsulate(world.Position(cue.Source));
+                    bounds.Encapsulate(world.Position(cue.Target));
+                }
+
+                Assert.That(rig.FocusPoint, Is.EqualTo(bounds.center));
+                framedMoves = cues.Count;
+                shots++;
+            };
             session.Events.CueRequested += observe;
 
             Button("Resolve").onClick.Invoke();
@@ -1144,13 +1163,107 @@ namespace TurnZero.Tests
 
             session.Events.CueRequested -= observe;
 
-            Assert.That(frames.Count, Is.EqualTo(2));
-            Assert.That(frames.Distinct().Count(), Is.EqualTo(1));
+            Assert.That(frames.Count, Is.EqualTo(4));
+            Assert.That(framedMoves, Is.EqualTo(4));
+            Assert.That(shots, Is.EqualTo(1));
+            Assert.That(frames.Distinct().Count(), Is.EqualTo(2));
+            Assert.That(frames[0], Is.EqualTo(frames[1]));
+            Assert.That(frames[2], Is.EqualTo(frames[3]));
+            Assert.That(Vector3.Distance(shotPositions[0], shotPositions[3]), Is.LessThan(0.02f));
 
             Assert.That(rig.FocusPoint, Is.EqualTo(focus));
             Assert.That(rig.Zoom, Is.EqualTo(zoom));
 
+            LineRenderer[] lines = world.GetComponentsInChildren<LineRenderer>().Where(line => line.name == "Actual movement").ToArray();
+            Assert.That(lines.Count(line => line.positionCount == 2), Is.EqualTo(4));
+            Assert.That(lines.Count(line => line.loop), Is.EqualTo(2));
+            session.Events.Select(1);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Tile(new GridCell(session.Selected.Cell.X, session.Selected.Cell.Y - 1));
+            Assert.That(session.View.Orders.Count, Is.EqualTo(1));
+            Assert.That(lines.All(line => line.gameObject.activeInHierarchy), Is.True);
+            session.Events.Ready();
+            Assert.That(lines.All(line => line.gameObject.activeInHierarchy), Is.True);
+            session.Events.Switch();
+            Assert.That(session.MovementHistory(), Is.Empty);
+            Assert.That(lines.All(line => !line.gameObject.activeInHierarchy), Is.True);
+            session.Events.Switch();
+            Assert.That(lines.All(line => line.gameObject.activeInHierarchy), Is.True);
+            session.Events.Resolve();
+            yield return null;
+            Assert.That(session.MovementHistory(), Is.Empty);
+            Assert.That(lines.All(line => !line.gameObject.activeInHierarchy), Is.True);
+            session.Events.Resolve();
+            yield return Planning();
+
             LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator PlaybackCameraAcceptsDragAndZoomAndKeepsTheLastManualPose()
+        {
+            session.Events.AutoDeploy();
+            yield return Planning();
+            configuration.MoveSeconds = 0.7f;
+            configuration.ResultHoldSeconds = 0.2f;
+            configuration.ActionLeadSeconds = 0.4f;
+            LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
+            session.Events.Select(1);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Tile(new GridCell(session.Selected.Cell.X, session.Selected.Cell.Y + 2));
+            Assert.That(session.View.Orders.Count, Is.EqualTo(1));
+            Mouse mouse = InputSystem.AddDevice<Mouse>();
+            Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                bool fired = false;
+                session.Events.CueRequested += cue => fired |= cue.Kind == CueKind.Move;
+                session.Events.Resolve();
+                float deadline = Time.realtimeSinceStartup + 3;
+                while (!fired && Time.realtimeSinceStartup < deadline)
+                {
+                    yield return null;
+                }
+
+                Assert.That(fired, Is.True);
+                Assert.That(rig.ManualEnabled, Is.False);
+                Vector2 input = new Vector2(Screen.width * 0.5f, Screen.height * 0.51f);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = input, scroll = new Vector2(0, 32) });
+                yield return null;
+                Assert.That(rig.ManualEnabled, Is.True);
+                Assert.That(Button("Ready").interactable, Is.True);
+                Assert.That(Button("Ready").GetComponentInChildren<TMP_Text>().text, Does.Contain("AUTO CAMERA"));
+
+                Button("Ready").onClick.Invoke();
+                Assert.That(rig.ManualEnabled, Is.False);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = input }.WithButton(MouseButton.Left));
+                yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = input + Vector2.right * 50 }.WithButton(MouseButton.Left));
+                yield return null;
+                Assert.That(rig.ManualEnabled, Is.True);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = input + Vector2.right * 50 });
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.C));
+                yield return null;
+                Assert.That(rig.ManualEnabled, Is.False);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = input, scroll = new Vector2(0, -32) });
+                yield return null;
+                Assert.That(rig.ManualEnabled, Is.True);
+                session.Events.Pan(new Vector2(70, -20));
+
+                Vector3 focus = rig.FocusPoint;
+                float zoom = rig.Zoom;
+                yield return Planning();
+                Assert.That(session.Match.Turn, Is.EqualTo(2));
+                Assert.That(rig.FocusPoint, Is.EqualTo(focus));
+                Assert.That(rig.Zoom, Is.EqualTo(zoom));
+                Assert.That(rig.CanResumeAuto, Is.False);
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+                InputSystem.RemoveDevice(keyboard);
+            }
         }
 
         [UnityTest]
@@ -1241,7 +1354,7 @@ namespace TurnZero.Tests
             timeline.Steps.Add(step);
 
             int moves = 0;
-            Action observe = () => moves++;
+            Action<IReadOnlyList<BattleCue>, BattleView> observe = (_, __) => moves++;
 
             session.Events.MovementRequested += observe;
 
@@ -1325,8 +1438,9 @@ namespace TurnZero.Tests
         {
             LocalBattleHud hud = root.GetComponentInChildren<LocalBattleHud>();
 
-            hud.Bind(session);
-            hud.Bind(session);
+            LocalBattleCamera camera = root.GetComponentInChildren<LocalBattleCamera>();
+            hud.Bind(session, camera);
+            hud.Bind(session, camera);
             session.Events.AutoDeploy();
             yield return Planning();
 

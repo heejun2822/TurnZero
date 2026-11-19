@@ -10,9 +10,11 @@ namespace TurnZero
     {
         private readonly BattleConfiguration configuration;
         private readonly BattleEvents events;
+        private readonly List<BattleMovementTrace>[] movementHistory = { new List<BattleMovementTrace>(), new List<BattleMovementTrace>() };
 
         public MatchState Display { get; private set; }
         public int Revision { get; private set; }
+        public int MovementRevision { get; private set; }
         public bool FastForward { get; set; }
         public int Phase { get; private set; } = -1;
         public bool PhaseStarting { get; private set; }
@@ -29,7 +31,13 @@ namespace TurnZero
             FastForward = false;
             Phase = -1;
             PhaseStarting = false;
+            ClearMovementHistory();
             Revision++;
+        }
+
+        public IReadOnlyList<BattleMovementTrace> MovementHistory(int player)
+        {
+            return movementHistory[player];
         }
 
         public static string PhaseTitle(int phase)
@@ -46,6 +54,8 @@ namespace TurnZero
         {
             bool visibleAction = false;
             int movementStep = 0;
+            bool movementFramed = false;
+            ClearMovementHistory();
 
             for (int index = 0; index < timeline.Steps.Count; index++)
             {
@@ -58,6 +68,7 @@ namespace TurnZero
                     PhaseStarting = true;
                     visibleAction = false;
                     movementStep = 0;
+                    movementFramed = false;
                     announce(PhaseTitle(Phase));
                     Refresh();
                     yield return Delay(configuration.PhaseIntroSeconds);
@@ -74,7 +85,14 @@ namespace TurnZero
                     {
                         movementStep++;
                         announce($"{PhaseTitle(Phase)} / STEP {movementStep} / {cues.Length} MOVING");
-                        events.Movement();
+                        if (!FastForward && !movementFramed)
+                        {
+                            movementFramed = FrameMovement(timeline, index, rules, player, revealAll, cues);
+                            if (movementFramed)
+                            {
+                                yield return Delay(configuration.ActionLeadSeconds);
+                            }
+                        }
 
                         foreach (BattleCue cue in cues)
                         {
@@ -86,6 +104,7 @@ namespace TurnZero
                 }
                 else
                 {
+                    movementFramed = false;
                     foreach (BattleCue cue in cues)
                     {
                         string actor = cue.ActorId > 0
@@ -102,7 +121,11 @@ namespace TurnZero
                             continue;
                         }
 
-                        events.Focus(cue.Target);
+                        if (!FastForward)
+                        {
+                            events.FocusAction(cue);
+                        }
+
                         Refresh();
                         yield return Delay(configuration.ActionLeadSeconds);
                         events.Cue(cue);
@@ -136,6 +159,20 @@ namespace TurnZero
                 Display = step.After.Copy();
                 Display.Phase = BattlePhase.Resolving;
                 Display.Winner = BattleWinner.None;
+                if (step.SimultaneousMovement)
+                {
+                    for (int viewer = 0; viewer < movementHistory.Length; viewer++)
+                    {
+                        IEnumerable<BattleCue> observed = viewer == player && !revealAll
+                            ? cues : step.VisibleCues(rules, viewer, false);
+                        foreach (BattleCue cue in observed)
+                        {
+                            movementHistory[viewer].Add(new BattleMovementTrace(cue));
+                        }
+                    }
+
+                    MovementRevision++;
+                }
                 Refresh();
 
                 if (step.SimultaneousMovement && cues.Length > 0 && index + 1 < timeline.Steps.Count &&
@@ -157,6 +194,65 @@ namespace TurnZero
             Phase = -1;
             PhaseStarting = false;
             Revision++;
+        }
+
+        private bool FrameMovement(BattleTimeline timeline, int index, GameRules rules, int player, bool revealAll, BattleCue[] first)
+        {
+            BattleView initial = BattleVisibility.View(Display, rules, player, 0, revealAll);
+            List<BattleCue> framing = new List<BattleCue>();
+
+            for (int i = index; i < timeline.Steps.Count; i++)
+            {
+                ResolutionStep step = timeline.Steps[i];
+                if (step.Phase != Phase || !step.SimultaneousMovement)
+                {
+                    break;
+                }
+
+                IEnumerable<BattleCue> cues = i == index ? first : step.VisibleCues(rules, player, revealAll);
+                foreach (BattleCue cue in cues)
+                {
+                    if (cue.Owner == player || revealAll)
+                    {
+                        framing.Add(cue);
+                    }
+                    else if (initial.FindUnit(cue.ActorId) != null)
+                    {
+                        bool source = cue.SourceVisible && initial.Visible.Contains(cue.Source);
+                        bool target = cue.TargetVisible && initial.Visible.Contains(cue.Target);
+                        if (source || target)
+                        {
+                            framing.Add(new BattleCue
+                            {
+                                ActorId = cue.ActorId,
+                                Owner = cue.Owner,
+                                SourceVisible = source,
+                                TargetVisible = target,
+                                Source = source ? cue.Source : default,
+                                Target = target ? cue.Target : default
+                            });
+                        }
+                    }
+                }
+            }
+
+            if (framing.Count == 0)
+            {
+                return false;
+            }
+
+            events.Movement(framing, initial);
+            return true;
+        }
+
+        private void ClearMovementHistory()
+        {
+            foreach (List<BattleMovementTrace> history in movementHistory)
+            {
+                history.Clear();
+            }
+
+            MovementRevision++;
         }
 
         private static int VisibleDamage(MatchState display, BattleCue cue)

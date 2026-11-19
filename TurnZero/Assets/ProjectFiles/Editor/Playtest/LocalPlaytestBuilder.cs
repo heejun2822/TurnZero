@@ -62,7 +62,7 @@ namespace TurnZero.Editor
 
             LocalBattleCamera rig = cameraObject.GetComponent<LocalBattleCamera>();
 
-            Wire(rig, ("cameraView", camera));
+            LocalBattleCameraAuthoring.Configure(rig);
 
             LocalBattleHud hud = new LocalHudBuilder(root, configuration, rules, font).Build();
 

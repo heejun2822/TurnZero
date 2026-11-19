@@ -41,6 +41,7 @@ namespace TurnZero
         public float MaximumZoom = 1.1f;
         public float InitialZoom = 0.45f;
         public float ZoomSensitivity = 1.2f;
+        public float MovementCameraMaximumDistanceRatio = 0.72f;
         [TextArea(6, 16)]
         public string LocalProfileNotes;
 
@@ -100,6 +101,7 @@ namespace TurnZero
                 InitialZoom < MinimumZoom ||
                 InitialZoom > MaximumZoom ||
                 ZoomSensitivity <= 0 ||
+                !(MovementCameraMaximumDistanceRatio >= 0.45f && MovementCameraMaximumDistanceRatio <= 1) ||
                 CameraPitch < 20 ||
                 CameraPitch > 85)
             {

@@ -225,6 +225,11 @@ namespace TurnZero
                 session.Events.Resolve();
             }
 
+            if (keyboard.cKey.wasPressedThisFrame)
+            {
+                cameraRig.ResumeAuto();
+            }
+
             if (keyboard.pKey.wasPressedThisFrame)
             {
                 session.Events.Pause();
@@ -239,13 +244,19 @@ namespace TurnZero
             }
 
             bool onBoard = cameraRig.OnBoard(point) && !OverUI(point);
+            if (session.Running && unitDrag)
+            {
+                pressed = false;
+                unitDrag = false;
+                path.Clear();
+            }
 
-            if (onBoard && world.TryCell(cameraRig.Camera, point, out GridCell hover))
+            if (!session.Running && onBoard && world.TryCell(cameraRig.Camera, point, out GridCell hover))
             {
                 session.Events.Hover(hover);
             }
 
-            if (right && onBoard && world.TryCell(cameraRig.Camera, point, out GridCell quick))
+            if (!session.Running && right && onBoard && world.TryCell(cameraRig.Camera, point, out GridCell quick))
             {
                 session.Events.Tile(quick, true);
 
@@ -255,21 +266,18 @@ namespace TurnZero
             if (down)
             {
                 pressed = true;
-                blocked = !onBoard || !session.CanUseCamera;
+                blocked = !onBoard || !cameraRig.CanAcceptInput;
                 dragging = false;
                 pressPoint = lastPoint = point;
                 path.Clear();
 
-                bool found = world.TryCell(cameraRig.Camera, point, out startCell);
-                BattleUnit selected = session.Selected;
-
-                unitDrag = found &&
-                    selected != null &&
-                    selected.Owner == session.Player &&
-                    selected.Alive &&
-                    selected.Cell == startCell &&
-                    session.Match.Phase == BattlePhase.Planning &&
-                    !session.View.Ready;
+                unitDrag = false;
+                if (!blocked && session.Match.Phase == BattlePhase.Planning && !session.View.Ready)
+                {
+                    BattleUnit selected = session.Selected;
+                    unitDrag = selected != null && selected.Owner == session.Player && selected.Alive &&
+                        world.TryCell(cameraRig.Camera, point, out startCell) && selected.Cell == startCell;
+                }
             }
 
             if (!pressed || blocked)
@@ -310,11 +318,10 @@ namespace TurnZero
                 {
                     session.Events.Path(new List<GridCell>(path));
                 }
-                else if (!dragging && onBoard && world.TryCell(cameraRig.Camera, point, out GridCell cell))
+                else if (!session.Running && !dragging && onBoard && world.TryCell(cameraRig.Camera, point, out GridCell cell))
                 {
                     if (session.Match.Phase == BattlePhase.Planning &&
-                        world.TryActor(cameraRig.Camera, point, out int id) &&
-                        !session.Armed)
+                        world.TryActor(cameraRig.Camera, point, out int id) && !session.Armed)
                     {
                         session.Events.Select(id);
                     }

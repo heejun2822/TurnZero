@@ -19,6 +19,7 @@ namespace TurnZero
         public int PlaybackPhase => replay?.Phase ?? -1;
         public bool ShowingPhaseIntro => replay?.PhaseStarting ?? false;
         public bool IsFastForwarding => replay?.FastForward ?? false;
+        public int MovementRevision => replay.MovementRevision;
 
         public BattleView View
         {
@@ -75,6 +76,11 @@ namespace TurnZero
 
         private double clock;
         private Coroutine playback;
+
+        public IReadOnlyList<BattleMovementTrace> MovementHistory()
+        {
+            return replay.MovementHistory(Player);
+        }
 
         public BattleUnit Selected
         {
@@ -743,6 +749,7 @@ namespace TurnZero
             {
                 replay.FastForward = true;
                 Message = "Fast-forwarding this resolution.";
+                Events.Refresh();
 
                 return;
             }
@@ -758,6 +765,7 @@ namespace TurnZero
             replay.FastForward = false;
             Armed = false;
             PortalEntrance = null;
+            PathPreview.Clear();
 
             playback = StartCoroutine(Playback(timeline));
         }
