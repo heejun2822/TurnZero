@@ -15,8 +15,11 @@ namespace TurnZero
         private MeshFilter deckPanel;
         [SerializeField]
         private Renderer deckRenderer;
+        [SerializeField]
         private GameObject terrainPrefab;
+        [SerializeField]
         private GameObject terrainObject;
+        [SerializeField]
         private TerrainKind terrain;
 
         private MaterialPropertyBlock block;
@@ -27,6 +30,10 @@ namespace TurnZero
         private Color groundColor;
         private Sight tileSight;
         private Color? tileHighlight;
+        private FieldTerrainCell authoredCell;
+        private Mesh authoredDeck;
+        private GameObject authoredTerrainPrefab;
+        private bool useAuthoredAppearance = true;
 
         public GridCell Cell
         {
@@ -55,7 +62,16 @@ namespace TurnZero
             if (block == null)
             {
                 block = new MaterialPropertyBlock();
+                authoredCell = GetComponent<FieldTerrainCell>();
+                authoredDeck = deckPanel != null ? deckPanel.sharedMesh : null;
+                authoredTerrainPrefab = terrainPrefab;
                 terrainRenderers = terrainObject != null ? terrainObject.GetComponentsInChildren<Renderer>() : null;
+            }
+
+            if (useAuthoredAppearance && authoredCell != null && authoredCell.Kind == terrainKind)
+            {
+                deck = authoredDeck;
+                terrainModel = authoredTerrainPrefab;
             }
 
             if (currentDeck == deck && terrain == terrainKind &&
@@ -121,6 +137,12 @@ namespace TurnZero
             {
                 Paint(outline, highlight.Value);
             }
+        }
+
+        public void UseFieldAppearance()
+        {
+            useAuthoredAppearance = false;
+            currentDeck = null;
         }
 
         private void SetDeck(Mesh deck)

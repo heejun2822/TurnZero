@@ -1,16 +1,7 @@
-using System.Collections.Generic;
-using System.Linq;
-using System;
-using TMPro;
 using UnityEditor.SceneManagement;
 using UnityEditor.Tilemaps;
 using UnityEditor;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
-using UnityEngine.Rendering;
-using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
-using UnityEngine.UI;
 using UnityEngine;
 
 namespace TurnZero.Editor
@@ -19,10 +10,38 @@ namespace TurnZero.Editor
     {
         public static void OpenPalette(Tilemap target)
         {
-            EditorApplication.ExecuteMenuItem("Window/2D/Tile Palette");
-            GridPaintingState.gridBrush = AssetDatabase.LoadAssetAtPath<GameObjectBrush>(GameDefinitions.FieldBrushPath);
-            GridPaintingState.palette = AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.FieldPalettePath);
+            GameObjectBrush brush = AssetDatabase.LoadAssetAtPath<GameObjectBrush>(GameDefinitions.FieldBrushPath);
+            OpenPalette(target, brush);
+        }
 
+        public static void OpenTerrainPalette(FieldDefinition field)
+        {
+            string path = AssetDatabase.GetAssetPath(field.TerrainMap);
+            PrefabStage stage = PrefabStageUtility.OpenPrefab(path);
+            if (stage == null)
+            {
+                return;
+            }
+
+            Tilemap terrain = stage.prefabContentsRoot.GetComponentInChildren<Tilemap>();
+            OpenPalette(terrain);
+
+            SceneView scene = SceneView.lastActiveSceneView;
+            if (scene != null)
+            {
+                int height = field.HomeHeight * 2 + field.NeutralHeight;
+                Vector3 first = terrain.GetCellCenterWorld(Vector3Int.zero);
+                Vector3 last = terrain.GetCellCenterWorld(new Vector3Int(field.Width - 1, height - 1, 0));
+                scene.in2DMode = false;
+                scene.LookAt((first + last) * 0.5f, Quaternion.Euler(60, 0, 0), height * field.TileSpacing * 0.6f, true);
+            }
+        }
+
+        private static void OpenPalette(Tilemap target, GridBrushBase brush)
+        {
+            EditorApplication.ExecuteMenuItem("Window/2D/Tile Palette");
+            GridPaintingState.gridBrush = brush;
+            GridPaintingState.palette = AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.FieldPalettePath);
             Selection.activeGameObject = target.gameObject;
             GridPaintingState.scenePaintTarget = target.gameObject;
         }

@@ -58,6 +58,10 @@ namespace TurnZero.Tests
             {
                 FieldDefinition field = config.Fields[index];
                 GameRules rules = config.CreateRules(index);
+                Assert.That(field.TerrainMap, Is.Not.Null, field.DisplayName);
+                Assert.That(field.TerrainMap.GetUsedTilesCount(), Is.Zero, field.DisplayName);
+                Assert.That(field.TerrainMap.GetComponentsInChildren<FieldTerrainCell>(true).Length, Is.EqualTo(600));
+                Assert.That(field.TerrainMap.GetComponentsInChildren<LocalTileView>(true).Length, Is.EqualTo(600));
                 string layout = string.Join(";", rules.Walls) + "|" + string.Join(";", rules.LowObstacles);
                 Assert.That(layouts.Add(layout), Is.True, field.DisplayName);
                 Assert.That(AssetDatabase.GetAssetPath(field.Appearance.Deck), Does.StartWith("Assets/External/Synty/"));
@@ -156,7 +160,10 @@ namespace TurnZero.Tests
 
                     while (iterator.NextVisible(true))
                     {
-                        if (iterator.propertyType == SerializedPropertyType.ObjectReference)
+                        bool optionalTerrain = component is LocalTileView &&
+                            (iterator.propertyPath == "terrainPrefab" || iterator.propertyPath == "terrainObject");
+
+                        if (iterator.propertyType == SerializedPropertyType.ObjectReference && !optionalTerrain)
                         {
                             Assert.That(iterator.objectReferenceValue, Is.Not.Null, component.name + " / " + iterator.propertyPath);
                         }
@@ -239,6 +246,61 @@ namespace TurnZero.Tests
                 Object.DestroyImmediate(brush);
                 PrefabUtility.UnloadPrefabContents(root);
                 AssetDatabase.DeleteAsset(path);
+            }
+        }
+
+        [Test]
+        public void TerrainPalettePaintAndEraseChangesNewMatchRules()
+        {
+            GameObject paletteRoot = PrefabUtility.LoadPrefabContents(GameDefinitions.FieldPalettePath);
+            Tilemap palette = paletteRoot.GetComponentInChildren<Tilemap>();
+            GameObject grid = new GameObject("Terrain test grid", typeof(Grid));
+            grid.GetComponent<Grid>().cellSize = new Vector3(3, 3, 1);
+            grid.GetComponent<Grid>().cellSwizzle = GridLayout.CellSwizzle.XZY;
+            Tilemap terrain = new GameObject("Terrain test", typeof(Tilemap)).GetComponent<Tilemap>();
+            terrain.transform.SetParent(grid.transform, false);
+            BattleConfiguration original = AssetDatabase.LoadAssetAtPath<BattleConfiguration>(GameDefinitions.BattleConfigurationPath);
+            BattleConfiguration configuration = Object.Instantiate(original);
+            FieldDefinition field = Object.Instantiate(original.Fields[0]);
+            configuration.Fields = new[] { field };
+            field.TerrainMap = terrain;
+            GameObjectBrush brush = ScriptableObject.CreateInstance<GameObjectBrush>();
+
+            try
+            {
+                GridCell cell = new GridCell(10, 14);
+                Vector3Int position = new Vector3Int(cell.X, cell.Y, 0);
+                TerrainKind[] kinds = { TerrainKind.Ground, TerrainKind.LowObstacle, TerrainKind.Wall };
+                int[] columns = { 0, 2, 3 };
+
+                for (int x = 0; x < kinds.Length; x++)
+                {
+                    brush.Erase(terrain.layoutGrid, terrain.gameObject, position);
+                    brush.Reset();
+                    Vector3Int source = new Vector3Int(columns[x], 0, 0);
+                    brush.Pick(palette.layoutGrid, palette.gameObject, new BoundsInt(source, Vector3Int.one), Vector3Int.zero);
+                    brush.Paint(terrain.layoutGrid, terrain.gameObject, position);
+                    Assert.That(terrain.transform.childCount, Is.EqualTo(1));
+                    Assert.That(terrain.GetComponentInChildren<LocalTileView>(), Is.Not.Null);
+                    Assert.That(configuration.CreateRules().TerrainAt(cell), Is.EqualTo(kinds[x]));
+                }
+
+                brush.Erase(terrain.layoutGrid, terrain.gameObject, position);
+                Assert.That(configuration.CreateRules().TerrainAt(cell), Is.EqualTo(TerrainKind.Ground));
+
+                Vector3Int outside = new Vector3Int(field.Width, 0, 0);
+                brush.Paint(terrain.layoutGrid, terrain.gameObject, outside);
+                Assert.Throws<System.InvalidOperationException>(() => configuration.CreateRules());
+                brush.Erase(terrain.layoutGrid, terrain.gameObject, outside);
+                Assert.That(configuration.CreateRules().TerrainAt(cell), Is.EqualTo(TerrainKind.Ground));
+            }
+            finally
+            {
+                Object.DestroyImmediate(brush);
+                Object.DestroyImmediate(configuration);
+                Object.DestroyImmediate(field);
+                Object.DestroyImmediate(grid);
+                PrefabUtility.UnloadPrefabContents(paletteRoot);
             }
         }
 

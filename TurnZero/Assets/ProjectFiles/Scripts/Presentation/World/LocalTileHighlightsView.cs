@@ -9,6 +9,7 @@ namespace TurnZero
         private LocalFieldMap map;
 
         private BattleSession session;
+        private LocalBattleMatch renderedMatch;
         private LocalTileView[] tiles;
         private readonly HashSet<GridCell> reservedTargets = new HashSet<GridCell>();
         private readonly HashSet<GridCell> swapTargets = new HashSet<GridCell>();
@@ -26,6 +27,12 @@ namespace TurnZero
             GameRules rules = session.Rules;
             FieldDefinition field = session.Field;
             FieldAppearance appearance = field.Appearance;
+            if (renderedMatch != session.Match)
+            {
+                renderedMatch = session.Match;
+                tiles = map.ApplyTerrain(field);
+            }
+
             map.SetBackdrop(appearance?.Backdrop);
 
             BattleUnit selected = view.FindUnit(session.SelectedId);

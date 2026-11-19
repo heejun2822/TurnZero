@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 namespace TurnZero
 {
@@ -16,8 +17,10 @@ namespace TurnZero
         public Color Alternate = new Color(0.20f, 0.26f, 0.29f);
         [Tooltip("Optional home tile colors, row-major. 0 = ground, 1 = alternate.")]
         public int[] HomeTiles = Array.Empty<int>();
-        [Tooltip("Full battlefield from the bottom row up. . = ground, o = low obstacle, # = wall.")]
-        public string[] TerrainRows = Array.Empty<string>();
+        [Tooltip("3D tile prefabs painted with GameObject Brush. Empty cells inside the field are ground.")]
+        public Tilemap TerrainMap;
+        [SerializeField, HideInInspector]
+        private string[] TerrainRows = Array.Empty<string>();
         public FieldAppearance Appearance = new FieldAppearance();
 
         public Color TileColor(int x, int y)
@@ -33,10 +36,80 @@ namespace TurnZero
             List<GridCell> obstacles = new List<GridCell>();
             List<GridCell> walls = new List<GridCell>();
 
-            ReadLegacyTerrain(rules, obstacles, walls);
+            if (TerrainMap != null)
+            {
+                ReadTerrainMap(rules, obstacles, walls);
+            }
+            else
+            {
+                ReadLegacyTerrain(rules, obstacles, walls);
+            }
 
             rules.LowObstacles = obstacles.ToArray();
             rules.Walls = walls.ToArray();
+        }
+
+        private void ReadTerrainMap(GameRules rules, List<GridCell> obstacles, List<GridCell> walls)
+        {
+            if (TerrainMap.GetUsedTilesCount() != 0)
+            {
+                throw new InvalidOperationException($"{DisplayName} must use 3D tile prefabs painted with GameObject Brush.");
+            }
+
+            FieldTerrainCell[] cells = TerrainMap.GetComponentsInChildren<FieldTerrainCell>(true);
+            if (TerrainMap.transform.childCount != cells.Length)
+            {
+                throw new InvalidOperationException($"{DisplayName} needs one FieldTerrainCell on each painted prefab.");
+            }
+
+            HashSet<GridCell> occupied = new HashSet<GridCell>();
+            foreach (FieldTerrainCell tile in cells)
+            {
+                Vector3 position = tile.transform.localPosition;
+                GridCell cell = CellOf(tile);
+
+                if (!rules.Contains(cell) || !occupied.Add(cell))
+                {
+                    throw new InvalidOperationException($"{DisplayName} has duplicate or out-of-bounds terrain at {position}.");
+                }
+
+                Vector3 center = new Vector3((cell.X + 0.5f) * TileSpacing, 0, (cell.Y + 0.5f) * TileSpacing);
+                if (tile.transform.parent != TerrainMap.transform || (position - center).sqrMagnitude > 0.0001f)
+                {
+                    throw new InvalidOperationException($"{DisplayName} terrain at {position} must be centered on its Tilemap cell.");
+                }
+
+                switch (tile.Kind)
+                {
+                    case TerrainKind.Ground:
+                        break;
+                    case TerrainKind.LowObstacle:
+                        obstacles.Add(cell);
+                        break;
+                    case TerrainKind.Wall:
+                        walls.Add(cell);
+                        break;
+                    default:
+                        throw new InvalidOperationException($"{DisplayName} has an unknown terrain type at {cell}.");
+                }
+            }
+
+            obstacles.Sort(CompareCells);
+            walls.Sort(CompareCells);
+        }
+
+        public GridCell CellOf(FieldTerrainCell tile)
+        {
+            Vector3 position = tile.transform.localPosition;
+            return new GridCell(
+                Mathf.RoundToInt(position.x / TileSpacing - 0.5f),
+                Mathf.RoundToInt(position.z / TileSpacing - 0.5f));
+        }
+
+        private static int CompareCells(GridCell left, GridCell right)
+        {
+            int row = left.Y.CompareTo(right.Y);
+            return row == 0 ? left.X.CompareTo(right.X) : row;
         }
 
         private void ReadLegacyTerrain(GameRules rules, List<GridCell> obstacles, List<GridCell> walls)

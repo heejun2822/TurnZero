@@ -23,16 +23,17 @@ namespace TurnZero.Editor
             DrawDefaultInspector();
             LocalFieldMap map = (LocalFieldMap)target;
 
-            EditorGUILayout.HelpBox("Paint 3D floor prefabs with GameObject Brush at Z = 0. Erase a floor before replacing it. Edit field colors in the FieldDefinition assets.", MessageType.Info);
+            EditorGUILayout.HelpBox(
+                "Paint 3D floor, obstacle and wall prefabs with GameObject Brush. Erase a cell before replacing its prefab.",
+                MessageType.Info);
             using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
             {
-                foreach (Tilemap layer in map.Fields)
+                FieldDefinition field = (FieldDefinition)serializedObject.FindProperty("definition").objectReferenceValue;
+                if (field != null && field.TerrainMap != null && GUILayout.Button("Edit Terrain Tilemap"))
                 {
-                    if (layer != null && GUILayout.Button("Paint " + layer.name))
-                    {
-                        LocalFieldMapAuthoring.OpenPalette(layer);
-                    }
+                    LocalFieldMapAuthoring.OpenTerrainPalette(field);
                 }
+
             }
 
             string error = map.LayoutError();

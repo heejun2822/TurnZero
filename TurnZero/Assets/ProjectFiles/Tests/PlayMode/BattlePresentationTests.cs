@@ -6,6 +6,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
@@ -16,6 +17,8 @@ namespace TurnZero.Tests
         private BattleSession session;
         private BattleConfiguration configuration;
         private CharacterDefinition fragile;
+        private FieldDefinition terrainFixture;
+        private GameObject terrainGrid;
 
         [UnitySetUp]
         public IEnumerator SetUp()
@@ -43,7 +46,109 @@ namespace TurnZero.Tests
             Object.Destroy(session.gameObject);
             Object.Destroy(configuration);
             Object.Destroy(fragile);
+            Object.Destroy(terrainFixture);
+            Object.Destroy(terrainGrid);
             yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator AttackHighlightsAndReservationsFollowNeutralTerrain()
+        {
+            terrainFixture = Object.Instantiate(configuration.Fields[0]);
+            terrainGrid = new GameObject("Terrain fixture grid", typeof(Grid));
+            terrainGrid.GetComponent<Grid>().cellSize = new Vector3(3, 3, 1);
+            terrainGrid.GetComponent<Grid>().cellSwizzle = GridLayout.CellSwizzle.XZY;
+            Tilemap tiles = new GameObject("Terrain fixture", typeof(Tilemap)).GetComponent<Tilemap>();
+            tiles.transform.SetParent(terrainGrid.transform, false);
+            SetFixtureTerrain(tiles, new Vector3Int(13, 12, 0), TerrainKind.Wall);
+            SetFixtureTerrain(tiles, new Vector3Int(6, 13, 0), TerrainKind.Wall);
+            SetFixtureTerrain(tiles, new Vector3Int(12, 13, 0), TerrainKind.LowObstacle);
+            FieldDefinition alternateField = configuration.Fields[2];
+            FieldTerrainCell alternateWall = alternateField.TerrainMap.GetComponentsInChildren<FieldTerrainCell>()
+                .First(tile => tile.Kind == TerrainKind.Wall);
+            GameObject paintedWall = Object.Instantiate(alternateWall.gameObject, tiles.transform, false);
+            paintedWall.transform.position = tiles.GetCellCenterWorld(Vector3Int.zero);
+            terrainFixture.TerrainMap = tiles;
+            configuration.Fields = new[] { terrainFixture };
+            session.Initialize(configuration);
+            session.Events.AutoDeploy();
+            yield return Planning();
+            session.Events.Pause();
+
+            LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
+            LocalTileView displayedWall = map.Tiles.Single(tile => tile.Cell == new GridCell(0, 0));
+            Assert.That(displayedWall.GetComponent<FieldTerrainCell>().Kind, Is.EqualTo(TerrainKind.Wall));
+            Assert.That(displayedWall.transform.Find("Deck panel").GetComponent<MeshFilter>().sharedMesh,
+                Is.SameAs(alternateField.Appearance.Deck));
+            CollectionAssert.AreEquivalent(
+                paintedWall.transform.Find("Wall").GetComponentsInChildren<MeshFilter>().Select(filter => filter.sharedMesh),
+                displayedWall.transform.Find("Wall").GetComponentsInChildren<MeshFilter>().Select(filter => filter.sharedMesh));
+            GridCell blocked = new GridCell(5, 14);
+            GridCell wall = new GridCell(6, 13);
+            LocalTileView wallTile = map.Tiles.Single(tile => tile.Cell == wall);
+            LocalTileView lowTile = map.Tiles.Single(tile => tile.Cell == new GridCell(12, 13));
+            CollectionAssert.AreEquivalent(
+                terrainFixture.Appearance.Wall.GetComponentsInChildren<MeshFilter>().Select(filter => filter.sharedMesh),
+                wallTile.transform.Find("Wall").GetComponentsInChildren<MeshFilter>().Select(filter => filter.sharedMesh));
+            CollectionAssert.AreEquivalent(
+                terrainFixture.Appearance.LowObstacle.GetComponentsInChildren<MeshFilter>().Select(filter => filter.sharedMesh),
+                lowTile.transform.Find("Low obstacle").GetComponentsInChildren<MeshFilter>().Select(filter => filter.sharedMesh));
+            Assert.That(wallTile.transform.Find("Deck panel").GetComponent<MeshFilter>().sharedMesh, Is.SameAs(terrainFixture.Appearance.NeutralDeck));
+            Assert.That(wallTile.transform.Find("Surface").GetComponent<Collider>().enabled, Is.True);
+
+            session.Events.Select(5);
+            session.Events.SetAction(BattleAction.Attack);
+            session.Events.Hover(blocked);
+            Assert.That(map.Tiles.Single(tile => tile.Cell == blocked).transform.Find("Range outline").gameObject.activeSelf, Is.False);
+            session.Events.Tile(blocked);
+            Assert.That(session.Armed, Is.True);
+            Assert.That(session.View.FindOrder(5), Is.Null);
+            Assert.That(session.Message, Does.Contain("wall"));
+
+            GridCell center = new GridCell(12, 12);
+            GridCell behindLow = new GridCell(12, 14);
+            GridCell behindWall = new GridCell(14, 12);
+            session.Events.Select(3);
+            session.Events.SetAction(BattleAction.Skill);
+            session.Events.Hover(center);
+            Assert.That(map.Tiles.Single(tile => tile.Cell == behindLow).transform.Find("Range outline").gameObject.activeSelf, Is.True);
+            Assert.That(map.Tiles.Single(tile => tile.Cell == behindWall).transform.Find("Range outline").gameObject.activeSelf, Is.False);
+            session.Events.Tile(center);
+            Assert.That(session.View.FindOrder(3)?.Target, Is.EqualTo(center), session.Message);
+            AssertTerrainSightContrast(wallTile, terrainFixture);
+            yield return null;
+        }
+
+        private static void SetFixtureTerrain(Tilemap map, Vector3Int cell, TerrainKind kind)
+        {
+            GameObject tile = new GameObject(kind.ToString(), typeof(FieldTerrainCell));
+            tile.transform.SetParent(map.transform, false);
+            tile.transform.position = map.GetCellCenterWorld(cell);
+            tile.GetComponent<FieldTerrainCell>().Kind = kind;
+        }
+
+        private static void AssertTerrainSightContrast(LocalTileView tile, FieldDefinition field)
+        {
+            Renderer deck = tile.transform.Find("Deck panel").GetComponent<Renderer>();
+            Renderer wall = tile.transform.Find("Wall").GetComponentInChildren<Renderer>();
+            MaterialPropertyBlock block = new MaterialPropertyBlock();
+            float[] deckBrightness = new float[3];
+            float[] wallBrightness = new float[3];
+            Sight[] sights = { Sight.Unknown, Sight.Explored, Sight.Visible };
+
+            for (int i = 0; i < sights.Length; i++)
+            {
+                tile.Render(field.Ground, sights[i], null, TerrainKind.Wall, field.Appearance.NeutralDeck, field.Appearance.Wall);
+                deck.GetPropertyBlock(block);
+                deckBrightness[i] = block.GetColor("_BaseColor").grayscale;
+                wall.GetPropertyBlock(block);
+                wallBrightness[i] = block.GetColor("_BaseColor").grayscale;
+            }
+
+            Assert.That(deckBrightness[2], Is.GreaterThan(deckBrightness[1] * 2.5f));
+            Assert.That(deckBrightness[1], Is.GreaterThan(deckBrightness[0] * 2.5f));
+            Assert.That(wallBrightness[2], Is.GreaterThan(wallBrightness[1] * 2f));
+            Assert.That(wallBrightness[1], Is.GreaterThan(wallBrightness[0] * 1.6f));
         }
 
         [UnityTest]

@@ -102,7 +102,10 @@ namespace TurnZero.Tests
 
                 while (property.NextVisible(true))
                 {
-                    if (property.propertyType == SerializedPropertyType.ObjectReference)
+                    bool optionalTerrain = component is LocalTileView &&
+                        (property.propertyPath == "terrainPrefab" || property.propertyPath == "terrainObject");
+
+                    if (property.propertyType == SerializedPropertyType.ObjectReference && !optionalTerrain)
                     {
                         Assert.That(property.objectReferenceValue, Is.Not.Null, component.name + " / " + property.propertyPath);
                     }

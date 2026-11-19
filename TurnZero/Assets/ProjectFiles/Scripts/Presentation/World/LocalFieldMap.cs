@@ -62,6 +62,52 @@ namespace TurnZero
             backdrop = prefab != null ? Instantiate(prefab, transform, false) : null;
         }
 
+        public LocalTileView[] ApplyTerrain(FieldDefinition field)
+        {
+            Dictionary<GridCell, LocalTileView> cells = new Dictionary<GridCell, LocalTileView>();
+            foreach (LocalTileView tile in Tiles)
+            {
+                tile.UseFieldAppearance();
+                cells.Add(tile.Cell, tile);
+            }
+
+            if (field.TerrainMap == null)
+            {
+                return cells.Values.ToArray();
+            }
+
+            GameObject retired = new GameObject("Previous field tiles");
+            retired.transform.SetParent(transform, false);
+
+            foreach (FieldTerrainCell source in field.TerrainMap.GetComponentsInChildren<FieldTerrainCell>(true))
+            {
+                if (source.GetComponent<LocalTileView>() == null)
+                {
+                    continue;
+                }
+
+                GridCell cell = field.CellOf(source);
+                LocalTileView previous = cells[cell];
+                previous.gameObject.SetActive(false);
+                previous.transform.SetParent(retired.transform, true);
+                GameObject painted = Instantiate(source.gameObject, FieldFor(cell).transform, false);
+                painted.name = source.name;
+                painted.transform.position = Position(cell);
+                cells[cell] = painted.GetComponent<LocalTileView>();
+            }
+
+            if (Application.isPlaying)
+            {
+                Destroy(retired);
+            }
+            else
+            {
+                DestroyImmediate(retired);
+            }
+
+            return cells.Values.ToArray();
+        }
+
         public string LayoutError()
         {
             if (definition == null || Fields.Any(f => f == null || f.layoutGrid == null))
