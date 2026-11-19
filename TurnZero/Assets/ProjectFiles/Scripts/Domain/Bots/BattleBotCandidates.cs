@@ -103,13 +103,18 @@ namespace TurnZero
 
             foreach (GridCell center in BattleVisibility.Area(rules, unit.Cell, spec.Range))
             {
+                if (!BattleCombat.CanTarget(rules, unit.Cell, center, spec.Range))
+                {
+                    continue;
+                }
+
                 BattleBotCandidate candidate = Candidate(unit, action, center);
                 candidate.Damage = spec.Damage;
                 candidate.Root = action == BattleAction.Skill && rules.Characters[unit.Slot].SkillEffect == SkillEffect.RootDamage;
 
                 foreach (BattleBotTarget target in observation.Targets)
                 {
-                    if (center.Distance(target.Cell) <= spec.Area)
+                    if (BattleCombat.CanTarget(rules, center, target.Cell, spec.Area))
                     {
                         candidate.Targets.Add(target.Id);
                     }
@@ -131,9 +136,9 @@ namespace TurnZero
                 return;
             }
 
-            foreach (GridCell cell in BattleVisibility.Area(rules, observation.OwnBase.Cell, rules.BaseVision))
+            foreach (GridCell cell in BattleVisibility.VisibleArea(rules, observation.OwnBase.Cell, rules.BaseVision))
             {
-                if (!rules.Home(observation.Player, cell) || blocked.Contains(cell))
+                if (!rules.Home(observation.Player, cell) || blocked.Contains(cell) || rules.TerrainAt(cell) != TerrainKind.Ground)
                 {
                     continue;
                 }
@@ -165,13 +170,19 @@ namespace TurnZero
 
             foreach (BattleBotTarget target in observation.Targets)
             {
-                goals.UnionWith(BattleVisibility.Area(rules, target.Cell, range));
+                foreach (GridCell position in BattleVisibility.Area(rules, target.Cell, range))
+                {
+                    if (BattleCombat.CanTarget(rules, position, target.Cell, range))
+                    {
+                        goals.Add(position);
+                    }
+                }
             }
 
             if (goals.Count == 0 && observation.EnemyBase != null && observation.EnemyBase.Health > 0)
             {
                 // Reacquire a remembered base before scoring attacks against it.
-                goals.UnionWith(BattleVisibility.Area(rules, observation.EnemyBase.Cell, rules.UnitVision));
+                goals.UnionWith(BattleVisibility.VisibleArea(rules, observation.EnemyBase.Cell, rules.UnitVision));
             }
 
             if (goals.Count == 0)
@@ -180,7 +191,7 @@ namespace TurnZero
                 {
                     if (memory.HasPosition && memory.Unit.Health > 0 && !visible.Contains(memory.Unit.Cell))
                     {
-                        goals.UnionWith(BattleVisibility.Area(rules, memory.Unit.Cell, rules.UnitVision));
+                        goals.UnionWith(BattleVisibility.VisibleArea(rules, memory.Unit.Cell, rules.UnitVision));
                     }
                 }
             }
@@ -211,7 +222,7 @@ namespace TurnZero
 
             foreach (GridCell position in path)
             {
-                foreach (GridCell cell in BattleVisibility.Area(rules, position, rules.UnitVision))
+                foreach (GridCell cell in BattleVisibility.VisibleArea(rules, position, rules.UnitVision))
                 {
                     if (!explored.Contains(cell))
                     {

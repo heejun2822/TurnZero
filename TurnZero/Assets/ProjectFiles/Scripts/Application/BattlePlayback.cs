@@ -137,7 +137,10 @@ namespace TurnZero
 
                         if (attack)
                         {
-                            announce($"{actor} / {cue.Label} / " + (damage > 0 ? $"HIT / {damage} DAMAGE" : "NO VISIBLE HIT"));
+                            if (!cue.BlockedByWall)
+                            {
+                                announce($"{actor} / {cue.Label} / " + (damage > 0 ? $"HIT / {damage} DAMAGE" : "NO VISIBLE HIT"));
+                            }
                             Refresh();
 
                             if (damage > 0)

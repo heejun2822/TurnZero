@@ -95,7 +95,7 @@ namespace TurnZero
         {
             error = null;
 
-            if (player != state.PlacementPlayer || !Rules.Home(player, cell) || BattleCommands.BaseAt(state, cell))
+            if (player != state.PlacementPlayer || !Rules.Home(player, cell) || !BattleCommands.Movable(state, Rules, cell))
             {
                 error = "Place on an empty tile in your own field.";
             }
@@ -112,9 +112,9 @@ namespace TurnZero
             }
             else if (state.Phase == BattlePhase.UnitPlacement)
             {
-                if (state.Bases[player].Cell.Distance(cell) > Rules.BaseVision)
+                if (!BattleVisibility.WithinBaseVision(Rules, state.Bases[player].Cell, cell))
                 {
-                    error = "Deploy inside base vision (3 tiles).";
+                    error = "Deploy inside your base vision.";
                 }
                 else
                 {
@@ -206,8 +206,8 @@ namespace TurnZero
                     : new GridCell(center.X + slot % 3 - 1, center.Y + (player == 0 ? 1 : -1) * (slot / 3 + 1));
 
                 if (!Rules.Home(player, cell) ||
-                    BattleCommands.BaseAt(state, cell) ||
-                    slot >= 0 && (cell == center || center.Distance(cell) > Rules.BaseVision))
+                    !BattleCommands.Movable(state, Rules, cell) ||
+                    slot >= 0 && (cell == center || !BattleVisibility.WithinBaseVision(Rules, center, cell)))
                 {
                     error = "The automatic deployment preset is invalid for this field or base vision.";
                     return false;

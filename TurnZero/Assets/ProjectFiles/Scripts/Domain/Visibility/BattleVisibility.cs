@@ -28,14 +28,14 @@ namespace TurnZero
 
             if (home.Placed && home.Health > 0)
             {
-                cells.UnionWith(Area(rules, home.Cell, rules.BaseVision));
+                cells.UnionWith(VisibleArea(rules, home.Cell, rules.BaseVision));
             }
 
             foreach (BattleUnit unit in state.Units)
             {
                 if (unit.Owner == player && unit.Alive)
                 {
-                    cells.UnionWith(Area(rules, unit.Cell, rules.UnitVision));
+                    cells.UnionWith(VisibleArea(rules, unit.Cell, rules.UnitVision));
                 }
             }
 
@@ -43,19 +43,37 @@ namespace TurnZero
             {
                 if (beacon.Owner == player && beacon.Operational && beacon.Kind == StructureKind.Beacon)
                 {
-                    cells.UnionWith(Area(rules, beacon.Cell, beacon.Vision));
+                    cells.UnionWith(VisibleArea(rules, beacon.Cell, beacon.Vision));
                 }
             }
 
             return cells;
         }
 
-        public static bool Detected(BattleUnit unit, MatchState state, int player)
+        public static IEnumerable<GridCell> VisibleArea(GameRules rules, GridCell center, int radius)
+        {
+            foreach (GridCell cell in Area(rules, center, radius))
+            {
+                if (!BattleTerrain.TryFindWall(rules, center, cell, out GridCell wall) || wall == cell)
+                {
+                    yield return cell;
+                }
+            }
+        }
+
+        public static bool WithinBaseVision(GameRules rules, GridCell center, GridCell cell)
+        {
+            return center.Distance(cell) <= rules.BaseVision &&
+                !BattleTerrain.TryFindWall(rules, center, cell, out _);
+        }
+
+        private static bool Detected(BattleUnit unit, MatchState state, GameRules rules, int player)
         {
             foreach (BattleStructure beacon in state.Structures)
             {
                 if (beacon.Owner == player && beacon.Kind == StructureKind.Beacon &&
-                    beacon.Operational && beacon.Cell.Distance(unit.Cell) <= beacon.Vision)
+                    beacon.Operational && beacon.Cell.Distance(unit.Cell) <= beacon.Vision &&
+                    !BattleTerrain.TryFindWall(rules, beacon.Cell, unit.Cell, out _))
                 {
                     return true;
                 }
@@ -64,12 +82,12 @@ namespace TurnZero
             return false;
         }
 
-        public static bool CanSee(BattleUnit unit, MatchState state, int player, HashSet<GridCell> vision)
+        public static bool CanSee(BattleUnit unit, MatchState state, GameRules rules, int player, HashSet<GridCell> vision)
         {
             return unit.Owner == player ||
                 unit.Alive &&
                 vision.Contains(unit.Cell) &&
-                (!BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, state.Turn) || Detected(unit, state, player));
+                (!BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, state.Turn) || Detected(unit, state, rules, player));
         }
 
         public static void Observe(MatchState state, GameRules rules)
@@ -84,7 +102,7 @@ namespace TurnZero
                 {
                     bool observed = unit.Placed &&
                         visible.Contains(unit.Cell) &&
-                        (!BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, state.Turn) || Detected(unit, state, player));
+                        (!BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, state.Turn) || Detected(unit, state, rules, player));
 
                     if (observed)
                     {
@@ -161,7 +179,7 @@ namespace TurnZero
                 .Select(o => o.Copy())
                 .ToList()
                 : new List<BattleOrder>();
-            List<BattleUnit> units = state.Units.Where(u => u.Owner == player || (revealAll ? u.Alive : CanSee(u, state, player, vision)))
+            List<BattleUnit> units = state.Units.Where(u => u.Owner == player || (revealAll ? u.Alive : CanSee(u, state, rules, player, vision)))
                 .Select(u => u.Copy())
                 .ToList();
 
@@ -195,7 +213,7 @@ namespace TurnZero
                     .Select(s => s.Copy())
                     .Concat(state.StructureMemory[player].Values.Select(s => s.Copy()))
                     .ToList(),
-                Fires = state.Fires.Where(f => f.Owner == player || Area(rules, f.Cell, f.Area).Any(vision.Contains))
+                Fires = state.Fires.Where(f => f.Owner == player || BattleCombat.EffectArea(rules, f.Cell, f.Area).Any(vision.Contains))
                     .Select(f => f.Copy())
                     .ToList(),
                 Items = revealAll

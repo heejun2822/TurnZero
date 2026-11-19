@@ -10,6 +10,8 @@ namespace TurnZero
         [SerializeField]
         private Renderer outline;
         private MaterialPropertyBlock block;
+        private Renderer obstacle;
+        private TerrainKind terrain;
 
         public GridCell Cell
         {
@@ -22,7 +24,7 @@ namespace TurnZero
             }
         }
 
-        public void Render(Color ground, Sight sight, Color? highlight)
+        public void Render(Color ground, Sight sight, Color? highlight, TerrainKind terrainKind = TerrainKind.Ground)
         {
             if (block == null)
             {
@@ -39,6 +41,18 @@ namespace TurnZero
             block.SetColor("_BaseColor", color);
             surface.SetPropertyBlock(block);
 
+            if (terrain != terrainKind)
+            {
+                UpdateTerrain(terrainKind);
+            }
+
+            if (terrain != TerrainKind.Ground)
+            {
+                Color stone = terrain == TerrainKind.Wall ? new Color(0.46f, 0.49f, 0.52f) : new Color(0.58f, 0.45f, 0.28f);
+                block.SetColor("_BaseColor", sight == Sight.Visible ? stone : stone * 0.58f);
+                obstacle.SetPropertyBlock(block);
+            }
+
             outline.gameObject.SetActive(highlight.HasValue);
 
             if (highlight.HasValue)
@@ -47,5 +61,31 @@ namespace TurnZero
                 outline.SetPropertyBlock(block);
             }
         }
+        private void UpdateTerrain(TerrainKind kind)
+        {
+            terrain = kind;
+            if (kind == TerrainKind.Ground)
+            {
+                obstacle.gameObject.SetActive(false);
+                return;
+            }
+
+            if (obstacle == null)
+            {
+                GameObject model = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                model.transform.SetParent(transform, false);
+                obstacle = model.GetComponent<Renderer>();
+                obstacle.sharedMaterial = surface.sharedMaterial;
+            }
+
+            bool wall = kind == TerrainKind.Wall;
+            obstacle.gameObject.name = wall ? "Wall" : "Low obstacle";
+            float height = wall ? 1.7f : 0.42f;
+            float width = surface.transform.localScale.x * (wall ? 0.88f : 0.64f);
+            obstacle.transform.localPosition = new Vector3(0, height * 0.5f, 0);
+            obstacle.transform.localScale = new Vector3(width, height, width);
+            obstacle.gameObject.SetActive(true);
+        }
+
     }
 }

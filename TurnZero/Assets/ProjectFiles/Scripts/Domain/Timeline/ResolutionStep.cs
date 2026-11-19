@@ -32,13 +32,17 @@ namespace TurnZero
                 BattleUnit b = After.Units.Find(u => u.Id == cue.ActorId);
 
                 bool own = cue.Owner == player || revealAll;
-                bool source = own || a != null && BattleVisibility.CanSee(a, Before, player, before);
-                bool target = own || b != null && BattleVisibility.CanSee(b, After, player, after);
+                bool source = own || a != null && BattleVisibility.CanSee(a, Before, rules, player, before);
+                bool target = own || b != null && BattleVisibility.CanSee(b, After, rules, player, after);
                 bool motion = cue.Kind == CueKind.Move ||
                     cue.Kind == CueKind.Portal ||
                     cue.Kind == CueKind.Swap ||
                     cue.Kind == CueKind.Revive;
-                List<GridCell> visibleCells = BattleVisibility.Area(rules, cue.Target, cue.Area)
+                bool attack = cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill;
+                IEnumerable<GridCell> effectArea = attack && !cue.BlockedByWall
+                    ? BattleCombat.EffectArea(rules, cue.Target, cue.Area)
+                    : BattleVisibility.Area(rules, cue.Target, cue.Area);
+                List<GridCell> visibleCells = effectArea
                     .Where(c => own || before.Contains(c) || after.Contains(c))
                     .ToList();
 
@@ -60,7 +64,7 @@ namespace TurnZero
                     {
                         BattleUnit unit = After.Units.Find(u => u.Id == id);
 
-                        if (unit.Owner != player && !BattleVisibility.CanSee(unit, After, player, after))
+                        if (unit.Owner != player && !BattleVisibility.CanSee(unit, After, rules, player, after))
                         {
                             copy.UnitDamage.Remove(id);
                         }
@@ -75,7 +79,7 @@ namespace TurnZero
                     {
                         BattleUnit unit = After.Units.Find(u => u.Id == id);
 
-                        if (unit.Owner != player && !BattleVisibility.CanSee(unit, After, player, after))
+                        if (unit.Owner != player && !BattleVisibility.CanSee(unit, After, rules, player, after))
                         {
                             copy.Positions.Remove(id);
                         }
@@ -139,9 +143,10 @@ namespace TurnZero
 
         public void ApplyCue(MatchState display, BattleCue cue, GameRules rules)
         {
-            if ((cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill) && !cue.Persistent)
+            if ((cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill) && !cue.Persistent && !cue.BlockedByWall)
             {
-                display.Revealed[cue.Owner].UnionWith(BattleVisibility.Area(rules, cue.Target, cue.Area));
+                IEnumerable<GridCell> cells = cue.VisibleCells;
+                display.Revealed[cue.Owner].UnionWith(cells ?? BattleCombat.EffectArea(rules, cue.Target, cue.Area));
             }
 
             BattleCombat.ApplyDamage(display, cue);

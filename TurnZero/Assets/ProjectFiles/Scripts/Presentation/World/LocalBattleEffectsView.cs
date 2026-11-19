@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace TurnZero
@@ -57,7 +56,8 @@ namespace TurnZero
                 while (!session.IsFastForwarding && elapsed < duration)
                 {
                     elapsed += Time.unscaledDeltaTime;
-                    projectile.transform.position = Vector3.Lerp(map.Position(cue.Source) + Vector3.up, map.Position(cue.Target) + Vector3.up * 0.2f, elapsed / duration);
+                    projectile.transform.position = Vector3.Lerp(map.Position(cue.Source) + Vector3.up,
+                        map.Position(cue.Target) + Vector3.up * (cue.BlockedByWall ? 1 : 0.2f), elapsed / duration);
                     yield return null;
                 }
 
@@ -71,11 +71,12 @@ namespace TurnZero
 
             List<GameObject> area = new List<GameObject>();
 
-            foreach (GridCell cell in (cue.VisibleCells ?? BattleVisibility.Area(session.Rules, cue.Target, cue.Area).ToList()))
+            IEnumerable<GridCell> effectCells = cue.VisibleCells;
+            foreach (GridCell cell in effectCells ?? BattleVisibility.Area(session.Rules, cue.Target, cue.Area))
             {
                 GameObject effect = Instantiate(impactPrefab, transform);
 
-                effect.transform.position = map.Position(cell) + Vector3.up * 0.12f;
+                effect.transform.position = map.Position(cell) + Vector3.up * (cue.BlockedByWall ? 1.75f : 0.12f);
                 effects.Add(effect);
                 area.Add(effect);
             }

@@ -12,6 +12,8 @@ namespace TurnZero
         public FieldDefinition[] Fields;
         public GameObject BaseModel;
         [Header("Match")]
+        public GridCell[] LowObstacles = Array.Empty<GridCell>();
+        public GridCell[] Walls = Array.Empty<GridCell>();
         public int BaseHealth = 30;
         [Header("Match")]
         public int BaseVision = 3;
@@ -58,6 +60,8 @@ namespace TurnZero
                 Width = field.Width,
                 HomeHeight = field.HomeHeight,
                 NeutralHeight = field.NeutralHeight,
+                LowObstacles = (GridCell[])(LowObstacles ?? Array.Empty<GridCell>()).Clone(),
+                Walls = (GridCell[])(Walls ?? Array.Empty<GridCell>()).Clone(),
                 BaseHealth = BaseHealth,
                 BaseVision = BaseVision,
                 UnitVision = CharacterVision,

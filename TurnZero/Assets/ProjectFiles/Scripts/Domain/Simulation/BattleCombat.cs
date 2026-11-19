@@ -1,10 +1,28 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace TurnZero
 {
     public static class BattleCombat
     {
+        public static bool CanTarget(GameRules rules, GridCell source, GridCell target, int range)
+        {
+            return rules.Contains(target) && source.Distance(target) <= range &&
+                !BattleTerrain.TryFindWall(rules, source, target, out _);
+        }
+
+        public static IEnumerable<GridCell> EffectArea(GameRules rules, GridCell center, int radius)
+        {
+            foreach (GridCell cell in BattleVisibility.Area(rules, center, radius))
+            {
+                if (!BattleTerrain.TryFindWall(rules, center, cell, out _))
+                {
+                    yield return cell;
+                }
+            }
+        }
+
         public static void Resolve(MatchState state, GameRules rules, BattleOrder[] orders, BattleTimeline timeline, int phase)
         {
             ResolutionStep step = new ResolutionStep
@@ -60,8 +78,19 @@ namespace TurnZero
                     APDelta = -spec.Cost
                 };
 
+                if (BattleTerrain.TryFindWall(rules, actor.Cell, order.Target, out GridCell wall))
+                {
+                    cue.Target = wall;
+                    cue.Label = "BLOCKED BY WALL";
+                    cue.BlockedByWall = true;
+                    cue.Area = 0;
+                    cue.Damage = 0;
+                    step.Cues.Add(cue);
+                    continue;
+                }
+
                 CaptureTargets(state, rules, cue);
-                state.Revealed[actor.Owner].UnionWith(BattleVisibility.Area(rules, order.Target, spec.Area));
+                state.Revealed[actor.Owner].UnionWith(EffectArea(rules, order.Target, spec.Area));
 
                 if (order.Action == BattleAction.Skill && rules.Characters[actor.Slot].SkillEffect == SkillEffect.BurningGround)
                 {
@@ -132,8 +161,7 @@ namespace TurnZero
 
         private static void CaptureTargets(MatchState state, GameRules rules, BattleCue cue)
         {
-            System.Collections.Generic.IEnumerable<GridCell> area = BattleVisibility.Area(rules, cue.Target, cue.Area);
-            System.Collections.Generic.HashSet<GridCell> cells = new System.Collections.Generic.HashSet<GridCell>(area);
+            HashSet<GridCell> cells = new HashSet<GridCell>(EffectArea(rules, cue.Target, cue.Area));
 
             foreach (BattleUnit unit in state.Units.Where(u => u.Owner != cue.Owner && u.Alive && u.Health > 0 && cells.Contains(u.Cell)))
             {

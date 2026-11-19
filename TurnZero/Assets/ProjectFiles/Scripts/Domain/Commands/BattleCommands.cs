@@ -71,7 +71,7 @@ namespace TurnZero
 
         public static bool Movable(MatchState state, GameRules rules, GridCell cell, int player = -1)
         {
-            if (!rules.Contains(cell))
+            if (!rules.Contains(cell) || rules.TerrainAt(cell) != TerrainKind.Ground)
             {
                 return false;
             }
@@ -148,7 +148,7 @@ namespace TurnZero
 
                 return rules.Home(player, order.Target) &&
                     Movable(state, rules, order.Target) &&
-                    home.Cell.Distance(order.Target) <= rules.BaseVision
+                    BattleVisibility.WithinBaseVision(rules, home.Cell, order.Target)
                     ? null
                     : "Revive inside your base vision on your field.";
             }
@@ -200,7 +200,7 @@ namespace TurnZero
                 {
                     if (previous.Distance(cell) != 1 || !Movable(state, rules, cell, player))
                     {
-                        return "The path must use adjacent tiles and avoid bases.";
+                        return "The path must use adjacent tiles and avoid bases and obstacles.";
                     }
 
                     previous = cell;
@@ -211,7 +211,14 @@ namespace TurnZero
 
             if (order.Action != BattleAction.Equipment)
             {
-                return unit.Cell.Distance(order.Target) <= spec.Range ? null : "Target is outside action range.";
+                if (unit.Cell.Distance(order.Target) > spec.Range)
+                {
+                    return "Target is outside action range.";
+                }
+
+                return BattleCombat.CanTarget(rules, unit.Cell, order.Target, spec.Range)
+                    ? null
+                    : "A wall blocks this attack.";
             }
 
             EquipmentSpec equipment = rules.Equipment[unit.Equipment];

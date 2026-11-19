@@ -117,7 +117,7 @@ namespace TurnZero
 
             foreach (GridCell start in starts)
             {
-                if (rules.Contains(start) && !distance.ContainsKey(start))
+                if (rules.Contains(start) && rules.TerrainAt(start) == TerrainKind.Ground && !distance.ContainsKey(start))
                 {
                     distance.Add(start, 0);
                     frontier.Enqueue(start);
@@ -137,7 +137,8 @@ namespace TurnZero
                 {
                     GridCell next = new GridCell(cell.X + direction.X, cell.Y + direction.Y);
 
-                    if (distance.ContainsKey(next) || !rules.Contains(next) || blocked.Contains(next))
+                    if (distance.ContainsKey(next) || !rules.Contains(next) || blocked.Contains(next) ||
+                        rules.TerrainAt(next) != TerrainKind.Ground)
                     {
                         continue;
                     }

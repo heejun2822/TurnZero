@@ -362,9 +362,9 @@ namespace TurnZero.Tests
                 Vision = 4,
                 Health = 3
             });
-            Assert.That(BattleVisibility.CanSee(enemy, state, 0, BattleVisibility.Vision(state, rules, 0)), Is.True);
+            Assert.That(BattleVisibility.CanSee(enemy, state, rules, 0, BattleVisibility.Vision(state, rules, 0)), Is.True);
             state.Structures[0].Health = 0;
-            Assert.That(BattleVisibility.CanSee(enemy, state, 0, BattleVisibility.Vision(state, rules, 0)), Is.False);
+            Assert.That(BattleVisibility.CanSee(enemy, state, rules, 0, BattleVisibility.Vision(state, rules, 0)), Is.False);
             Assert.That(BattleStatusEffects.Has(enemy, StatusEffectKind.Stealth, 1), Is.True);
         }
 
@@ -749,8 +749,8 @@ namespace TurnZero.Tests
             ResolutionStep installed = timeline.Steps.Single(s => s.Cues.Any(c => c.Kind == CueKind.Structure));
             ResolutionStep end = timeline.Steps.Last(s => s.Phase == 1);
 
-            Assert.That(BattleVisibility.CanSee(enemy, installed.After, 0, BattleVisibility.Vision(installed.After, rules, 0)), Is.False);
-            Assert.That(BattleVisibility.CanSee(enemy, end.After, 0, BattleVisibility.Vision(end.After, rules, 0)), Is.True);
+            Assert.That(BattleVisibility.CanSee(enemy, installed.After, rules, 0, BattleVisibility.Vision(installed.After, rules, 0)), Is.False);
+            Assert.That(BattleVisibility.CanSee(enemy, end.After, rules, 0, BattleVisibility.Vision(end.After, rules, 0)), Is.True);
         }
 
         [Test]

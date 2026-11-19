@@ -134,6 +134,16 @@ namespace TurnZero
             text.Append('/');
             text.Append(rules.PlanningSeconds.ToString("R", CultureInfo.InvariantCulture));
 
+            foreach (GridCell cell in rules.LowObstacles ?? Array.Empty<GridCell>())
+            {
+                text.Append($"/LOW/{cell.X}/{cell.Y}");
+            }
+
+            foreach (GridCell cell in rules.Walls ?? Array.Empty<GridCell>())
+            {
+                text.Append($"/WALL/{cell.X}/{cell.Y}");
+            }
+
             foreach (CharacterSpec character in rules.Characters)
             {
                 text.Append($"/{character.Id}/{character.Health}/{(int)character.SkillEffect}/{character.SkillDuration}");

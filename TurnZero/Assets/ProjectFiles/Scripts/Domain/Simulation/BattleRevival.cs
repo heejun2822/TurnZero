@@ -17,7 +17,7 @@ namespace TurnZero
                     state.Units.Any(u => u.Owner == unit.Owner && u.Alive) &&
                     rules.Home(unit.Owner, o.Target) &&
                     BattleCommands.Movable(state, rules, o.Target) &&
-                    state.Bases[unit.Owner].Cell.Distance(o.Target) <= rules.BaseVision;
+                    BattleVisibility.WithinBaseVision(rules, state.Bases[unit.Owner].Cell, o.Target);
             })
                 .ToArray();
 

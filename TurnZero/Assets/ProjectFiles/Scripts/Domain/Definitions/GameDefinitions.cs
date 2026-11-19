@@ -102,6 +102,13 @@ namespace TurnZero
         PortalExit = 1,
         Beacon = 2
     }
+    public enum TerrainKind
+    {
+        Ground,
+        LowObstacle,
+        Wall
+    }
+
     public enum Sight
     {
         Unknown = 0,

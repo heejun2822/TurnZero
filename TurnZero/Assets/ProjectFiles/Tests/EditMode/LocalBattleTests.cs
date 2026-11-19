@@ -135,6 +135,67 @@ namespace TurnZero.Tests
         }
 
         [Test]
+        public void LowObstaclesForceADetourWhileWallsAlsoBlockAttacksAndVision()
+        {
+            GameRules rules = Rules();
+            GridCell source = new GridCell(2, 8);
+            GridCell wall = new GridCell(2, 9);
+            GridCell behindWall = new GridCell(2, 10);
+            GridCell low = new GridCell(3, 8);
+            GridCell behindLow = new GridCell(4, 8);
+            rules.Walls = new[] { wall };
+            rules.LowObstacles = new[] { low };
+            MatchState state = Arena(rules);
+
+            foreach (BattleUnit ally in state.Units.Where(unit => unit.Owner == 0 && unit.Id != 1))
+            {
+                ally.Placed = false;
+            }
+
+            state.Units.Find(unit => unit.Id == 6).Cell = behindLow;
+            state.Units.Find(unit => unit.Id == 7).Cell = behindWall;
+            rules.Characters[0].Attack.Area = 2;
+
+            Assert.That(BattleCommands.Movable(state, rules, wall), Is.False);
+            Assert.That(BattleCommands.Movable(state, rules, low), Is.False);
+            Assert.That(BattlePathfinding.FindPath(state, rules, source, behindLow, 4, 0).Count, Is.EqualTo(4));
+            HashSet<GridCell> vision = BattleVisibility.Vision(state, rules, 0);
+            Assert.That(vision, Has.Member(wall).And.Member(behindLow).And.Not.Member(behindWall));
+            Assert.That(BattleCommands.Validate(state, rules, 0, Attack(1, behindWall.X, behindWall.Y)), Does.Contain("wall"));
+            Assert.That(BattleCommands.Validate(state, rules, 0, Attack(1, behindLow.X, behindLow.Y)), Is.Null);
+
+            BattleTimeline timeline = new BattleTimeline();
+            BattleCombat.Resolve(state, rules, new[] { Attack(1, source.X, source.Y) }, timeline, 3);
+            BattleCue cue = timeline.Steps.Single().VisibleCues(rules, 0, false).Single();
+            Assert.That(cue.UnitDamage.Keys, Has.Member(6).And.Not.Member(7));
+            Assert.That(cue.VisibleCells, Has.Member(behindLow).And.Not.Member(wall).And.Not.Member(behindWall));
+            Assert.That(state.Revealed[0], Has.No.Member(behindWall));
+        }
+
+        [Test]
+        public void DisplacedAttackHitsTheWallAndSpendsItsNormalCost()
+        {
+            GameRules rules = Rules();
+            rules.Walls = new[] { new GridCell(2, 9) };
+            MatchState state = Arena(rules);
+            BattleUnit actor = state.Units.Find(unit => unit.Id == 1);
+            BattleOrder order = Attack(1, actor.Cell.X, actor.Cell.Y, true);
+            Assert.That(BattleCommands.Validate(state, rules, 0, order), Is.Null);
+            actor.Cell = new GridCell(2, 10);
+            BattleTimeline timeline = new BattleTimeline();
+
+            BattleCombat.Resolve(state, rules, new[] { order }, timeline, 3);
+
+            BattleCue cue = timeline.Steps.Single().Cues.Single();
+            Assert.That(cue.BlockedByWall, Is.True);
+            Assert.That(cue.Target, Is.EqualTo(rules.Walls[0]));
+            Assert.That(cue.UnitDamage, Is.Empty);
+            Assert.That(state.Revealed[0], Is.Empty);
+            Assert.That(state.AP[0], Is.EqualTo(10 - rules.Characters[0].Skill.Cost));
+            Assert.That(actor.ReadyOn[(int)BattleAction.Skill], Is.GreaterThan(state.Turn));
+        }
+
+        [Test]
         public void DeploymentUsesFiveManualPositionsAndStartsWithTenAPExactlyOnce()
         {
             GameRules rules = Rules();

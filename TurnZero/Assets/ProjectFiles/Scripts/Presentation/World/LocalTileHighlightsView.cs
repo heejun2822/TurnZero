@@ -13,6 +13,7 @@ namespace TurnZero
         private readonly HashSet<GridCell> reservedTargets = new HashSet<GridCell>();
         private readonly HashSet<GridCell> swapTargets = new HashSet<GridCell>();
         private readonly HashSet<GridCell> previewCells = new HashSet<GridCell>();
+        private readonly HashSet<GridCell> attackPreview = new HashSet<GridCell>();
 
         public void Bind(BattleSession value)
         {
@@ -46,10 +47,19 @@ namespace TurnZero
                 : null;
             bool swapping = selected != null && session.Action == BattleAction.Equipment &&
                 selected.Equipment >= 0 && rules.Equipment[selected.Equipment].Effect == EquipmentEffect.Swap;
+            bool attacking = planning && session.Armed && !moving && spec != null &&
+                (session.Action == BattleAction.Attack || session.Action == BattleAction.Skill);
 
             reservedTargets.Clear();
             swapTargets.Clear();
             previewCells.Clear();
+            attackPreview.Clear();
+
+            if (attacking && session.HoverCell.HasValue &&
+                BattleCombat.CanTarget(rules, selected.Cell, session.HoverCell.Value, spec.Range))
+            {
+                attackPreview.UnionWith(BattleCombat.EffectArea(rules, session.HoverCell.Value, spec.Area));
+            }
 
             foreach (BattleOrder order in view.Orders)
             {
@@ -75,13 +85,15 @@ namespace TurnZero
             foreach (LocalTileView tile in tiles)
             {
                 GridCell cell = tile.Cell;
+                TerrainKind terrain = rules.TerrainAt(cell);
                 Color? highlight = null;
 
                 bool deploy = rules.Home(view.Player, cell) &&
+                    terrain == TerrainKind.Ground &&
                     (!view.OwnBase.Placed || cell != view.OwnBase.Cell) &&
                     (view.Phase == BattlePhase.BasePlacement ||
                     view.Phase == BattlePhase.UnitPlacement &&
-                    view.OwnBase.Cell.Distance(cell) <= rules.BaseVision);
+                    BattleVisibility.WithinBaseVision(rules, view.OwnBase.Cell, cell));
 
                 if (deploy)
                 {
@@ -96,11 +108,16 @@ namespace TurnZero
                     {
                         range = reachable.Contains(cell);
                     }
+                    else if (attacking)
+                    {
+                        range = BattleCombat.CanTarget(rules, selected.Cell, cell, spec.Range);
+                    }
 
                     if (session.Action == BattleAction.Revive)
                     {
                         range = rules.Home(view.Player, cell) &&
-                            view.OwnBase.Cell.Distance(cell) <= rules.BaseVision &&
+                            terrain == TerrainKind.Ground &&
+                            BattleVisibility.WithinBaseVision(rules, view.OwnBase.Cell, cell) &&
                             cell != view.OwnBase.Cell;
                     }
 
@@ -115,7 +132,8 @@ namespace TurnZero
                         range = swapTargets.Contains(cell);
                     }
                     else if (session.Action == BattleAction.Equipment &&
-                        (cell == view.OwnBase.Cell || view.EnemyBase != null && cell == view.EnemyBase.Cell))
+                        (terrain != TerrainKind.Ground ||
+                        cell == view.OwnBase.Cell || view.EnemyBase != null && cell == view.EnemyBase.Cell))
                     {
                         range = false;
                     }
@@ -136,7 +154,7 @@ namespace TurnZero
                         previewRadius = spec.Area;
                     }
 
-                    if (session.HoverCell.HasValue &&
+                    if (attacking ? attackPreview.Contains(cell) : session.HoverCell.HasValue &&
                         spec != null &&
                         session.Action != BattleAction.Move &&
                         cell.Distance(session.HoverCell.Value) <= previewRadius &&
@@ -167,7 +185,7 @@ namespace TurnZero
                     ? new Color(0.28f, 0.25f, 0.20f)
                     : field.TileColor(cell.X, owner == 1 ? rules.Height - 1 - cell.Y : cell.Y);
 
-                tile.Render(ground, view.Sight(cell), highlight);
+                tile.Render(ground, view.Sight(cell), highlight, terrain);
             }
 
         }

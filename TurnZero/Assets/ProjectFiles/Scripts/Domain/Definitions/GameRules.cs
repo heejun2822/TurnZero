@@ -21,6 +21,8 @@ namespace TurnZero
         public float TurnStartSeconds = 2;
         public float PlanningSeconds = 30;
         public int Seed = 2471;
+        public GridCell[] LowObstacles = Array.Empty<GridCell>();
+        public GridCell[] Walls = Array.Empty<GridCell>();
         public CharacterSpec[] Characters;
         public EquipmentSpec[] Equipment;
 
@@ -36,6 +38,16 @@ namespace TurnZero
             return Contains(cell) && (player == 0 ? cell.Y < HomeHeight : cell.Y >= HomeHeight + NeutralHeight);
         }
 
+        public TerrainKind TerrainAt(GridCell cell)
+        {
+            if (Walls != null && Array.IndexOf(Walls, cell) >= 0)
+            {
+                return TerrainKind.Wall;
+            }
+
+            return LowObstacles != null && Array.IndexOf(LowObstacles, cell) >= 0 ? TerrainKind.LowObstacle : TerrainKind.Ground;
+        }
+
         public int BaseId(int player)
         {
             return GameDefinitions.FirstBaseId + player;
@@ -47,6 +59,8 @@ namespace TurnZero
 
             copy.Characters = Array.ConvertAll(Characters, c => c.Copy());
             copy.Equipment = Array.ConvertAll(Equipment, e => e.Copy());
+            copy.LowObstacles = (GridCell[])(LowObstacles ?? Array.Empty<GridCell>()).Clone();
+            copy.Walls = (GridCell[])(Walls ?? Array.Empty<GridCell>()).Clone();
 
             return copy;
         }
@@ -75,6 +89,14 @@ namespace TurnZero
                 Equipment.Length < 1)
             {
                 throw new ArgumentException("Invalid local battle configuration.");
+            }
+
+            LowObstacles ??= Array.Empty<GridCell>();
+            Walls ??= Array.Empty<GridCell>();
+            if (LowObstacles.Concat(Walls).Any(cell => !Contains(cell)) ||
+                LowObstacles.Concat(Walls).Distinct().Count() != LowObstacles.Length + Walls.Length)
+            {
+                throw new ArgumentException("Terrain tiles must be unique and inside the battlefield.");
             }
 
             if (Characters.Any(c => c == null) ||
