@@ -318,10 +318,10 @@ namespace TurnZero
                 {
                     session.Events.Path(new List<GridCell>(path));
                 }
-                else if (!session.Running && !dragging && onBoard && world.TryCell(cameraRig.Camera, point, out GridCell cell))
+                else if (!session.Running && !dragging && onBoard &&
+                    world.TryCell(cameraRig.Camera, point, out GridCell cell, out int id))
                 {
-                    if (session.Match.Phase == BattlePhase.Planning &&
-                        world.TryActor(cameraRig.Camera, point, out int id) && !session.Armed)
+                    if (session.Match.Phase == BattlePhase.Planning && id != 0 && !session.Armed)
                     {
                         session.Events.Select(id);
                     }

@@ -52,19 +52,31 @@ namespace TurnZero
 
         public bool TryCell(Camera camera, Vector2 screen, out GridCell cell)
         {
+            return TryCell(camera, screen, out cell, out _);
+        }
+
+        public bool TryCell(Camera camera, Vector2 screen, out GridCell cell, out int characterId)
+        {
+            const float maxDistance = 300;
+            characterId = 0;
             Ray ray = camera.ScreenPointToRay(screen);
+            bool hasHit = Physics.Raycast(ray, out RaycastHit hit, maxDistance);
+            LocalActorView actor = hasHit ? hit.collider.GetComponentInParent<LocalActorView>() : null;
+            actor ??= actors.LastSeenHit(ray, hasHit ? hit.distance : maxDistance);
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 300))
+            if (actor != null)
             {
-                LocalActorView actor = hit.collider.GetComponentInParent<LocalActorView>();
-
-                if (actor != null)
+                cell = actor.Cell;
+                if (actor.EntityId < GameDefinitions.FirstBaseId)
                 {
-                    cell = actor.Cell;
-
-                    return true;
+                    characterId = actor.EntityId;
                 }
 
+                return true;
+            }
+
+            if (hasHit)
+            {
                 LocalTileView tile = hit.collider.GetComponentInParent<LocalTileView>();
 
                 if (tile != null)
@@ -89,27 +101,6 @@ namespace TurnZero
             cell = default;
 
             return false;
-        }
-
-        public bool TryActor(Camera camera, Vector2 screen, out int id)
-        {
-            id = 0;
-
-            if (!Physics.Raycast(camera.ScreenPointToRay(screen), out RaycastHit hit, 300))
-            {
-                return false;
-            }
-
-            LocalActorView actor = hit.collider.GetComponentInParent<LocalActorView>();
-
-            if (actor == null || actor.EntityId >= GameDefinitions.FirstBaseId)
-            {
-                return false;
-            }
-
-            id = actor.EntityId;
-
-            return true;
         }
 
         private void Refresh()

@@ -147,11 +147,32 @@ namespace TurnZero
                     seen == null
                     ? ""
                     : $"{rules.Characters[seen.Unit.Slot].Name}\n{view.Turn - seen.Turn} T AGO / {seen.Unit.Health} HP",
-                    Color.gray,
-                    false,
+                    seen == null ? Color.gray : LocalBattleWorld.Team(seen.Unit.Owner),
+                    seen?.Unit.Id == session.SelectedId,
                     true);
             }
 
+        }
+
+        internal LocalActorView LastSeenHit(Ray ray, float maxDistance)
+        {
+            LocalActorView closest = null;
+            foreach (LocalActorView ghost in ghosts)
+            {
+                if (!ghost.isActiveAndEnabled)
+                {
+                    continue;
+                }
+
+                float distance = ghost.ModelHitDistance(ray);
+                if (distance < maxDistance)
+                {
+                    closest = ghost;
+                    maxDistance = distance;
+                }
+            }
+
+            return closest;
         }
 
         public bool Play(BattleCue cue)

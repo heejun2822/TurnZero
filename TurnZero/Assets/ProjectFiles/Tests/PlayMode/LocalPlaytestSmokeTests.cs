@@ -571,6 +571,104 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator LastSeenSilhouetteSelectsTheObservedEnemyAndStillTargetsItsTile()
+        {
+            configuration.CharacterVision = 7;
+            session.Initialize(configuration);
+            session.Events.AutoDeploy();
+            yield return Planning();
+
+            const int enemyId = 6;
+            BattleUnit enemy = session.View.FindUnit(enemyId);
+            Assert.That(enemy, Is.Not.Null);
+            GridCell observedCell = new GridCell(enemy.Cell.X, enemy.Cell.Y + 1);
+            GridCell hiddenCell = new GridCell(enemy.Cell.X, enemy.Cell.Y + 2);
+            session.Events.Switch();
+            session.Events.Select(enemyId);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Tile(hiddenCell);
+            Assert.That(session.View.FindOrder(enemyId), Is.Not.Null, session.Message);
+            session.Events.Switch();
+            session.Events.Resolve();
+            yield return Planning();
+
+            Assert.That(session.View.FindUnit(enemyId), Is.Null);
+            Assert.That(session.View.FindLastSeen(enemyId)?.Unit.Cell, Is.EqualTo(observedCell));
+            Assert.That(session.MovementHistory().Any(trace => trace.ActorId == enemyId && trace.Target == observedCell), Is.True);
+            session.Events.Focus(observedCell, true);
+            yield return new WaitForSecondsRealtime(0.45f);
+
+            LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
+            LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
+            LocalActorView ghost = world.GetComponentsInChildren<LocalActorView>().Single(actor => actor.name == "Last seen 6");
+            Renderer model = ghost.transform.Find("Model").GetComponentsInChildren<Renderer>()
+                .OrderByDescending(part => part.bounds.size.sqrMagnitude).First();
+            Vector2 point = rig.Camera.WorldToScreenPoint(model.bounds.center);
+            Assert.That(world.TryCell(rig.Camera, point, out GridCell hitCell, out int hitId), Is.True);
+            Assert.That(hitCell, Is.EqualTo(observedCell));
+            Assert.That(hitId, Is.EqualTo(enemyId));
+            LineRenderer traceLine = world.GetComponentsInChildren<LineRenderer>()
+                .Single(line => line.name == "Actual movement" && line.positionCount == 2);
+            float originalWidth = traceLine.widthMultiplier;
+
+            Mouse mouse = InputSystem.AddDevice<Mouse>();
+            Touchscreen touch = InputSystem.AddDevice<Touchscreen>();
+            try
+            {
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = point }.WithButton(MouseButton.Left));
+                yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = point });
+                yield return null;
+
+                Assert.That(session.SelectedId, Is.EqualTo(enemyId));
+                Assert.That(session.Selected.Cell, Is.EqualTo(observedCell));
+                Assert.That(Text("Selected status").text, Is.EqualTo("LAST OBSERVED / READ ONLY"));
+                Assert.That(ghost.transform.Find("Selection").gameObject.activeSelf, Is.True);
+                Assert.That(traceLine.widthMultiplier, Is.GreaterThan(originalWidth));
+
+                session.Events.ClearSelection();
+                InputSystem.QueueStateEvent(touch, new TouchState
+                {
+                    touchId = 1,
+                    phase = UnityEngine.InputSystem.TouchPhase.Began,
+                    position = point,
+                    pressure = 1
+                });
+                yield return null;
+                InputSystem.QueueStateEvent(touch, new TouchState
+                {
+                    touchId = 1,
+                    phase = UnityEngine.InputSystem.TouchPhase.Ended,
+                    position = point
+                });
+                yield return null;
+                Assert.That(session.SelectedId, Is.EqualTo(enemyId));
+                yield return null;
+
+                session.Events.Select(5);
+                session.Events.SetAction(BattleAction.Skill);
+                Assert.That(session.Armed, Is.True);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = point }.WithButton(MouseButton.Left));
+                yield return null;
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = point });
+                yield return null;
+                Assert.That(session.SelectedId, Is.EqualTo(5));
+                Assert.That(session.View.FindOrder(5)?.Target, Is.EqualTo(observedCell), session.Message);
+
+                LocalActorView visible = world.GetComponentsInChildren<LocalActorView>().Single(actor => actor.name == "Entity 1");
+                visible.transform.position = ghost.transform.position;
+                Physics.SyncTransforms();
+                Assert.That(world.TryCell(rig.Camera, point, out _, out int priorityId), Is.True);
+                Assert.That(priorityId, Is.EqualTo(visible.EntityId));
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(touch);
+                InputSystem.RemoveDevice(mouse);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator ClickingAnAlreadyDeployedModelPlacesTheNextCharacterOnItsTile()
         {
             Mouse mouse = InputSystem.AddDevice<Mouse>();

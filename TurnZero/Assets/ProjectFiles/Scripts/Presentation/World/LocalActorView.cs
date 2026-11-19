@@ -33,6 +33,21 @@ namespace TurnZero
         public int EntityId => entityId;
         public GridCell Cell { get; private set; }
 
+        internal float ModelHitDistance(Ray ray)
+        {
+            float closest = float.PositiveInfinity;
+            foreach (Renderer part in modelParts)
+            {
+                if (part.enabled && part.gameObject.activeInHierarchy &&
+                    part.bounds.IntersectRay(ray, out float distance) && distance < closest)
+                {
+                    closest = distance;
+                }
+            }
+
+            return closest;
+        }
+
         public void Bind(Camera camera)
         {
             viewCamera = camera;
