@@ -277,7 +277,7 @@ namespace TurnZero.Editor
                 0.17f,
                 0.93f,
                 0.80f,
-                "<color=#39D1BE>SELECT & FOCUS</color>\nClick a model or card. 1-5 selects your roster; repeat a key quickly or double-click a card to focus. Click a stacked tile again to cycle observed characters.\n\n<color=#39D1BE>PLAN ONE ACTION</color>\nQ move / W attack / E skill / R equipment / T wait-cancel. Choose an action, then click a tile. Right-click moves immediately. Drag the selected character to draw a manual path. REVIVE appears on defeated ally cards.\n\n<color=#39D1BE>CAMERA & TOUCH</color>\nDrag empty battlefield space to pan. Scroll to zoom. On mobile: drag to pan, pinch to zoom, drag a selected character to draw a path, double-tap a card to focus. Camera controls lock during resolution.\n\n<color=#E7B768>SOLO TESTING</color>\nHUMAN VS BOT provides an automatic opponent. TAB switches teams in LOCAL TWO PLAYER; each sees their own field below. ENTER locks your team; both ready resolves immediately. P pauses the planning clock. SPACE resolves or fast-forwards. VISION toggles clearly marked debug sight. LOBBY returns to deck and field setup.\n\nAmber AP is reserved; teal is available. Dark slots are empty. Enemy * values are last observed. Local rule assumptions are recorded in DevelopmentPlan.md and the configuration asset.",
+                "<color=#39D1BE>SELECT & FOCUS</color>\nClick a model or card. 1-5 selects your roster; repeat a key quickly or double-click a card to focus. Click a stacked tile again to cycle observed characters.\n\n<color=#39D1BE>PLAN ONE ACTION</color>\nQ move / W attack / E skill / R equipment / T wait-cancel. Choose an action, then click a tile. Right-click moves immediately. Drag the selected character to draw a manual path. REVIVE appears on defeated ally cards.\n\n<color=#39D1BE>CAMERA & TOUCH</color>\nDrag empty battlefield space to pan. Scroll to zoom. On mobile: drag to pan, pinch to zoom, drag a selected character to draw a path, double-tap a card to focus. Drag or zoom during playback to take control. Press C or AUTO CAMERA to resume.\n\n<color=#E7B768>SOLO TESTING</color>\nHUMAN VS BOT provides an automatic opponent. TAB switches teams in LOCAL TWO PLAYER; each sees their own field below. ENTER locks your team; both ready resolves immediately. P pauses the planning clock. SPACE resolves or fast-forwards. VISION toggles clearly marked debug sight. LOBBY returns to deck and field setup.\n\nAmber AP is reserved; teal is available. Dark slots are empty. Enemy * values are last observed. Local rule assumptions are recorded in DevelopmentPlan.md and the configuration asset.",
                 14,
                 muted);
 
@@ -741,7 +741,7 @@ namespace TurnZero.Editor
                 0.72f,
                 0.95f,
                 0.79f,
-                "12 x 20 FIELD  /  FIVE CHARACTERS PER TEAM  /  SIMULTANEOUS TURNS",
+                $"{rules.Width} x {rules.Height} FIELD  /  FIVE CHARACTERS PER TEAM  /  SIMULTANEOUS TURNS",
                 12,
                 muted);
 
@@ -749,6 +749,27 @@ namespace TurnZero.Editor
             List<TMP_Text> labels = new List<TMP_Text>();
             List<Button> decks = new List<Button>();
             List<TMP_Text> deckTexts = new List<TMP_Text>();
+
+            Text("Battlefield label", body, 0.05f, 0.63f, 0.22f, 0.71f, "BATTLEFIELD", 11, muted);
+
+            for (int i = 0; i < configuration.Fields.Length; i++)
+            {
+                float left = 0.23f + i * 0.72f / configuration.Fields.Length;
+                float right = 0.23f + (i + 1) * 0.72f / configuration.Fields.Length - 0.01f;
+                Button button = Button(
+                    $"Battlefield {i + 1}",
+                    body,
+                    left,
+                    0.63f,
+                    right,
+                    0.71f,
+                    configuration.Fields[i].DisplayName,
+                    11,
+                    out TMP_Text label);
+
+                fields.Add(button);
+                labels.Add(label);
+            }
 
             for (int owner = 0; owner < GameDefinitions.PlayerCount; owner++)
             {
@@ -758,7 +779,7 @@ namespace TurnZero.Editor
                     0.05f + owner * 0.46f,
                     0.24f,
                     0.49f + owner * 0.46f,
-                    0.69f,
+                    0.61f,
                     ink,
                     false);
 
@@ -772,32 +793,13 @@ namespace TurnZero.Editor
                     $"PLAYER 0{owner + 1}",
                     23,
                     LocalBattleWorld.Team(owner));
-                Text("Field label", team, 0.04f, 0.73f, 0.96f, 0.84f, "SELECT HOME FIELD", 11, muted);
-
-                for (int i = 0; i < 3; i++)
-                {
-                    Button button = Button(
-                        $"P{owner + 1} field {i + 1}",
-                        team,
-                        0.04f + i * 0.31f,
-                        0.59f,
-                        0.33f + i * 0.31f,
-                        0.73f,
-                        i < configuration.Fields.Length ? configuration.Fields[i].DisplayName : "EMPTY",
-                        11,
-                        out TMP_Text label);
-
-                    fields.Add(button);
-                    labels.Add(label);
-                }
-
                 Text(
                     "Roster list",
                     team,
                     0.04f,
                     0.35f,
                     0.96f,
-                    0.56f,
+                    0.77f,
                     "STARTER ROSTER / 5 DISTINCT CHARACTERS\nVANGUARD  /  SHADE  /  PYRE  /  BINDER  /  DEADEYE",
                     11,
                     muted);

@@ -220,12 +220,14 @@ namespace TurnZero.Tests
             yield return Planning();
             GridCell ownTarget = session.View.FindUnit(1).Cell;
             session.Events.Select(5);
-            session.Events.SetAction(BattleAction.Attack);
+            session.Events.SetAction(BattleAction.Skill);
             session.Events.Tile(session.Match.DebugSnapshot().Units.Find(unit => unit.Id == 6).Cell);
+            Assert.That(session.View.FindOrder(5), Is.Not.Null, session.Message);
             session.Events.Switch();
             session.Events.Select(10);
-            session.Events.SetAction(BattleAction.Attack);
+            session.Events.SetAction(BattleAction.Skill);
             session.Events.Tile(ownTarget);
+            Assert.That(session.View.FindOrder(10), Is.Not.Null, session.Message);
             session.Events.Switch();
             session.Events.Resolve();
             yield return Planning();

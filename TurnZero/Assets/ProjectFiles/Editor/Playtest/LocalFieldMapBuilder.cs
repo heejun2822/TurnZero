@@ -1,16 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System;
-using TMPro;
-using UnityEditor.SceneManagement;
 using UnityEditor.Tilemaps;
 using UnityEditor;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
-using UnityEngine.Rendering;
-using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
-using UnityEngine.UI;
 using UnityEngine;
 
 namespace TurnZero.Editor
@@ -25,14 +18,47 @@ namespace TurnZero.Editor
             Grid grid = map.AlliedField.layoutGrid;
             int height = field.HomeHeight * 2 + field.NeutralHeight;
             float spacing = field.TileSpacing;
+            for (int i = 0; i < cells.Length; i++)
+            {
+                GridCell cell = cells[i];
+                if (cell.X < 0 || cell.X >= field.Width || cell.Y < 0 || cell.Y >= height)
+                {
+                    throw new InvalidOperationException($"Remove floor {cell} before shrinking the field.");
+                }
+            }
+
+            map.name = $"Field / {field.Width} x {height}";
             grid.cellSize = new Vector3(spacing, spacing, 1);
             grid.transform.localPosition = new Vector3(-field.Width * spacing / 2, 0, -height * spacing / 2);
 
             for (int i = 0; i < tiles.Length; i++)
             {
-                tiles[i].transform.position = map.Position(cells[i]);
-                tiles[i].transform.Find("Surface").localScale = new Vector3(spacing - 0.2f, 0.16f, spacing - 0.2f);
-                tiles[i].transform.Find("Range outline").localScale = new Vector3(spacing - 0.06f, 0.08f, spacing - 0.06f);
+                Transform tile = tiles[i].transform;
+                Transform layer = map.FieldFor(cells[i]).transform;
+                if (tile.parent != layer)
+                {
+                    tile.SetParent(layer, true);
+                }
+
+                PositionFloor(tile, map.Position(cells[i]), spacing);
+            }
+
+            HashSet<GridCell> existing = new HashSet<GridCell>(cells);
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.AssetRoot + "Prefabs/World/Tile.prefab");
+
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < field.Width; x++)
+                {
+                    GridCell cell = new GridCell(x, y);
+                    if (existing.Contains(cell))
+                    {
+                        continue;
+                    }
+
+                    GameObject floor = (GameObject)PrefabUtility.InstantiatePrefab(prefab, map.FieldFor(cell).transform);
+                    PositionFloor(floor.transform, map.Position(cell), spacing);
+                }
             }
 
             Transform[] boundaries = map.transform.GetComponentsInChildren<Transform>()
@@ -44,6 +70,13 @@ namespace TurnZero.Editor
                 boundaries[i].localPosition = new Vector3(0, 0.01f, (row - height * 0.5f) * spacing);
                 boundaries[i].localScale = new Vector3(field.Width * spacing, 0.025f, 0.045f);
             }
+        }
+
+        private static void PositionFloor(Transform tile, Vector3 position, float spacing)
+        {
+            tile.position = position;
+            tile.Find("Surface").localScale = new Vector3(spacing - 0.2f, 0.16f, spacing - 0.2f);
+            tile.Find("Range outline").localScale = new Vector3(spacing - 0.06f, 0.08f, spacing - 0.06f);
         }
 
         public static LocalFieldMap Build(GameObject board, GameObject tilePrefab, FieldDefinition field, GameRules rules)

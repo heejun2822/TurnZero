@@ -193,12 +193,15 @@ namespace TurnZero.Editor
                     asset.DisplayName = fieldNames[slot];
                     asset.Ground = colors[slot];
                     asset.Alternate = colors[slot] * 1.12f;
+                    asset.HomeTiles = new int[asset.Width * asset.HomeHeight];
 
-                    for (int y = 0; y < 8; y++)
+                    for (int y = 0; y < asset.HomeHeight; y++)
                     {
-                        for (int x = 0; x < 12; x++)
+                        for (int x = 0; x < asset.Width; x++)
                         {
-                            asset.HomeTiles[y * 12 + x] = slot == 1 ? ((x + y) % 3 == 0 ? 1 : 0) : slot == 2 ? (x % 3 == 0 ? 1 : 0) : (x + y) % 2;
+                            asset.HomeTiles[y * asset.Width + x] = slot == 1
+                                ? ((x + y) % 3 == 0 ? 1 : 0)
+                                : slot == 2 ? (x % 3 == 0 ? 1 : 0) : (x + y) % 2;
                         }
                     }
                 });

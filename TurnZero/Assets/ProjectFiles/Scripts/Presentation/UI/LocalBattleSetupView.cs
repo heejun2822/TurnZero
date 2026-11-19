@@ -49,7 +49,7 @@ namespace TurnZero
             {
                 int index = i;
 
-                fieldHandlers[i] = () => session.SetField(index / 3, index % 3);
+                fieldHandlers[i] = () => session.SetField(index);
                 fieldButtons[i].onClick.AddListener(fieldHandlers[i]);
             }
 
@@ -68,14 +68,11 @@ namespace TurnZero
 
             for (int i = 0; i < fieldButtons.Length; i++)
             {
-                int field = i % 3;
-
                 fieldButtons[i].interactable = !LocalSceneFlow.IsLoading &&
-                    field < session.Configuration.Fields.Length &&
-                    (!session.IsBotMatch || i / 3 == 0);
+                    i < session.Configuration.Fields.Length;
 
-                fieldLabels[i].text = (session.Setup.Fields[i / 3] == field ? "> " : "") + (field < session.Configuration.Fields.Length
-                    ? session.Configuration.Fields[field].DisplayName.ToUpperInvariant()
+                fieldLabels[i].text = (session.Setup.MapIndex == i ? "> " : "") + (i < session.Configuration.Fields.Length
+                    ? session.Configuration.Fields[i].DisplayName.ToUpperInvariant()
                     : "EMPTY");
             }
 
@@ -97,7 +94,7 @@ namespace TurnZero
             startButton.interactable = !LocalSceneFlow.IsLoading;
             autoDeployButton.interactable = !LocalSceneFlow.IsLoading;
             modeButton.interactable = !LocalSceneFlow.IsLoading;
-            messageText.text = session.Message ?? "Choose a field and equipment deck, then start a local match.";
+            messageText.text = session.Message ?? "Choose a battlefield and equipment deck, then start a local match.";
             modeLabel.text = session.IsBotMatch ? "HUMAN VS BOT" : "LOCAL TWO PLAYER";
         }
 

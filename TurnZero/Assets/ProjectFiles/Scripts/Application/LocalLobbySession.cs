@@ -25,14 +25,14 @@ namespace TurnZero
             Changed?.Invoke();
         }
 
-        public void SetField(int player, int field)
+        public void SetField(int field)
         {
-            if (!CanEdit(player) || field < 0 || field >= configuration.Fields.Length)
+            if (LocalSceneFlow.IsLoading || field < 0 || field >= configuration.Fields.Length)
             {
                 return;
             }
 
-            Setup.Fields[player] = field;
+            Setup.MapIndex = field;
             Message = null;
             Changed?.Invoke();
         }
@@ -79,8 +79,6 @@ namespace TurnZero
 
             if (IsBotMatch)
             {
-                Setup.Fields[1] = 0;
-
                 for (int slot = 0; slot < GameDefinitions.EquipmentDeckSlots; slot++)
                 {
                     Setup.EquipmentDecks[1][slot] = slot < Rules.Equipment.Length ? slot : -1;

@@ -58,7 +58,8 @@ namespace TurnZero
         public string Message { get; private set; }
         public GridCell? HoverCell { get; private set; }
         public GridCell? PortalEntrance { get; private set; }
-        public int[] Fields => setup.Fields;
+        public int MapIndex => setup.MapIndex;
+        public FieldDefinition Field => Configuration.Fields[MapIndex];
         public int[][] EquipmentDecks => setup.EquipmentDecks;
 
         private LocalMatchSetup setup;
@@ -186,7 +187,7 @@ namespace TurnZero
             replay.Reset();
             playback = null;
 
-            Match = new LocalBattleMatch(Configuration.CreateRules());
+            Match = new LocalBattleMatch(Configuration.CreateRules(MapIndex));
             bot = IsBotMatch ? new BattleBotController(Match, 1) : null;
             cachedView = null;
             Player = 0;
@@ -241,19 +242,19 @@ namespace TurnZero
                 return;
             }
 
-            if (IsBotMatch)
+            string error;
+            bool deployed = IsBotMatch
+                ? Match.AutoDeploy(0, clock, out error) && bot.Deploy(clock, out error)
+                : Match.AutoDeploy(clock, out error);
+
+            if (!deployed)
             {
-                if (!Match.AutoDeploy(0, clock, out string error) || !bot.Deploy(clock, out error))
-                {
-                    Message = error;
-                    Events.Refresh();
-                    return;
-                }
+                Player = Match.PlacementPlayer;
+                Message = error;
+                Events.Refresh();
+                return;
             }
-            else
-            {
-                Match.AutoDeploy(clock);
-            }
+
             Player = 0;
             SelectedId = 1;
             Message = "Both teams deployed. The first turn starts with 10 AP.";

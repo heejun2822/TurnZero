@@ -31,6 +31,9 @@ namespace TurnZero.Tests
 
             GameRules rules = new GameRules
             {
+                Width = 12,
+                HomeHeight = 8,
+                NeutralHeight = 4,
                 Characters = new CharacterSpec[5],
                 Equipment = new[]
                 {

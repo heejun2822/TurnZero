@@ -6,9 +6,9 @@ namespace TurnZero
     [Serializable]
     public sealed class GameRules
     {
-        public int Width = 12;
-        public int HomeHeight = 8;
-        public int NeutralHeight = 4;
+        public int Width = GameDefinitions.DefaultFieldWidth;
+        public int HomeHeight = GameDefinitions.DefaultHomeHeight;
+        public int NeutralHeight = GameDefinitions.DefaultNeutralHeight;
         public int BaseHealth = 30;
         public int BaseVision = 3;
         public int UnitVision = 2;

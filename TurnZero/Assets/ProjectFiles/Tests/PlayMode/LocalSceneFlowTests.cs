@@ -26,9 +26,10 @@ namespace TurnZero.Tests
                 lobby.ToggleMode();
             }
 
+            lobby.Setup.MapIndex = 0;
+
             for (int player = 0; player < GameDefinitions.PlayerCount; player++)
             {
-                lobby.Setup.Fields[player] = 0;
                 lobby.Setup.EquipmentDecks[player] = new[] { 0, 1, 2, -1, -1 };
             }
         }
@@ -39,21 +40,23 @@ namespace TurnZero.Tests
             Assert.That(Object.FindAnyObjectByType<BattleSession>(), Is.Null);
             Assert.That(Object.FindAnyObjectByType<LocalFieldMap>(), Is.Null);
             Assert.That(Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
-            GameObject.Find("P1 field 2").GetComponent<Button>().onClick.Invoke();
-            GameObject.Find("P2 field 3").GetComponent<Button>().onClick.Invoke();
+            GameObject.Find("Battlefield 2").GetComponent<Button>().onClick.Invoke();
+            GameObject.Find("Battlefield 3").GetComponent<Button>().onClick.Invoke();
             GameObject.Find("P1 equipment slot 1").GetComponent<Button>().onClick.Invoke();
             LocalMatchSetup selection = lobby.Setup;
             Assert.That(selection.EquipmentDecks[0][0], Is.EqualTo(-1));
             GameObject.Find("Start deployment").GetComponent<Button>().onClick.Invoke();
             Assert.That(LocalSceneFlow.IsLoading, Is.True);
-            selection.Fields[0] = 0;
+            selection.MapIndex = 0;
             selection.EquipmentDecks[0][0] = 0;
             yield return WaitForScene(GameDefinitions.LocalBattleScenePath);
 
             BattleSession battle = Object.FindAnyObjectByType<BattleSession>();
             Assert.That(lobby == null, Is.True);
             Assert.That(battle.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
-            CollectionAssert.AreEqual(new[] { 1, 2 }, battle.Fields);
+            Assert.That(battle.MapIndex, Is.EqualTo(2));
+            Assert.That(battle.Field.DisplayName, Is.EqualTo("Slate keep").IgnoreCase);
+            Assert.That(battle.Match.Rules.Walls, Is.EquivalentTo(battle.Configuration.CreateRules(2).Walls));
             CollectionAssert.AreEqual(new[] { 1, 2 }, battle.Match.DebugSnapshot().EquipmentDecks[0]);
             Assert.That(Object.FindAnyObjectByType<LocalBattleSetupView>(), Is.Null);
             Assert.That(Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
@@ -76,11 +79,13 @@ namespace TurnZero.Tests
         {
             GameObject.Find("Match mode").GetComponent<Button>().onClick.Invoke();
             Assert.That(lobby.IsBotMatch, Is.True);
-            lobby.SetField(1, 2);
+            Button map = GameObject.Find("Battlefield 3").GetComponent<Button>();
+            Assert.That(map.interactable, Is.True);
+            map.onClick.Invoke();
             lobby.CycleDeck(1, 0);
-            Assert.That(lobby.Setup.Fields[1], Is.Zero);
+            Assert.That(lobby.Setup.MapIndex, Is.EqualTo(2));
             Assert.That(lobby.Setup.EquipmentDecks[1][0], Is.Zero);
-            Assert.That(GameObject.Find("P2 field 2").GetComponent<Button>().interactable, Is.False);
+            Assert.That(GameObject.Find("P2 equipment slot 1").GetComponent<Button>().interactable, Is.False);
             GameObject.Find("Quick deploy").GetComponent<Button>().onClick.Invoke();
             yield return WaitForScene(GameDefinitions.LocalBattleScenePath);
             BattleSession battle = Object.FindAnyObjectByType<BattleSession>();
@@ -93,6 +98,7 @@ namespace TurnZero.Tests
 
             Assert.That(battle.Match.Phase, Is.EqualTo(BattlePhase.Planning));
             Assert.That(battle.IsBotMatch, Is.True);
+            Assert.That(battle.MapIndex, Is.EqualTo(2));
             Assert.That(battle.BotPlanningCount, Is.EqualTo(1));
             Assert.That(battle.BotPlan.Decisions.All(decision => decision.Accepted), Is.True);
             Assert.That(battle.Player, Is.Zero);
@@ -102,7 +108,7 @@ namespace TurnZero.Tests
         public IEnumerator ReturnToLobbyKeepsSelectionAndNewMatchDiscardsOldBattleState()
         {
             lobby.ToggleMode();
-            lobby.SetField(0, 2);
+            lobby.SetField(2);
             lobby.QuickStart();
             yield return WaitForScene(GameDefinitions.LocalBattleScenePath);
             BattleSession oldBattle = Object.FindAnyObjectByType<BattleSession>();
@@ -114,7 +120,7 @@ namespace TurnZero.Tests
             Assert.That(oldBattle == null, Is.True);
             lobby = Object.FindAnyObjectByType<LocalLobbySession>();
             Assert.That(lobby.IsBotMatch, Is.True);
-            Assert.That(lobby.Setup.Fields[0], Is.EqualTo(2));
+            Assert.That(lobby.Setup.MapIndex, Is.EqualTo(2));
             lobby.ToggleMode();
             lobby.StartMatch();
             yield return WaitForScene(GameDefinitions.LocalBattleScenePath);

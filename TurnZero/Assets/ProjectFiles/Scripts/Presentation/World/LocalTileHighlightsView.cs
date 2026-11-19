@@ -24,6 +24,7 @@ namespace TurnZero
         public void Render(BattleView view)
         {
             GameRules rules = session.Rules;
+            FieldDefinition field = session.Field;
 
             BattleUnit selected = view.FindUnit(session.SelectedId);
             bool planning = view.Phase == BattlePhase.Planning && !view.Ready && selected != null && selected.Owner == view.Player;
@@ -180,7 +181,6 @@ namespace TurnZero
                 }
 
                 int owner = cell.Y < rules.HomeHeight ? 0 : cell.Y >= rules.HomeHeight + rules.NeutralHeight ? 1 : -1;
-                FieldDefinition field = session.Configuration.Fields[session.Fields[owner < 0 ? 0 : owner]];
                 Color ground = owner < 0
                     ? new Color(0.28f, 0.25f, 0.20f)
                     : field.TileColor(cell.X, owner == 1 ? rules.Height - 1 - cell.Y : cell.Y);

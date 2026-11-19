@@ -9,6 +9,9 @@ namespace TurnZero
         public const int CooldownActionCount = 4;
         public const int FirstBaseId = 101;
         public const int FirstDynamicEntityId = 201;
+        public const int DefaultFieldWidth = 20;
+        public const int DefaultHomeHeight = 12;
+        public const int DefaultNeutralHeight = 6;
 
         public const int RevivePhase = 0;
         public const int FirstActionPhase = 1;

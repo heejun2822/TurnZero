@@ -157,25 +157,25 @@ namespace TurnZero
 
         public void AutoDeploy(double now)
         {
-            if (state.Phase == BattlePhase.Setup)
+            if (!AutoDeploy(now, out string error))
             {
-                BeginPlacement();
+                throw new InvalidOperationException(error);
             }
+        }
 
-            while (state.Phase == BattlePhase.BasePlacement || state.Phase == BattlePhase.UnitPlacement)
+        public bool AutoDeploy(double now, out string error)
+        {
+            error = null;
+
+            while (state.Phase == BattlePhase.Setup || state.Phase == BattlePhase.BasePlacement || state.Phase == BattlePhase.UnitPlacement)
             {
-                int player = state.PlacementPlayer;
-                GridCell center = new GridCell(Rules.Width / 2, player == 0 ? Rules.HomeHeight - 3 : Rules.HomeHeight + Rules.NeutralHeight + 2);
-                GridCell cell = state.Phase == BattlePhase.BasePlacement
-                    ? center
-                    : new GridCell(center.X + state.PlacementSlot % 3 - 1,
-                        center.Y + (player == 0 ? 1 : -1) * (state.PlacementSlot / 3 + 1));
-
-                if (!Place(player, cell, now, out string error))
+                if (!AutoDeploy(state.PlacementPlayer, now, out error))
                 {
-                    throw new InvalidOperationException(error);
+                    return false;
                 }
             }
+
+            return true;
         }
 
         public bool AutoDeploy(int player, double now, out string error)
@@ -193,7 +193,8 @@ namespace TurnZero
                 return false;
             }
 
-            GridCell center = state.Bases[player].Placed
+            bool hasBase = state.Bases[player].Placed;
+            GridCell center = hasBase
                 ? state.Bases[player].Cell
                 : new GridCell(Rules.Width / 2, player == 0 ? Rules.HomeHeight - 3 : Rules.HomeHeight + Rules.NeutralHeight + 2);
             int first = state.Phase == BattlePhase.UnitPlacement ? state.PlacementSlot : -1;
@@ -209,8 +210,15 @@ namespace TurnZero
                     !BattleCommands.Movable(state, Rules, cell) ||
                     slot >= 0 && (cell == center || !BattleVisibility.WithinBaseVision(Rules, center, cell)))
                 {
-                    error = "The automatic deployment preset is invalid for this field or base vision.";
-                    return false;
+                    GridCell? alternative = hasBase ? FindDeploymentCell(player, center, cell) : null;
+
+                    if (!alternative.HasValue)
+                    {
+                        error = "The automatic deployment preset is invalid for this field or base vision.";
+                        return false;
+                    }
+
+                    cell = alternative.Value;
                 }
 
                 cells.Add(cell);
@@ -227,6 +235,25 @@ namespace TurnZero
             }
 
             return true;
+        }
+
+        private GridCell? FindDeploymentCell(int player, GridCell center, GridCell preferred)
+        {
+            GridCell? nearest = null;
+            int bestDistance = int.MaxValue;
+
+            foreach (GridCell cell in BattleVisibility.VisibleArea(Rules, center, Rules.BaseVision))
+            {
+                int distance = cell.Distance(preferred);
+
+                if (distance < bestDistance && Rules.Home(player, cell) && BattleCommands.Movable(state, Rules, cell))
+                {
+                    nearest = cell;
+                    bestDistance = distance;
+                }
+            }
+
+            return nearest;
         }
 
         public bool Queue(int player, int turn, BattleOrder order, out string error, double? now = null)

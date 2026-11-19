@@ -12,8 +12,6 @@ namespace TurnZero
         public FieldDefinition[] Fields;
         public GameObject BaseModel;
         [Header("Match")]
-        public GridCell[] LowObstacles = Array.Empty<GridCell>();
-        public GridCell[] Walls = Array.Empty<GridCell>();
         public int BaseHealth = 30;
         [Header("Match")]
         public int BaseVision = 3;
@@ -47,21 +45,19 @@ namespace TurnZero
         [TextArea(6, 16)]
         public string LocalProfileNotes;
 
-        public GameRules CreateRules()
+        public GameRules CreateRules(int mapIndex = 0)
         {
-            if (Fields == null || Fields.Length == 0 || Fields[0] == null)
+            if (Fields == null || mapIndex < 0 || mapIndex >= Fields.Length || Fields[mapIndex] == null)
             {
                 throw new InvalidOperationException("Assign a battlefield definition.");
             }
 
-            FieldDefinition field = Fields[0];
+            FieldDefinition field = Fields[mapIndex];
             GameRules rules = new GameRules
             {
                 Width = field.Width,
                 HomeHeight = field.HomeHeight,
                 NeutralHeight = field.NeutralHeight,
-                LowObstacles = (GridCell[])(LowObstacles ?? Array.Empty<GridCell>()).Clone(),
-                Walls = (GridCell[])(Walls ?? Array.Empty<GridCell>()).Clone(),
                 BaseHealth = BaseHealth,
                 BaseVision = BaseVision,
                 UnitVision = CharacterVision,
@@ -78,6 +74,7 @@ namespace TurnZero
                 Equipment = Array.ConvertAll(Equipment ?? Array.Empty<EquipmentDefinition>(), e => e == null ? null : e.Values?.Copy())
             };
 
+            field.ApplyTerrain(rules);
             rules.Validate();
 
             foreach (FieldDefinition preset in Fields)
@@ -86,7 +83,7 @@ namespace TurnZero
                     preset.Width != rules.Width ||
                     preset.HomeHeight != rules.HomeHeight ||
                     preset.NeutralHeight != rules.NeutralHeight ||
-                    preset.TileSpacing <= 0)
+                    preset.TileSpacing <= 0 || !Mathf.Approximately(preset.TileSpacing, field.TileSpacing))
                 {
                     throw new InvalidOperationException("Field presets must share valid board dimensions and tile spacing.");
                 }
@@ -114,5 +111,6 @@ namespace TurnZero
 
             return rules;
         }
+
     }
 }

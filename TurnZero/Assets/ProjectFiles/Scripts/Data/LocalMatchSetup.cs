@@ -7,7 +7,7 @@ namespace TurnZero
     {
         public LocalBattleMode Mode;
         public bool QuickDeploy;
-        public int[] Fields = new int[GameDefinitions.PlayerCount];
+        public int MapIndex;
         public int[][] EquipmentDecks =
         {
             new[] { 0, 1, 2, -1, -1 },
@@ -20,7 +20,7 @@ namespace TurnZero
             {
                 Mode = Mode,
                 QuickDeploy = QuickDeploy,
-                Fields = (int[])Fields.Clone(),
+                MapIndex = MapIndex,
                 EquipmentDecks = Array.ConvertAll(EquipmentDecks, deck => (int[])deck.Clone())
             };
         }
@@ -30,10 +30,15 @@ namespace TurnZero
             error = null;
 
             if (!Enum.IsDefined(typeof(LocalBattleMode), Mode) ||
-                Fields == null || Fields.Length != GameDefinitions.PlayerCount ||
                 EquipmentDecks == null || EquipmentDecks.Length != GameDefinitions.PlayerCount)
             {
                 error = "Invalid local match setup.";
+                return false;
+            }
+
+            if (MapIndex < 0 || MapIndex >= fieldCount)
+            {
+                error = "Choose a valid battlefield.";
                 return false;
             }
 
@@ -41,10 +46,9 @@ namespace TurnZero
             {
                 int[] deck = EquipmentDecks[player];
 
-                if (Fields[player] < 0 || Fields[player] >= fieldCount ||
-                    deck == null || deck.Length != GameDefinitions.EquipmentDeckSlots)
+                if (deck == null || deck.Length != GameDefinitions.EquipmentDeckSlots)
                 {
-                    error = $"P{player + 1} / Choose a valid field and equipment deck.";
+                    error = $"P{player + 1} / Choose a valid equipment deck.";
                     return false;
                 }
 

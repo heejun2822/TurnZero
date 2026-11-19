@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using TMPro;
@@ -22,8 +23,10 @@ namespace TurnZero.Tests
 
             GameRules rules = config.CreateRules();
 
-            Assert.That(rules.Width, Is.EqualTo(12));
-            Assert.That(rules.Height, Is.EqualTo(20));
+            Assert.That(rules.Width, Is.EqualTo(20));
+            Assert.That(rules.HomeHeight, Is.EqualTo(12));
+            Assert.That(rules.NeutralHeight, Is.EqualTo(6));
+            Assert.That(rules.Height, Is.EqualTo(30));
 
             CollectionAssert.AreEqual(new[] { 14, 7, 10, 9, 6 }, rules.Characters.Select(c => c.Health));
             CollectionAssert.AreEqual(new[] { 3, 6, 4, 4, 2 }, rules.Characters.Select(c => c.Move.Range));
@@ -46,6 +49,64 @@ namespace TurnZero.Tests
         }
 
         [Test]
+        public void SampleBattlefieldsAreDistinctSymmetricConnectedAndAllowQuickDeployment()
+        {
+            BattleConfiguration config = AssetDatabase.LoadAssetAtPath<BattleConfiguration>(GameDefinitions.BattleConfigurationPath);
+            HashSet<string> layouts = new HashSet<string>();
+
+            for (int index = 0; index < config.Fields.Length; index++)
+            {
+                FieldDefinition field = config.Fields[index];
+                GameRules rules = config.CreateRules(index);
+                string layout = string.Join(";", rules.Walls) + "|" + string.Join(";", rules.LowObstacles);
+                Assert.That(layouts.Add(layout), Is.True, field.DisplayName);
+
+                LocalBattleMatch match = new LocalBattleMatch(rules);
+                match.AutoDeploy(0);
+                MatchState state = match.DebugSnapshot();
+                GridCell start = state.Bases[0].Cell;
+                HashSet<GridCell> reachable = new HashSet<GridCell> { start };
+                Queue<GridCell> open = new Queue<GridCell>();
+                open.Enqueue(start);
+
+                while (open.Count > 0)
+                {
+                    GridCell cell = open.Dequeue();
+
+                    foreach (GridCell next in BattleVisibility.Area(rules, cell, 1))
+                    {
+                        if (rules.TerrainAt(next) == TerrainKind.Ground && reachable.Add(next))
+                        {
+                            open.Enqueue(next);
+                        }
+                    }
+                }
+
+                int ground = 0;
+
+                for (int y = 0; y < rules.Height; y++)
+                {
+                    for (int x = 0; x < rules.Width; x++)
+                    {
+                        TerrainKind terrain = rules.TerrainAt(new GridCell(x, y));
+                        Assert.That(terrain, Is.EqualTo(rules.TerrainAt(new GridCell(x, rules.Height - 1 - y))), field.DisplayName);
+
+                        if (terrain == TerrainKind.Ground)
+                        {
+                            ground++;
+                        }
+                    }
+                }
+
+                Assert.That(reachable.Count, Is.EqualTo(ground), field.DisplayName);
+                Assert.That(reachable.Contains(state.Bases[1].Cell), Is.True, field.DisplayName);
+                Assert.That(rules.Walls.Any(cell => rules.Home(0, cell)), Is.True, field.DisplayName);
+                Assert.That(rules.Walls.Any(cell => cell.Y >= rules.HomeHeight && cell.Y < rules.HomeHeight + rules.NeutralHeight), Is.True, field.DisplayName);
+                Assert.That(rules.LowObstacles, Is.Not.Empty, field.DisplayName);
+            }
+        }
+
+        [Test]
         public void LocalSceneUsesComposedServicesFiveCardsPerTeamAndTwentyFivePips()
         {
             SceneSetup[] previous = EditorSceneManager.GetSceneManagerSetup();
@@ -57,13 +118,13 @@ namespace TurnZero.Tests
 
                 Assert.That(root.GetComponent<BattleBootstrap>(), Is.Not.Null);
                 Assert.That(root.GetComponent<BattleSession>(), Is.Not.Null);
-                Assert.That(root.GetComponentsInChildren<LocalTileView>(true).Length, Is.EqualTo(240));
+                Assert.That(root.GetComponentsInChildren<LocalTileView>(true).Length, Is.EqualTo(600));
 
                 LocalFieldMap map = root.GetComponentInChildren<LocalFieldMap>();
 
                 Assert.That(map.LayoutError(), Is.Null);
 
-                CollectionAssert.AreEqual(new[] { 96, 48, 96 }, map.Fields.Select(f => f.transform.childCount));
+                CollectionAssert.AreEqual(new[] { 240, 120, 240 }, map.Fields.Select(f => f.transform.childCount));
                 Assert.That(map.GetComponentInChildren<Grid>().cellSize, Is.EqualTo(new Vector3(3, 3, 1)));
                 Assert.That(root.GetComponentsInChildren<Tilemap>(true).Length, Is.EqualTo(3));
 
@@ -139,7 +200,7 @@ namespace TurnZero.Tests
                 brush.Paint(layer, layer.gameObject, cell);
 
                 Assert.That(map.LayoutError(), Is.Null);
-                Assert.That(layer.transform.childCount, Is.EqualTo(96));
+                Assert.That(layer.transform.childCount, Is.EqualTo(240));
 
                 LocalTileView painted = layer.GetComponentsInChildren<LocalTileView>().Single(t => t.Cell == gridCell);
 

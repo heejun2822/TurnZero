@@ -165,11 +165,11 @@ namespace TurnZero.Tests
 
             foreach (int player in new[] { 0, 1 })
             {
-                session.Events.Tile(new GridCell(6, player == 0 ? 5 : 14));
+                session.Events.Tile(new GridCell(6, player == 0 ? 5 : session.Rules.Height - 6));
 
                 for (int i = 0; i < 5; i++)
                 {
-                    session.Events.Tile(new GridCell(6, player == 0 ? 6 : 13));
+                    session.Events.Tile(new GridCell(6, player == 0 ? 6 : session.Rules.Height - 7));
                 }
             }
 
@@ -233,6 +233,7 @@ namespace TurnZero.Tests
         {
             session.Events.AutoDeploy();
             yield return Planning();
+            yield return AdvanceDeadeye();
 
             for (int turn = 0; turn < 12 && session.Match.Phase != BattlePhase.Finished; turn++)
             {
@@ -573,7 +574,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator LastSeenSilhouetteSelectsTheObservedEnemyAndStillTargetsItsTile()
         {
-            configuration.CharacterVision = 7;
+            configuration.CharacterVision = 9;
             session.Initialize(configuration);
             session.Events.AutoDeploy();
             yield return Planning();
@@ -712,6 +713,12 @@ namespace TurnZero.Tests
 
                 session.Events.AutoDeploy();
                 yield return Planning();
+                MatchState deployed = session.Match.DebugSnapshot();
+                Assert.That(deployed.Bases[0].Cell, Is.EqualTo(new GridCell(6, 5)));
+                Assert.That(deployed.Units.Count(unit => unit.Owner == 0 && unit.Cell == new GridCell(6, 6)), Is.GreaterThanOrEqualTo(2));
+                Assert.That(deployed.Units.Where(unit => unit.Owner == 0).All(unit =>
+                    BattleVisibility.WithinBaseVision(session.Rules, deployed.Bases[0].Cell, unit.Cell) &&
+                    session.Rules.TerrainAt(unit.Cell) == TerrainKind.Ground), Is.True);
                 LogAssert.NoUnexpectedReceived();
             }
             finally
@@ -1369,6 +1376,7 @@ namespace TurnZero.Tests
         {
             session.Events.AutoDeploy();
             yield return Planning();
+            yield return AdvanceDeadeye();
 
             int rewards = 0;
             bool flash = false;
@@ -1411,6 +1419,19 @@ namespace TurnZero.Tests
 
             Assert.That(Text("AP heading").text, Is.Empty);
             LogAssert.NoUnexpectedReceived();
+        }
+
+        private IEnumerator AdvanceDeadeye()
+        {
+            session.Events.Select(5);
+            GridCell start = session.Selected.Cell;
+            GridCell target = new GridCell(start.X, start.Y + session.Rules.Characters[session.Selected.Slot].Move.Range);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Tile(target);
+            Assert.That(session.View.FindOrder(5)?.Target, Is.EqualTo(target), session.Message);
+            session.Events.Resolve();
+            yield return Planning();
+            Assert.That(session.View.FindUnit(5)?.Cell, Is.EqualTo(target));
         }
 
         [UnityTest]

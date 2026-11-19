@@ -11,10 +11,10 @@ namespace TurnZero.Tests
         {
             LocalMatchSetup original = new LocalMatchSetup { Mode = LocalBattleMode.HumanVsBot, QuickDeploy = true };
             LocalMatchSetup copy = original.Copy();
-            copy.Fields[0] = 2;
+            copy.MapIndex = 2;
             copy.EquipmentDecks[0][0] = -1;
             copy.EquipmentDecks[1][0] = -1;
-            Assert.That(original.Fields[0], Is.Zero);
+            Assert.That(original.MapIndex, Is.Zero);
             Assert.That(original.EquipmentDecks[0][0], Is.Zero);
             Assert.That(original.EquipmentDecks[1][0], Is.Zero);
             Assert.That(copy.Mode, Is.EqualTo(LocalBattleMode.HumanVsBot));
@@ -28,9 +28,9 @@ namespace TurnZero.Tests
             GameRules rules = configuration.CreateRules();
             LocalMatchSetup setup = new LocalMatchSetup();
             Assert.That(setup.Validate(rules, configuration.Fields.Length, out string error), Is.True, error);
-            setup.Fields[0] = configuration.Fields.Length;
+            setup.MapIndex = configuration.Fields.Length;
             Assert.That(setup.Validate(rules, configuration.Fields.Length, out error), Is.False);
-            setup.Fields[0] = 0;
+            setup.MapIndex = 0;
             setup.EquipmentDecks[0][0] = 1;
             Assert.That(setup.Validate(rules, configuration.Fields.Length, out error), Is.False);
             setup.EquipmentDecks[0][0] = rules.Equipment.Length;

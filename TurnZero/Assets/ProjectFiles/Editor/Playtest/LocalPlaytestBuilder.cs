@@ -133,7 +133,7 @@ namespace TurnZero.Editor
 
             worldObject.transform.SetParent(root.transform, false);
 
-            GameObject board = new GameObject("Field / 12 x 20", typeof(LocalFieldMap));
+            GameObject board = new GameObject($"Field / {rules.Width} x {rules.Height}", typeof(LocalFieldMap));
 
             board.transform.SetParent(worldObject.transform, false);
 
