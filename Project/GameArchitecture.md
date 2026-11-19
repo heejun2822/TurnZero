@@ -21,7 +21,7 @@
 | [Scripts/Input](../TurnZero/Assets/ProjectFiles/Scripts/Input) | BattleInput의 키보드·마우스·터치, UI/전장 입력 구분 |
 | [Presentation/World](../TurnZero/Assets/ProjectFiles/Scripts/Presentation/World) | 타일맵 좌표·모델·경로·아이템·설치물·마지막 관측·효과 |
 | [Presentation/Audio](../TurnZero/Assets/ProjectFiles/Scripts/Presentation/Audio) | BattleAudio의 턴 시작 사운드 재생 |
-| [Presentation/Camera](../TurnZero/Assets/ProjectFiles/Scripts/Presentation/Camera) | LocalBattleCamera의 방향·드래그·줌·포커스·재생 추적 |
+| [Presentation/Camera](../TurnZero/Assets/ProjectFiles/Scripts/Presentation/Camera) | LocalBattleCamera의 수동 조작·공개 큐 구도와 BattleCameraHitShake의 명중 반응 |
 | [Presentation/UI](../TurnZero/Assets/ProjectFiles/Scripts/Presentation/UI) | LocalBattleHud의 카드·AP·인벤토리·모달·안전 영역 |
 | [Editor](../TurnZero/Assets/ProjectFiles/Editor) | LocalPlaytestAuthoring 메뉴, LocalPlaytestBuilder 씬 조합, LocalFieldMapBuilder·LocalHudBuilder 저작, LocalGameContent 기본 에셋 |
 | [Data](../TurnZero/Assets/ProjectFiles/Data), [Prefabs](../TurnZero/Assets/ProjectFiles/Prefabs), [Scenes](../TurnZero/Assets/ProjectFiles/Scenes) | 편집 가능한 경기/콘텐츠 데이터·세션 프리팹·씬 |
@@ -155,7 +155,7 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | Lobby HUD / Match setup | LocalBattleSetupView | 로비의 필드·장비 덱·모드 선택과 경기 시작 요청 |
 | Controls guide / Match result / Turn banner | LocalBattleHelpView / LocalBattleResultView / LocalTurnBannerView | 도움말 / 경기 결과·로비 복귀 / 턴 시작 안내 |
 | World | LocalBattleWorld | 전장 컴포넌트 연결과 좌표·선택 조회 제공 |
-| Field / 12 x 20 | LocalTileHighlightsView + 기존 LocalFieldMap·LocalTileView | 배치·이동·공격 범위와 선택 타일 표시 |
+| Field / 20 x 30 | LocalTileHighlightsView + LocalFieldMap·LocalTileView | 공용 600칸 배치와 선택 맵의 지형·시야·행동 범위 표시 |
 | Characters and bases | LocalActorsView + 기존 LocalActorView | 캐릭터·기지·관측 기억·겹침 배치·이동 큐 표시 |
 | Planned path | LocalPathView | 재사용 버퍼로 예약·미리보기 경로 표시 |
 | Items, structures and effects / Field markers | LocalWorldMarkersView | 아이템·설치물·지속 지대와 관측 기억 표시 |
@@ -246,9 +246,21 @@ ActionSpec.Priority와 BattleCommands.Priority의 기존 코드 식별자는 직
 
 ### 3.1. 페이즈 안내와 명중 반응
 
-BattlePlayback은 현재 페이즈·안내 중 여부와 공개 큐의 예고/실행/결과 시간을 관리한다. BattleSession은 그 표시 상태를 제공하고 LocalTurnBannerView와 LocalMatchHeaderView가 안내·현재 페이즈를 표시한다. 빈 페이즈도 타임라인의 종료 스텝으로 안내한다. 표시 제목은 PHASE 번호만 사용하며, 보이는 연속 이동 스텝은 도착 상태를 반영한 뒤 MoveStepGapSeconds만큼 기다린다.
+BattlePlayback은 현재 페이즈·안내 중 여부와 공개 큐의 예고/실행/결과 시간을 관리한다. BattleSession은 그 표시 상태를 제공하고 LocalTurnBannerView와 LocalMatchHeaderView가 안내·현재 페이즈를 표시한다. 빈 페이즈도 타임라인의 종료 스텝으로 안내한다. 표시 제목은 PHASE 번호만 사용한다. 각 페이즈의 첫 공개 이동 스텝은 ActionLeadSeconds 동안 구도를 준비하고, 보이는 연속 이동 스텝은 도착 상태를 반영한 뒤 MoveStepGapSeconds만큼 기다린다.
 
-공격/스킬은 실행 시간의 중간에 공개된 큐의 실제 감소 가능한 HP를 집계하고 ApplyCue로 피해를 반영한다. 감소량이 있을 때만 BattleEvents.HitRequested를 발행한다. LocalBattleCamera가 수신해 감쇠하는 위치 오프셋을 적용하며 경기 RNG나 판정 상태를 바꾸지 않는다. 카메라 대상 추적은 전투 전 수동 줌으로 돌아가고, 재생 완료/새 경기/비활성화 때 흔들림을 지운다.
+LocalBattleSession 프리팹의 CinemachineBrain은 Manual Camera와 Playback Camera의 우선순위를 따라 블렌드한다. BattlePlayback은 연속 이동마다 시작 시점의 공개 뷰와 프레이밍에 사용할 경로를 한 번 전달한다. MovementCameraFraming은 줌아웃 상한 안에서 구도를 고른다. LocalBattleCamera가 구도를 유지하고 CinemachineFollow가 위치 전환을 감쇠한다. 수동 중에도 최신 자동 구도를 저장해 C 또는 AUTO CAMERA 요청에 사용한다. LocalBattleCameraAuthoring에서 프리팹의 블렌드·감쇠 기본값을 지정한다.
+
+공격/스킬은 실행 시간의 중간에 공개된 큐의 실제 감소 가능한 HP를 집계하고 ApplyCue로 피해를 반영한다. 감소량이 있을 때만 BattleEvents.HitRequested를 발행한다. 활성 카메라의 BattleCameraHitShake가 Cinemachine 파이프라인에서 감쇠하는 위치 오프셋을 적용한다. 수동 카메라는 화면에 들어온 대상에 반응한다. 재생 완료·빠른 재생·새 경기·비활성화 때 반응을 정리한다.
+
+BattlePlayback은 이동 스텝이 끝난 뒤 각 플레이어에게 보인 출발점과 도착점만 BattleMovementTrace로 저장한다. 빠른 재생도 같은 기록을 만든다. LocalPathView는 예약 경로를 그리며 LocalMovementHistoryView가 실제 이동을 그린다. 표시할 플레이어·기록 변경·선택 상태에 따라 선을 갱신한다. 초기화는 다음 재생 시작과 새 경기에서 처리한다.
+
+LocalBattleWorld의 포인터 조회는 현재 모델의 충돌을 먼저 확인하고 활성 상태인 마지막 관측 모델의 렌더러 영역을 검사한다. BattleInput은 결과의 ID를 준비 단계 선택에, 타일을 행동 지정에 사용한다. 실루엣의 선택 상세·이동 경로는 같은 관측자 뷰에서 조회한다.
+
+LocalMatchSetup이 양 팀이 공유할 맵 선택을 보관한다. FieldDefinition의 TerrainMap은 GameObject Brush로 배치한 3D 타일 프리팹을 보관한다. FieldTerrainCell은 프리팹의 지형 종류를 나타내며 FieldDefinition이 저장된 로컬 위치를 셀 좌표로 변환해 경기별 GameRules를 구성한다. FieldPalette 하나에 세 맵의 바닥·중립 바닥·낮은 장애물·벽 프리팹을 모은다. LocalTileHighlightsView와 LocalTileView가 전투 화면에 선택 맵의 지형을 표시한다. BattleTerrain이 타일 중심 사이의 벽 교차를 판정하고 시야·공격 예약·피해 범위·봇이 그 결과를 사용한다. 경로 탐색·배치·부활·생성 후보도 같은 지형을 읽는다.
+
+FieldDefinition의 FieldAppearance는 데크 메시와 지형·외곽 프리팹을 지정한다. LocalTileView는 기존 타일 충돌체와 범위 윤곽을 사용하며, 선택된 메시와 지형 프리팹에 관측 상태를 표현한다. LocalFieldMap은 선택된 외곽 프리팹의 수명을 관리한다. 전장 재생성 도구는 기존 공용 Tile 프리팹의 저작 상태를 사용한다.
+
+새 경기에서는 LocalFieldMap이 저장된 3D 타일을 전투용 Grid에 배치하고 이전 타일 오브젝트를 정리한다. LocalTileView는 프리팹에 저작된 메시·지형 모델에 시야 상태와 선택 표시를 적용한다. 배치에서 비어 있는 칸은 맵의 기본 외형을 사용한다.
 
 LocalBattleEffectsView는 같은 실행 시간 전반에 투사체를 이동시키고 명중 시점에 범위 효과를 표시한다. 숨은 공격자는 투사체를 생략하고 같은 명중 시점까지 기다린다. 빠른 재생에서는 표현 대기와 흔들림을 생략하며, 재시작/씬 종료 시 기존 세션의 코루틴·이벤트 수명을 따른다. 기본 표현 수치는 DevelopmentPlan.md 5.6.1과 BattleConfiguration에서 관리한다.
 
@@ -319,4 +331,4 @@ DefaultMode는 BattleConfiguration의 실행 기본값이며 설정 화면에서
 재생 중 판단/예약하지 않으며 정상 턴 경계에서 다시 계획한다. 재시작은 선택 모드를 유지하고 새 경기·새 컨트롤러를 만들어 계획·실행 횟수·진단 상태를 초기화한다. 컨트롤러는 비동기 요청이나 전역 구독을 갖지 않는다. 씬 종료 시 세션 참조를 정리한다. 프리팹의 기존 오브젝트 ID·스크립트 GUID는 유지하고 모드 버튼과 직렬화 참조만 추가했다.
 
 
-LocalBattleVisualAuthoring은 기존 세션 프리팹의 ID를 보존하면서 HP 바·사망 표식·Grid/240칸 위치·범위 윤곽·팔레트를 갱신한다. LocalFieldMapBuilder.UpdateGeometry는 이전 논리 칸을 보존해 3×3 Grid에 다시 배치하며 FieldDefinition의 간격과 정합성을 검사한다. LocalCharacterModelAuthoring은 모델 GUID를 유지하고 5종 몸체 재질과 역할별 기본 도형을 저작한다. 기본 씬 재생성도 같은 캐릭터/HP 바와 사망 표식 저작 경로를 사용한다.
+LocalBattleVisualAuthoring은 기존 세션 프리팹의 ID를 보존하면서 HP 바·사망 표식·Grid·범위 윤곽·팔레트를 갱신한다. LocalFieldMapBuilder.UpdateGeometry는 기존 논리 칸을 FieldDefinition에 맞는 Tilemap으로 옮기고 확대 시 새 칸을 채운다. LocalCharacterModelAuthoring은 모델 GUID를 유지하고 5종 몸체 재질과 역할별 기본 도형을 저작한다. 기본 씬 재생성도 같은 캐릭터/HP 바와 사망 표식 저작 경로를 사용한다.

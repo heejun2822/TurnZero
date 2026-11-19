@@ -4,7 +4,7 @@
 |---|---|
 | Git 최초 확인 | 2026-10-22, eba3e9b |
 | 직전 마지막 커밋 | 2026-10-23, ed5cc8a. 총 5개 커밋, 이후 기획 문답에서 작업 트리 수정 |
-| 현재 점검 / 갱신 | 2026-11-05, 제작 팝업·모델 초상화·시야 대비 반영 |
+| 현재 점검 / 갱신 | 2026-11-18, 20×30 샘플 전장과 로비 공용 선택 반영 |
 | 역할 / 관리 조건 | 현재 로컬 씬의 실행·조작·데이터 편집 안내. 실행/입력 변경 시 갱신 |
 | 게임 기준 / 현재 차이 | [DevelopmentPlan.md](DevelopmentPlan.md) / [Development.md](Development.md#2-명세와-현재-구현의-차이) |
 | 구조 / 검증 | [GameArchitecture.md](GameArchitecture.md) / [Verification.md](Verification.md) |
@@ -18,8 +18,8 @@
 
 1. Unity 6000.3.5f2에서 TurnZero 프로젝트를 연다.
 2. 메뉴 **TurnZero > Local Playtest > Open game** 또는 [LocalLobby.unity](../TurnZero/Assets/ProjectFiles/Scenes/LocalLobby.unity)를 연다. 현재 빌드 설정의 첫 씬이다.
-3. Play를 누르고 로비 화면 오른쪽 아래 **LOCAL TWO PLAYER**를 눌러 **HUMAN VS BOT**으로 바꾸거나 로컬 2인 모드를 유지한다. 봇 대전은 P1이 사람, P2가 봇이며 P2 필드·덱은 기본값으로 고정한다. 로컬 2인은 양측 필드·장비 덱을 선택한다. 장비 UI는 5칸에서 빈칸과 정의된 3종을 순환하며 중복을 건너뛴다. 양측 각각 1종 이상 선택해야 배치를 시작할 수 있다.
-4. **START MATCH**를 누르면 별도 [LocalBattle.unity](../TurnZero/Assets/ProjectFiles/Scenes/LocalBattle.unity)로 이동해 P1 기지 → P1 캐릭터 5명을 배치한다. 봇 대전에서는 이후 P2가 자동 배치되고, 로컬 2인에서는 P2 기지 → P2 캐릭터 5명을 직접 배치한다. 캐릭터는 자기 필드의 기지 시야 안에 둔다. **QUICK DEPLOY**는 같은 설정으로 인게임에 진입해 양 팀 배치를 생략하는 개발 도구다.
+3. Play를 누르고 **BATTLEFIELD**에서 **COURTYARD**, **MOSS GARDEN**, **SLATE KEEP** 중 하나를 고른다. 두 팀은 같은 전장을 쓴다. 오른쪽 아래 **LOCAL TWO PLAYER**를 눌러 **HUMAN VS BOT**으로 바꿀 수 있다. 봇 대전에서는 P2 장비 덱을 기본값으로 고정한다. 장비 UI는 5칸에서 빈칸과 정의된 3종을 순환하며 중복을 건너뛴다. 양측 각각 1종 이상 선택해야 배치를 시작할 수 있다.
+4. **START MATCH**를 누르면 별도 [LocalBattle.unity](../TurnZero/Assets/ProjectFiles/Scenes/LocalBattle.unity)로 이동해 P1 기지 → P1 캐릭터 5명을 배치한다. 봇 대전에서는 이후 P2가 자동 배치되고, 로컬 2인에서는 P2 기지 → P2 캐릭터 5명을 직접 배치한다. 캐릭터는 벽에 가리지 않는 자기 기지 시야 안에 둔다. 로비의 **QUICK DEPLOY**는 양 팀을 자동 배치한다.
 5. 턴 안내 후 준비 중 행동을 예약한다. 봇은 준비 진입에 한 번 판단·완료하며 사람이 READY하면 바로 판정/재생한다. 로컬 2인에서는 **TAB / VIEW P2**로 상대도 조작하고 양측 완료 또는 시간 만료에 판정/재생한다.
 6. 경기 중 **LOBBY**, 종료 후 **BACK TO LOBBY**로 로비에 돌아간다. 같은 실행 동안 필드·덱·모드 선택은 유지된다. 다시 시작하면 새 경기·봇 판단 상태로 시작한다. 앱 종료 후 설정 영구 저장은 지원하지 않는다.
 
@@ -32,6 +32,7 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 | 목적 | PC | 터치 / 화면 버튼 |
 |---|---|---|
 | 아군 선택 | 모델·카드 클릭, 1~5 | 모델·카드 탭 |
+| 적 상세 확인 | 현재 모델·마지막 관측 실루엣·적 카드 클릭 | 같은 모델·실루엣·카드 탭 |
 | 중첩 타일 선택 | 행동 미선택 상태에서 바닥 반복 클릭, 또는 개별 카드 | 바닥 반복 탭·카드 |
 | 캐릭터 중심 | 카드 더블클릭, 같은 숫자 키 빠르게 2회 | 카드 더블탭 |
 | 이동 | Q 후 타일 클릭, 우클릭, 선택 캐릭터 드래그 경로 | 이동 버튼 후 타일, 선택 캐릭터 드래그 |
@@ -42,6 +43,7 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 | 선택 해제 | 상세 X 또는 비지정 상태의 빈 전장 클릭 | 같은 닫기/빈 타일. 예약 유지 |
 | 부활 | 사망 아군 카드 → REVIVE → 부활 타일 | 동일 |
 | 카메라 이동 / 줌 | 빈 전장 드래그 / 휠 | 빈 전장 드래그 / 핀치 |
+| 재생 카메라 자동 복귀 | C 또는 AUTO CAMERA | 수동 전환 후 우측 하단 AUTO CAMERA |
 | 준비 완료 / 해제 | Enter | READY / UNREADY |
 | 시점 전환 | Tab, 로컬 2인에서만 | VIEW P1 / P2. 봇 대전은 VS BOT 표시·전환 비활성 |
 | 타이머 정지 | P | PAUSE / RESUME |
@@ -49,11 +51,13 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 | 조작 안내 / 개발 도구 | F1 | 메인 창 톱니. 도움말 아래 시점·일시정지·강제 판정·시야·로비 복귀 |
 
 - 중첩 모델은 같은 타일 안에서 분산 표시한다. 논리 위치는 같은 타일이며 모델 직접 클릭과 바닥 순환 선택을 구분한다.
-- 행동 지정 중에는 아군/적 모델과 바닥 클릭을 모두 대상 타일로 처리한다. 캐릭터 선택은 행동 미선택 상태의 모델/바닥 또는 카드를 이용한다.
+- 행동 지정 중에는 모델·실루엣·바닥 클릭으로 타일을 겨냥한다. 실루엣이 가리키는 타일은 적의 마지막 관측 위치다. 행동 지정 전 실루엣을 고르면 마지막 관측값과 이전 턴에 보였던 이동 경로를 확인할 수 있다.
+- 공격형 행동을 선택하면 사거리와 벽을 고려한 지정 가능 타일이 표시된다. 유효 목표에 커서를 놓으면 더 밝은 주황색으로 실제 피해 범위를 보여준다. 낮은 장애물은 이동만 막으며, 벽은 시야와 공격도 막는다.
 - 경로 드래그는 이동력까지 미리보기를 제한하고 되돌아가면 경로를 줄일 수 있다. 한도 밖 드래그 종료와 유효하지 않은 최종 경로 제출의 처리는 명세 기준 재검증 대상이다.
-- UI 위 드래그/휠은 전장 카메라 입력과 구분하고 시뮬레이션 중 수동 카메라·명령 편집을 잠근다.
+- UI 위 드래그/휠은 전장 카메라 입력과 구분한다. 시뮬레이션 중 전장을 드래그하거나 줌하면 수동 카메라로 전환된다. 재생 중 명령 편집은 잠긴다.
 - 준비 완료 후 상대가 아직 완료하지 않았다면 READY 버튼으로 해제할 수 있다. 예약·AP·남은 시간은 유지한다. 양측 완료나 마감 후에는 편집할 수 없다.
-- 같은 페이즈 이동은 한 칸씩 함께 재생하고 공격/교환은 자기 팀 번호순 → 상대 팀 번호순으로 재생한다. 재생 후 수동 카메라 위치·줌을 복원한다.
+- 같은 페이즈 이동은 한 구도에서 한 칸씩 함께 재생하고 공격/교환은 자기 팀 번호순 → 상대 팀 번호순으로 재생한다. 수동 상태로 재생을 마치면 마지막 위치·줌으로 다음 준비를 시작한다.
+- 실제 이동은 팀색 선과 도착 표시로 남는다. 적의 관측 가능한 구간만 볼 수 있으며, 준비 단계의 현재 예약 경로와 구분된다. 이전 이동 경로는 새 시뮬레이션 시작 시 비운다.
 - 처치 AP는 턴 마무리의 실제 증가량으로 강조한다. 아이템은 최초/동시 접촉 확정 시 바로 제거하며 회색의 미관측 기억은 재관측 때 갱신한다.
 - **VISION / DEBUG**, 빠른 배치·강제 판정·타이머 정지는 테스트 도구다. 정상 시야와 온라인 정보 공개를 검증할 때 디버그 모드를 끈다.
 - 타이머 정지는 준비 시간만 멈춘다. 준비 완료와 강제 판정은 계속 사용할 수 있다.
@@ -78,6 +82,8 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 
 수치 변경 후 새 Play 또는 REMATCH로 상태를 다시 초기화한다. SO 데이터는 경기별 일반 C# 상태로 복사한다. 최종 기획 수치를 바꾸는 작업이라면 DevelopmentPlan.md의 해당 콘텐츠/VAL 표도 함께 갱신한다.
 
+낮은 장애물과 벽은 맵마다 별도로 정의한다. 좌표와 에셋 편집법은 아래 필드 저작에 정리한다.
+
 경기 설정의 Initial Zoom은 시작 거리 비율, Zoom Sensitivity는 휠/핀치 감도다. 현재 기본값은 0.45와 1.2이며 Minimum/Maximum Zoom으로 제한한다. 이 값은 구현 설정이며 확정된 전체 게임 밸런스/입력 목표가 아니다.
 
 #### 시뮬레이션 재생 조정
@@ -85,6 +91,8 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 각 페이즈 시작에 PHASE 0~4처럼 번호만 표시하고, 상단에서 현재 페이즈를 확인할 수 있다. 공격/스킬은 대상 추적 → 실행 → 공개 명중·HP 결과 → 다음 행동 순서다. 명중 때만 짧게 카메라가 흔들린다. 이동의 동시 스텝과 기존 공격 순서는 유지한다.
 
 LocalBattleConfiguration의 Move Seconds는 기본 0.45, Move Step Gap Seconds는 도착 뒤 다음 스텝 전 0.2, Action Seconds는 1.2다. Phase Intro Seconds 1.1, Action Lead Seconds 0.4, Result Hold Seconds 0.7로 안내·예고·결과 대기를 조정한다. Hit Shake Seconds 0.25와 Hit Shake Strength 0.18로 흔들림을 조정하며 어느 쪽이든 0이면 반응이 사라진다. 재생 중 SPACE/RESOLVE는 빠른 재생으로 전환한다.
+
+Movement Camera Maximum Distance Ratio의 초기값은 0.72다. 자동 이동 구도가 전체 필드 기준 거리의 72%를 넘겨야 하면 양 팀의 공개 접점과 아군 이동 수를 기준으로 주요 그룹을 고른다.
 
 #### 선택·HP·사망/부활 표시
 
@@ -96,9 +104,18 @@ LocalBattleConfiguration의 Move Seconds는 기본 0.45, Move Step Gap Seconds�
 
 ### 3.1. 필드 저작
 
-현재 필드는 Local Battle > World > Field / 12 x 20 > Field Grid 아래 **Allied Field / Neutral Field / Enemy Field** Tilemap으로 구성한다. 바닥 크기 2.8×2.8, 간격 3, Grid.cellSize (3, 3, 1)의 XZY 좌표이며 아군 Y=0~7·중립 Y=8~11·적군 Y=12~19다.
+현재 필드는 Local Battle > World > Field / 20 x 30 > Field Grid 아래 **Allied Field / Neutral Field / Enemy Field** Tilemap으로 구성한다. 바닥 크기 2.8×2.8, 간격 3, Grid.cellSize (3, 3, 1)의 XZY 좌표이며 P1 Y=0~11, 중립 Y=12~17, P2 Y=18~29다.
 
-LocalFieldMap Inspector의 **Paint … Field**로 Tile Palette/GameObject Brush를 선택한다. 바닥을 바꿀 때 기존 칸을 지우고 새 프리팹을 칠하며 Z=0·셀당 바닥 하나를 유지한다. 씬/프리팹을 저장한다. 게임 내 커스텀 필드 편집 UI나 저장 슬롯의 구현과 구분한다.
+맵을 바꿀 때는 [Data/Fields](../TurnZero/Assets/ProjectFiles/Data/Fields)에서 **Field-01**, **Field-02**, **Field-03** 중 하나를 선택하고 Inspector의 **Edit Terrain Tilemap**을 누른다. 해당 맵의 3D 프리팹과 **FieldPalette**가 열리고 **GameObject Brush**가 선택된다. 씬의 LocalFieldMap Inspector에서도 같은 버튼으로 연결된 맵을 열 수 있다.
+
+1. 팔레트에는 Courtyard·Moss Garden·Slate Keep 세 묶음이 있다. 각 묶음의 **Ground**, **Neutral Ground**, **Low Obstacle**, **Wall** 중 배치할 3D 프리팹을 고른다.
+2. 다른 프리팹으로 바꿀 칸은 먼저 지우고 칠한다. 셀당 프리팹 하나를 유지한다. 지운 칸은 전투에서 일반 바닥으로 판정한다.
+3. 논리 X=0~19, Y=0~29, Z=0 범위에서 작업한다. 3D 월드에서는 XZY Grid를 사용하므로 전후 방향이 월드 Z다. P1은 논리 Y=0~11, 중립은 Y=12~17, P2는 Y=18~29다.
+4. 프리팹을 저장하고 새 경기를 시작하면 배치된 오브젝트의 **FieldTerrainCell.Kind**와 셀 좌표를 전투 규칙에 반영한다. 자동 배치를 사용하는 맵에서는 기지와 기본 배치 칸의 통로를 확인한다.
+
+실제로 칠하는 타일은 [TerrainTiles 프리팹](../TurnZero/Assets/ProjectFiles/Prefabs/World/TerrainTiles)에서 편집한다. 바닥은 **Deck panel**, 지형 모델은 **Wall** 또는 **Low obstacle** 자식이다. **FieldTerrainCell.Kind**는 전투에서 읽는 지형 종류다. **Surface**는 타일 클릭 충돌체, **Range outline**은 행동 범위 표시다.
+
+경기 화면은 저장한 타일 프리팹을 사용한다. FieldDefinition의 **Ground**·**Alternate**는 맵 색상, **Appearance**는 기본 메시·지형 모델과 외곽 프레임을 지정한다. 지운 칸은 기본 바닥으로 채워 표시한다. 외곽 프레임은 타일 클릭과 판정에 관여하지 않는다.
 
 ### 3.2. 재생성 도구
 
@@ -116,7 +133,7 @@ LocalBattleSession.prefab을 열고 수정할 화면 오브젝트를 선택한�
 - 기존 화면을 수정할 때 해당 오브젝트의 컴포넌트와 참조를 편집한다. 카드·AP·모델·타일 컴포넌트도 같은 방식이다.
 - 오브젝트를 교체할 때 새 오브젝트에 해당 View를 추가하고 UI 참조를 연결한 뒤, Game HUD의 LocalBattleHud 또는 World의 LocalBattleWorld에 있는 해당 컴포넌트 슬롯을 바꾼다. 게임을 다시 시작하면 BattleBootstrap이 Bind한다.
 - 도움말·결과·교체 확인처럼 처음 꺼져 있는 패널도 루트의 참조를 유지한다. 타이머를 추가할 때 전체 상태를 매 프레임 새로 생성하지 말고 SecondsLeft를 사용한다.
-- World 아래 Field / 12 x 20·Characters and bases·Planned path와 Items, structures and effects의 하위 그룹에서 범위·모델·경로·필드 표식·일시 효과를 각각 편집한다.
+- World 아래 Field / 20 x 30·Characters and bases·Planned path와 Items, structures and effects의 하위 그룹에서 범위·모델·경로·필드 표식·일시 효과를 각각 편집한다.
 
 전체 컴포넌트와 책임은 [GameArchitecture.md](GameArchitecture.md#21-오브젝트별-view-구성)에 정리했다. 씬 재생성 도구도 같은 연결을 생성하지만, 일반 표시 수정에 전체 씬 재생성을 사용할 필요는 없다.
 
@@ -131,7 +148,9 @@ LocalBattleSession.prefab을 열고 수정할 화면 오브젝트를 선택한�
 
 ## 4. 테스트와 판정 기준
 
-Unity Test Runner에서 현재 인게임 EditMode·PlayMode 테스트를 실행한다. 에디터 자동화는 테스트 어셈블리의 LocalTestRun.Begin(mode, outputPath)로 같은 검사를 실행하고 XML을 저장할 수 있다. 씬 전환 전 사용자 편집 내용을 저장하거나 버릴지 결정한다. Unity가 패키지를 가져온 뒤 .NET SDK 8에서도 코어 검사를 실행할 수 있다.
+Unity Test Runner에서 현재 인게임 EditMode·PlayMode 테스트를 실행한다. 에디터 자동화는 테스트 어셈블리의 LocalTestRun.Begin(mode, outputPath)로 같은 검사를 실행하고 XML을 저장할 수 있다. 씬 전환 전 사용자 편집 내용을 저장하거나 버릴지 결정한다.
+
+루트 `global.json`은 `.slnx` 솔루션을 읽을 수 있는 .NET SDK 10.0.401을 선택한다. Unity 게임의 대상 프레임워크는 그대로 유지한다. Unity가 패키지를 가져온 뒤 아래 명령으로 코어 검사를 실행할 수 있다. 검증 도구 자체의 대상은 `net8.0`이므로 .NET 8 런타임도 필요하며, SDK 변경 후 첫 실행에는 필요한 타기팅 팩을 복원한다.
 
 ```powershell
 dotnet run --project Tools/Checks/TurnZero.Checks.csproj

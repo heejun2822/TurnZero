@@ -510,3 +510,73 @@ DEC-151, R-UI-14·24와 R-VIS-01에 대응한다. 제작 팝업은 기존 제작
 | 아트·범위 | 256×256 PNG 5종과 CharacterDefinition의 Portrait 참조. [범위 감사](../Tools/Checks/Results/20261105-ui-audit.json). 불 지대 관련 코어 파일은 변경하지 않음 |
 
 전체 테스트 재실행·실행 파일 빌드·모바일 실기기/노치/다중 터치 성능은 이번 검증에 포함하지 않았다. 불 지대 이동 접촉은 Development.md 5.7에 미확정 영향 분석만 기록했고, 현행 진입 피해 없음·3페이즈 자동 발동·턴 1회 규칙과 수치는 유지했다.
+
+## 19. 2026-11-15 이동 재생 카메라와 실제 경로
+
+DEC-153과 R-UI-28·29의 구현을 검증했다.
+
+| 검사 | 결과와 범위 |
+|---|---|
+| Unity 컴파일 | 오류·경고 0개 |
+| EditMode | **124/124** 통과. [XML](../Tools/Checks/Results/movement-camera-editmode.xml) |
+| PlayMode | **58/58** 통과. [XML](../Tools/Checks/Results/movement-camera-playmode.xml). 동시 이동 두 스텝의 고정 구도, 떨어진 그룹의 접점 우선, 마우스 드래그·휠, C·AUTO CAMERA 복귀, 다음 준비의 수동 구도 유지, 시점별 이동 경로, 빠른 재생의 숨은 끝점 및 포털 표시, 다음 재생 시작 초기화 |
+| 실제 Game View | 1600×900에서 [고정 구도와 이동 기록](../Tools/Checks/Results/movement-camera-fixed-shot.png), [수동 전환과 자동 복귀 버튼](../Tools/Checks/Results/movement-camera-manual-override.png), [다음 준비의 이전 이동과 새 예약 경로](../Tools/Checks/Results/movement-camera-previous-and-current-route.png) 확인 |
+
+검증 환경은 PC Unity 에디터다. 이동 재생의 줌아웃 상한과 모바일 실기기 조작감은 Q-18에서 점검한다.
+
+## 20. 2026-11-16 마지막 관측 실루엣 선택
+
+Unity 컴파일 오류·경고 0개, PlayMode **59/59** 통과. [전체 XML](../Tools/Checks/Results/last-seen-selection-playmode.xml)
+
+두 스텝 이동 후 시야를 벗어난 적의 실루엣을 마우스와 터치 입력으로 선택했다. 마지막 관측 위치·읽기 전용 상세·실루엣 선택 링·공개 이동 경로 강조를 확인했다. 행동 지정 중에는 실루엣이 가리키는 타일에 예약하고, 현재 모델과 겹치면 현재 모델을 선택하는 것을 확인했다. 터치는 에디터 합성 입력으로 검사했다.
+
+## 21. 2026-11-18 중립 지형과 공격 범위
+
+DEC-154, R-MAP-04, R-COMBAT-13, R-UI-07을 확인했다.
+
+| 검사 | 결과와 범위 |
+|---|---|
+| 코어 | **102/102** 통과. 장애물 우회, 낮은 장애물 너머 시야·공격, 벽 차단, 광역·임시 시야 범위, 위치 변경 후 벽 명중과 비용·쿨다운 확인 |
+| EditMode | **126/126** 통과. [XML](../Tools/Checks/Results/wall-attack-editmode.xml) |
+| PlayMode | **60/60** 통과. [XML](../Tools/Checks/Results/wall-attack-playmode.xml). 인게임 지형 모델·공격 후보 강조·벽 뒤 예약 거절·유효 중심의 피해 범위 확인 |
+
+## 22. 2026-11-18 샘플 전장 3종과 크기 확대
+
+DEC-155, R-PRE-06, R-MAP-01·04·09를 확인했다.
+
+| 검사 | 결과와 범위 |
+|---|---|
+| 코어 | **102/102** 통과 |
+| EditMode | **127/127** 통과. 600개 바닥 프리팹의 셀 좌표·구역 분할·브러시 재저작, 3개 맵의 대칭·보행 연결·빠른 배치. [XML](../Tools/Checks/Results/sample-maps-final-editmode.xml) |
+| PlayMode | **60/60** 통과. 공용 전장 선택 및 로비 복귀, 수동 기지·캐릭터를 유지하는 자동 배치, 공격 범위·사망·부활·처치 AP·승패 회귀. [XML](../Tools/Checks/Results/sample-maps-final-playmode.xml) |
+| 실제 맵의 봇 시뮬레이션 | 대기 상대를 둔 P2 봇으로 세 전장의 빠른 배치부터 승패까지 확인. Courtyard 3턴, Moss Garden 4턴, Slate Keep 3턴. 총 판단 50건 중 예약 거절 0건 |
+
+사람끼리 플레이했을 때의 진입로별 사용률, 기지 배치에 따른 승률과 모바일 가독성은 플레이테스트에서 확인한다.
+
+## 23. 2026-11-18 Synty SF 전장 표현
+
+| 검사 | 결과와 범위 |
+|---|---|
+| 지형 데이터 | 세 맵의 크기·간격·지형 좌표를 이전 에셋과 대조. 맵별 600칸과 타일맵 레이아웃 확인 |
+| EditMode | **127/127** 통과. Synty 데크 메시 참조, 낮은 장애물과 벽의 높이 차이, 외곽 프레임의 충돌체 없음. [XML](../Tools/Checks/Results/synty-field-editmode.xml) |
+| PlayMode | **60/60** 통과. 지형 메시와 타일 입력 충돌체, 공격 범위·시야·씬 전환 회귀. [XML](../Tools/Checks/Results/synty-field-playmode.xml) |
+| 화면 | Unity에서 전장 3종의 전체·확대 구도를 렌더링했다. Moss Garden의 실제 경기에서 세 시야 밝기와 스킬 지정 범위를 확인했다. |
+
+## 24. 2026-11-19 지형 Tilemap 저작과 시야 대비
+
+| 검사 | 결과와 범위 |
+|---|---|
+| 데이터 이관 | 세 맵을 각각 600칸의 Terrain Tilemap 프리팹으로 이관했다. 이전 좌표와 벽·낮은 장애물 목록을 대조했다. |
+| 팔레트·편집 | FieldPalette는 Ground·Low Obstacle·Wall 세 타일과 기본 GridBrush를 사용한다. Edit Terrain Tilemap이 해당 프리팹·브러시·2D 씬뷰를 여는 것을 확인했다. 기존 3D 바닥 브러시는 FieldFloorPalette에 연결했다. |
+| EditMode | **128/128** 통과. 팔레트 타일의 칠하기·덮어쓰기·지우기가 새 경기 규칙에 반영되고 필드 밖 타일은 거절한다. [XML](../Tools/Checks/Results/field-tilemap-complete-editmode.xml) |
+| PlayMode | **60/60** 통과. Tilemap 지형으로 공격 후보·피해 범위·시야 차단을 검사하고, 데크와 지형 모델의 세 시야 밝기 대비를 확인했다. [XML](../Tools/Checks/Results/field-tilemap-playmode.xml) |
+| 실제 화면 | Moss Garden에서 밝은 현재 시야, 어두운 탐색 영역, 거의 검정인 미탐색 영역이 한 화면에 구분되는 것을 확인했다. [캡처](../Tools/Checks/Results/field-tilemap-vision.png) |
+
+## 25. 2026-11-19 단일 GameObject Brush 팔레트
+
+| 검사 | 결과와 범위 |
+|---|---|
+| 팔레트 | FieldPalette 하나에 세 맵의 일반 바닥·중립 바닥·낮은 장애물·벽 프리팹 12개를 저작했다. Edit Terrain Tilemap이 해당 맵과 GameObject Brush를 3D 편집 화면으로 여는 것을 확인했다. |
+| 맵 이관 | 세 맵을 각 600개의 3D 타일 프리팹으로 이관하고 스냅샷의 모든 지형 좌표와 대조했다. |
+| EditMode | **128/128** 통과. 실제 팔레트에서 프리팹 선택·지우기·칠하기 후 새 경기 규칙을 확인했다. [XML](../Tools/Checks/Results/unified-field-final-editmode.xml) |
+| PlayMode | **60/60** 통과. 배치된 프리팹의 지형 종류와 모델을 경기 화면에서 사용한다. 다른 맵의 벽 프리팹을 칠한 경우에도 해당 모델이 표시되는지 확인했다. [XML](../Tools/Checks/Results/unified-field-final-playmode.xml) |
