@@ -300,6 +300,36 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator WorldHealthTicksFollowMaximumAndEmphasizeEveryFiveHealth()
+        {
+            LocalActorHealthView bar = session.GetComponentInChildren<LocalActorsView>().FindActor(1)
+                .GetComponentInChildren<LocalActorHealthView>(true);
+            LocalHealthBarTicks ticks = bar.GetComponentInChildren<LocalHealthBarTicks>(true);
+            foreach (int maximum in new[] { 14, 1, 6 })
+            {
+                bar.Render(maximum / 2, maximum, Color.cyan);
+                Canvas.ForceUpdateCanvases();
+                Mesh mesh = ticks.canvasRenderer.GetMesh();
+                Assert.That(mesh == null ? 0 : mesh.vertexCount, Is.EqualTo((maximum - 1) * 4));
+                if (maximum > 5)
+                {
+                    Vector3[] vertices = mesh.vertices;
+                    float minorWidth = vertices[2].x - vertices[0].x;
+                    float majorWidth = vertices[18].x - vertices[16].x;
+                    Assert.That(majorWidth, Is.GreaterThan(minorWidth));
+                    float spacing = vertices[4].x - vertices[0].x;
+                    Assert.That(spacing, Is.EqualTo(ticks.rectTransform.rect.width / maximum).Within(0.001f));
+                }
+            }
+
+            bar.Render(0, 0, Color.cyan);
+            Assert.That(bar.gameObject.activeSelf, Is.False);
+            Assert.That(ticks.raycastTarget, Is.False);
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator WorldHealthTracksHealthPerspectiveVisibilityAndFullSizeStacks()
         {
             session.Events.Reveal();

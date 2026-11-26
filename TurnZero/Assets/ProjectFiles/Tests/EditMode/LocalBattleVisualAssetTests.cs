@@ -49,6 +49,9 @@ namespace TurnZero.Tests
 
             foreach (LocalActorHealthView bar in root.GetComponentsInChildren<LocalActorHealthView>(true))
             {
+                Assert.That(bar.GetComponent<RectTransform>().sizeDelta, Is.EqualTo(new Vector2(216, 30)));
+                Assert.That(bar.GetComponentInChildren<LocalHealthBarTicks>(true).raycastTarget, Is.False);
+                Assert.That(bar.GetComponentInChildren<LocalHealthBarTicks>(true).GetComponent<CanvasRenderer>(), Is.Not.Null);
                 Assert.That(bar.GetComponent<UnityEngine.UI.GraphicRaycaster>(), Is.Null);
                 Assert.That(bar.GetComponentInChildren<UnityEngine.UI.Image>(true).raycastTarget, Is.False);
             }

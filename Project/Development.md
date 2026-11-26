@@ -349,6 +349,10 @@ Kestrel은 별도 모델과 [캐릭터 제안](CharacterProposals.md)으로만 �
 
 2026-11-26. MinimumZoom 0.18·MaximumZoom 0.36으로 최대 줌아웃 거리를 최대 줌인 거리의 두 배로 제한했다. 시작 거리 InitialZoom은 0.36, 휠·핀치 공통 ZoomSensitivity는 2.4다. 이동·공격 자동 카메라도 최대 거리 상한을 적용하고 이동 주요 그룹 선택에는 같은 유효 상한을 사용한다. 설정 에셋·신규 설정 기본값·사용 가이드를 동기화하고 기존 카메라 PlayMode 검사 3/3을 통과했다. [검증 기록](Verification.md#31-2026-11-26-최대-줌아웃-거리-축소)
 
+### 5.14. 전장 HP 바 확대와 눈금
+
+2026-11-26. 전장 HP 바를 2.16×0.3 월드 단위로 가로·세로 1.5배 확대하고, HP 1당 한 칸·5 HP마다 굵은 눈금을 추가했다. LocalHealthBarTicks가 한 UI 메시로 눈금을 그리며 최대 HP 변경에 맞춰 갱신한다. 현재 공개 유닛의 HP·팀 색·사망/시야 규칙은 유지한다. EditMode 4/4, PlayMode 3/3과 실제 경기 화면 확인을 완료했다. [검증 기록](Verification.md#32-2026-11-26-전장-hp-바-확대와-눈금), [화면](../output/health-bars/2026-11-26/README.md)
+
 ## 6. 문서 관리
 
 규칙·수치 수정은 DevelopmentPlan.md, 결정 이유는 Decisions.md, 실제 실행 결과는 Verification.md에 기록한다. 이 문서에는 진행 상태와 남은 일을 남긴다.

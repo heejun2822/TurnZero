@@ -176,7 +176,7 @@ LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원�
 BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리하며 Match.Queue를 호출하지 않는다. SelectionClearRequested도 예약을 유지한다. T/대기는 기존 Queue를 통해 예약 예산을 해제한다. R 미장착은 CraftMenuRequested로 UI 선택창을 열고 실제 제작은 기존 CraftRequested와 교체 확인을 사용한다. 최초 미관측 최대 HP는 캐릭터 정의에서 표시하며 숨은 실제 MatchState를 조회하지 않는다.
 
 
-전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 캐릭터 발 위치를 화면 좌표로 바꾸고 아래에 여백을 더해 작은 예약 배지를 배치한다. 머리 위 번호/HP는 기존 약 2배, HP 바는 1.44×0.2 월드 단위이며 모델 크기는 바꾸지 않는다.
+전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. LocalHealthBarTicks는 HP 1당 한 칸과 5 HP 단위의 굵은 눈금을 하나의 UI 메시로 그린다. 최대 HP가 바뀔 때만 눈금 메시를 갱신하며 칸마다 GameObject를 만들지 않는다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 캐릭터 발 위치를 화면 좌표로 바꾸고 아래에 여백을 더해 작은 예약 배지를 배치한다. 머리 위 번호/HP는 기존 약 2배, HP 바는 2.16×0.3 월드 단위이며 모델 크기는 바꾸지 않는다.
 
 LocalEquipmentView는 안전 영역 아래의 작은 팝업을 R 버튼의 월드 모서리에 맞춘다. 팝업이 열린 동안 LateUpdate에서 화면 크기/레이아웃 변화에 맞춰 위치를 보정하며 전체 화면 암막은 두지 않는다. 선택 변경·준비 잠금/재생 진입·선택 해제 시 기존 Render 경계에서 닫는다. 실제 제작/교체 확인은 기존 이벤트를 사용한다.
 

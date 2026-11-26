@@ -104,8 +104,9 @@ namespace TurnZero.Tests
                 {
                     bool optionalTerrain = component is LocalTileView &&
                         (property.propertyPath == "terrainPrefab" || property.propertyPath == "terrainObject");
+                    bool defaultUiMaterial = component is UnityEngine.UI.Graphic && property.propertyPath == "m_Material";
 
-                    if (property.propertyType == SerializedPropertyType.ObjectReference && !optionalTerrain)
+                    if (property.propertyType == SerializedPropertyType.ObjectReference && !optionalTerrain && !defaultUiMaterial)
                     {
                         Assert.That(property.objectReferenceValue, Is.Not.Null, component.name + " / " + property.propertyPath);
                     }

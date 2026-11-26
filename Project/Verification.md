@@ -640,3 +640,13 @@ Unity 6000.3.5f2 배치 모드에서 `TurnZero.Tests.BattlePlaybackTests` **11/1
 - 재생 중 휠·드래그로 수동 전환하고 버튼/C로 자동 복귀한 뒤 마지막 수동 구도가 다음 턴에 유지됨을 확인했다.
 
 수동 줌과 이동·공격 자동 구도에 MaximumZoom 0.36 상한을 적용했다. 이동 주요 그룹 판단은 MovementCameraMaximumDistanceRatio와 MaximumZoom 중 작은 값을 사용하며, 자동에서 수동으로 가져오는 거리도 줌 범위로 제한한다. 전체 회귀 검사와 실제 모바일 화면 점검은 이번 변경에서 다시 실행하지 않았다.
+
+## 32. 2026-11-26 전장 HP 바 확대와 눈금
+
+| 검사 | 결과와 범위 |
+|---|---|
+| EditMode | **4/4** 통과. 216×30 Canvas 크기·22개 눈금/렌더러 연결·필수 직렬화 참조·입력 Raycaster 없음. Unity Graphic의 기본 재질은 null로 지정할 수 있는 정상 설정으로 검사한다. [XML](../Tools/Checks/Results/20261126-health-ticks-editmode.xml) |
+| PlayMode | **3/3** 통과. 최대 HP 14→1→6 변경에 따른 메시/칸 수, 5 HP 눈금 강조와 간격, 최대 HP 0의 바 숨김, HP 변화·양 팀 색상·중첩 크기·사망·시야 밖 HP 숨김과 적 사망/부활 공개 회귀. [XML](../Tools/Checks/Results/20261126-health-ticks-playmode.xml) |
+| 실제 화면 | 최대 줌인 상태의 1600×900 Game View에서 7/14·1/7·6/10 및 가득 찬 9/9·6/6 HP의 칸 수·굵은 눈금·색을 확인했다. 표시 예시는 임시 관측 뷰에만 적용했고 원본 수치를 변경하지 않았다. [화면](../output/health-bars/2026-11-26/README.md) |
+
+초기 검사에서 Unity 6 메시 조회 API 호출과 CanvasRenderer 연결을 보완한 뒤 최종 재검증을 통과했다. 원래 로비 씬으로 복귀했다. 전체 회귀 검사와 모바일 실기기 가독성·성능은 이번 작업에서 다시 측정하지 않았다.

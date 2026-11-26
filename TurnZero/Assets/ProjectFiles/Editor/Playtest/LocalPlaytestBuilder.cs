@@ -251,7 +251,7 @@ namespace TurnZero.Editor
             root.transform.SetParent(actor.transform, false);
             root.transform.localPosition = Vector3.up * 2.05f;
             root.transform.localScale = Vector3.one * 0.01f;
-            root.GetComponent<RectTransform>().sizeDelta = new Vector2(144, 20);
+            root.GetComponent<RectTransform>().sizeDelta = new Vector2(216, 30);
             Canvas canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.overrideSorting = true;
@@ -272,7 +272,25 @@ namespace TurnZero.Editor
             fill.raycastTarget = false;
             fill.color = new Color(0.1f, 0.83f, 0.83f);
 
-            Wire(root.GetComponent<LocalActorHealthView>(), ("fill", fill));
+            Transform existingTicks = root.transform.Find("HP ticks");
+            GameObject ticksObject = existingTicks == null
+                ? new GameObject("HP ticks", typeof(RectTransform), typeof(LocalHealthBarTicks))
+                : existingTicks.gameObject;
+            ticksObject.transform.SetParent(root.transform, false);
+            ticksObject.transform.SetAsLastSibling();
+            if (ticksObject.GetComponent<CanvasRenderer>() == null)
+            {
+                ticksObject.AddComponent<CanvasRenderer>();
+            }
+
+            LocalHealthBarTicks ticks = ticksObject.GetComponent<LocalHealthBarTicks>();
+            ticks.rectTransform.anchorMin = Vector2.zero;
+            ticks.rectTransform.anchorMax = Vector2.one;
+            ticks.rectTransform.offsetMin = new Vector2(0, 2);
+            ticks.rectTransform.offsetMax = new Vector2(0, -2);
+            ticks.raycastTarget = false;
+            ticks.color = new Color(0.075f, 0.12f, 0.15f);
+            Wire(root.GetComponent<LocalActorHealthView>(), ("fill", fill), ("ticks", ticks));
             Wire(actor, ("healthBar", root.GetComponent<LocalActorHealthView>()));
             root.SetActive(false);
         }

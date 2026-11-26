@@ -162,8 +162,9 @@ namespace TurnZero.Tests
                     {
                         bool optionalTerrain = component is LocalTileView &&
                             (iterator.propertyPath == "terrainPrefab" || iterator.propertyPath == "terrainObject");
+                        bool defaultUiMaterial = component is Graphic && iterator.propertyPath == "m_Material";
 
-                        if (iterator.propertyType == SerializedPropertyType.ObjectReference && !optionalTerrain)
+                        if (iterator.propertyType == SerializedPropertyType.ObjectReference && !optionalTerrain && !defaultUiMaterial)
                         {
                             Assert.That(iterator.objectReferenceValue, Is.Not.Null, component.name + " / " + iterator.propertyPath);
                         }
