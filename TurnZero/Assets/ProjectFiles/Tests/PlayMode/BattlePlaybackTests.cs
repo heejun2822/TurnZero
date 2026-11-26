@@ -49,14 +49,14 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator EveryPhaseIsIntroducedOnceBeforeItsVisibleActions()
+        public IEnumerator OnlyVisiblePhasesAreIntroducedOnceBeforeTheirActions()
         {
             configuration.PhaseIntroSeconds = 0.08f;
             BattleEvents events = new BattleEvents();
             BattlePlayback replay = new BattlePlayback(configuration, events);
             BattleTimeline timeline = AttackTimeline(3, 2);
             MatchState initial = timeline.Steps[0].Before;
-            timeline.Steps.InsertRange(0, Enumerable.Range(0, 3).Select(phase => new ResolutionStep
+            timeline.Steps.InsertRange(0, Enumerable.Range(0, 4).Select(phase => new ResolutionStep
             {
                 Before = initial.Copy(),
                 After = initial.Copy(),
@@ -70,6 +70,7 @@ namespace TurnZero.Tests
             }
 
             List<int> phases = new List<int>();
+            List<string> messages = new List<string>();
             float phaseStart = 0;
             events.Changed += () =>
             {
@@ -85,11 +86,101 @@ namespace TurnZero.Tests
                 Assert.That(Time.unscaledTime - phaseStart, Is.GreaterThanOrEqualTo(0.06f));
             };
 
-            yield return replay.Play(timeline, session.Rules, 0, false, message => { });
-            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5 }, phases);
+            yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
+            CollectionAssert.AreEqual(new[] { 3 }, phases);
+            Assert.That(messages.Where(message => message.StartsWith("PHASE")),
+                Is.EquivalentTo(new[] { "PHASE 3", "PHASE 3 / COMPLETE" }));
             Assert.That(replay.Phase, Is.EqualTo(-1));
             Assert.That(replay.PhaseStarting, Is.False);
             Assert.That(replay.Display, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator EmptyAndHiddenPhasesSkipWaitsButKeepStateAndRevealAllPlayback()
+        {
+            configuration.PhaseIntroSeconds = 30;
+            configuration.ResultHoldSeconds = 30;
+            MatchState before = session.Match.DebugSnapshot();
+            GridCell source = new GridCell(0, session.Rules.Height - 2);
+            GridCell target = new GridCell(1, session.Rules.Height - 2);
+            before.Units.Find(unit => unit.Id == 6).Cell = source;
+            before.Revealed[0].Clear();
+            MatchState after = before.Copy();
+            after.Units.Find(unit => unit.Id == 6).Cell = target;
+            after.AP[1]--;
+            BattleTimeline timeline = new BattleTimeline { Final = after.Copy() };
+
+            for (int phase = 0; phase <= GameDefinitions.TurnWrapPhase; phase++)
+            {
+                timeline.Steps.Add(phase == 2
+                    ? MovingStep(before, after, CueKind.Move, source, target)
+                    : new ResolutionStep
+                    {
+                        Before = (phase < 2 ? before : after).Copy(),
+                        After = (phase < 2 ? before : after).Copy(),
+                        Phase = phase
+                    });
+            }
+
+            Assert.That(timeline.Steps.SelectMany(step => step.VisibleCues(session.Rules, 0, false)), Is.Empty);
+            BattleEvents events = new BattleEvents();
+            BattlePlayback replay = new BattlePlayback(configuration, events);
+            List<string> messages = new List<string>();
+            HashSet<int> phases = new HashSet<int>();
+            GridCell observedPosition = source;
+            int observedAP = before.AP[1];
+            int cues = 0;
+            events.Changed += () =>
+            {
+                if (replay.PhaseStarting)
+                {
+                    phases.Add(replay.Phase);
+                }
+
+                if (replay.Display != null)
+                {
+                    observedPosition = replay.Display.Units.Find(unit => unit.Id == 6).Cell;
+                    observedAP = replay.Display.AP[1];
+                }
+            };
+            events.CueRequested += cue => cues++;
+
+            Assert.That(replay.Play(timeline, session.Rules, 0, false, messages.Add).MoveNext(), Is.False);
+            Assert.That(phases, Is.Empty);
+            Assert.That(messages, Is.Empty);
+            Assert.That(cues, Is.Zero);
+            Assert.That(observedPosition, Is.EqualTo(target));
+            Assert.That(observedAP, Is.EqualTo(after.AP[1]));
+            Assert.That(replay.MovementHistory(0), Is.Empty);
+            Assert.That(replay.MovementHistory(1).Single().Target, Is.EqualTo(target));
+            Assert.That(replay.Display, Is.Null);
+
+            replay.FastForward = true;
+            yield return replay.Play(timeline, session.Rules, 0, true, messages.Add);
+            CollectionAssert.AreEquivalent(new[] { 2 }, phases);
+            Assert.That(cues, Is.EqualTo(1));
+        }
+
+        [UnityTest]
+        public IEnumerator TurnWrapRewardStillShowsItsPhaseAndAppliesAP()
+        {
+            MatchState before = session.Match.DebugSnapshot();
+            MatchState after = before.Copy();
+            after.AP[0] += 2;
+            ResolutionStep step = new ResolutionStep { Before = before, After = after, Phase = GameDefinitions.TurnWrapPhase };
+            step.Cues.Add(new BattleCue { Kind = CueKind.Reward, Owner = 0, APDelta = 2, Label = "KILL REWARD +2 AP" });
+            BattleTimeline timeline = new BattleTimeline { Final = after.Copy() };
+            timeline.Steps.Add(step);
+            BattleEvents events = new BattleEvents();
+            BattlePlayback replay = new BattlePlayback(configuration, events) { FastForward = true };
+            List<string> messages = new List<string>();
+            int observedAP = before.AP[0];
+            events.CueRequested += cue => observedAP = replay.Display.AP[0];
+
+            yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
+            Assert.That(messages, Does.Contain("TURN WRAP"));
+            Assert.That(messages, Does.Contain("TURN WRAP / COMPLETE"));
+            Assert.That(observedAP, Is.EqualTo(after.AP[0]));
         }
 
         [UnityTest]
@@ -186,6 +277,10 @@ namespace TurnZero.Tests
         public IEnumerator SessionShowsPhaseBannerAndHeaderThenClearsThemAfterResolution()
         {
             configuration.PhaseIntroSeconds = 0.08f;
+            session.Events.Select(1);
+            session.Events.SetAction(BattleAction.Attack);
+            session.Events.Tile(session.View.FindUnit(1).Cell);
+            Assert.That(session.View.Orders.Count, Is.EqualTo(1), session.Message);
             LocalTurnBannerView banner = session.GetComponentInChildren<LocalTurnBannerView>(true);
             TMP_Text header = session.GetComponentsInChildren<TMP_Text>(true).Single(text => text.name == "Phase");
             List<int> phases = new List<int>();
@@ -206,7 +301,7 @@ namespace TurnZero.Tests
             yield return WaitFor(() => !session.Running);
             session.Events.Changed -= observe;
             yield return WaitFor(() => session.Match.Phase == BattlePhase.Planning);
-            CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4, 5 }, phases);
+            CollectionAssert.AreEqual(new[] { session.Rules.Characters[0].Attack.Priority }, phases);
             Assert.That(session.PlaybackPhase, Is.EqualTo(-1));
             Assert.That(session.ShowingPhaseIntro, Is.False);
             Assert.That(banner.gameObject.activeSelf, Is.False);

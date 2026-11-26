@@ -52,7 +52,6 @@ namespace TurnZero
 
         public IEnumerator Play(BattleTimeline timeline, GameRules rules, int player, bool revealAll, Action<string> announce)
         {
-            bool visibleAction = false;
             int movementStep = 0;
             bool movementFramed = false;
             ClearMovementHistory();
@@ -61,12 +60,12 @@ namespace TurnZero
             {
                 ResolutionStep step = timeline.Steps[index];
                 Display = step.ReplayStart();
+                BattleCue[] cues = step.VisibleCues(rules, player, revealAll).ToArray();
 
-                if (Phase != step.Phase)
+                if (Phase != step.Phase && cues.Length > 0)
                 {
                     Phase = step.Phase;
                     PhaseStarting = true;
-                    visibleAction = false;
                     movementStep = 0;
                     movementFramed = false;
                     announce(PhaseTitle(Phase));
@@ -76,8 +75,6 @@ namespace TurnZero
                 }
 
                 Refresh();
-                BattleCue[] cues = step.VisibleCues(rules, player, revealAll).ToArray();
-                visibleAction |= cues.Length > 0;
 
                 if (step.SimultaneousMovement)
                 {
@@ -157,6 +154,7 @@ namespace TurnZero
 
                         yield return Delay(configuration.ResultHoldSeconds);
                     }
+
                 }
 
                 Display = step.After.Copy();
@@ -185,9 +183,10 @@ namespace TurnZero
                     yield return Delay(configuration.MoveStepGapSeconds);
                 }
 
-                if (index == timeline.Steps.Count - 1 || timeline.Steps[index + 1].Phase != Phase)
+                if (Phase == step.Phase &&
+                    (index == timeline.Steps.Count - 1 || timeline.Steps[index + 1].Phase != Phase))
                 {
-                    announce($"{PhaseTitle(Phase)} / " + (visibleAction ? "COMPLETE" : "NO VISIBLE ACTIONS"));
+                    announce($"{PhaseTitle(Phase)} / COMPLETE");
                     Refresh();
                     yield return Delay(configuration.ResultHoldSeconds);
                 }

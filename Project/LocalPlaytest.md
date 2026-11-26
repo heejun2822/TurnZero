@@ -88,7 +88,7 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 
 #### 시뮬레이션 재생 조정
 
-각 페이즈 시작에 PHASE 0~4처럼 번호만 표시하고, 상단에서 현재 페이즈를 확인할 수 있다. 공격/스킬은 대상 추적 → 실행 → 공개 명중·HP 결과 → 다음 행동 순서다. 명중 때만 짧게 카메라가 흔들린다. 이동의 동시 스텝과 기존 공격 순서는 유지한다.
+공개할 행동이 있는 페이즈 시작에만 PHASE 0~4처럼 번호를 표시하고, 상단에서 현재 페이즈를 확인할 수 있다. 행동이 없거나 비공개 행동만 있는 페이즈는 안내와 대기 없이 상태만 갱신한다. 턴 마무리도 공개할 AP 보상이 있을 때만 재생한다. 공격/스킬은 대상 추적 → 실행 → 공개 명중·HP 결과 → 다음 행동 순서다. 명중 때만 짧게 카메라가 흔들린다. 이동의 동시 스텝과 기존 공격 순서는 유지한다.
 
 LocalBattleConfiguration의 Move Seconds는 기본 0.45, Move Step Gap Seconds는 도착 뒤 다음 스텝 전 0.2, Action Seconds는 1.2다. Phase Intro Seconds 1.1, Action Lead Seconds 0.4, Result Hold Seconds 0.7로 안내·예고·결과 대기를 조정한다. Hit Shake Seconds 0.25와 Hit Shake Strength 0.18로 흔들림을 조정하며 어느 쪽이든 0이면 반응이 사라진다. 재생 중 SPACE/RESOLVE는 빠른 재생으로 전환한다.
 
