@@ -595,3 +595,18 @@ Unity 6000.3.5f2 배치 모드에서 `TurnZero.Tests.BattlePlaybackTests` **11/1
 - 기존 `TargetCancelAndSelectionClearKeepReservedCommandsAndMainPanel` PlayMode **1/1** 통과. [XML](../Tools/Checks/Results/20261126-action-highlight-playmode.xml)
 - 임시 플레이 세션의 실제 버튼에서 금색 이동 예약 → 청록 공격 지정, 기존 예약 유지, 잘못된 타일의 지정 유지, 취소, 같은 행동 재지정의 금색 아이콘·청록 테두리 동시 표시, 예약 완료, 이전 예약 색 해제, 캐릭터 변경, 준비 완료의 **10건**을 확인했다. [검사 기록](../Tools/Checks/Results/20261126-action-highlight-states.txt)
 - Unity 컴파일 오류 없이 원래의 저장된 로비 씬으로 복귀했다. 전체 회귀 검사와 화면 캡처에 의한 시각 점검은 이번 변경에서 다시 실행하지 않았다.
+
+## 28. 2026-11-26 모듈형 메카 모델·초상화·애니메이션
+
+| 검사 | 결과와 범위 |
+|---|---|
+| 원본 조사 | 두 README, Spiders 통합 FBX의 프레임 설명, 파츠의 실제 Mount 소켓·리그·클립·텍스처를 확인했다. PSD 등 외부 링크 다운로드 없이 임포트된 파일로 조립했다. |
+| 모델·UI | 5종의 원래 모델 경로/GUID를 유지하고 스킨드 메시를 포함한 세션 참조를 재연결했다. 새 256×256 초상화가 양 팀 로스터와 상세에 표시되는 것을 실제 Game View에서 확인했다. |
+| 밸런스 | 작업 전 보관한 5종 CharacterSpec JSON과 최종 데이터를 대조해 능력치·스킬 전체가 동일함을 확인했다. |
+| EditMode | **128/128** 통과. 서로 다른 차체·색, 프로젝트 URP 머티리얼, 이동/사망 클립, 루트 모션 비활성, 기존 에셋/명세 회귀. [XML](../Tools/Checks/Results/mechs-20261126-editmode.xml) |
+| PlayMode | 전체 **65/65** 통과. 기존 전투/입력/로스터/카메라/관측 잔상 회귀와 새 비공개 발사 제외·unscaled 이동·사망 외형 수명 검사. [XML](../Tools/Checks/Results/mechs-20261126-playmode.xml) |
+| 최종 애니메이션 보완 | 부활 후 Idle 속도가 남던 현상을 보정하고 무기 상태 초기화와 함께 메카 검사 **4/4** 재통과. 위치 판정 독립·발사 공개·사망·부활 복귀를 확인했다. [XML](../Tools/Checks/Results/mechs-20261126-final-animation.xml) |
+| 시각 점검 | 5종 비교 렌더와 실제 경기 1600×900에서 도색·실루엣·초상화·HP/예약 표시를 확인했다. [이미지](../output/mech-characters/2026-11-26/README.md) |
+| 추가 제안 | Kestrel 프리팹은 Concepts에만 생성하고 경기 캐릭터 목록에 참조되지 않음을 검사했다. 수치는 CharacterProposals.md의 제안으로만 남겼다. |
+
+원본 데모 씬은 저장되지 않은 변경 없이 복원했다. 목표 모바일 기기의 GPU/메모리·draw call 프로파일링과 실기기 터치는 이번 작업에서 측정하지 않았다.

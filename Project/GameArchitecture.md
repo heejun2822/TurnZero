@@ -4,7 +4,7 @@
 |---|---|
 | Git 최초 확인 | 2026-10-22, eba3e9b |
 | 직전 마지막 커밋 | 2026-10-23, ed5cc8a. 디렉터리 이전 포함 총 3개 커밋 |
-| 현재 점검 / 갱신 | 2026-11-05, 제작 팝업·모델 초상화·시야 대비 반영 |
+| 현재 점검 / 갱신 | 2026-11-26, 모듈형 메카·스킨드 메시·애니메이션·초상화 반영 |
 | 역할 / 관리 조건 | 현재 코드의 책임·호출 관계·명세 적용 지점. 구조 변경 시 갱신 |
 | 게임 기준 / 차이 추적 | [DevelopmentPlan.md](DevelopmentPlan.md) / [Development.md](Development.md#2-명세와-현재-구현의-차이) |
 | 이전 판본 | [재편 전 구조 문서](Archive/2026-10-28/GameArchitecture.md) |
@@ -157,6 +157,7 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | World | LocalBattleWorld | 전장 컴포넌트 연결과 좌표·선택 조회 제공 |
 | Field / 20 x 30 | LocalTileHighlightsView + LocalFieldMap·LocalTileView | 공용 600칸 배치와 선택 맵의 지형·시야·행동 범위 표시 |
 | Characters and bases | LocalActorsView + 기존 LocalActorView | 캐릭터·기지·관측 기억·겹침 배치·이동 큐 표시 |
+| Mech model | LocalActorAnimation + LocalMechTracks | 다리·무기 Animator의 공개 행동 재생, 시각적 방향, 사망 외형 수명 / 이동 거리 기반 궤도 표현 |
 | Planned path | LocalPathView | 재사용 버퍼로 예약·미리보기 경로 표시 |
 | Items, structures and effects / Field markers | LocalWorldMarkersView | 아이템·설치물·지속 지대와 관측 기억 표시 |
 | Items, structures and effects / Battle effects | LocalBattleEffectsView | 공개 투사체·피격 범위 재생과 재시작 시 정리 |
@@ -179,6 +180,10 @@ BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리�
 LocalEquipmentView는 안전 영역 아래의 작은 팝업을 R 버튼의 월드 모서리에 맞춘다. 팝업이 열린 동안 LateUpdate에서 화면 크기/레이아웃 변화에 맞춰 위치를 보정하며 전체 화면 암막은 두지 않는다. 선택 변경·준비 잠금/재생 진입·선택 해제 시 기존 Render 경계에서 닫는다. 실제 제작/교체 확인은 기존 이벤트를 사용한다.
 
 LocalCharacterPortraitAuthoring은 현재 모델 프리팹을 독립 PreviewRenderUtility에서 256×256으로 촬영해 Art/UI/Portraits에 저장하고 CharacterDefinition.Portrait을 갱신한다. 프리뷰·이미지는 finally에서 정리한다. 모델 저작/전체 생성 뒤 같은 경로를 호출하며 LocalGameContent도 새 경로를 우선 사용한다. 로스터와 선택 상세는 동일한 정의를 참조한다. LocalTileView는 기존 Sight 값만 받아 현재/탐색/미탐색의 색 대비를 강화하며 BattleVisibility나 관측 기억을 수정하지 않는다.
+
+LocalActorView는 MeshRenderer와 SkinnedMeshRenderer를 공통 Renderer 배열로 관리한다. LocalActorsView는 공개된 이동/발사 큐만 LocalActorAnimation에 전달한다. 모델의 Animator는 루트 모션을 끄고 unscaled time으로 재생하며 위치 판정은 읽거나 수정하지 않는다. 지속 지대의 반복 피해와 공격자가 보이지 않는 발사는 무기 애니메이션을 새로 시작하지 않는다. 잔상의 Animator는 비활성 상태로 유지한다.
+
+공개 사망을 관측한 기존 활성 모델은 콜라이더가 꺼진 임시 외형으로 분리해 넘어짐을 재생한다. 실제 액터와 HP·선택 표시는 즉시 숨긴다. 임시 외형은 unscaled time으로 제거하고 재배치/부활/씬 종료에서도 정리한다. 단순 시야 이탈은 사망으로 해석하지 않는다. 로스터 사망·같은 페이즈의 공격 보장·부활 판정은 기존 코어에 남는다.
 
 LocalRosterCard는 공개 사망 여부에 따라 초상화/HP 밝기와 빨간 X를 갱신한다. LocalActionButtonsView는 생존 시 원래 다섯 버튼, 사망 시 첫 버튼을 영역 전체의 부활 버튼으로 재사용한다. 같은 턴 사망·적 팀·준비 잠금에는 조작을 막으며 부활 후 기존 레이아웃으로 돌아간다.
 
@@ -331,4 +336,4 @@ DefaultMode는 BattleConfiguration의 실행 기본값이며 설정 화면에서
 재생 중 판단/예약하지 않으며 정상 턴 경계에서 다시 계획한다. 재시작은 선택 모드를 유지하고 새 경기·새 컨트롤러를 만들어 계획·실행 횟수·진단 상태를 초기화한다. 컨트롤러는 비동기 요청이나 전역 구독을 갖지 않는다. 씬 종료 시 세션 참조를 정리한다. 프리팹의 기존 오브젝트 ID·스크립트 GUID는 유지하고 모드 버튼과 직렬화 참조만 추가했다.
 
 
-LocalBattleVisualAuthoring은 기존 세션 프리팹의 ID를 보존하면서 HP 바·사망 표식·Grid·범위 윤곽·팔레트를 갱신한다. LocalFieldMapBuilder.UpdateGeometry는 기존 논리 칸을 FieldDefinition에 맞는 Tilemap으로 옮기고 확대 시 새 칸을 채운다. LocalCharacterModelAuthoring은 모델 GUID를 유지하고 5종 몸체 재질과 역할별 기본 도형을 저작한다. 기본 씬 재생성도 같은 캐릭터/HP 바와 사망 표식 저작 경로를 사용한다.
+LocalBattleVisualAuthoring은 기존 세션 프리팹의 ID를 보존하면서 HP 바·사망 표식·Grid·범위 윤곽·팔레트를 갱신한다. LocalFieldMapBuilder.UpdateGeometry는 기존 논리 칸을 FieldDefinition에 맞는 Tilemap으로 옮기고 확대 시 새 칸을 채운다. LocalCharacterModelAuthoring은 모델 GUID를 유지하면서 원본 Mount 소켓에 메카를 조립하고 세션의 실제 모델·Renderer 참조를 갱신한다. MechMaterialAuthoring은 원본 UV별 프로젝트 머티리얼, MechAnimationAuthoring은 복사한 클립과 공통 상태 컨트롤러를 생성한다. 기본 씬 재생성도 같은 캐릭터/HP 바와 사망 표식 저작 경로를 사용한다. 자세한 편집 절차는 MechAssets.md를 따른다.

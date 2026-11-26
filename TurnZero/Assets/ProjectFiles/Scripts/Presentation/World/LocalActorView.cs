@@ -29,6 +29,9 @@ namespace TurnZero
         private Coroutine movement;
         private MaterialPropertyBlock block;
         private Vector3 modelScale = Vector3.one;
+        private LocalActorAnimation modelAnimation;
+        private GameObject deathModel;
+        private bool wasDefeated;
 
         public int EntityId => entityId;
         public GridCell Cell { get; private set; }
@@ -53,10 +56,7 @@ namespace TurnZero
             viewCamera = camera;
             healthBar.Bind(camera);
 
-            if (modelRoot != null)
-            {
-                modelScale = modelRoot.transform.localScale;
-            }
+            CacheModel();
         }
 
         public void EnsureModel(GameObject prefab)
@@ -75,9 +75,21 @@ namespace TurnZero
             modelRoot.name = "Model";
             modelPrefab = prefab;
 
+            CacheModel();
+        }
+
+        private void CacheModel()
+        {
+            if (modelRoot == null)
+            {
+                return;
+            }
+
             modelScale = modelRoot.transform.localScale;
-            modelParts = modelRoot.GetComponentsInChildren<MeshRenderer>();
-            teamParts = modelParts.Where(r => r.name.Contains("Scarf") || r.name.Contains("Banner")).ToArray();
+            modelParts = modelRoot.GetComponentsInChildren<Renderer>(true);
+            teamParts = modelParts.Where(r => r.name == "Team marker" || r.name.Contains("Scarf") || r.name.Contains("Banner")).ToArray();
+            modelAnimation = modelRoot.GetComponent<LocalActorAnimation>();
+            modelAnimation?.SetFrozen(ghostModel);
 
             if (teamParts.Length == 0 && modelParts.Length > 0)
             {
@@ -102,21 +114,60 @@ namespace TurnZero
             bool selected,
             bool ghost = false,
             bool showLabel = true,
-            float modelSize = 1)
+            float modelSize = 1,
+            bool defeated = false,
+            bool animateDeath = true)
         {
             if (movement != null)
             {
                 StopCoroutine(movement);
                 movement = null;
+                modelAnimation?.Idle();
+            }
+
+            bool wasVisible = gameObject.activeSelf;
+            if (defeated && !wasDefeated && wasVisible && animateDeath && modelAnimation != null && Application.isPlaying)
+            {
+                ClearDeathModel();
+                deathModel = Instantiate(modelRoot, modelRoot.transform.position, modelRoot.transform.rotation, transform.parent);
+                deathModel.name = "Defeated model";
+                foreach (Collider collider in deathModel.GetComponentsInChildren<Collider>(true))
+                {
+                    collider.enabled = false;
+                }
+
+                Transform marker = deathModel.transform.Find("Team marker");
+                if (marker != null)
+                {
+                    marker.gameObject.SetActive(false);
+                }
+
+                deathModel.GetComponent<LocalActorAnimation>().DieAndRemove();
+            }
+
+            if (!defeated)
+            {
+                ClearDeathModel();
             }
 
             gameObject.SetActive(visible);
 
             if (!visible)
             {
+                wasDefeated = defeated;
                 return;
             }
 
+            if (wasDefeated)
+            {
+                modelAnimation?.Revive();
+            }
+            else if (!wasVisible)
+            {
+                modelAnimation?.Idle();
+            }
+
+            wasDefeated = defeated;
             Cell = cell;
             transform.position = position;
             label.text = text;
@@ -168,7 +219,13 @@ namespace TurnZero
                 StopCoroutine(movement);
             }
 
+            modelAnimation?.Move(target - transform.position, seconds);
             movement = StartCoroutine(Move(target, seconds));
+        }
+
+        public void PlayAttack(Vector3 target, float seconds)
+        {
+            modelAnimation?.Attack(target - transform.position, seconds);
         }
 
         private IEnumerator Move(Vector3 target, float seconds)
@@ -185,6 +242,21 @@ namespace TurnZero
 
             transform.position = target;
             movement = null;
+            modelAnimation?.Idle();
+        }
+
+        private void ClearDeathModel()
+        {
+            if (deathModel != null)
+            {
+                Destroy(deathModel);
+                deathModel = null;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            ClearDeathModel();
         }
 
         private void LateUpdate()
@@ -193,6 +265,7 @@ namespace TurnZero
             {
                 label.transform.rotation = viewCamera.transform.rotation;
             }
+
         }
     }
 }

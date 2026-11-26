@@ -268,6 +268,7 @@ namespace TurnZero.Editor
             fill.rectTransform.offsetMax = new Vector2(-2, -2);
             fill.raycastTarget = false;
             fill.color = new Color(0.1f, 0.83f, 0.83f);
+
             Wire(root.GetComponent<LocalActorHealthView>(), ("fill", fill));
             Wire(actor, ("healthBar", root.GetComponent<LocalActorHealthView>()));
             root.SetActive(false);
@@ -407,9 +408,9 @@ namespace TurnZero.Editor
                 ("modelRoot", model),
                 ("modelPrefab", modelPrefab),
                 ("ghostModel", ghost),
-                ("modelParts", model.GetComponentsInChildren<MeshRenderer>()),
-                ("teamParts", model.GetComponentsInChildren<MeshRenderer>()
-                .Where(r => r.name.Contains("Scarf") || r.name.Contains("Banner"))
+                ("modelParts", model.GetComponentsInChildren<Renderer>(true)),
+                ("teamParts", model.GetComponentsInChildren<Renderer>(true)
+                .Where(r => r.name == "Team marker" || r.name.Contains("Scarf") || r.name.Contains("Banner"))
                 .ToArray()));
             UpdateActorOverlays(actor);
             int owner = id >= GameDefinitions.FirstBaseId

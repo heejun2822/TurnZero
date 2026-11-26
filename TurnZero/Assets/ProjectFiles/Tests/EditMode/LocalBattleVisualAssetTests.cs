@@ -11,20 +11,30 @@ namespace TurnZero.Tests
         public void FiveModelsHaveDistinctBodyColorsAndRoleSilhouettes()
         {
             BattleConfiguration configuration = AssetDatabase.LoadAssetAtPath<BattleConfiguration>(GameDefinitions.BattleConfigurationPath);
-            Color[] colors = configuration.Characters.Select(character =>
-                character.Model.transform.Find("Tunic").GetComponent<MeshRenderer>().sharedMaterial.GetColor("_BaseColor")).ToArray();
+            Color[] colors = configuration.Characters.Select(character => character.Accent).ToArray();
             Assert.That(colors.Distinct().Count(), Is.EqualTo(5));
 
             foreach (CharacterDefinition character in configuration.Characters)
             {
-                Assert.That(character.Model.GetComponentsInChildren<MeshRenderer>(true).Any(renderer => renderer.name.StartsWith("Role ")), Is.True);
+                Assert.That(character.Model.GetComponent<LocalActorAnimation>(), Is.Not.Null);
+                Assert.That(character.Model.transform.Find("Team marker"), Is.Not.Null);
+                Assert.That(character.Model.GetComponentsInChildren<Renderer>(true).All(renderer =>
+                    renderer.sharedMaterials.All(material => material != null && material.shader.name == "Universal Render Pipeline/Lit")), Is.True);
+                Animator body = character.Model.GetComponentsInChildren<Animator>(true).Single(animator =>
+                    animator.runtimeAnimatorController != null &&
+                    AssetDatabase.GetAssetPath(animator.runtimeAnimatorController).EndsWith(" Body.controller"));
+                Assert.That(body.applyRootMotion, Is.False);
+                Assert.That(body.runtimeAnimatorController.animationClips.Any(clip => clip.name.EndsWith(" Move")), Is.True);
+                Assert.That(body.runtimeAnimatorController.animationClips.Any(clip => clip.name.EndsWith(" Death")), Is.True);
             }
 
-            Assert.That(configuration.Characters[0].Model.transform.Find("Role shoulders"), Is.Not.Null);
-            Assert.That(configuration.Characters[1].Model.transform.Find("Role left dagger"), Is.Not.Null);
-            Assert.That(configuration.Characters[2].Model.transform.Find("Role flame"), Is.Not.Null);
-            Assert.That(configuration.Characters[3].Model.transform.Find("Role orbit"), Is.Not.Null);
-            Assert.That(configuration.Characters[4].Model.transform.Find("Role rifle"), Is.Not.Null);
+            string[] chassis = configuration.Characters.Select(character => character.Model.transform.Find("Assembly").GetChild(0).name).ToArray();
+            Assert.That(chassis.Distinct().Count(), Is.EqualTo(5));
+            Assert.That(configuration.Characters[2].Model.GetComponent<LocalMechTracks>(), Is.Not.Null);
+            GameObject proposal = AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.AssetRoot + "Art/Models/Concepts/Kestrel.prefab");
+            Assert.That(proposal, Is.Not.Null);
+            Assert.That(configuration.Characters.Length, Is.EqualTo(5));
+            Assert.That(configuration.Characters.All(character => character.Model != proposal), Is.True);
         }
 
         [Test]

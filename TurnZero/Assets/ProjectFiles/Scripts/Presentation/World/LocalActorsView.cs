@@ -65,6 +65,8 @@ namespace TurnZero
                 }
 
                 BattleUnit unit = view.FindUnit(actor.EntityId);
+                bool defeated = unit != null && unit.Placed && !unit.Alive ||
+                    unit == null && (view.FindKnownEnemy(actor.EntityId)?.Unit?.Health ?? 1) <= 0;
 
                 if (unit != null && !unit.Alive)
                 {
@@ -131,7 +133,10 @@ namespace TurnZero
                     LocalBattleWorld.Team(unit?.Owner ?? 0),
                     unit?.Id == session.SelectedId,
                     false,
-                    showLabel);
+                    showLabel,
+                    1,
+                    defeated,
+                    !session.IsFastForwarding);
                 actor.RenderHealth(unit?.Health ?? 0, unit == null ? 0 : rules.Characters[unit.Slot].Health,
                     unit != null && unit.Owner == view.Player ? new Color(0.1f, 0.83f, 0.83f) : new Color(0.95f, 0.32f, 0.33f));
             }
@@ -177,6 +182,15 @@ namespace TurnZero
 
         public bool Play(BattleCue cue)
         {
+            if ((cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill) && cue.SourceVisible && !cue.Persistent)
+            {
+                LocalActorView attacker = FindActor(cue.ActorId);
+                if (attacker != null && attacker.gameObject.activeSelf)
+                {
+                    attacker.PlayAttack(map.Position(cue.Target), session.Configuration.ActionSeconds);
+                }
+            }
+
             if (cue.Kind == CueKind.Swap)
             {
                 foreach (KeyValuePair<int, GridCell> position in cue.Positions)

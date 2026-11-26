@@ -19,6 +19,11 @@ namespace TurnZero
         public const int TurnWrapPhase = LastActionPhase + 1;
         public const int CraftMaterialSpawnPeriod = 5;
         public const string BotVersion = "local-bot-1";
+        public const string ActorIdleState = "Idle";
+        public const string ActorMoveState = "Move";
+        public const string ActorAttackState = "Attack";
+        public const string ActorDeathState = "Death";
+        public const string ActorReviveState = "Revive";
 
         // Shared immutable status definitions.
         public static readonly StatusEffectDefinition Stealth = new StatusEffectDefinition(StatusEffectKind.Stealth, "SE-01", 0, 2);

@@ -66,7 +66,11 @@ namespace TurnZero.Editor
                 preview.camera.transform.position = target + new Vector3(2, 0.9f, 4);
                 preview.camera.transform.LookAt(target);
                 preview.camera.orthographic = true;
-                preview.camera.orthographicSize = Mathf.Max(bounds.extents.y + 0.18f, bounds.extents.x + 0.18f);
+                Vector3 right = preview.camera.transform.right;
+                Vector3 up = preview.camera.transform.up;
+                float horizontal = Mathf.Abs(right.x) * bounds.extents.x + Mathf.Abs(right.y) * bounds.extents.y + Mathf.Abs(right.z) * bounds.extents.z;
+                float vertical = Mathf.Abs(up.x) * bounds.extents.x + Mathf.Abs(up.y) * bounds.extents.y + Mathf.Abs(up.z) * bounds.extents.z;
+                preview.camera.orthographicSize = Mathf.Max(horizontal, vertical) + 0.12f;
                 preview.camera.nearClipPlane = 0.1f;
                 preview.camera.farClipPlane = 30;
                 preview.camera.clearFlags = CameraClearFlags.SolidColor;

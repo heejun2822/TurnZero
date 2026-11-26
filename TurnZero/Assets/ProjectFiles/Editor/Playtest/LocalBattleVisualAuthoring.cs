@@ -44,9 +44,9 @@ namespace TurnZero.Editor
                     LocalPlaytestBuilder.UpdateActorOverlays(actor);
                     Transform model = actor.transform.Find("Model");
                     LocalPlaytestBuilder.Wire(actor,
-                        ("modelParts", model.GetComponentsInChildren<MeshRenderer>(true)),
-                        ("teamParts", model.GetComponentsInChildren<MeshRenderer>(true)
-                            .Where(renderer => renderer.name.Contains("Scarf") || renderer.name.Contains("Banner")).ToArray()));
+                        ("modelParts", model.GetComponentsInChildren<Renderer>(true)),
+                        ("teamParts", model.GetComponentsInChildren<Renderer>(true)
+                            .Where(renderer => renderer.name == "Team marker" || renderer.name.Contains("Scarf") || renderer.name.Contains("Banner")).ToArray()));
                 }
 
                 LocalCompactHudAuthoring.ApplyDeathMarks(root.GetComponentInChildren<LocalBattleHud>(true));
