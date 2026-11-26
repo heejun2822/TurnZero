@@ -589,3 +589,9 @@ Unity 6000.3.5f2 배치 모드에서 `TurnZero.Tests.BattlePlaybackTests` **11/1
 - 생략한 페이즈의 위치·AP와 상대 플레이어에게 공개된 이동 기록은 갱신하고, 현재 플레이어의 숨은 이동 기록은 노출하지 않는다. 전체 공개 모드에서는 같은 이동을 재생한다.
 - 같은 페이즈의 첫 스텝이 비어 있어도 첫 공개 행동 전에 안내를 한 번 표시한다. AP 보상이 있는 턴 마무리와 실제 세션의 배너·상단 표시도 확인했다.
 - 기존 명중 HP 반영·결과 대기·빠른 재생·카메라 전환·흔들림 검사를 함께 통과했다. 전체 EditMode/PlayMode와 수동 화면 점검은 이번 변경에서 다시 실행하지 않았다.
+
+## 27. 2026-11-26 확정 예약과 목표 지정 강조
+
+- 기존 `TargetCancelAndSelectionClearKeepReservedCommandsAndMainPanel` PlayMode **1/1** 통과. [XML](../Tools/Checks/Results/20261126-action-highlight-playmode.xml)
+- 임시 플레이 세션의 실제 버튼에서 금색 이동 예약 → 청록 공격 지정, 기존 예약 유지, 잘못된 타일의 지정 유지, 취소, 같은 행동 재지정의 금색 아이콘·청록 테두리 동시 표시, 예약 완료, 이전 예약 색 해제, 캐릭터 변경, 준비 완료의 **10건**을 확인했다. [검사 기록](../Tools/Checks/Results/20261126-action-highlight-states.txt)
+- Unity 컴파일 오류 없이 원래의 저장된 로비 씬으로 복귀했다. 전체 회귀 검사와 화면 캡처에 의한 시각 점검은 이번 변경에서 다시 실행하지 않았다.
