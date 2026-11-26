@@ -125,11 +125,13 @@ namespace TurnZero
 
             if (hasShot)
             {
+                float maximumDistance = boardDistance * session.Configuration.MaximumZoom;
                 if (movementShot)
                 {
                     Rect viewport = MovementViewport();
-                    float distance = Mathf.Clamp(MovementDistance(playbackBounds, viewport), boardDistance * 0.45f,
-                        boardDistance * session.Configuration.MovementCameraMaximumDistanceRatio);
+                    float distance = Mathf.Min(maximumDistance,
+                        Mathf.Clamp(MovementDistance(playbackBounds, viewport), boardDistance * 0.45f,
+                            boardDistance * session.Configuration.MovementCameraMaximumDistanceRatio));
                     Transform shot = playbackCamera.transform;
                     Vector2 offset = (viewport.center - new Vector2(0.5f, 0.5f)) * (2 * VerticalSlope() * distance);
                     Vector3 focus = playbackBounds.center - shot.right * (offset.x * cameraView.aspect) - shot.up * offset.y;
@@ -137,8 +139,9 @@ namespace TurnZero
                 }
                 else
                 {
-                    float distance = Mathf.Max(boardDistance * 0.4f,
-                        FitDistance(playbackBounds.extents.x + world.Spacing, playbackBounds.extents.z + world.Spacing, 0.72f, 0.70f));
+                    float distance = Mathf.Min(maximumDistance,
+                        Mathf.Max(boardDistance * 0.4f,
+                            FitDistance(playbackBounds.extents.x + world.Spacing, playbackBounds.extents.z + world.Spacing, 0.72f, 0.70f)));
                     PlaceAnchor(playbackCamera, playbackBounds.center, distance);
                 }
             }
@@ -193,7 +196,8 @@ namespace TurnZero
         private void ShowMovement(IReadOnlyList<BattleCue> cues, BattleView initial)
         {
             Rect viewport = MovementViewport();
-            float limit = FullBoardDistance() * session.Configuration.MovementCameraMaximumDistanceRatio;
+            float limit = FullBoardDistance() * Mathf.Min(session.Configuration.MaximumZoom,
+                session.Configuration.MovementCameraMaximumDistanceRatio);
             Bounds bounds = MovementCameraFraming.Select(cues, initial, session.Rules.UnitVision, world.Position,
                 candidate => MovementDistance(candidate, viewport) <= limit, GroundFocus());
 
@@ -340,7 +344,8 @@ namespace TurnZero
                     Vector3 focus = GroundFocus();
                     float distance = Vector3.Distance(focus, cameraView.transform.position);
                     SetManualFocus(focus);
-                    manualZoom = distance / FullBoardDistance();
+                    manualZoom = Mathf.Clamp(distance / FullBoardDistance(),
+                        session.Configuration.MinimumZoom, session.Configuration.MaximumZoom);
                     manualCamera.PreviousStateIsValid = false;
                     ReturnToManual();
                     brain.ResetState();

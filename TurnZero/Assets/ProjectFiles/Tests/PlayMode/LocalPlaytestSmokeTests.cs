@@ -372,7 +372,7 @@ namespace TurnZero.Tests
                 Assert.That(session.View.Orders.Single().Path.Last(), Is.EqualTo(target));
 
                 Vector3 before = rig.FocusPoint;
-                Vector2 empty = rig.Camera.WorldToScreenPoint(world.Position(new GridCell(3, 9)));
+                Vector2 empty = new Vector2(Screen.width * 0.42f, Screen.height * 0.38f);
 
                 InputSystem.QueueStateEvent(mouse, new MouseState
                 {
@@ -678,6 +678,9 @@ namespace TurnZero.Tests
             {
                 Camera camera = root.GetComponentInChildren<LocalBattleCamera>().Camera;
                 LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
+                session.Events.Focus(new GridCell(6, 6), true);
+                yield return null;
+                yield return null;
 
                 foreach (GridCell target in new[]
                 {
@@ -879,7 +882,7 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator CloseInitialZoomAndTenfoldSensitivityApplyWithinLimitsAndResetForRematch()
+        public IEnumerator CameraZoomSensitivityAndLimitsApplyAndResetForRematch()
         {
             session.Events.AutoDeploy();
             yield return Planning();
@@ -888,7 +891,8 @@ namespace TurnZero.Tests
             LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
             LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
 
-            Assert.That(rig.Zoom, Is.EqualTo(0.45f).Within(0.0001f));
+            Assert.That(rig.Zoom, Is.EqualTo(0.36f).Within(0.0001f));
+            Assert.That(configuration.MaximumZoom, Is.EqualTo(configuration.MinimumZoom * 2).Within(0.0001f));
 
             foreach (GridCell cell in session.View.Units.Where(u => u.Owner == session.Player && u.Alive)
                 .Select(u => u.Cell)
@@ -902,7 +906,7 @@ namespace TurnZero.Tests
             }
 
             session.Events.Zoom(0.1f);
-            Assert.That(rig.Zoom, Is.EqualTo(0.45f * Mathf.Exp(-0.12f)).Within(0.0001f));
+            Assert.That(rig.Zoom, Is.EqualTo(0.36f * Mathf.Exp(-0.24f)).Within(0.0001f));
 
             session.Events.Zoom(100);
             Assert.That(rig.Zoom, Is.EqualTo(configuration.MinimumZoom));
@@ -913,10 +917,10 @@ namespace TurnZero.Tests
             session.Events.Restart();
             Assert.That(rig.Zoom, Is.EqualTo(configuration.InitialZoom));
 
-            configuration.InitialZoom = 0.6f;
+            configuration.InitialZoom = 0.3f;
             session.Initialize(configuration);
 
-            Assert.That(rig.Zoom, Is.EqualTo(0.6f));
+            Assert.That(rig.Zoom, Is.EqualTo(0.3f));
             LogAssert.NoUnexpectedReceived();
         }
 
