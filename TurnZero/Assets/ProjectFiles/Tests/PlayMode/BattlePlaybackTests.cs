@@ -49,6 +49,39 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator ActingActorsExcludePersistentAndHiddenSourcesAndClearOnFastForwardAndCompletion()
+        {
+            BattleTimeline timeline = AttackTimeline(0, 0, 0);
+            ResolutionStep step = timeline.Steps[0];
+            GridCell hidden = new GridCell(session.Rules.Width - 1, session.Rules.Height - 1);
+            step.Before.Units.Find(unit => unit.Id == 6).Cell = hidden;
+            step.After.Units.Find(unit => unit.Id == 6).Cell = hidden;
+            step.Cues[0].Persistent = true;
+            step.Cues[2].ActorId = 6;
+            step.Cues[2].Owner = 1;
+            step.Cues[2].Source = hidden;
+            step.Cues[2].Target = step.Before.Units.Find(unit => unit.Id == 1).Cell;
+            BattleEvents events = new BattleEvents();
+            BattlePlayback replay = new BattlePlayback(configuration, events);
+            List<bool> highlights = new List<bool>();
+            Action<BattleCue> observe = cue => highlights.Add(replay.IsActorActive(cue.ActorId));
+            events.CueRequested += observe;
+            yield return replay.Play(timeline, session.Rules, 0, false, _ => { });
+            CollectionAssert.AreEqual(new[] { false, true, false }, highlights);
+            Assert.That(replay.IsActorActive(1), Is.False);
+            Assert.That(replay.IsActorActive(6), Is.False);
+            events.CueRequested -= observe;
+            events.CueRequested += cue =>
+            {
+                replay.FastForward = true;
+                Assert.That(replay.IsActorActive(cue.ActorId), Is.False);
+            };
+            yield return replay.Play(AttackTimeline(0), session.Rules, 0, false, _ => { });
+            replay.Reset();
+            Assert.That(replay.IsActorActive(1), Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator OnlyVisiblePhasesAreIntroducedOnceBeforeTheirActions()
         {
             configuration.PhaseIntroSeconds = 0.08f;

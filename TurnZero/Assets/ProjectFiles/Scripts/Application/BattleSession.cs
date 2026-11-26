@@ -83,6 +83,11 @@ namespace TurnZero
             return replay.MovementHistory(Player);
         }
 
+        public bool IsActorActing(int id)
+        {
+            return Running && replay.IsActorActive(id);
+        }
+
         public BattleUnit Selected
         {
             get

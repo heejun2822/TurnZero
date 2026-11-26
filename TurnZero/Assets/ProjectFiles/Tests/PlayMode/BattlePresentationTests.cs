@@ -52,6 +52,60 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator SimultaneousActorsUsePulsingGoldHighlightsAndRestoreSelectionAfterPlayback()
+        {
+            configuration.MoveSeconds = 0.08f;
+            configuration.ActionLeadSeconds = 0.03f;
+            LocalActorsView actors = session.GetComponentInChildren<LocalActorsView>();
+            LocalActorView first = actors.FindActor(1);
+            LocalActorView second = actors.FindActor(2);
+            Vector3 normalScale = first.transform.Find("Selection").localScale;
+            foreach (int id in new[] { 1, 2 })
+            {
+                session.Events.Select(id);
+                session.Events.SetAction(BattleAction.Move);
+                GridCell cell = session.Selected.Cell;
+                session.Events.Tile(new GridCell(cell.X, cell.Y + 1));
+            }
+
+            int moves = 0;
+            MaterialPropertyBlock color = new MaterialPropertyBlock();
+            session.Events.CueRequested += cue =>
+            {
+                if (cue.Kind != CueKind.Move)
+                {
+                    return;
+                }
+
+                Assert.That(session.IsActorActing(1), Is.True);
+                Assert.That(session.IsActorActing(2), Is.True);
+                Assert.That(session.IsActorActing(3), Is.False);
+                foreach (LocalActorView actor in new[] { first, second })
+                {
+                    Renderer ring = actor.transform.Find("Selection").GetComponent<Renderer>();
+                    Assert.That(ring.gameObject.activeSelf, Is.True);
+                    Assert.That(ring.transform.localScale.x, Is.GreaterThan(normalScale.x * 3));
+                    ring.GetPropertyBlock(color);
+                    Assert.That(color.GetColor("_BaseColor").r, Is.GreaterThan(0.95f));
+                    Assert.That(color.GetColor("_BaseColor").b, Is.LessThan(0.5f));
+                }
+
+                moves++;
+            };
+
+            session.Events.Resolve();
+            yield return Planning();
+            Assert.That(moves, Is.EqualTo(2));
+            Assert.That(session.IsActorActing(1), Is.False);
+            Assert.That(session.IsActorActing(2), Is.False);
+            Assert.That(first.transform.Find("Selection").gameObject.activeSelf, Is.False);
+            Assert.That(second.transform.Find("Selection").localScale, Is.EqualTo(normalScale));
+            session.Events.Restart();
+            Assert.That(session.IsActorActing(2), Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator WorldDevicesSeparateKindsAndOnlyLightWhenOperationalAndObserved()
         {
             BattleView view = session.View;

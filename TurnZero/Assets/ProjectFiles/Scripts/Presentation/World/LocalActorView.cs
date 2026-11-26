@@ -32,6 +32,8 @@ namespace TurnZero
         private LocalActorAnimation modelAnimation;
         private GameObject deathModel;
         private bool wasDefeated;
+        private bool acting;
+        private Vector3 selectionScale;
 
         public int EntityId => entityId;
         public GridCell Cell { get; private set; }
@@ -55,6 +57,10 @@ namespace TurnZero
         {
             viewCamera = camera;
             healthBar.Bind(camera);
+            if (selectionScale == Vector3.zero)
+            {
+                selectionScale = selection.transform.localScale;
+            }
 
             CacheModel();
         }
@@ -116,8 +122,10 @@ namespace TurnZero
             bool showLabel = true,
             float modelSize = 1,
             bool defeated = false,
-            bool animateDeath = true)
+            bool animateDeath = true,
+            bool acting = false)
         {
+            this.acting = visible && acting && !ghost;
             if (movement != null)
             {
                 StopCoroutine(movement);
@@ -201,9 +209,10 @@ namespace TurnZero
                 renderer.SetPropertyBlock(block);
             }
 
-            selection.gameObject.SetActive(selected);
+            selection.gameObject.SetActive(selected || this.acting);
+            selection.transform.localScale = selectionScale * (this.acting ? 3.6f : 1);
 
-            block.SetColor("_BaseColor", team);
+            block.SetColor("_BaseColor", this.acting ? new Color(1, 0.75f, 0.12f) : team);
             selection.SetPropertyBlock(block);
         }
 
@@ -266,6 +275,14 @@ namespace TurnZero
                 label.transform.rotation = viewCamera.transform.rotation;
             }
 
+            if (acting)
+            {
+                float pulse = Mathf.Sin(Time.unscaledTime * 8);
+                selection.transform.localScale = selectionScale * (3.6f + pulse * 0.25f);
+                block.SetColor("_BaseColor", Color.Lerp(new Color(1, 0.58f, 0.05f),
+                    new Color(1, 0.95f, 0.42f), 0.5f + pulse * 0.5f));
+                selection.SetPropertyBlock(block);
+            }
         }
     }
 }

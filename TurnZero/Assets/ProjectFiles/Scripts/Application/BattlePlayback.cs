@@ -10,6 +10,7 @@ namespace TurnZero
     {
         private readonly BattleConfiguration configuration;
         private readonly BattleEvents events;
+        private readonly HashSet<int> activeActors = new HashSet<int>();
         private readonly List<BattleMovementTrace>[] movementHistory = { new List<BattleMovementTrace>(), new List<BattleMovementTrace>() };
 
         public MatchState Display { get; private set; }
@@ -31,6 +32,7 @@ namespace TurnZero
             FastForward = false;
             Phase = -1;
             PhaseStarting = false;
+            activeActors.Clear();
             ClearMovementHistory();
             Revision++;
         }
@@ -38,6 +40,11 @@ namespace TurnZero
         public IReadOnlyList<BattleMovementTrace> MovementHistory(int player)
         {
             return movementHistory[player];
+        }
+
+        public bool IsActorActive(int id)
+        {
+            return !FastForward && activeActors.Contains(id);
         }
 
         public static string PhaseTitle(int phase)
@@ -58,6 +65,7 @@ namespace TurnZero
 
             for (int index = 0; index < timeline.Steps.Count; index++)
             {
+                activeActors.Clear();
                 ResolutionStep step = timeline.Steps[index];
                 Display = step.ReplayStart();
                 BattleCue[] cues = step.VisibleCues(rules, player, revealAll).ToArray();
@@ -80,6 +88,12 @@ namespace TurnZero
                 {
                     if (cues.Length > 0)
                     {
+                        foreach (BattleCue cue in cues)
+                        {
+                            ActivateActor(cue);
+                        }
+
+                        Refresh();
                         movementStep++;
                         announce($"{PhaseTitle(Phase)} / STEP {movementStep} / {cues.Length} MOVING");
                         if (!FastForward && !movementFramed)
@@ -104,6 +118,8 @@ namespace TurnZero
                     movementFramed = false;
                     foreach (BattleCue cue in cues)
                     {
+                        activeActors.Clear();
+                        ActivateActor(cue);
                         string actor = cue.ActorId > 0
                             ? $"P{cue.Owner + 1} #{(cue.ActorId - 1) % GameDefinitions.CharactersPerTeam + 1}"
                             : $"P{cue.Owner + 1}";
@@ -155,6 +171,7 @@ namespace TurnZero
                         yield return Delay(configuration.ResultHoldSeconds);
                     }
 
+                    activeActors.Clear();
                 }
 
                 Display = step.After.Copy();
@@ -192,10 +209,22 @@ namespace TurnZero
                 }
             }
 
+            activeActors.Clear();
             Display = null;
             Phase = -1;
             PhaseStarting = false;
             Revision++;
+        }
+
+        private void ActivateActor(BattleCue cue)
+        {
+            bool arriving = cue.TargetVisible &&
+                (cue.Kind == CueKind.Move || cue.Kind == CueKind.Portal || cue.Kind == CueKind.Revive);
+            if (!cue.Persistent && cue.Kind != CueKind.Reward && cue.ActorId > 0 &&
+                cue.ActorId < GameDefinitions.FirstBaseId && (cue.SourceVisible || arriving))
+            {
+                activeActors.Add(cue.ActorId);
+            }
         }
 
         private bool FrameMovement(BattleTimeline timeline, int index, GameRules rules, int player, bool revealAll, BattleCue[] first)

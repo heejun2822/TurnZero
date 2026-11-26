@@ -136,7 +136,8 @@ namespace TurnZero
                     showLabel,
                     1,
                     defeated,
-                    !session.IsFastForwarding);
+                    !session.IsFastForwarding,
+                    session.IsActorActing(actor.EntityId));
                 actor.RenderHealth(unit?.Health ?? 0, unit == null ? 0 : rules.Characters[unit.Slot].Health,
                     unit != null && unit.Owner == view.Player ? new Color(0.1f, 0.83f, 0.83f) : new Color(0.95f, 0.32f, 0.33f));
             }
