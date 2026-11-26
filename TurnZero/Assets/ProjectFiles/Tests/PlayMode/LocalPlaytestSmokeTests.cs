@@ -1607,6 +1607,10 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator PreviewBufferCopiesCallerChangesAndSkipsRepeatedRefreshes()
         {
+            session.Events.AutoDeploy();
+            yield return Planning();
+            session.Events.Select(1);
+
             int changes = 0;
             Action changed = () => changes++;
             List<GridCell> caller = new List<GridCell> { new GridCell(1, 1) };

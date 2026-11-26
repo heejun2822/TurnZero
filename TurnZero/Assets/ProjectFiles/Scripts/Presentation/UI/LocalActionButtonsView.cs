@@ -72,6 +72,7 @@ namespace TurnZero
                 ActionSpec spec = unit == null || i == 4 ? null : BattleCommands.Spec(rules, unit, (BattleAction)i);
                 bool revive = dead && i == 0;
                 bool craft = own && unit.Alive && i == 3 && unit.Equipment < 0;
+                bool affordable = own && session.CanAffordAction(revive ? BattleAction.Revive : (BattleAction)i);
                 bool rooted = unit != null && !dead &&
                     unit.Rooted(view.Turn) &&
                     (i == 0 ||
@@ -101,7 +102,9 @@ namespace TurnZero
                 actionLabels[i].color = targeting ? targetingColor : Color.white;
                 actionIcons[i].color = highlighted ? new Color(0.96f, 0.69f, 0.21f) : Color.white;
                 bool canRevive = revive && own && unit.DiedTurn < view.Turn && view.OwnBase.Health > 0;
-                actionButtons[i].interactable = edit && !rooted && (canRevive || unit.Alive && (i == 4 || craft || spec != null && unit.ReadyOn[i] <= view.Turn));
+                actionButtons[i].interactable = edit && affordable && !rooted &&
+                    (canRevive || unit.Alive && (i == 4 || craft || spec != null && unit.ReadyOn[i] <= view.Turn));
+                costs[i].color = edit && !affordable && !craft ? new Color(0.95f, 0.32f, 0.33f) : Color.white;
 
                 if (rooted)
                 {

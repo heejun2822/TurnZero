@@ -52,6 +52,79 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator InsufficientApStopsAllTargetingRoutesAndRefundsTheSelectedReservation()
+        {
+            configuration.TurnIncome = 2;
+            session.Initialize(configuration);
+            session.Events.AutoDeploy();
+            yield return Planning();
+            session.Events.Select(1);
+            GridCell source = session.Selected.Cell;
+            GridCell target = new GridCell(source.X, source.Y + 1);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Tile(target);
+            Assert.That(session.View.ReservedAP, Is.EqualTo(2));
+            session.Events.SetAction(BattleAction.Attack);
+            Assert.That(session.Armed, Is.True, "The selected unit's existing reservation can fund its replacement.");
+            session.Events.PreviewPath(new List<GridCell> { target });
+            session.Events.Hover(target);
+            session.Events.SetAction(BattleAction.Skill);
+            Assert.That(session.Armed, Is.False);
+            Assert.That(session.PathPreview, Is.Empty);
+            Assert.That(session.HoverCell, Is.Null);
+            Assert.That(session.View.FindOrder(1).Action, Is.EqualTo(BattleAction.Move));
+
+            session.Events.Select(2);
+            LocalActionButtonsView buttons = session.GetComponentInChildren<LocalActionButtonsView>(true);
+            Button attack = buttons.GetComponentsInChildren<Button>(true).Single(button => button.name == "Action Attack");
+            Assert.That(attack.interactable, Is.False);
+            session.Events.SetAction(BattleAction.Attack);
+            Assert.That(session.Armed, Is.False);
+            Assert.That(session.Message, Does.Contain("AP"));
+            source = session.Selected.Cell;
+            target = new GridCell(source.X, source.Y + 1);
+            session.Events.Tile(target, true);
+            Assert.That(session.Armed, Is.False);
+            session.Events.PreviewPath(new List<GridCell> { target });
+            Assert.That(session.PathPreview, Is.Empty);
+            session.Events.Path(new List<GridCell> { target });
+            Assert.That(session.Armed, Is.False);
+            Assert.That(session.View.FindOrder(2), Is.Null);
+
+            session.Events.Craft(0, false);
+            Assert.That(session.Selected.Equipment, Is.EqualTo(0), session.Message);
+            session.Events.SetAction(BattleAction.Equipment);
+            Assert.That(session.Armed, Is.False);
+            Assert.That(session.PortalEntrance, Is.Null);
+            Assert.That(session.View.ReservedAP, Is.EqualTo(2));
+            session.Events.Select(1);
+            session.Events.SetAction(BattleAction.Wait);
+            session.Events.Select(2);
+            Assert.That(attack.interactable, Is.True);
+            session.Events.SetAction(BattleAction.Attack);
+            Assert.That(session.Armed, Is.True);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator InsufficientApDisablesReviveAndDoesNotEnterTargetSelection()
+        {
+            BattleUnit unit = session.View.FindUnit(1);
+            unit.Health = 0;
+            unit.DiedTurn = session.View.Turn - 1;
+            session.Events.Select(1);
+            Button revive = session.GetComponentInChildren<LocalActionButtonsView>(true).GetComponentInChildren<Button>();
+            Assert.That(session.CanAffordAction(BattleAction.Revive), Is.False);
+            Assert.That(revive.interactable, Is.False);
+            session.Events.SetAction(BattleAction.Revive);
+            Assert.That(session.Armed, Is.False);
+            Assert.That(session.Message, Does.Contain("AP"));
+            Assert.That(session.View.FindOrder(1), Is.Null);
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator SimultaneousActorsUsePulsingGoldHighlightsAndRestoreSelectionAfterPlayback()
         {
             configuration.MoveSeconds = 0.08f;

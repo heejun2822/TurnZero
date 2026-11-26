@@ -88,6 +88,38 @@ namespace TurnZero
             return Running && replay.IsActorActive(id);
         }
 
+        public bool CanAffordAction(BattleAction action)
+        {
+            BattleUnit unit = Selected;
+            if (unit == null || unit.Owner != Player)
+            {
+                return false;
+            }
+
+            BattleView view = View;
+            BattleOrder reserved = view.FindOrder(unit.Id);
+            int refund = reserved == null ? 0 : BattleCommands.Cost(Rules, unit, reserved.Action, view.Turn);
+            int available = view.AP - view.ReservedAP + refund;
+            return BattleCommands.Cost(Rules, unit, action, view.Turn) <= available;
+        }
+
+        private bool CheckActionAP(BattleAction action)
+        {
+            if (CanAffordAction(action))
+            {
+                return true;
+            }
+
+            Armed = false;
+            PortalEntrance = null;
+            HoverCell = null;
+            PathPreview.Clear();
+            Action = View.FindOrder(SelectedId)?.Action ?? BattleAction.Wait;
+            Message = "Not enough available AP. Cancel or replace another action.";
+            Events.Refresh();
+            return false;
+        }
+
         public BattleUnit Selected
         {
             get
@@ -417,6 +449,11 @@ namespace TurnZero
                 return;
             }
 
+            if (!CheckActionAP(action))
+            {
+                return;
+            }
+
             Action = action;
             Armed = true;
             PortalEntrance = null;
@@ -498,9 +535,11 @@ namespace TurnZero
                     return;
                 }
 
-                Action = BattleAction.Move;
-                Armed = true;
-                PortalEntrance = null;
+                SelectAction(BattleAction.Move);
+                if (!Armed || Action != BattleAction.Move)
+                {
+                    return;
+                }
             }
 
             if (!Armed)
@@ -520,6 +559,11 @@ namespace TurnZero
             }
 
             if (Selected == null || Selected.Owner != Player)
+            {
+                return;
+            }
+
+            if (!CheckActionAP(Action))
             {
                 return;
             }
@@ -590,6 +634,11 @@ namespace TurnZero
                 ? BattleAction.Skill
                 : BattleAction.Move;
 
+            if (!CheckActionAP(action))
+            {
+                return;
+            }
+
             Action = action;
             Armed = true;
             Submit(new BattleOrder
@@ -603,6 +652,17 @@ namespace TurnZero
 
         private void PreviewPath(List<GridCell> path)
         {
+            if (path.Count > 0)
+            {
+                BattleAction action = Armed && Action == BattleAction.Skill && Selected != null &&
+                    Rules.Characters[Selected.Slot].SkillEffect == SkillEffect.StealthMove
+                    ? BattleAction.Skill : BattleAction.Move;
+                if (!CheckActionAP(action))
+                {
+                    return;
+                }
+            }
+
             bool unchanged = PathPreview.Count == path.Count;
 
             for (int i = 0; unchanged && i < path.Count; i++)
