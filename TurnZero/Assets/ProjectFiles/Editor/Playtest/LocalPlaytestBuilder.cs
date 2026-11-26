@@ -32,6 +32,7 @@ namespace TurnZero.Editor
             configuration = LocalGameContent.Create();
             LocalCharacterModelAuthoring.Apply(configuration);
             LocalCharacterPortraitAuthoring.Apply(configuration);
+            LocalWorldPropAuthoring.Apply(configuration);
             rules = configuration.CreateRules();
 
             font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/External/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
@@ -210,15 +211,17 @@ namespace TurnZero.Editor
                 ("ghosts", ghosts.ToArray()),
                 ("pathLine", lineRenderer),
                 ("dynamicRoot", dynamic.transform),
-                ("itemPrefab", MarkerPrefab("Craft material", PrimitiveType.Cube, new Vector3(0.25f, 0.25f, 0.25f), amber, true)),
-                ("structurePrefab", MarkerPrefab("Structure", PrimitiveType.Cylinder, new Vector3(0.45f, 0.65f, 0.45f), cyan, true)),
+                ("itemPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.ItemPrefabPath)),
+                ("structurePrefab", AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.PortalEntrancePrefabPath)),
+                ("portalExitPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.PortalExitPrefabPath)),
+                ("beaconPrefab", AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.BeaconPrefabPath)),
                 ("impactPrefab", MarkerPrefab(
                     "Impact",
                     PrimitiveType.Cylinder,
                     new Vector3(0.62f, 0.025f, 0.62f),
                     new Color(1, 0.42f, 0.16f),
                     false)),
-                ("projectilePrefab", MarkerPrefab("Projectile", PrimitiveType.Sphere, Vector3.one * 0.12f, amber, false)));
+                ("projectilePrefab", AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.ProjectilePrefabPath)));
 
             return world;
         }
@@ -326,6 +329,8 @@ namespace TurnZero.Editor
                 ("map", map),
                 ("itemPrefab", fields["itemPrefab"]),
                 ("structurePrefab", fields["structurePrefab"]),
+                ("portalExitPrefab", fields["portalExitPrefab"]),
+                ("beaconPrefab", fields["beaconPrefab"]),
                 ("impactPrefab", fields["impactPrefab"]));
             LocalPathView path = Attach<LocalPathView>(
                 line.gameObject,

@@ -52,6 +52,40 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator WorldDevicesSeparateKindsAndOnlyLightWhenOperationalAndObserved()
+        {
+            BattleView view = session.View;
+            view.Items.Add(new GroundItem { Id = 700, Cell = new GridCell(5, 5) });
+            view.Structures.Add(new BattleStructure { Id = 701, Owner = 0, Kind = StructureKind.PortalEntrance, Health = 5, ReadyTurn = view.Turn + 2, Cell = new GridCell(6, 5) });
+            view.Structures.Add(new BattleStructure { Id = 702, Owner = 1, Kind = StructureKind.PortalExit, Health = 5, Completed = true, Cell = new GridCell(7, 5) });
+            view.Structures.Add(new BattleStructure { Id = 703, Owner = 0, Kind = StructureKind.Beacon, Health = 3, Cell = new GridCell(8, 5) });
+            view.Visible.Remove(new GridCell(7, 5));
+            LocalWorldMarkersView markers = session.GetComponentInChildren<LocalWorldMarkersView>();
+            markers.Render(view);
+            LocalWorldMarkerView[] devices = markers.GetComponentsInChildren<LocalWorldMarkerView>(true);
+            Transform entrance = devices.Single(marker => marker.name == "structure/701").transform;
+            Transform exit = devices.Single(marker => marker.name == "structure/702").transform;
+            Transform beacon = devices.Single(marker => marker.name == "structure/703").transform;
+            Assert.That(entrance.GetComponent<LocalWorldMarkerView>(), Is.Not.Null);
+            Assert.That(exit.GetComponent<LocalWorldMarkerView>(), Is.Not.Null);
+            Assert.That(beacon.GetComponent<LocalWorldMarkerView>(), Is.Not.Null);
+            Assert.That(entrance.Find("Ready effect").gameObject.activeSelf, Is.False);
+            Assert.That(exit.Find("Ready effect").gameObject.activeSelf, Is.False);
+            Assert.That(beacon.Find("Ready effect").gameObject.activeSelf, Is.True);
+            Assert.That(entrance.Find("Ready effect").localRotation, Is.Not.EqualTo(exit.Find("Ready effect").localRotation));
+            Assert.That(beacon.GetComponentsInChildren<Collider>(true), Is.Empty);
+            view.Structures.Find(structure => structure.Id == 701).Completed = true;
+            view.Visible.Add(new GridCell(7, 5));
+            markers.Render(view);
+            Assert.That(entrance.Find("Ready effect").gameObject.activeSelf, Is.True);
+            Assert.That(exit.Find("Ready effect").gameObject.activeSelf, Is.True);
+            view.Items.Clear();
+            markers.Render(view);
+            Assert.That(devices.Single(marker => marker.name == "item/700").gameObject.activeSelf, Is.False);
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator AttackHighlightsAndReservationsFollowNeutralTerrain()
         {
             terrainFixture = Object.Instantiate(configuration.Fields[0]);

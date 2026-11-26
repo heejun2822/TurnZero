@@ -26,6 +26,7 @@ namespace TurnZero.Editor
 
             LocalCharacterModelAuthoring.Apply(configuration);
             LocalCharacterPortraitAuthoring.Apply(configuration);
+            LocalWorldPropAuthoring.Apply(configuration);
             ResizeFloorPrefab();
             string path = GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab";
             GameObject root = PrefabUtility.LoadPrefabContents(path);

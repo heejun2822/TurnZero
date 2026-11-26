@@ -610,3 +610,17 @@ Unity 6000.3.5f2 배치 모드에서 `TurnZero.Tests.BattlePlaybackTests` **11/1
 | 추가 제안 | Kestrel 프리팹은 Concepts에만 생성하고 경기 캐릭터 목록에 참조되지 않음을 검사했다. 수치는 CharacterProposals.md의 제안으로만 남겼다. |
 
 원본 데모 씬은 저장되지 않은 변경 없이 복원했다. 목표 모바일 기기의 GPU/메모리·draw call 프로파일링과 실기기 터치는 이번 작업에서 측정하지 않았다.
+
+## 29. 2026-11-26 SF 소품·기지·전장 외곽
+
+| 검사 | 결과와 범위 |
+|---|---|
+| EditMode | **128/128** 통과. 현재 프리팹 참조·직렬화·필드·콘텐츠 검사. [XML](../Tools/Checks/Results/world-props-editmode.xml) |
+| PlayMode | 최종 전체 **67/67** 통과. 포탈 입구/출구/관측기의 분리, 미완료·시야 밖 포탈의 가동 효과 비활성, 관측 후 활성, Completed를 사용하지 않는 관측기의 가동, 획득 아이템 모델 제거와 기존 전투/로비/UI/메카 회귀. [XML](../Tools/Checks/Results/world-props-final-playmode.xml) |
+| 규칙·입력 | 생성 전후 `CreateRules` JSON이 세 맵 모두 동일하다. 기지의 기존 BoxCollider 12개는 변환·크기를 유지하고 새 소품/투사체에는 충돌체를 넣지 않았다. |
+| 외곽·재질 | 세 맵의 외곽 콜라이더 0개, 추가 장식의 모든 Renderer 바운드가 논리 필드 밖이다. 소품은 프로젝트 URP 재질과 원본 아틀라스를 사용한다. 바닥 패널 최종 추가 후 같은 검사를 다시 통과했다. [검사 기록](../Tools/Checks/Results/world-props-check.txt) |
+| HUD·화면 | 256×256 기지 아이콘의 투명 배경을 확인했다. 소품 비교, 세 맵 전체/확대 렌더와 실제 1600×900 Game View에서 지휘 코어·보급 상자·포탈·관측기·외곽·HUD를 확인했다. [이미지](../output/world-props/2026-11-26/README.md) |
+
+첫 PlayMode 실행에서 새 검사의 슬래시 포함 오브젝트 이름을 Transform 경로로 찾던 오류가 발생해 이름 검색으로 수정했다. 별도 에셋 검사에서 Synty의 `_Albedo_Map` 속성을 확인하고 아틀라스·노멀·발광을 연결한 후 최종 회귀를 통과했다. 원본 에셋은 덮어쓰지 않았으며 화면 점검용 소품 배치는 임시 관측 뷰에만 넣고 플레이 종료 시 제거했다.
+
+원래의 로비 씬으로 복귀했다. 모바일 실기기의 GPU/메모리·draw call과 터치 가독성은 이번 작업에서 측정하지 않았다.

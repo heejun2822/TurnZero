@@ -13,6 +13,10 @@ namespace TurnZero
         [SerializeField]
         private GameObject structurePrefab;
         [SerializeField]
+        private GameObject portalExitPrefab;
+        [SerializeField]
+        private GameObject beaconPrefab;
+        [SerializeField]
         private GameObject impactPrefab;
 
         private BattleSession session;
@@ -38,19 +42,22 @@ namespace TurnZero
 
             foreach (GroundItem item in view.Items)
             {
-                Marker($"item/{item.Id}", itemPrefab, item.Cell, $"CRAFT", new Color(0.96f, 0.72f, 0.25f));
+                Marker($"item/{item.Id}", itemPrefab, item.Cell, $"CRAFT", new Color(0.96f, 0.72f, 0.25f), true, view.Visible.Contains(item.Cell));
             }
 
             foreach (BattleStructure structure in view.Structures)
             {
                 Marker(
                     $"structure/{structure.Id}",
-                    structurePrefab,
+                    structure.Kind == StructureKind.Beacon ? beaconPrefab :
+                        structure.Kind == StructureKind.PortalExit ? portalExitPrefab : structurePrefab,
                     structure.Cell,
                     structure.Kind == StructureKind.Beacon
                     ? $"VISION\n{structure.Health} HP"
                     : $"{(structure.Kind == StructureKind.PortalEntrance ? "IN" : "OUT")}\n{(structure.Completed ? "READY" : $"{structure.ReadyTurn - view.Turn} T")} / {structure.Health} HP",
-                    LocalBattleWorld.Team(structure.Owner));
+                    LocalBattleWorld.Team(structure.Owner),
+                    structure.Kind == StructureKind.Beacon ? structure.Operational : structure.Completed && structure.Operational,
+                    structure.Owner == view.Player || view.Visible.Contains(structure.Cell));
             }
 
             foreach (FireZone fire in view.Fires)
@@ -72,7 +79,7 @@ namespace TurnZero
             }
         }
 
-        private void Marker(string key, GameObject prefab, GridCell cell, string text, Color color)
+        private void Marker(string key, GameObject prefab, GridCell cell, string text, Color color, bool ready = true, bool observed = true)
         {
             if (!markers.TryGetValue(key, out GameObject marker))
             {
@@ -83,6 +90,13 @@ namespace TurnZero
 
             marker.SetActive(true);
             marker.transform.position = map.Position(cell) + Vector3.up * 0.07f;
+
+            LocalWorldMarkerView visual = marker.GetComponent<LocalWorldMarkerView>();
+            if (visual != null)
+            {
+                visual.Render(text, color, ready, observed, viewCamera);
+                return;
+            }
 
             TMP_Text label = marker.GetComponentInChildren<TMP_Text>(true);
 

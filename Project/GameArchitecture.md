@@ -160,6 +160,7 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | Mech model | LocalActorAnimation + LocalMechTracks | 다리·무기 Animator의 공개 행동 재생, 시각적 방향, 사망 외형 수명 / 이동 거리 기반 궤도 표현 |
 | Planned path | LocalPathView | 재사용 버퍼로 예약·미리보기 경로 표시 |
 | Items, structures and effects / Field markers | LocalWorldMarkersView | 아이템·설치물·지속 지대와 관측 기억 표시 |
+| World device model | LocalWorldMarkerView | 표면 재질을 보존하고 가동등·관측 상태·라벨 표시 |
 | Items, structures and effects / Battle effects | LocalBattleEffectsView | 공개 투사체·피격 범위 재생과 재시작 시 정리 |
 
 LocalRosterCard는 번호·선택 테두리·관측 경과·공개 HP·중앙 예약 배지를, LocalApPanel은 수정 AP와 2×4 정사각 인벤토리를 담당한다. LocalHudLayout은 실행 중 화면/안전 영역 변화에 배치를 갱신한다. 편집 모드에서 매 프레임 씬을 수정하지 않으며 저작 도구가 RefreshLayout을 명시 호출한다. 버튼 리스너는 각 패널이 등록·해제하며 HUD 재연결 때 중복 등록하지 않는다. 초기 비활성 팝업도 루트가 참조하고 Render한다.
@@ -180,6 +181,8 @@ BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리�
 LocalEquipmentView는 안전 영역 아래의 작은 팝업을 R 버튼의 월드 모서리에 맞춘다. 팝업이 열린 동안 LateUpdate에서 화면 크기/레이아웃 변화에 맞춰 위치를 보정하며 전체 화면 암막은 두지 않는다. 선택 변경·준비 잠금/재생 진입·선택 해제 시 기존 Render 경계에서 닫는다. 실제 제작/교체 확인은 기존 이벤트를 사용한다.
 
 LocalCharacterPortraitAuthoring은 현재 모델 프리팹을 독립 PreviewRenderUtility에서 256×256으로 촬영해 Art/UI/Portraits에 저장하고 CharacterDefinition.Portrait을 갱신한다. 프리뷰·이미지는 finally에서 정리한다. 모델 저작/전체 생성 뒤 같은 경로를 호출하며 LocalGameContent도 새 경로를 우선 사용한다. 로스터와 선택 상세는 동일한 정의를 참조한다. LocalTileView는 기존 Sight 값만 받아 현재/탐색/미탐색의 색 대비를 강화하며 BattleVisibility나 관측 기억을 수정하지 않는다.
+
+LocalWorldMarkersView는 포탈 입구·출구·시야 관측기의 별도 프리팹을 고르고 공개된 BattleView의 상태만 LocalWorldMarkerView에 전달한다. LocalWorldMarkerView는 본체와 가동등의 Renderer를 분리해 아틀라스 재질을 유지하고, 미관측 상대 장치의 광학 효과를 끈다. 실제 건설/획득/가동 판정은 코어에 남는다. LocalWorldPropAuthoring은 소품·기지·아이콘·참조를, LocalFieldDressingAuthoring은 외곽의 생성 자식을 갱신한다. 장식의 충돌체는 제거하고 기지의 기존 클릭 콜라이더는 유지한다.
 
 LocalActorView는 MeshRenderer와 SkinnedMeshRenderer를 공통 Renderer 배열로 관리한다. LocalActorsView는 공개된 이동/발사 큐만 LocalActorAnimation에 전달한다. 모델의 Animator는 루트 모션을 끄고 unscaled time으로 재생하며 위치 판정은 읽거나 수정하지 않는다. 지속 지대의 반복 피해와 공격자가 보이지 않는 발사는 무기 애니메이션을 새로 시작하지 않는다. 잔상의 Animator는 비활성 상태로 유지한다.
 

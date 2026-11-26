@@ -36,6 +36,13 @@ namespace TurnZero
         public const string BattleConfigurationPath = AssetRoot + "Data/LocalBattleConfiguration.asset";
         public const string FieldPalettePath = AssetRoot + "Prefabs/World/FieldPalette.prefab";
         public const string FieldBrushPath = AssetRoot + "Data/GameObjectBrush.asset";
+        public const string ItemPrefabPath = AssetRoot + "Prefabs/World/Craftmaterial.prefab";
+        public const string PortalEntrancePrefabPath = AssetRoot + "Prefabs/World/PortalEntrance.prefab";
+        public const string PortalExitPrefabPath = AssetRoot + "Prefabs/World/PortalExit.prefab";
+        public const string BeaconPrefabPath = AssetRoot + "Prefabs/World/VisionBeacon.prefab";
+        public const string ProjectilePrefabPath = AssetRoot + "Prefabs/World/Projectile.prefab";
+        public const string SyntyCityPrefabRoot = "Assets/External/Synty/PolygonSciFiCity/Prefabs/";
+        public const string MechSpiderPrefabRoot = "Assets/External/Mech_Constructor_Spiders/Prefabs/";
     }
 
     // Explicit values preserve existing serialized enums and action indexes.

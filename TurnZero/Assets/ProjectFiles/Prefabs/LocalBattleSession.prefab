@@ -711,10 +711,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2197855802580500232}
   - {fileID: 3420018648499097370}
   - {fileID: 7908470858034423112}
   - {fileID: 4444959980148427896}
+  - {fileID: 2197855802580500232}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7168565759066588927
@@ -845,7 +845,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -855,7 +855,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -985,7 +985,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -2884,7 +2884,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -2959,7 +2959,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2969,7 +2969,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3186,7 +3186,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -3252,7 +3252,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalWorldMarkersView
   map: {fileID: 7360811884937335013}
   itemPrefab: {fileID: 2481779873471977379, guid: 6011264c687af7949883999a7326c74c, type: 3}
-  structurePrefab: {fileID: 5347539022634976212, guid: d2077bcb0df665f43916fa06ccfbe4b7, type: 3}
+  structurePrefab: {fileID: 3067256421866462417, guid: 6ffa7ecbf014da948b8b8ebadc7087dc, type: 3}
+  portalExitPrefab: {fileID: 526952014273478594, guid: 7570e6b02c8bdaa4f8d214764c5b70d9, type: 3}
+  beaconPrefab: {fileID: 6359035218337475329, guid: 7b53330d7c4b7a146bbdbb18d8382ac1, type: 3}
   impactPrefab: {fileID: 6444916071522345478, guid: b3053448643adc64b8768e279db64a75, type: 3}
 --- !u!1 &705920519169659675
 GameObject:
@@ -3495,7 +3497,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d70dd4041dd833a4f897769a40bf7c5f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalBattleCamera
   cameraView: {fileID: 4167266438764845870}
   brain: {fileID: 5629889112091761877}
@@ -3511,7 +3513,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineBrain
   ShowDebugText: 0
   ShowCameraFrustum: 1
@@ -3801,7 +3803,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5065,7 +5067,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 3
   enemy: 0
@@ -5166,7 +5168,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -5196,7 +5198,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 2473126571008828151}
 --- !u!1 &891252956822205777
@@ -5379,7 +5381,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -5454,7 +5456,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -5529,7 +5531,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -5926,7 +5928,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6394,7 +6396,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -6424,7 +6426,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 4943439216057160337}
 --- !u!1 &1116943801991077701
@@ -6650,7 +6652,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -7105,7 +7107,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -7281,7 +7283,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -7311,7 +7313,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 8952860020095638581}
 --- !u!1 &1361784095584484080
@@ -7556,10 +7558,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 9205031999558559728}
   - {fileID: 5800184246632391798}
   - {fileID: 5768416496380442479}
   - {fileID: 5430361383873051060}
+  - {fileID: 9205031999558559728}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6311285470276263566
@@ -7621,10 +7623,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3367772098569117707}
   - {fileID: 1633414902120204390}
   - {fileID: 838591534463426798}
   - {fileID: 4264232399274399409}
+  - {fileID: 3367772098569117707}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4677000617743712928
@@ -7710,7 +7712,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -7760,10 +7762,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3983484684573825122}
   - {fileID: 5238747635358873526}
   - {fileID: 976344596944219413}
   - {fileID: 809087888158112866}
+  - {fileID: 3983484684573825122}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8297655679623705610
@@ -8605,7 +8607,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -8635,7 +8637,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 3756079640288885299}
 --- !u!1 &1657218534629830768
@@ -9133,7 +9135,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9997,7 +9999,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 1
   enemy: 0
@@ -10120,7 +10122,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -10195,7 +10197,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -10205,7 +10207,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -10510,7 +10512,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -12186,7 +12188,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -12196,7 +12198,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -12908,10 +12910,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3254835069352830671}
   - {fileID: 1891535492109242460}
   - {fileID: 4911539940855490350}
   - {fileID: 2961291133302560490}
+  - {fileID: 3254835069352830671}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2448304885234004632
@@ -13678,7 +13680,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -13794,7 +13796,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -13804,7 +13806,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -13975,7 +13977,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14239,7 +14241,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14497,7 +14499,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14622,10 +14624,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6242478426660936584}
   - {fileID: 198946261790258112}
   - {fileID: 6025092026496671406}
   - {fileID: 3290232476637665267}
+  - {fileID: 6242478426660936584}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &455456037904324760
@@ -14691,10 +14693,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6368088387294048565}
   - {fileID: 6076823178902702647}
   - {fileID: 7463803926456073298}
   - {fileID: 2180524281027409100}
+  - {fileID: 6368088387294048565}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8073873936210294279
@@ -15272,7 +15274,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 1
@@ -15315,7 +15317,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b617507da6d07e749b7efdb34e1173e1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
     BindingMode: 4
@@ -15512,7 +15514,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -16052,7 +16054,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -16062,7 +16064,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -16417,7 +16419,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -16866,7 +16868,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -16896,7 +16898,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 7202072707426549824}
 --- !u!1 &3041429168738884708
@@ -17604,7 +17606,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -17634,7 +17636,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 518471272666538197}
 --- !u!1 &3109020726383601802
@@ -17810,7 +17812,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -17840,7 +17842,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 1907204529722556014}
 --- !u!1 &3127120429673604177
@@ -17893,7 +17895,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26523c53cdc545fe94edae29e788d413, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalEquipmentView
   craftButtons:
   - {fileID: 2676091757939459436}
@@ -18057,7 +18059,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -18747,7 +18749,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -18777,7 +18779,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 440451543336613454}
 --- !u!1 &3332196566177054202
@@ -19077,7 +19079,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -19107,7 +19109,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 8481617894519798867}
 --- !u!1 &3380878564022886795
@@ -19140,10 +19142,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7123985362076463886}
   - {fileID: 2764174566367760623}
   - {fileID: 3556239563453002211}
   - {fileID: 3472081658344492807}
+  - {fileID: 8429498990944024963}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8720073288056493990
@@ -19156,28 +19158,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3eb0617ebbf8d143a36bf4e4f40bb3e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorView
   entityId: 102
   label: {fileID: 5289486486261020232}
   selection: {fileID: 167722301319328838}
   teamParts:
-  - {fileID: 4006824302685597005}
-  - {fileID: 1776234118535752908}
+  - {fileID: 3348510793049829591}
   modelParts:
-  - {fileID: 4324722632213591156}
-  - {fileID: 3301429037190201273}
-  - {fileID: 5209481310223624964}
-  - {fileID: 1480374489258749515}
-  - {fileID: 7370498025712729393}
-  - {fileID: 6397437504670421045}
-  - {fileID: 1244163389057879015}
-  - {fileID: 6587394785361209122}
-  - {fileID: 4385513086889374048}
-  - {fileID: 5784382380836707203}
-  - {fileID: 4006824302685597005}
-  - {fileID: 1776234118535752908}
-  modelRoot: {fileID: 6122495951140053340}
+  - {fileID: 5731162440300203557}
+  - {fileID: 4490368797098200196}
+  - {fileID: 1020361748154806028}
+  - {fileID: 1671932563334883805}
+  - {fileID: 3348510793049829591}
+  modelRoot: {fileID: 4814800981464542161}
   modelPrefab: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
   ghostModel: 0
   healthBar: {fileID: 1768835603938585064}
@@ -19370,7 +19364,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -19380,7 +19374,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -19511,7 +19505,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -19995,7 +19989,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20005,7 +19999,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -20901,7 +20895,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
     Enabled: 1
@@ -20944,7 +20938,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b617507da6d07e749b7efdb34e1173e1, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
     BindingMode: 4
@@ -20963,7 +20957,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5188815781adff54ca7168b1a6b8c4b3, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.BattleCameraHitShake
 --- !u!1 &3611078695296799453
 GameObject:
@@ -21021,7 +21015,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -21096,7 +21090,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -21106,7 +21100,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -21259,7 +21253,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -21289,7 +21283,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 2478323173563633545}
 --- !u!1 &3658942910490686820
@@ -21547,7 +21541,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -21597,10 +21591,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1124097129710072134}
   - {fileID: 1967851188996608016}
   - {fileID: 2253655974652771840}
   - {fileID: 1711408866117851408}
+  - {fileID: 1124097129710072134}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6796852581831591655
@@ -21880,7 +21874,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -21910,7 +21904,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 6714667537126035631}
 --- !u!1 &3781568898831434109
@@ -22180,7 +22174,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -22462,7 +22456,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -22813,7 +22807,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -23160,7 +23154,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -23535,7 +23529,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -23565,7 +23559,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 6222623517877968234}
 --- !u!1 &3984079471965449432
@@ -23598,10 +23592,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3344413592405650547}
   - {fileID: 4116098181863512060}
   - {fileID: 7305767511389165628}
   - {fileID: 668427653561528676}
+  - {fileID: 3344413592405650547}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &507887189527205728
@@ -23800,10 +23794,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3954719393384589266}
   - {fileID: 8857093003383672267}
   - {fileID: 8822245384565828260}
   - {fileID: 3698733800887233945}
+  - {fileID: 3954719393384589266}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9017617519977124419
@@ -24002,7 +23996,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -24227,7 +24221,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -24472,7 +24466,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 0
   enemy: 0
@@ -24954,7 +24948,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -25159,10 +25153,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3493868862013267819}
   - {fileID: 4884482883809965417}
   - {fileID: 7352720945317065624}
   - {fileID: 7643247833889877307}
+  - {fileID: 3493868862013267819}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4843393527175996946
@@ -25549,7 +25543,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -25559,7 +25553,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -25832,10 +25826,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7842631541631988605}
   - {fileID: 8189682350212331781}
   - {fileID: 6733877217268202694}
   - {fileID: 5687370047929310417}
+  - {fileID: 7842631541631988605}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5308355200466939155
@@ -26225,7 +26219,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -26857,7 +26851,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -27017,7 +27011,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 1
   enemy: 1
@@ -27704,7 +27698,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -27864,7 +27858,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 0
   enemy: 1
@@ -28979,7 +28973,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -28989,7 +28983,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -29256,7 +29250,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -29846,7 +29840,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -29876,7 +29870,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 3429253281588870002}
 --- !u!1 &5016602818358587523
@@ -30000,7 +29994,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -30802,7 +30796,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -31067,10 +31061,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3561055200531493952}
   - {fileID: 2624637461520839773}
   - {fileID: 6290232551775101517}
   - {fileID: 6215341828526955603}
+  - {fileID: 3561055200531493952}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3172253271630760352
@@ -31294,7 +31288,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -32303,7 +32297,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.12, b: 0.16, a: 1}
@@ -32538,7 +32532,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 2
   enemy: 0
@@ -33162,7 +33156,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -33472,7 +33466,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 4
   enemy: 0
@@ -34069,10 +34063,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8343968035197264390}
   - {fileID: 7258981772843137970}
   - {fileID: 966634181618910457}
   - {fileID: 5452651487516000625}
+  - {fileID: 8343968035197264390}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4091115148544562337
@@ -34290,7 +34284,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -34300,7 +34294,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -35093,7 +35087,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 4
   enemy: 1
@@ -35194,7 +35188,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -35224,7 +35218,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 7956243218644943715}
 --- !u!1 &5917966702087454019
@@ -35308,7 +35302,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -35338,7 +35332,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 1999422886568922088}
 --- !u!1 &5936723079804520471
@@ -35559,7 +35553,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -35589,7 +35583,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 3545168678836959117}
 --- !u!1 &5980229989541865297
@@ -36055,7 +36049,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -36557,7 +36551,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -36763,7 +36757,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -36773,7 +36767,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -36978,7 +36972,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -37421,7 +37415,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -37561,10 +37555,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1316523300687856879}
   - {fileID: 7348800370314900184}
   - {fileID: 5947181642409530881}
   - {fileID: 8823259150257214860}
+  - {fileID: 1316523300687856879}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3387682737871885946
@@ -38491,10 +38485,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6936273810833015579}
   - {fileID: 3462618733043806827}
   - {fileID: 4791438693245771857}
   - {fileID: 7035589822166645072}
+  - {fileID: 6936273810833015579}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &759358571976346866
@@ -38560,10 +38554,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4004793282663151783}
   - {fileID: 3644325612198218181}
   - {fileID: 5411089952332336110}
   - {fileID: 1187406480291363041}
+  - {fileID: 4004793282663151783}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2936615144281521946
@@ -39026,7 +39020,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -39056,7 +39050,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 7456479317064781541}
 --- !u!1 &6660634976469737101
@@ -39823,7 +39817,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -40973,7 +40967,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.035, g: 0.085, b: 0.115, a: 0.98}
@@ -42080,10 +42074,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1439345932365064344}
   - {fileID: 464090047260523305}
   - {fileID: 7803382851579127358}
   - {fileID: 4530890830924935081}
+  - {fileID: 1439345932365064344}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7553581486859147995
@@ -42313,10 +42307,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8596582776149458385}
   - {fileID: 62180660269391459}
   - {fileID: 2666157181367510065}
   - {fileID: 4505992803187152375}
+  - {fileID: 8596582776149458385}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &852430154244236405
@@ -42567,7 +42561,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -42597,7 +42591,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 8048750379262785939}
 --- !u!1 &7300882253486148243
@@ -42906,7 +42900,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -42936,7 +42930,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 162377009019289632}
 --- !u!1 &7415953786413950736
@@ -43172,7 +43166,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -43404,7 +43398,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -44126,7 +44120,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -44136,7 +44130,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -44922,7 +44916,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 3
   enemy: 1
@@ -45130,7 +45124,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -45839,7 +45833,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -46030,7 +46024,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -46060,7 +46054,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 4071919140873631423}
 --- !u!1 &7804940340826379242
@@ -46284,7 +46278,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -46796,7 +46790,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -46806,7 +46800,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text:
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -48793,7 +48787,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -49777,7 +49771,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.1, g: 0.83, b: 0.83, a: 1}
@@ -49878,7 +49872,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -49908,7 +49902,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 6322981120560758686}
 --- !u!1 &8394066903790323964
@@ -50942,10 +50936,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4389109211033482588}
   - {fileID: 3091026001269733677}
   - {fileID: 5703574998032767548}
   - {fileID: 1502244730625877196}
+  - {fileID: 4389109211033482588}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1102304734796490640
@@ -51432,7 +51426,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -51533,7 +51527,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.025, g: 0.045, b: 0.06, a: 0.95}
@@ -51563,7 +51557,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
   fill: {fileID: 5737641957758481884}
 --- !u!1 &8827506109127200330
@@ -51697,7 +51691,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -52552,7 +52546,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 382af99df53747e4f8fb6a4f756897b0, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalRosterCard
   slot: 2
   enemy: 1
@@ -53060,10 +53054,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8702224430211546166}
   - {fileID: 6078508685054730529}
   - {fileID: 5277150537882808635}
   - {fileID: 5988635498850070185}
+  - {fileID: 2562296300242319628}
   m_Father: {fileID: 9041101880059730931}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3214317230903783273
@@ -53076,28 +53070,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c3eb0617ebbf8d143a36bf4e4f40bb3e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorView
   entityId: 101
   label: {fileID: 9162326284673463296}
   selection: {fileID: 6097587997998072097}
   teamParts:
-  - {fileID: 3279430366605107829}
-  - {fileID: 198029154155422708}
+  - {fileID: 8722573697636708440}
   modelParts:
-  - {fileID: 2746485077494250316}
-  - {fileID: 4019728499080949889}
-  - {fileID: 5931858999756465212}
-  - {fileID: 1050078905073607027}
-  - {fileID: 8957867557093208585}
-  - {fileID: 4814834473403031309}
-  - {fileID: 819041539640329439}
-  - {fileID: 4716070721412753434}
-  - {fileID: 2793781086885543512}
-  - {fileID: 5359205296547206331}
-  - {fileID: 3279430366605107829}
-  - {fileID: 198029154155422708}
-  modelRoot: {fileID: 5687624475124837988}
+  - {fileID: 1800788513531186858}
+  - {fileID: 7576317783937354763}
+  - {fileID: 6439461208569360259}
+  - {fileID: 4631784600039663954}
+  - {fileID: 8722573697636708440}
+  modelRoot: {fileID: 1559681128194091870}
   modelPrefab: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
   ghostModel: 0
   healthBar: {fileID: 3932231770612471399}
@@ -71001,6 +70987,98 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1051022700442613562, guid: 70aef594f0e74704f9de5882f6d63d7a, type: 3}
   m_PrefabInstance: {fileID: 3876107077083562806}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3880646289919131189
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3909985543775969289}
+    m_Modifications:
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_Name
+      value: Model
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+--- !u!1 &1559681128194091870 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 3880646289919131189}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1800788513531186858 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3253706290105446559, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 3880646289919131189}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2562296300242319628 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 3880646289919131189}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &4631784600039663954 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8475128745159300967, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 3880646289919131189}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6439461208569360259 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7820321414426005942, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 3880646289919131189}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7576317783937354763 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6700986669239022142, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 3880646289919131189}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8722573697636708440 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5536645421559713389, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 3880646289919131189}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3884054584025312735
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -84214,6 +84292,98 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1051022700442613562, guid: 70aef594f0e74704f9de5882f6d63d7a, type: 3}
   m_PrefabInstance: {fileID: 7079745312369322003}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7110710463626215098
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6558219545713390739}
+    m_Modifications:
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+      propertyPath: m_Name
+      value: Model
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+--- !u!23 &1020361748154806028 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7820321414426005942, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 7110710463626215098}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1671932563334883805 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8475128745159300967, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 7110710463626215098}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &3348510793049829591 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5536645421559713389, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 7110710463626215098}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &4490368797098200196 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6700986669239022142, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 7110710463626215098}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4814800981464542161 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 7110710463626215098}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5731162440300203557 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3253706290105446559, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 7110710463626215098}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8429498990944024963 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  m_PrefabInstance: {fileID: 7110710463626215098}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7114294026039497188
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92858,258 +93028,4 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1051022700442613562, guid: 70aef594f0e74704f9de5882f6d63d7a, type: 3}
   m_PrefabInstance: {fileID: 9197113820050488138}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &7967231502651013903
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3909985543775969289}
-    m_Modifications:
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_Name
-      value: Model
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
---- !u!23 &198029154155422708 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7795379805067303163, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &819041539640329439 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7335408481603534800, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &1050078905073607027 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6918632824536537724, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &2746485077494250316 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5227609851619967043, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &2793781086885543512 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5212014755854992727, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &3279430366605107829 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4833394145633556858, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &4019728499080949889 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6438382833251339150, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &4716070721412753434 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3450763932287750933, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &4814834473403031309 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3188813137867351042, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &5359205296547206331 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2652323330866425780, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &5687624475124837988 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &5931858999756465212 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4378475762959818547, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &8702224430211546166 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &8957867557093208585 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1351633784161290502, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 7967231502651013903}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &8397158474899452983
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 6558219545713390739}
-    m_Modifications:
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.00000004371139
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-      propertyPath: m_Name
-      value: Model
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
---- !u!23 &1244163389057879015 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7335408481603534800, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &1480374489258749515 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6918632824536537724, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &1776234118535752908 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7795379805067303163, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &3301429037190201273 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6438382833251339150, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &4006824302685597005 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4833394145633556858, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &4324722632213591156 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5227609851619967043, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &4385513086889374048 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5212014755854992727, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &5209481310223624964 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4378475762959818547, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &5784382380836707203 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2652323330866425780, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &6122495951140053340 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &6397437504670421045 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3188813137867351042, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &6587394785361209122 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3450763932287750933, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &7123985362076463886 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1609414361349916473, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &7370498025712729393 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1351633784161290502, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
-  m_PrefabInstance: {fileID: 8397158474899452983}
   m_PrefabAsset: {fileID: 0}
