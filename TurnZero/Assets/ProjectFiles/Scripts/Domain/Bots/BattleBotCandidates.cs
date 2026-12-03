@@ -114,7 +114,7 @@ namespace TurnZero
 
                 foreach (BattleBotTarget target in observation.Targets)
                 {
-                    if (BattleCombat.CanTarget(rules, center, target.Cell, spec.Area))
+                    if (BattleCombat.IsInEffectArea(rules, center, target.Cell, spec.Area))
                     {
                         candidate.Targets.Add(target.Id);
                     }

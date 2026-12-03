@@ -39,7 +39,7 @@ namespace TurnZero
                     cue.Kind == CueKind.Swap ||
                     cue.Kind == CueKind.Revive;
                 bool attack = cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill;
-                IEnumerable<GridCell> effectArea = attack && !cue.BlockedByWall
+                IEnumerable<GridCell> effectArea = attack
                     ? BattleCombat.EffectArea(rules, cue.Target, cue.Area)
                     : BattleVisibility.Area(rules, cue.Target, cue.Area);
                 List<GridCell> visibleCells = effectArea
@@ -143,7 +143,7 @@ namespace TurnZero
 
         public void ApplyCue(MatchState display, BattleCue cue, GameRules rules)
         {
-            if ((cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill) && !cue.Persistent && !cue.BlockedByWall)
+            if ((cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill) && !cue.Persistent)
             {
                 IEnumerable<GridCell> cells = cue.VisibleCells;
                 display.Revealed[cue.Owner].UnionWith(cells ?? BattleCombat.EffectArea(rules, cue.Target, cue.Area));

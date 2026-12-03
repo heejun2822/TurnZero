@@ -244,7 +244,7 @@ namespace TurnZero.Tests
             CollectionAssert.AreEquivalent(
                 paintedWall.transform.Find("Wall").GetComponentsInChildren<MeshFilter>().Select(filter => filter.sharedMesh),
                 displayedWall.transform.Find("Wall").GetComponentsInChildren<MeshFilter>().Select(filter => filter.sharedMesh));
-            GridCell blocked = new GridCell(5, 14);
+            GridCell beyondWall = new GridCell(5, 14);
             GridCell wall = new GridCell(6, 13);
             LocalTileView wallTile = map.Tiles.Single(tile => tile.Cell == wall);
             LocalTileView lowTile = map.Tiles.Single(tile => tile.Cell == new GridCell(12, 13));
@@ -259,12 +259,11 @@ namespace TurnZero.Tests
 
             session.Events.Select(5);
             session.Events.SetAction(BattleAction.Attack);
-            session.Events.Hover(blocked);
-            Assert.That(map.Tiles.Single(tile => tile.Cell == blocked).transform.Find("Range outline").gameObject.activeSelf, Is.False);
-            session.Events.Tile(blocked);
-            Assert.That(session.Armed, Is.True);
-            Assert.That(session.View.FindOrder(5), Is.Null);
-            Assert.That(session.Message, Does.Contain("wall"));
+            session.Events.Hover(beyondWall);
+            Assert.That(map.Tiles.Single(tile => tile.Cell == beyondWall).transform.Find("Range outline").gameObject.activeSelf, Is.True);
+            session.Events.Tile(beyondWall);
+            Assert.That(session.Armed, Is.False);
+            Assert.That(session.View.FindOrder(5)?.Target, Is.EqualTo(beyondWall));
 
             GridCell center = new GridCell(12, 12);
             GridCell behindLow = new GridCell(12, 14);
@@ -272,12 +271,31 @@ namespace TurnZero.Tests
             session.Events.Select(3);
             session.Events.SetAction(BattleAction.Skill);
             session.Events.Hover(center);
-            Assert.That(map.Tiles.Single(tile => tile.Cell == behindLow).transform.Find("Range outline").gameObject.activeSelf, Is.True);
-            Assert.That(map.Tiles.Single(tile => tile.Cell == behindWall).transform.Find("Range outline").gameObject.activeSelf, Is.False);
+            MaterialPropertyBlock colors = new MaterialPropertyBlock();
+            Renderer lowPreview = map.Tiles.Single(tile => tile.Cell == behindLow).transform.Find("Range outline").GetComponent<Renderer>();
+            lowPreview.GetPropertyBlock(colors);
+            Assert.That(Vector4.Distance(colors.GetColor("_BaseColor"), new Color(0.95f, 0.47f, 0.19f)), Is.LessThan(0.001f));
+            Renderer wallPreview = map.Tiles.Single(tile => tile.Cell == behindWall).transform.Find("Range outline").GetComponent<Renderer>();
+            Assert.That(wallPreview.gameObject.activeSelf, Is.True);
+            wallPreview.GetPropertyBlock(colors);
+            Assert.That(Vector4.Distance(colors.GetColor("_BaseColor"), new Color(0.54f, 0.31f, 0.12f)), Is.LessThan(0.001f));
             session.Events.Tile(center);
             Assert.That(session.View.FindOrder(3)?.Target, Is.EqualTo(center), session.Message);
             AssertTerrainSightContrast(wallTile, terrainFixture);
-            yield return null;
+            List<BattleCue> played = new List<BattleCue>();
+            session.Events.CueRequested += played.Add;
+            try
+            {
+                session.Events.Resolve();
+                yield return Planning();
+            }
+            finally
+            {
+                session.Events.CueRequested -= played.Add;
+            }
+
+            Assert.That(played.Any(cue => cue.ActorId == 5 && cue.Target == beyondWall && cue.VisibleCells.Contains(beyondWall)), Is.True);
+            Assert.That(session.View.Explored, Has.Member(beyondWall));
         }
 
         private static void SetFixtureTerrain(Tilemap map, Vector3Int cell, TerrainKind kind)

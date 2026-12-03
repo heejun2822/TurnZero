@@ -18,7 +18,7 @@ namespace TurnZero
         public const int LastActionPhase = 4;
         public const int TurnWrapPhase = LastActionPhase + 1;
         public const int CraftMaterialSpawnPeriod = 5;
-        public const string BotVersion = "local-bot-1";
+        public const string BotVersion = "local-bot-2";
         public const string ActorIdleState = "Idle";
         public const string ActorMoveState = "Move";
         public const string ActorAttackState = "Attack";

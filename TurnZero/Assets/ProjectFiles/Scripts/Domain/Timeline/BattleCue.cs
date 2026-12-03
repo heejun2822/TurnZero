@@ -15,7 +15,6 @@ namespace TurnZero
         public string Label;
         public bool SourceVisible;
         public bool TargetVisible;
-        public bool BlockedByWall;
         public bool Persistent;
         public int CreatedTurn;
         public int EffectId;

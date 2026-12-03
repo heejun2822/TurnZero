@@ -211,14 +211,9 @@ namespace TurnZero
 
             if (order.Action != BattleAction.Equipment)
             {
-                if (unit.Cell.Distance(order.Target) > spec.Range)
-                {
-                    return "Target is outside action range.";
-                }
-
                 return BattleCombat.CanTarget(rules, unit.Cell, order.Target, spec.Range)
                     ? null
-                    : "A wall blocks this attack.";
+                    : "Target is outside action range.";
             }
 
             EquipmentSpec equipment = rules.Equipment[unit.Equipment];

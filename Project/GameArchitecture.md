@@ -266,7 +266,7 @@ BattlePlayback은 이동 스텝이 끝난 뒤 각 플레이어에게 보인 출�
 
 LocalBattleWorld의 포인터 조회는 현재 모델의 충돌을 먼저 확인하고 활성 상태인 마지막 관측 모델의 렌더러 영역을 검사한다. BattleInput은 결과의 ID를 준비 단계 선택에, 타일을 행동 지정에 사용한다. 실루엣의 선택 상세·이동 경로는 같은 관측자 뷰에서 조회한다.
 
-LocalMatchSetup이 양 팀이 공유할 맵 선택을 보관한다. FieldDefinition의 TerrainMap은 GameObject Brush로 배치한 3D 타일 프리팹을 보관한다. FieldTerrainCell은 프리팹의 지형 종류를 나타내며 FieldDefinition이 저장된 로컬 위치를 셀 좌표로 변환해 경기별 GameRules를 구성한다. FieldPalette 하나에 세 맵의 바닥·중립 바닥·낮은 장애물·벽 프리팹을 모은다. LocalTileHighlightsView와 LocalTileView가 전투 화면에 선택 맵의 지형을 표시한다. BattleTerrain이 타일 중심 사이의 벽 교차를 판정하고 시야·공격 예약·피해 범위·봇이 그 결과를 사용한다. 경로 탐색·배치·부활·생성 후보도 같은 지형을 읽는다.
+LocalMatchSetup이 양 팀이 공유할 맵 선택을 보관한다. FieldDefinition의 TerrainMap은 GameObject Brush로 배치한 3D 타일 프리팹을 보관한다. FieldTerrainCell은 프리팹의 지형 종류를 나타내며 FieldDefinition이 저장된 로컬 위치를 셀 좌표로 변환해 경기별 GameRules를 구성한다. FieldPalette 하나에 세 맵의 바닥·중립 바닥·낮은 장애물·벽 프리팹을 모은다. LocalTileHighlightsView와 LocalTileView가 전투 화면에 선택 맵의 지형을 표시한다. BattleTerrain은 타일 중심 사이의 벽 교차를 시야와 피해 범위 확산에 적용한다. BattleCombat.CanTarget은 전장 경계·맨해튼 사거리만 검사하고, IsInEffectArea/EffectArea는 지정 중심에서 각 효과 타일까지의 벽 차단을 추가한다. 예약 UI·피해·임시 시야·효과 재생·봇이 각각 같은 지정/범위 판정을 사용한다. 실행은 예약 중심까지의 벽 검사 없이 진행하며, 기존 BlockedByWall 큐와 벽 명중 전용 재생 분기는 제거했다. 경로 탐색·배치·부활·생성 후보도 같은 지형을 읽는다.
 
 FieldDefinition의 FieldAppearance는 데크 메시와 지형·외곽 프리팹을 지정한다. LocalTileView는 기존 타일 충돌체와 범위 윤곽을 사용하며, 선택된 메시와 지형 프리팹에 관측 상태를 표현한다. LocalFieldMap은 선택된 외곽 프리팹의 수명을 관리한다. 전장 재생성 도구는 기존 공용 Tile 프리팹의 저작 상태를 사용한다.
 
@@ -320,7 +320,7 @@ LocalBattleEffectsView는 같은 실행 시간 전반에 투사체를 이동시�
 
 각 주요 타입은 같은 이름의 파일 하나에 둔다. 판단기는 Unity·MatchState·실제 경기 객체·프레임 시간을 받지 않으며 관측과 규칙 사본을 소비한다. 컨트롤러만 LocalBattleMatch를 참조한다. 공통 모드 enum·봇 버전은 GameDefinitions, 봇 점수 가중치는 BattleBotScoring에서 관리한다. 구현 하나뿐인 인터페이스·전역 싱글톤·새 이벤트 버스·팩토리는 추가하지 않았다.
 
-후보·점수·동률 규칙을 변경할 때 BotVersion을 갱신하고 관련 회귀를 실행한다. 게임 수치의 변경은 명세/콘텐츠와 함께 갱신하며 진단에는 규칙 사본과 RulesSignature가 남는다.
+후보·점수·동률 규칙을 변경할 때 BotVersion을 갱신하고 관련 회귀를 실행한다. 현재 버전은 `local-bot-2`이며 공격 중심의 지형 차단 제거와 피해 범위 차단 분리를 반영한다. 게임 수치의 변경은 명세/콘텐츠와 함께 갱신하며 진단에는 규칙 사본과 RulesSignature가 남는다.
 
 #### 5.1.1. 관측·후보·예약 연결
 

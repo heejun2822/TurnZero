@@ -133,6 +133,29 @@ namespace TurnZero.Tests
         }
 
         [Test]
+        public void AttackCandidatesCanCrossWallsWithoutScoringTargetsBeyondTheirEffectArea()
+        {
+            BattleBotObservation observation = Arena(out MatchState state);
+            BattleUnit actor = observation.OwnUnits.Find(unit => unit.Id == 1);
+            observation.OwnUnits = new List<BattleUnit> { actor };
+            GridCell center = new GridCell(2, 10);
+            observation.Rules.Walls = new[] { new GridCell(2, 9), new GridCell(3, 10) };
+            observation.Rules.LowObstacles = new[] { new GridCell(2, 11) };
+            observation.Rules.Characters[0].Attack.Range = 4;
+            observation.Rules.Characters[0].Attack.Area = 2;
+            observation.Targets = new List<BattleBotTarget>
+            {
+                new BattleBotTarget { Id = 6, Cell = center, Health = 14, Character = true },
+                new BattleBotTarget { Id = 7, Cell = new GridCell(4, 10), Health = 7, Character = true },
+                new BattleBotTarget { Id = 8, Cell = new GridCell(2, 12), Health = 10, Character = true }
+            };
+            List<BattleBotCandidate> candidates = new BattleBotCandidates(observation).Create();
+            BattleBotCandidate attack = candidates.Single(candidate => candidate.Order.Action == BattleAction.Attack && candidate.Order.Target == center);
+            CollectionAssert.AreEquivalent(new[] { 6, 8 }, attack.Targets);
+            Assert.That(BattleCommands.Validate(state, observation.Rules, 0, attack.Order), Is.Null);
+        }
+
+        [Test]
         public void ScoringCapsDamageAndRemovesRepeatedDefeatAndRootBonuses()
         {
             Dictionary<int, BattleBotTarget> targets = new Dictionary<int, BattleBotTarget>

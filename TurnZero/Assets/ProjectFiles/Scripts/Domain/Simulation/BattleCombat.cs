@@ -8,15 +8,20 @@ namespace TurnZero
     {
         public static bool CanTarget(GameRules rules, GridCell source, GridCell target, int range)
         {
-            return rules.Contains(target) && source.Distance(target) <= range &&
-                !BattleTerrain.TryFindWall(rules, source, target, out _);
+            return rules.Contains(target) && source.Distance(target) <= range;
+        }
+
+        public static bool IsInEffectArea(GameRules rules, GridCell center, GridCell target, int radius)
+        {
+            return CanTarget(rules, center, target, radius) &&
+                !BattleTerrain.TryFindWall(rules, center, target, out _);
         }
 
         public static IEnumerable<GridCell> EffectArea(GameRules rules, GridCell center, int radius)
         {
             foreach (GridCell cell in BattleVisibility.Area(rules, center, radius))
             {
-                if (!BattleTerrain.TryFindWall(rules, center, cell, out _))
+                if (IsInEffectArea(rules, center, cell, radius))
                 {
                     yield return cell;
                 }
@@ -77,17 +82,6 @@ namespace TurnZero
                     Label = spec.Name,
                     APDelta = -spec.Cost
                 };
-
-                if (BattleTerrain.TryFindWall(rules, actor.Cell, order.Target, out GridCell wall))
-                {
-                    cue.Target = wall;
-                    cue.Label = "BLOCKED BY WALL";
-                    cue.BlockedByWall = true;
-                    cue.Area = 0;
-                    cue.Damage = 0;
-                    step.Cues.Add(cue);
-                    continue;
-                }
 
                 CaptureTargets(state, rules, cue);
                 state.Revealed[actor.Owner].UnionWith(EffectArea(rules, order.Target, spec.Area));

@@ -138,7 +138,7 @@ namespace TurnZero.Tests
         }
 
         [Test]
-        public void LowObstaclesForceADetourWhileWallsAlsoBlockAttacksAndVision()
+        public void LowObstaclesForceADetourWhileWallsBlockVisionAndEffectArea()
         {
             GameRules rules = Rules();
             GridCell source = new GridCell(2, 8);
@@ -164,7 +164,7 @@ namespace TurnZero.Tests
             Assert.That(BattlePathfinding.FindPath(state, rules, source, behindLow, 4, 0).Count, Is.EqualTo(4));
             HashSet<GridCell> vision = BattleVisibility.Vision(state, rules, 0);
             Assert.That(vision, Has.Member(wall).And.Member(behindLow).And.Not.Member(behindWall));
-            Assert.That(BattleCommands.Validate(state, rules, 0, Attack(1, behindWall.X, behindWall.Y)), Does.Contain("wall"));
+            Assert.That(BattleCommands.Validate(state, rules, 0, Attack(1, behindWall.X, behindWall.Y)), Is.Null);
             Assert.That(BattleCommands.Validate(state, rules, 0, Attack(1, behindLow.X, behindLow.Y)), Is.Null);
 
             BattleTimeline timeline = new BattleTimeline();
@@ -175,27 +175,112 @@ namespace TurnZero.Tests
             Assert.That(state.Revealed[0], Has.No.Member(behindWall));
         }
 
-        [Test]
-        public void DisplacedAttackHitsTheWallAndSpendsItsNormalCost()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void DisplacedAttackKeepsItsTargetAcrossWallsAndSpendsItsNormalCost(bool skill)
         {
             GameRules rules = Rules();
             rules.Walls = new[] { new GridCell(2, 9) };
             MatchState state = Arena(rules);
             BattleUnit actor = state.Units.Find(unit => unit.Id == 1);
-            BattleOrder order = Attack(1, actor.Cell.X, actor.Cell.Y, true);
+            BattleOrder order = Attack(1, actor.Cell.X, actor.Cell.Y, skill);
+            BattleUnit victim = state.Units.Find(unit => unit.Id == 6);
+            victim.Cell = order.Target;
+            int health = victim.Health;
+            ActionSpec spec = skill ? rules.Characters[0].Skill : rules.Characters[0].Attack;
             Assert.That(BattleCommands.Validate(state, rules, 0, order), Is.Null);
-            actor.Cell = new GridCell(2, 10);
+            actor.Cell = new GridCell(2, 12);
+            Assert.That(actor.Cell.Distance(order.Target), Is.GreaterThan(spec.Range));
             BattleTimeline timeline = new BattleTimeline();
 
             BattleCombat.Resolve(state, rules, new[] { order }, timeline, 3);
 
             BattleCue cue = timeline.Steps.Single().Cues.Single();
-            Assert.That(cue.BlockedByWall, Is.True);
-            Assert.That(cue.Target, Is.EqualTo(rules.Walls[0]));
-            Assert.That(cue.UnitDamage, Is.Empty);
-            Assert.That(state.Revealed[0], Is.Empty);
-            Assert.That(state.AP[0], Is.EqualTo(10 - rules.Characters[0].Skill.Cost));
-            Assert.That(actor.ReadyOn[(int)BattleAction.Skill], Is.GreaterThan(state.Turn));
+            Assert.That(cue.Target, Is.EqualTo(order.Target));
+            Assert.That(cue.UnitDamage[6], Is.EqualTo(spec.Damage));
+            Assert.That(victim.Health, Is.EqualTo(health - spec.Damage));
+            Assert.That(state.Revealed[0], Has.Member(order.Target));
+            Assert.That(state.AP[0], Is.EqualTo(10 - spec.Cost));
+            Assert.That(actor.ReadyOn[(int)order.Action], Is.GreaterThan(state.Turn));
+        }
+
+        [Test]
+        public void AttacksCrossWallsButTheirDamageAndTemporaryVisionStayWithinTheBlockedEffectArea()
+        {
+            GameRules rules = Rules();
+            GridCell center = new GridCell(2, 10);
+            rules.Walls = new[] { new GridCell(2, 9) };
+            rules.LowObstacles = new[] { new GridCell(3, 10) };
+            rules.Characters[0].Attack.Area = 2;
+            MatchState state = Arena(rules);
+            state.Units.Find(unit => unit.Id == 6).Cell = center;
+            state.Units.Find(unit => unit.Id == 7).Cell = new GridCell(2, 8);
+            state.Units.Find(unit => unit.Id == 8).Cell = new GridCell(4, 10);
+            BattleOrder order = Attack(1, center.X, center.Y);
+            Assert.That(BattleCommands.Validate(state, rules, 0, order), Is.Null);
+            Assert.That(BattleCombat.CanTarget(rules, state.Units[0].Cell, new GridCell(2, 12), 3), Is.False);
+            Assert.That(BattleCombat.CanTarget(rules, state.Units[0].Cell, new GridCell(-1, 8), 3), Is.False);
+            BattleTimeline timeline = new BattleTimeline();
+            BattleCombat.Resolve(state, rules, new[] { order }, timeline, 3);
+            ResolutionStep step = timeline.Steps.Single();
+            BattleCue cue = step.VisibleCues(rules, 0, false).Single();
+            Assert.That(cue.Target, Is.EqualTo(center));
+            Assert.That(cue.UnitDamage.Keys, Has.Member(6).And.Member(8).And.Not.Member(7));
+            Assert.That(cue.VisibleCells, Has.Member(center).And.Not.Member(rules.Walls[0]).And.Not.Member(new GridCell(2, 8)));
+            Assert.That(state.Revealed[0], Has.Member(center).And.Not.Member(new GridCell(2, 8)));
+            MatchState replay = step.ReplayStart();
+            step.ApplyCue(replay, cue, rules);
+            Assert.That(replay.Revealed[0], Has.Member(center).And.Not.Member(new GridCell(2, 8)));
+            Assert.That(replay.Units.Find(unit => unit.Id == 6).Health, Is.EqualTo(state.Units.Find(unit => unit.Id == 6).Health));
+        }
+
+        [Test]
+        public void BurningGroundCanBeCreatedAcrossAWallAndKeepsItsBlockedAreaOnLaterTurns()
+        {
+            GameRules rules = Rules();
+            GridCell center = new GridCell(4, 10);
+            rules.Walls = new[] { new GridCell(4, 9), new GridCell(5, 10) };
+            MatchState state = Arena(rules);
+            state.Units.Find(unit => unit.Id == 6).Cell = center;
+            state.Units.Find(unit => unit.Id == 7).Cell = new GridCell(6, 10);
+            state.Units.Find(unit => unit.Id == 8).Cell = new GridCell(9, 15);
+            BattleOrder order = Attack(3, center.X, center.Y, true);
+            Assert.That(BattleCommands.Validate(state, rules, 0, order), Is.Null);
+            BattleTimeline timeline = new BattleTimeline();
+            BattleCombat.Resolve(state, rules, new[] { order }, timeline, 3);
+            Assert.That(state.Fires.Single().Cell, Is.EqualTo(center));
+            Assert.That(timeline.Steps.Single().Cues.Single().UnitDamage.Keys, Has.Member(6).And.Not.Member(7));
+            state.Turn++;
+            BattleTimeline later = new BattleTimeline();
+            BattleCombat.Resolve(state, rules, Array.Empty<BattleOrder>(), later, 3);
+            BattleCue tick = later.Steps.Single().Cues.Single();
+            Assert.That(tick.Persistent, Is.True);
+            Assert.That(tick.Target, Is.EqualTo(center));
+            Assert.That(tick.UnitDamage.Keys, Has.Member(6).And.Not.Member(7));
+        }
+
+        [Test]
+        public void WallCentersAreAllowedAndOtherWallTilesStillBlockTheirEffectArea()
+        {
+            GameRules rules = Rules();
+            GridCell center = new GridCell(3, 8);
+            rules.Walls = new[] { center, new GridCell(4, 8) };
+            Assert.That(BattleCombat.CanTarget(rules, new GridCell(2, 8), center, 1), Is.True);
+            GridCell[] cells = BattleCombat.EffectArea(rules, center, 2).ToArray();
+            Assert.That(cells, Has.Member(center).And.Member(new GridCell(2, 8)));
+            Assert.That(cells, Has.No.Member(new GridCell(4, 8)).And.Not.Member(new GridCell(5, 8)));
+        }
+
+        [Test]
+        public void EffectAreaStillClosesTheDiagonalGapBetweenTwoWalls()
+        {
+            GameRules rules = Rules();
+            GridCell center = new GridCell(2, 8);
+            GridCell diagonal = new GridCell(3, 9);
+            rules.Walls = new[] { new GridCell(3, 8), new GridCell(2, 9) };
+            Assert.That(BattleCombat.CanTarget(rules, center, diagonal, 2), Is.True);
+            Assert.That(BattleCombat.IsInEffectArea(rules, center, diagonal, 2), Is.False);
+            Assert.That(BattleCombat.EffectArea(rules, center, 2), Has.No.Member(diagonal));
         }
 
         [Test]
