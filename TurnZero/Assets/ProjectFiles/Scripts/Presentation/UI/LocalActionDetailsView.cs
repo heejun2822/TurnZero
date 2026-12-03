@@ -41,7 +41,7 @@ namespace TurnZero
 
             BattleAction action = session.Action;
             icon.sprite = icons.ForAction(action);
-            if (!unit.Alive)
+            if (!unit.Alive && action != BattleAction.Wait)
             {
                 title.text = "REVIVE";
                 icon.sprite = icons.ForAction(BattleAction.Revive);

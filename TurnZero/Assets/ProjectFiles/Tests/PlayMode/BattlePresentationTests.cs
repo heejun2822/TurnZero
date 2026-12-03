@@ -116,6 +116,9 @@ namespace TurnZero.Tests
             Button revive = session.GetComponentInChildren<LocalActionButtonsView>(true).GetComponentInChildren<Button>();
             Assert.That(session.CanAffordAction(BattleAction.Revive), Is.False);
             Assert.That(revive.interactable, Is.False);
+            Button wait = session.GetComponentInChildren<LocalActionButtonsView>(true).GetComponentsInChildren<Button>()
+                .Single(button => button.name == "Action Wait");
+            Assert.That(wait.interactable, Is.True);
             session.Events.SetAction(BattleAction.Revive);
             Assert.That(session.Armed, Is.False);
             Assert.That(session.Message, Does.Contain("AP"));
@@ -521,7 +524,7 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator DeathDimsBothRostersShowsOneReviveAndRetainsHiddenEnemyDeathUntilObserved()
+        public IEnumerator DeathShowsReviveAndWaitAllowsCancellationAndRetainsHiddenEnemyDeathUntilObserved()
         {
             fragile = Object.Instantiate(configuration.Characters[0]);
             fragile.Values = fragile.Values.Copy();
@@ -556,19 +559,56 @@ namespace TurnZero.Tests
 
             LocalActionButtonsView actions = session.GetComponentInChildren<LocalActionButtonsView>(true);
             session.Events.Select(6);
-            Assert.That(actions.GetComponentsInChildren<Button>().Length, Is.EqualTo(1));
-            Assert.That(actions.GetComponentInChildren<Button>().interactable, Is.False);
+            Assert.That(actions.GetComponentsInChildren<Button>().Length, Is.EqualTo(2));
+            Assert.That(actions.GetComponentsInChildren<Button>().All(button => !button.interactable), Is.True);
             session.Events.Select(1);
-            Button revive = actions.GetComponentInChildren<Button>();
+            Button revive = actions.GetComponentsInChildren<Button>().Single(button => button.name == "Action Move");
+            Button wait = actions.GetComponentsInChildren<Button>().Single(button => button.name == "Action Wait");
             Assert.That(revive.interactable, Is.True);
+            Assert.That(wait.interactable, Is.True);
             Assert.That(session.GetComponentsInChildren<TMPro.TMP_Text>(true).Single(text => text.name == "Selected status").text,
                 Does.Contain("SELECT REVIVE"));
-            Assert.That(((RectTransform)revive.transform).anchorMax.x - ((RectTransform)revive.transform).anchorMin.x, Is.GreaterThan(0.9f));
+            RectTransform reviveRect = (RectTransform)revive.transform;
+            RectTransform waitRect = (RectTransform)wait.transform;
+            Assert.That(reviveRect.anchorMax.x - reviveRect.anchorMin.x, Is.InRange(0.75f, 0.8f));
+            Assert.That(reviveRect.anchorMax.x, Is.LessThan(waitRect.anchorMin.x));
+            Assert.That(waitRect.anchorMin.x, Is.EqualTo(0.805f).Within(0.001f));
+            Assert.That(waitRect.anchorMax.x, Is.EqualTo(0.995f).Within(0.001f));
+            int reservedBefore = session.View.ReservedAP;
             revive.onClick.Invoke();
             GridCell home = session.View.OwnBase.Cell;
             session.Events.Tile(new GridCell(home.X - 1, home.Y));
             Assert.That(session.Armed, Is.False, session.Message);
             Assert.That(session.View.FindOrder(1).Action, Is.EqualTo(BattleAction.Revive));
+            Assert.That(session.View.ReservedAP, Is.GreaterThan(reservedBefore));
+            wait.onClick.Invoke();
+            Assert.That(session.View.FindOrder(1), Is.Null);
+            Assert.That(session.Action, Is.EqualTo(BattleAction.Wait));
+            Assert.That(session.View.ReservedAP, Is.EqualTo(reservedBefore));
+            Assert.That(session.Armed, Is.False);
+            Assert.That(actions.transform.parent.GetComponentsInChildren<TMPro.TMP_Text>(true)
+                .Single(text => text.name == "Action title").text, Is.EqualTo("WAIT"));
+            session.Events.Select(2);
+            session.Events.Select(1);
+            Assert.That(session.View.FindOrder(1), Is.Null);
+            Assert.That(session.Armed, Is.False);
+            revive.onClick.Invoke();
+            Assert.That(session.Armed, Is.True);
+            session.Events.Hover(new GridCell(home.X - 1, home.Y));
+            wait.onClick.Invoke();
+            Assert.That(session.Armed, Is.False);
+            Assert.That(session.HoverCell, Is.Null);
+            Assert.That(session.PathPreview, Is.Empty);
+            Assert.That(session.View.ReservedAP, Is.EqualTo(reservedBefore));
+            Assert.That(session.View.FindOrder(1), Is.Null);
+            revive.onClick.Invoke();
+            session.Events.Tile(new GridCell(home.X - 1, home.Y));
+            Assert.That(session.View.FindOrder(1).Action, Is.EqualTo(BattleAction.Revive));
+            session.Events.Ready();
+            Assert.That(wait.interactable, Is.False);
+            wait.onClick.Invoke();
+            Assert.That(session.View.FindOrder(1).Action, Is.EqualTo(BattleAction.Revive));
+            session.Events.Ready();
             session.Events.Switch();
             session.Events.Select(6);
             session.Events.SetAction(BattleAction.Revive);
@@ -582,6 +622,7 @@ namespace TurnZero.Tests
             Assert.That(enemy.transform.Find("Portrait/Death mark").gameObject.activeSelf, Is.True);
             session.Events.Select(1);
             Assert.That(actions.GetComponentsInChildren<Button>().Length, Is.EqualTo(5));
+            Assert.That(reviveRect.anchorMax.x, Is.LessThan(0.21f));
             MatchState observed = session.Match.DebugSnapshot();
             observed.Units.Find(unit => unit.Id == 2).Cell = observed.Units.Find(unit => unit.Id == 6).Cell;
             BattleVisibility.Observe(observed, session.Rules);

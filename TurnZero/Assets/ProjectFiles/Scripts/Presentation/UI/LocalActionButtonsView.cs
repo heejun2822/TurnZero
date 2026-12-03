@@ -61,14 +61,15 @@ namespace TurnZero
             bool own = unit != null && unit.Owner == view.Player;
             bool dead = unit != null && unit.Placed && !unit.Alive;
             RectTransform move = (RectTransform)actionButtons[0].transform;
+            RectTransform wait = (RectTransform)actionButtons[(int)BattleAction.Wait].transform;
             move.anchorMin = dead ? new Vector2(0.005f, 0.02f) : moveAnchorMin;
-            move.anchorMax = dead ? new Vector2(0.995f, 0.98f) : moveAnchorMax;
+            move.anchorMax = dead ? new Vector2(wait.anchorMin.x - 0.01f, 0.98f) : moveAnchorMax;
             bool edit = own && view.Phase == BattlePhase.Planning && !view.Ready && !session.Running;
             BattleAction reserved = unit == null ? BattleAction.Wait : view.FindOrder(unit.Id)?.Action ?? BattleAction.Wait;
 
             for (int i = 0; i < actionButtons.Length; i++)
             {
-                actionButtons[i].gameObject.SetActive(!dead || i == 0);
+                actionButtons[i].gameObject.SetActive(!dead || i == 0 || i == (int)BattleAction.Wait);
                 ActionSpec spec = unit == null || i == 4 ? null : BattleCommands.Spec(rules, unit, (BattleAction)i);
                 bool revive = dead && i == 0;
                 bool craft = own && unit.Alive && i == 3 && unit.Equipment < 0;
@@ -103,7 +104,7 @@ namespace TurnZero
                 actionIcons[i].color = highlighted ? new Color(0.96f, 0.69f, 0.21f) : Color.white;
                 bool canRevive = revive && own && unit.DiedTurn < view.Turn && view.OwnBase.Health > 0;
                 actionButtons[i].interactable = edit && affordable && !rooted &&
-                    (canRevive || unit.Alive && (i == 4 || craft || spec != null && unit.ReadyOn[i] <= view.Turn));
+                    (i == (int)BattleAction.Wait || canRevive || unit.Alive && (craft || spec != null && unit.ReadyOn[i] <= view.Turn));
                 costs[i].color = edit && !affordable && !craft ? new Color(0.95f, 0.32f, 0.33f) : Color.white;
 
                 if (rooted)
