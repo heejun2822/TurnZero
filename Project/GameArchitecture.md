@@ -122,7 +122,7 @@ flowchart LR
   Events --> Camera[LocalBattleCamera]
 ```
 
-- LocalLobby.unity가 빌드의 첫 씬이다. LocalLobbySession은 경기 코어를 생성하지 않고 필드·덱·모드 선택과 시작 검증을 관리하며, LocalBattleSetupView가 표시·버튼 구독을 담당한다.
+- LocalLobby.unity가 빌드의 첫 씬이다. LocalLobbySession은 경기 코어를 생성하지 않고 필드·덱·모드 선택과 시작 검증을 관리하며, LocalBattleSetupView가 표시·버튼 구독을 담당한다. Awake에서 초기 바인딩한 뒤 Start 코루틴에서 씬 로딩 완료를 기다려 Changed를 알리고 전환 중 비활성화한 버튼을 갱신한다. 코루틴은 로비 오브젝트의 수명에 속한다.
 - LocalSceneFlow는 설정 사본과 구성 SO 참조만 실행 중 보관하고 LoadSceneAsync(Single)로 전환한다. GameObject·BattleSession·이벤트 구독을 씬 사이에 유지하지 않는다. 전환 작업이 끝나기 전 중복 요청을 거부하고 Play 진입 시 정적 값을 초기화한다.
 - BattleBootstrap은 설정 사본과 Inspector 참조를 조합하고 BattleSession이 배치부터 경기 수명을 관리한다. LocalBattle 씬을 직접 실행하면 기본 설정으로 수동 배치부터 시작한다.
 - 로비 복귀 시 이전 씬의 세션·재생 코루틴·리스너가 정리되고 선택 설정만 남는다. 새 시작에는 새 경기와 봇을 만든다. 설정은 디스크에 저장하지 않는다.

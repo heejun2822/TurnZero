@@ -121,8 +121,13 @@ namespace TurnZero.Tests
             lobby = Object.FindAnyObjectByType<LocalLobbySession>();
             Assert.That(lobby.IsBotMatch, Is.True);
             Assert.That(lobby.Setup.MapIndex, Is.EqualTo(2));
-            lobby.ToggleMode();
-            lobby.StartMatch();
+            Button mode = GameObject.Find("Match mode").GetComponent<Button>();
+            Button start = GameObject.Find("Start deployment").GetComponent<Button>();
+            Assert.That(mode.interactable, Is.True, "Lobby controls must unlock after the scene has finished loading.");
+            Assert.That(start.interactable, Is.True);
+            mode.OnPointerClick(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left });
+            Assert.That(lobby.IsBotMatch, Is.False);
+            start.OnPointerClick(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left });
             yield return WaitForScene(GameDefinitions.LocalBattleScenePath);
             BattleSession nextBattle = Object.FindAnyObjectByType<BattleSession>();
             oldEvents.Ready();

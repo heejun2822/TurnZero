@@ -267,7 +267,39 @@ namespace TurnZero.Tests
             yield return null;
             Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(GameDefinitions.LocalLobbyScenePath));
             Assert.That(previous == null, Is.True);
-            Assert.That(Object.FindAnyObjectByType<LocalLobbySession>(), Is.Not.Null);
+            LocalLobbySession lobby = Object.FindAnyObjectByType<LocalLobbySession>();
+            Assert.That(lobby, Is.Not.Null);
+            Button mode = GameObject.Find("Match mode").GetComponent<Button>();
+            Button field = GameObject.Find("Battlefield 2").GetComponent<Button>();
+            Button deck = GameObject.Find("P1 equipment slot 1").GetComponent<Button>();
+            Button start = GameObject.Find("Start deployment").GetComponent<Button>();
+            Assert.That(mode.interactable, Is.True);
+            Assert.That(field.interactable, Is.True);
+            Assert.That(deck.interactable, Is.True);
+            Assert.That(start.interactable, Is.True);
+            Assert.That(GameObject.Find("Quick deploy").GetComponent<Button>().interactable, Is.True);
+            bool wasBotMatch = lobby.IsBotMatch;
+            mode.OnPointerClick(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left });
+            Assert.That(lobby.IsBotMatch, Is.Not.EqualTo(wasBotMatch));
+            field.OnPointerClick(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left });
+            Assert.That(lobby.Setup.MapIndex, Is.EqualTo(1));
+            int equipment = lobby.Setup.EquipmentDecks[0][0];
+            deck.OnPointerClick(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left });
+            Assert.That(lobby.Setup.EquipmentDecks[0][0], Is.Not.EqualTo(equipment));
+            start.OnPointerClick(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left });
+            float battleDeadline = Time.realtimeSinceStartup + 5;
+            while ((SceneManager.GetActiveScene().path != GameDefinitions.LocalBattleScenePath || LocalSceneFlow.IsLoading) &&
+                Time.realtimeSinceStartup < battleDeadline)
+            {
+                yield return null;
+            }
+
+            yield return null;
+            BattleSession next = Object.FindAnyObjectByType<BattleSession>();
+            Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(GameDefinitions.LocalBattleScenePath));
+            Assert.That(next.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
+            Assert.That(next.MapIndex, Is.EqualTo(1));
+            Assert.That(Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length, Is.EqualTo(1));
             LogAssert.NoUnexpectedReceived();
         }
 

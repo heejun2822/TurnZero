@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 namespace TurnZero
@@ -22,6 +23,16 @@ namespace TurnZero
             Rules = configuration.CreateRules();
             Setup = LocalSceneFlow.GetSetup(configuration);
             view.Bind(this);
+            Changed?.Invoke();
+        }
+
+        private IEnumerator Start()
+        {
+            while (LocalSceneFlow.IsLoading)
+            {
+                yield return null;
+            }
+
             Changed?.Invoke();
         }
 
