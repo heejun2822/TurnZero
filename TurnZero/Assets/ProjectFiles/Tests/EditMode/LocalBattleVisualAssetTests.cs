@@ -19,7 +19,7 @@ namespace TurnZero.Tests
                 Assert.That(character.Model.GetComponent<LocalActorAnimation>(), Is.Not.Null);
                 Assert.That(character.Model.transform.Find("Team marker"), Is.Not.Null);
                 Assert.That(character.Model.GetComponentsInChildren<Renderer>(true).All(renderer =>
-                    renderer.sharedMaterials.All(material => material != null && material.shader.name == "Universal Render Pipeline/Lit")), Is.True);
+                    renderer.sharedMaterials.All(material => material != null && material.shader.name == "TurnZero/Readable Object")), Is.True);
                 Animator body = character.Model.GetComponentsInChildren<Animator>(true).Single(animator =>
                     animator.runtimeAnimatorController != null &&
                     AssetDatabase.GetAssetPath(animator.runtimeAnimatorController).EndsWith(" Body.controller"));

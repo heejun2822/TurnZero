@@ -28,6 +28,7 @@ namespace TurnZero.Editor
 
             BattleConfiguration configuration = AssetDatabase.LoadAssetAtPath<BattleConfiguration>(GameDefinitions.BattleConfigurationPath);
             Apply(configuration);
+            LocalBattleReadabilityAuthoring.Apply();
             LocalCharacterPortraitAuthoring.Apply(configuration);
         }
 

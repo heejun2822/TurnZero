@@ -342,3 +342,5 @@ DefaultMode는 BattleConfiguration의 실행 기본값이며 설정 화면에서
 
 
 LocalBattleVisualAuthoring은 기존 세션 프리팹의 ID를 보존하면서 HP 바·사망 표식·Grid·범위 윤곽·팔레트를 갱신한다. LocalFieldMapBuilder.UpdateGeometry는 기존 논리 칸을 FieldDefinition에 맞는 Tilemap으로 옮기고 확대 시 새 칸을 채운다. LocalCharacterModelAuthoring은 모델 GUID를 유지하면서 원본 Mount 소켓에 메카를 조립하고 세션의 실제 모델·Renderer 참조를 갱신한다. MechMaterialAuthoring은 원본 UV별 프로젝트 머티리얼, MechAnimationAuthoring은 복사한 클립과 공통 상태 컨트롤러를 생성한다. 기본 씬 재생성도 같은 캐릭터/HP 바와 사망 표식 저작 경로를 사용한다. 자세한 편집 절차는 MechAssets.md를 따른다.
+
+LocalBattleReadabilityAuthoring은 전장 가독성 재질·접지 그림자·장치 신호·공유 보조광을 생성하고 기존 저작 흐름 뒤에 연결한다. 전경 재질은 별도 경로에 복제해 외곽 장식과 분리한다. LocalTileView는 바닥/지형 시야색을, LocalActorView와 LocalWorldMarkerView는 공개된 관측 상태에 따른 림·발광·접지 그림자를 갱신한다. 셰이더는 재질 표현만 계산하고 경기 상태를 조회하지 않는다. 접지 Quad는 별도 충돌체나 Update 없이 상위 오브젝트를 따라가며, 비공개 모델은 기존 활성화 판정을 따른다.

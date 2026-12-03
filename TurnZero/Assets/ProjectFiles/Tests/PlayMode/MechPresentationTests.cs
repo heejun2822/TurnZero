@@ -99,6 +99,34 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator ReadabilityEffectsTurnOffForLastSeenModelsAndRestoreWhenObserved()
+        {
+            LocalActorView actor = actors.FindActor(1);
+            Transform shadow = actor.transform.Find("Ground shadow");
+            Renderer body = actor.transform.Find("Model").GetComponentsInChildren<Renderer>(true)
+                .First(renderer => renderer.sharedMaterial.HasProperty("_Readability"));
+            MaterialPropertyBlock properties = new MaterialPropertyBlock();
+            Vector3 position = actor.transform.position;
+            GridCell cell = actor.Cell;
+            actor.Render(true, cell, position, "LAST SEEN", Color.gray, false, true);
+            body.GetPropertyBlock(properties);
+            Assert.That(properties.GetFloat("_Readability"), Is.Zero);
+            Assert.That(shadow.gameObject.activeSelf, Is.False);
+            Assert.That(body.shadowCastingMode, Is.EqualTo(UnityEngine.Rendering.ShadowCastingMode.Off));
+
+            actor.Render(true, cell, position, "1", LocalBattleWorld.Team(0), false);
+            body.GetPropertyBlock(properties);
+            Assert.That(properties.GetFloat("_Readability"), Is.EqualTo(1));
+            Assert.That(shadow.gameObject.activeInHierarchy, Is.True);
+            Assert.That(body.shadowCastingMode, Is.EqualTo(UnityEngine.Rendering.ShadowCastingMode.On));
+            actor.Render(false, cell, position, "", Color.gray, false);
+            Assert.That(shadow.gameObject.activeInHierarchy, Is.False);
+            actors.Render(session.View);
+            yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator AConfirmedDeathLeavesOnlyATemporaryNonInteractiveFall()
         {
             LocalActorView actor = actors.FindActor(1);

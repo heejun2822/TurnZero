@@ -1,0 +1,192 @@
+Shader "TurnZero/Readable Object"
+{
+    Properties
+    {
+        _BaseMap("Albedo", 2D) = "white" {}
+        _BaseColor("Tint", Color) = (1, 1, 1, 1)
+        _BumpMap("Normal", 2D) = "bump" {}
+        _BumpScale("Normal scale", Float) = 1
+        _MetallicGlossMap("Metallic / smoothness", 2D) = "white" {}
+        _Metallic("Metallic", Range(0, 1)) = 0
+        _Smoothness("Smoothness", Range(0, 1)) = 0.35
+        _OcclusionMap("Occlusion", 2D) = "white" {}
+        _OcclusionStrength("Occlusion strength", Range(0, 1)) = 1
+        _EmissionMap("Emission", 2D) = "black" {}
+        [HDR] _EmissionColor("Emission color", Color) = (0, 0, 0, 1)
+        _RimColor("Rim color", Color) = (0.55, 0.72, 0.82, 1)
+        _RimStrength("Rim strength", Range(0, 1)) = 0.45
+        _Readability("Observed effects", Range(0, 1)) = 1
+        _Cutoff("Alpha cutoff", Range(0, 1)) = 0.5
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
+    }
+
+    SubShader
+    {
+        Tags { "RenderPipeline" = "UniversalPipeline" "RenderType" = "Opaque" }
+        Cull [_Cull]
+        HLSLINCLUDE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceInput.hlsl"
+        CBUFFER_START(UnityPerMaterial)
+            float4 _BaseMap_ST;
+            half4 _BaseColor;
+            half4 _EmissionColor;
+            half4 _RimColor;
+            half _BumpScale;
+            half _Metallic;
+            half _Smoothness;
+            half _OcclusionStrength;
+            half _RimStrength;
+            half _Readability;
+            half _Cutoff;
+            half _Cull;
+        CBUFFER_END
+        ENDHLSL
+
+        Pass
+        {
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForwardOnly" }
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma shader_feature_local _NORMALMAP
+            #pragma shader_feature_local _METALLICSPECGLOSSMAP
+            #pragma shader_feature_local_fragment _EMISSION
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            TEXTURE2D(_MetallicGlossMap);
+            SAMPLER(sampler_MetallicGlossMap);
+            TEXTURE2D(_OcclusionMap);
+            SAMPLER(sampler_OcclusionMap);
+
+            struct Attributes
+            {
+                float3 positionOS : POSITION;
+                float3 normalOS : NORMAL;
+                float4 tangentOS : TANGENT;
+                float2 uv : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float3 positionWS : TEXCOORD0;
+                half3 normalWS : TEXCOORD1;
+                half4 tangentWS : TEXCOORD2;
+                float2 uv : TEXCOORD3;
+                half3 vertexLighting : TEXCOORD4;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_TRANSFER_INSTANCE_ID(input, output);
+                VertexPositionInputs position = GetVertexPositionInputs(input.positionOS);
+                VertexNormalInputs normal = GetVertexNormalInputs(input.normalOS, input.tangentOS);
+                output.positionCS = position.positionCS;
+                output.positionWS = position.positionWS;
+                output.normalWS = normal.normalWS;
+                output.tangentWS = half4(normal.tangentWS, input.tangentOS.w * GetOddNegativeScale());
+                output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                output.vertexLighting = VertexLighting(position.positionWS, normal.normalWS);
+                return output;
+            }
+
+            half4 Frag(Varyings input) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(input);
+                half3 normalWS = normalize(input.normalWS);
+                #if defined(_NORMALMAP)
+                    half3 tangent = normalize(input.tangentWS.xyz);
+                    half3 bitangent = input.tangentWS.w * cross(normalWS, tangent);
+                    half3 normalTS = SampleNormal(input.uv, TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), _BumpScale);
+                    normalWS = normalize(TransformTangentToWorld(normalTS, half3x3(tangent, bitangent, normalWS)));
+                #endif
+
+                InputData lighting = (InputData)0;
+                lighting.positionWS = input.positionWS;
+                lighting.normalWS = normalWS;
+                lighting.viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
+                lighting.shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                lighting.vertexLighting = input.vertexLighting;
+                lighting.bakedGI = SampleSH(normalWS);
+                lighting.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
+                    lighting.shadowCoord = float4(lighting.normalizedScreenSpaceUV, 0, 1);
+                #endif
+                lighting.shadowMask = half4(1, 1, 1, 1);
+
+                SurfaceData surface = (SurfaceData)0;
+                surface.albedo = SampleAlbedoAlpha(input.uv, TEXTURE2D_ARGS(_BaseMap, sampler_BaseMap)).rgb * _BaseColor.rgb;
+                surface.alpha = 1;
+                surface.normalTS = half3(0, 0, 1);
+                surface.metallic = _Metallic;
+                surface.smoothness = _Smoothness;
+                #if defined(_METALLICSPECGLOSSMAP)
+                    half4 metal = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, input.uv);
+                    surface.metallic = metal.r;
+                    surface.smoothness *= metal.a;
+                #endif
+                surface.occlusion = lerp(1, SAMPLE_TEXTURE2D(_OcclusionMap, sampler_OcclusionMap, input.uv).g, _OcclusionStrength);
+                half edge = pow(1 - saturate(dot(normalWS, lighting.viewDirectionWS)), 3);
+                surface.emission = (SampleEmission(input.uv, _EmissionColor.rgb, TEXTURE2D_ARGS(_EmissionMap, sampler_EmissionMap))
+                    + _RimColor.rgb * edge * _RimStrength) * _Readability;
+                return UniversalFragmentPBR(lighting, surface);
+            }
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "ShadowCaster"
+            Tags { "LightMode" = "ShadowCaster" }
+            ZWrite On
+            ColorMask 0
+            HLSLPROGRAM
+            #pragma vertex ShadowPassVertex
+            #pragma fragment ShadowPassFragment
+            #pragma multi_compile_instancing
+            #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode" = "DepthOnly" }
+            ZWrite On
+            ColorMask R
+            HLSLPROGRAM
+            #pragma vertex DepthOnlyVertex
+            #pragma fragment DepthOnlyFragment
+            #pragma multi_compile_instancing
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode" = "DepthNormalsOnly" }
+            ZWrite On
+            HLSLPROGRAM
+            #pragma vertex DepthNormalsVertex
+            #pragma fragment DepthNormalsFragment
+            #pragma multi_compile_instancing
+            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthNormalsPass.hlsl"
+            ENDHLSL
+        }
+    }
+}

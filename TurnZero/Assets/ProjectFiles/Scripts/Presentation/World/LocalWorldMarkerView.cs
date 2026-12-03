@@ -13,6 +13,8 @@ namespace TurnZero
         private Renderer[] signals;
         [SerializeField]
         private GameObject readyEffect;
+        [SerializeField]
+        private Renderer contactShadow;
         private MaterialPropertyBlock block;
         private Color[] colors;
         private Color[] emissions;
@@ -40,6 +42,7 @@ namespace TurnZero
                 block.Clear();
                 block.SetColor("_BaseColor", observed ? colors[i] : colors[i] * 0.42f);
                 block.SetColor("_EmissionColor", observed ? emissions[i] : Color.black);
+                block.SetFloat("_Readability", observed ? 1 : 0);
                 shells[i].SetPropertyBlock(block);
             }
 
@@ -53,6 +56,10 @@ namespace TurnZero
             }
 
             readyEffect.SetActive(ready && observed);
+            if (contactShadow != null)
+            {
+                contactShadow.gameObject.SetActive(observed);
+            }
         }
     }
 }

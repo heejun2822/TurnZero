@@ -125,6 +125,7 @@ namespace TurnZero.Editor
             EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), GameDefinitions.LocalBattleScenePath);
 
             LocalSceneAuthoring.BuildLobby(configuration);
+            LocalBattleReadabilityAuthoring.Apply();
             AssetDatabase.SaveAssets();
         }
 

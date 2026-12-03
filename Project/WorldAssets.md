@@ -45,4 +45,17 @@ Synty 원본 루트는 `Assets/External/Synty/PolygonSciFiCity/Prefabs`, Mech �
 
 원본 에셋은 덮어쓰지 않는다. Synty의 아틀라스는 유지해 `Art/Materials/WorldProps`에 URP 재질을 만들고 Mech의 중립 재질은 `Art/Materials/Mechs`에서 공유한다.
 
+## 전장 가독성
+
+**TurnZero → Local Playtest → Apply battlefield readability**로 바닥 재질, 전경 재질, 접지 그림자와 신호부, 세션 보조광을 갱신한다. 메카·월드 소품 갱신과 전체 씬 재생성에도 연결되어 있다. 외부 에셋과 전투 데이터는 변경하지 않는다.
+
+- 바닥은 `Art/Shaders/BattlefieldFloor.shader`와 기존 Battlefield 재질을 사용한다. 패널 아틀라스의 대비 0.55·채도 0.6을 적용하며 시야별 밝기는 `LocalTileView`에서 정한다. 데크를 2.94 폭으로 표시해 3 단위 Grid의 검은 틈을 줄인다. 콜라이더·논리 좌표는 그대로다.
+- 메카·기지·아이템·장치의 전경용 재질은 `Art/Materials/Readability`에 분리한다. `ReadableObject.shader`는 URP PBR 조명과 기존 알베도·노멀·금속/거칠기·가림·발광 맵을 사용하고, 시선과 표면 법선으로 계산한 약한 림을 더한다. 전경 재질이 외곽 장식의 재질을 덮어쓰지 않는다.
+- 세션의 `Object Fill Light`는 강도 0.55의 공유 방향광이며 추가 그림자는 만들지 않는다. 오브젝트마다 개별 광원을 만들지 않는다.
+- `GroundShadow.shader`는 발밑 Quad 한 장에 부드러운 원형 감쇠를 그린다. Unlit 바닥에서도 보이며 충돌체·입력·실시간 그림자 계산이 없다. 캐릭터 이동과 함께 따라가며 선택·행동 표시와 독립적이다.
+- 보급 상자에는 짧은 황금색 위치 핀, 포탈에는 상단 가동등, 관측기에는 센서 표시, 기지에는 코어 표시를 더한다. 새 장치 표시도 기존 `Ready effect`와 팀/아이템 색을 따른다.
+- 잔상과 미관측 상대 장치는 `_Readability`를 0으로 두어 재질 림·발광을 끄고 접지 그림자도 숨긴다. 미가동 장치에는 가동등을 표시하지 않는다. 현재·과거·미탐색 시야 구분과 기존 선택·행동 강조는 유지한다.
+
+단계별 구현 방법과 같은 구도의 비교 이미지는 [가독성 작업 보고서](../output/world-readability/2026-11-28/README.md)에 둔다.
+
 전체 전장 재생성에서도 생성된 `Projectile.prefab`을 그대로 참조하며 기본 구체 투사체로 덮어쓰지 않는다.

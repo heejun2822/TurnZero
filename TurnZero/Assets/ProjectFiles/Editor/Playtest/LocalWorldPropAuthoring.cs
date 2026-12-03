@@ -37,6 +37,7 @@ namespace TurnZero.Editor
             BuildProjectile();
             LocalFieldDressingAuthoring.Apply(configuration);
             UpdateSession(configuration);
+            LocalBattleReadabilityAuthoring.Apply();
             AssetDatabase.SaveAssets();
         }
 

@@ -89,9 +89,9 @@ namespace TurnZero
             {
                 Color tint = sight switch
                 {
-                    Sight.Visible => Color.Lerp(new Color(1.62f, 1.70f, 1.82f), ground * 2.1f, 0.48f),
-                    Sight.Explored => new Color(0.32f, 0.37f, 0.45f),
-                    _ => new Color(0.085f, 0.10f, 0.14f)
+                    Sight.Visible => Color.Lerp(new Color(0.78f, 0.86f, 0.98f), ground * 1.05f, 0.48f),
+                    Sight.Explored => new Color(0.18f, 0.21f, 0.26f),
+                    _ => new Color(0.05f, 0.065f, 0.09f)
                 };
                 Paint(deckRenderer, tint);
             }
@@ -114,7 +114,7 @@ namespace TurnZero
             {
                 Color tint = sight switch
                 {
-                    Sight.Visible => new Color(1.30f, 1.34f, 1.40f),
+                    Sight.Visible => new Color(0.94f, 0.98f, 1.04f),
                     Sight.Explored => new Color(0.39f, 0.44f, 0.53f),
                     _ => new Color(0.17f, 0.21f, 0.29f)
                 };
@@ -169,8 +169,8 @@ namespace TurnZero
             }
 
             Bounds bounds = deck.bounds;
-            float width = surface.transform.localScale.x;
-            float depth = surface.transform.localScale.z;
+            float width = surface.transform.localScale.x + 0.14f;
+            float depth = surface.transform.localScale.z + 0.14f;
             Vector3 scale = new Vector3(width / bounds.size.x, 0.55f, depth / bounds.size.z);
             Vector3 topCenter = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
             deckPanel.transform.localScale = scale;

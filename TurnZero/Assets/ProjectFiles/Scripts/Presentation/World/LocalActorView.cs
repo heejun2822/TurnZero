@@ -25,6 +25,8 @@ namespace TurnZero
         private bool ghostModel;
         [SerializeField]
         private LocalActorHealthView healthBar;
+        [SerializeField]
+        private Renderer contactShadow;
         private Camera viewCamera;
         private Coroutine movement;
         private MaterialPropertyBlock block;
@@ -182,6 +184,10 @@ namespace TurnZero
             label.color = ghost ? new Color(0.55f, 0.62f, 0.67f) : Color.white;
 
             label.gameObject.SetActive(showLabel);
+            if (contactShadow != null)
+            {
+                contactShadow.gameObject.SetActive(!ghost);
+            }
 
             if (modelRoot != null)
             {
@@ -200,7 +206,9 @@ namespace TurnZero
                     : Color.white;
 
                 block.SetColor("_BaseColor", ghost ? new Color(0.12f, 0.16f, 0.19f) : original);
+                block.SetFloat("_Readability", ghost ? 0 : 1);
                 renderer.SetPropertyBlock(block);
+                renderer.shadowCastingMode = ghost ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
             }
 
             foreach (Renderer renderer in teamParts)
