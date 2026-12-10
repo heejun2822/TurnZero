@@ -53,6 +53,7 @@ namespace TurnZero.Tests
             Time.timeScale = 0;
             actor.MoveTo(start + Vector3.right * 3, 0.3f);
             Assert.That(animation.IsMoving, Is.True);
+            Assert.That(actor.transform.position, Is.EqualTo(start), "Movement must not consume time from before it started.");
             yield return new WaitForSecondsRealtime(0.12f);
             Assert.That(body.GetCurrentAnimatorStateInfo(0).IsName(GameDefinitions.ActorMoveState), Is.True);
             Assert.That(body.GetCurrentAnimatorStateInfo(0).normalizedTime, Is.GreaterThan(0));

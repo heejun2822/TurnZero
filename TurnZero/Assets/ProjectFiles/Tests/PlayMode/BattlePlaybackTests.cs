@@ -229,6 +229,8 @@ namespace TurnZero.Tests
             List<float> starts = new List<float>();
             List<float> impacts = new List<float>();
             List<int> health = new List<int>();
+            List<int> impactDamage = new List<int>();
+            events.ImpactRequested += (cue, damage) => impactDamage.Add(damage);
             events.CueRequested += cue =>
             {
                 starts.Add(Time.unscaledTime);
@@ -237,6 +239,7 @@ namespace TurnZero.Tests
             };
             events.HitRequested += cue =>
             {
+                Assert.That(impactDamage.Count, Is.EqualTo(starts.Count));
                 impacts.Add(Time.unscaledTime);
                 health.Add(replay.Display.Units.Find(unit => unit.Id == 6).Health);
             };
@@ -245,6 +248,7 @@ namespace TurnZero.Tests
             yield return replay.Play(timeline, session.Rules, 0, false, message => { });
             Assert.That(starts.Count, Is.EqualTo(2));
             Assert.That(impacts.Count, Is.EqualTo(2));
+            CollectionAssert.AreEqual(new[] { 3, 2 }, impactDamage);
             Assert.That(impacts[0] - starts[0], Is.GreaterThanOrEqualTo(0.06f));
             Assert.That(starts[1] - impacts[0], Is.GreaterThanOrEqualTo(0.2f));
             CollectionAssert.AreEqual(new[] { initialHealth - 3, initialHealth - 5 }, health);
@@ -262,9 +266,12 @@ namespace TurnZero.Tests
             BattlePlayback replay = new BattlePlayback(configuration, events);
             List<string> messages = new List<string>();
             int hits = 0;
+            List<int> impactDamage = new List<int>();
+            events.ImpactRequested += (cue, damage) => impactDamage.Add(damage);
             events.HitRequested += cue => hits++;
             yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
             Assert.That(hits, Is.EqualTo(1));
+            CollectionAssert.AreEqual(new[] { 1, 0, 0 }, impactDamage);
             Assert.That(messages.Any(message => message.Contains("1 DAMAGE")), Is.True);
             Assert.That(messages.Count(message => message.Contains("NO VISIBLE HIT")), Is.EqualTo(2));
 

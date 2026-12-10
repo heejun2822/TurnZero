@@ -592,7 +592,7 @@ namespace TurnZero.Tests
         }
 
         [Test]
-        public void AnUnseenAttackOnlyExposesTheVisiblePartOfItsArea()
+        public void AnObservedAttackKeepsItsRealCentreWhileHiddenSourcesAndDamageStayRedacted()
         {
             GameRules rules = LocalBattleTests.Rules();
             MatchState state = LocalBattleTests.Arena(rules);
@@ -633,7 +633,9 @@ namespace TurnZero.Tests
 
             Assert.That(cue.VisibleCells.Count > 0, Is.True);
             Assert.That(cue.VisibleCells.All(c => vision.Contains(c)), Is.True);
-            Assert.That(vision.Contains(cue.Source) && vision.Contains(cue.Target), Is.True);
+            Assert.That(cue.Target, Is.EqualTo(new GridCell(3, 0)));
+            Assert.That(cue.Source, Is.EqualTo(cue.Target));
+            Assert.That(cue.Source, Is.Not.EqualTo(enemy.Cell));
         }
 
         [Test]

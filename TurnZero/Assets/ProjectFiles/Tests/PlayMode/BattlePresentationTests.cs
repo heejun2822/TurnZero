@@ -34,7 +34,10 @@ namespace TurnZero.Tests
             configuration.ActionSeconds = 0.01f;
             configuration.MoveSeconds = 0.03f;
             configuration.MoveStepGapSeconds = 0;
-            session.Initialize(configuration);
+            session.Initialize(configuration, new LocalMatchSetup
+            {
+                MapIndex = Array.FindIndex(configuration.Fields, field => field.DisplayName == "Courtyard")
+            });
             session.Events.AutoDeploy();
             yield return Planning();
             session.Events.Pause();
@@ -218,7 +221,7 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator AttackHighlightsAndReservationsFollowNeutralTerrain()
         {
-            terrainFixture = Object.Instantiate(configuration.Fields[0]);
+            terrainFixture = Object.Instantiate(configuration.Fields.Single(field => field.DisplayName == "Courtyard"));
             terrainGrid = new GameObject("Terrain fixture grid", typeof(Grid));
             terrainGrid.GetComponent<Grid>().cellSize = new Vector3(3, 3, 1);
             terrainGrid.GetComponent<Grid>().cellSwizzle = GridLayout.CellSwizzle.XZY;
@@ -227,7 +230,7 @@ namespace TurnZero.Tests
             SetFixtureTerrain(tiles, new Vector3Int(13, 12, 0), TerrainKind.Wall);
             SetFixtureTerrain(tiles, new Vector3Int(6, 13, 0), TerrainKind.Wall);
             SetFixtureTerrain(tiles, new Vector3Int(12, 13, 0), TerrainKind.LowObstacle);
-            FieldDefinition alternateField = configuration.Fields[2];
+            FieldDefinition alternateField = configuration.Fields.Single(field => field.DisplayName == "Slate keep");
             FieldTerrainCell alternateWall = alternateField.TerrainMap.GetComponentsInChildren<FieldTerrainCell>()
                 .First(tile => tile.Kind == TerrainKind.Wall);
             GameObject paintedWall = Object.Instantiate(alternateWall.gameObject, tiles.transform, false);
@@ -452,6 +455,13 @@ namespace TurnZero.Tests
         {
             LocalActorHealthView bar = session.GetComponentInChildren<LocalActorsView>().FindActor(1)
                 .GetComponentInChildren<LocalActorHealthView>(true);
+            RectTransform badge = bar.transform.Find("Slot frame").GetComponent<RectTransform>();
+            Assert.That(badge.GetComponentInChildren<TMPro.TMP_Text>().text, Is.EqualTo("1"));
+            Assert.That(bar.transform.parent.Find("Unit label").gameObject.activeSelf, Is.False);
+            Vector3[] corners = new Vector3[4];
+            badge.GetWorldCorners(corners);
+            float right = corners.Max(point => bar.transform.InverseTransformPoint(point).x);
+            Assert.That(right, Is.LessThan(((RectTransform)bar.transform).rect.xMin));
             LocalHealthBarTicks ticks = bar.GetComponentInChildren<LocalHealthBarTicks>(true);
             foreach (int maximum in new[] { 14, 1, 6 })
             {
@@ -474,6 +484,130 @@ namespace TurnZero.Tests
             Assert.That(bar.gameObject.activeSelf, Is.False);
             Assert.That(ticks.raycastTarget, Is.False);
             yield return null;
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator WorldStatusesStayAboveHealthAndFollowActiveVisibleUnits()
+        {
+            LocalActorsView actors = session.GetComponentInChildren<LocalActorsView>();
+            LocalActorView actor = actors.FindActor(1);
+            TMPro.TMP_Text status = actor.transform.Find("Unit label").GetComponent<TMPro.TMP_Text>();
+            BattleView view = session.View;
+            BattleUnit unit = view.FindUnit(1);
+            unit.Effects.Add(new StatusEffect
+            {
+                Kind = StatusEffectKind.Root,
+                StartTurn = view.Turn + 1,
+                ExpiresTurn = view.Turn + 2
+            });
+            unit.Effects.Add(new StatusEffect
+            {
+                Kind = StatusEffectKind.Stealth,
+                StartTurn = view.Turn,
+                ExpiresTurn = view.Turn + 1
+            });
+            actors.Render(view);
+            Assert.That(status.gameObject.activeInHierarchy, Is.True);
+            Assert.That(status.text, Is.EqualTo("STEALTH"));
+            yield return null;
+            Vector3[] barCorners = new Vector3[4];
+            actor.transform.Find("World HP").GetComponent<RectTransform>().GetWorldCorners(barCorners);
+            float barTop = barCorners.Max(point => Camera.main.WorldToScreenPoint(point).y);
+            float statusBottom = Camera.main.WorldToScreenPoint(status.transform.TransformPoint(status.textBounds.min)).y;
+            Assert.That(statusBottom, Is.GreaterThan(barTop));
+
+            view.Turn++;
+            actors.Render(view);
+            Assert.That(status.text, Is.EqualTo("ROOT\nSTEALTH"));
+            status.ForceMeshUpdate();
+            statusBottom = Camera.main.WorldToScreenPoint(status.transform.TransformPoint(status.textBounds.min)).y;
+            Assert.That(statusBottom, Is.GreaterThan(barTop));
+            actor.TeleportTo(actor.transform.position, 0.01f);
+            yield return new WaitForSecondsRealtime(0.04f);
+            Assert.That(status.gameObject.activeInHierarchy, Is.True);
+            view.Turn++;
+            actors.Render(view);
+            Assert.That(status.text, Is.EqualTo("ROOT"));
+            view.Turn++;
+            actors.Render(view);
+            Assert.That(status.gameObject.activeSelf, Is.False);
+
+            unit.Effects[0].ExpiresTurn = view.Turn;
+            actors.Render(view);
+            Assert.That(status.gameObject.activeSelf, Is.True);
+            view.Units.Remove(unit);
+            actors.Render(view);
+            Assert.That(status.gameObject.activeInHierarchy, Is.False);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator CyberpunkFieldChangesWorldModelsAndRestoresTheOriginalField()
+        {
+            int index = Array.FindIndex(configuration.Fields, field => field.DisplayName == "Cyberpunk Depot");
+            Assert.That(index, Is.Zero);
+            FieldAppearance appearance = configuration.Fields[index].Appearance;
+            LocalActorsView actors = session.GetComponentInChildren<LocalActorsView>();
+            float originalLabelHeight = actors.FindActor(GameDefinitions.FirstBaseId).transform.Find("Unit label").localPosition.y;
+            session.Initialize(configuration, new LocalMatchSetup { MapIndex = index });
+            session.Events.AutoDeploy();
+            yield return Planning();
+            session.Events.Pause();
+            Mesh core = appearance.BaseModel.GetComponentInChildren<MeshFilter>().sharedMesh;
+            Assert.That(actors.FindActor(GameDefinitions.FirstBaseId).transform.Find("Model")
+                .GetComponentsInChildren<MeshFilter>().Any(filter => filter.sharedMesh == core), Is.True);
+            Transform home = actors.FindActor(GameDefinitions.FirstBaseId).transform;
+            float top = home.Find("Model").GetComponentsInChildren<Renderer>().Max(renderer => renderer.bounds.max.y);
+            Assert.That(home.Find("Unit label").position.y, Is.GreaterThan(top + 0.25f));
+            LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
+            Assert.That(map.Tiles[0].transform.Find("Deck panel").GetComponent<Renderer>().sharedMaterial,
+                Is.SameAs(appearance.DeckMaterial));
+            BattleView view = session.View;
+            GridCell cell = view.FindUnit(1).Cell;
+            view.Items.Add(new GroundItem { Id = 9910, Cell = cell });
+            view.Structures.Add(new BattleStructure
+            {
+                Id = 9911, Owner = 0, Cell = cell, Kind = StructureKind.Beacon,
+                Health = 3, Completed = true
+            });
+            LocalWorldMarkersView markers = session.GetComponentInChildren<LocalWorldMarkersView>();
+            markers.Render(view);
+            Assert.That(markers.GetComponentsInChildren<LocalWorldMarkerView>().Single(marker => marker.name == "item/9910")
+                .GetComponentsInChildren<MeshFilter>()
+                .Any(filter => filter.sharedMesh == appearance.Item.GetComponentInChildren<MeshFilter>().sharedMesh), Is.True);
+            Assert.That(markers.GetComponentsInChildren<LocalWorldMarkerView>().Single(marker => marker.name == "structure/9911")
+                .GetComponentsInChildren<MeshFilter>()
+                .Any(filter => filter.sharedMesh == appearance.Beacon.GetComponentInChildren<MeshFilter>().sharedMesh), Is.True);
+
+            int originalIndex = Array.FindIndex(configuration.Fields, field => field.DisplayName == "Courtyard");
+            terrainFixture = Object.Instantiate(configuration.Fields[originalIndex]);
+            configuration.Fields[originalIndex] = terrainFixture;
+            GameObject missing = new GameObject("Missing optional model fixture");
+            terrainFixture.Appearance.BaseModel = missing;
+            terrainFixture.Appearance.Item = missing;
+            terrainFixture.Appearance.PortalEntrance = missing;
+            terrainFixture.Appearance.PortalExit = missing;
+            terrainFixture.Appearance.Beacon = missing;
+            Object.Destroy(missing);
+            yield return null;
+            session.Initialize(configuration, new LocalMatchSetup { MapIndex = originalIndex });
+            session.Events.AutoDeploy();
+            yield return Planning();
+            session.Events.Pause();
+            Assert.That(actors.FindActor(GameDefinitions.FirstBaseId).transform.Find("Model")
+                .GetComponentsInChildren<MeshFilter>().Any(filter => filter.sharedMesh == core), Is.False);
+            Assert.That(map.Tiles[0].transform.Find("Deck panel").GetComponent<Renderer>().sharedMaterial.shader.name,
+                Is.EqualTo("TurnZero/Battlefield Floor"));
+            Assert.That(home.Find("Unit label").localPosition.y, Is.EqualTo(originalLabelHeight).Within(0.001f));
+            view = session.View;
+            view.Structures.Add(new BattleStructure
+            {
+                Id = 9912, Owner = 0, Cell = view.FindUnit(1).Cell,
+                Kind = StructureKind.PortalEntrance, Health = 5, Completed = true
+            });
+            markers.Render(view);
+            Assert.That(markers.GetComponentsInChildren<LocalWorldMarkerView>().Any(marker => marker.name == "structure/9912"), Is.True);
             LogAssert.NoUnexpectedReceived();
         }
 

@@ -26,6 +26,7 @@ namespace TurnZero.Tests
         private InputSettings.BackgroundBehavior background;
 #if UNITY_EDITOR
         private InputSettings.EditorInputBehaviorInPlayMode editorInput;
+        private bool applicationFocused;
 
 #endif
         private static Button Button(string name)
@@ -46,6 +47,7 @@ namespace TurnZero.Tests
 
 #if UNITY_EDITOR
             editorInput = InputSystem.settings.editorInputBehaviorInPlayMode;
+            applicationFocused = Application.isFocused;
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             UnityEditor.PlayModeWindow.SetCustomRenderingResolution(1600, 900, "TurnZero QA");
 
@@ -70,6 +72,9 @@ namespace TurnZero.Tests
             yield return null;
             yield return null;
             Canvas.ForceUpdateCanvases();
+#if UNITY_EDITOR
+            SetGameViewFocus(true);
+#endif
         }
 
         [UnityTearDown]
@@ -81,10 +86,22 @@ namespace TurnZero.Tests
 
 #if UNITY_EDITOR
             InputSystem.settings.editorInputBehaviorInPlayMode = editorInput;
+            SetGameViewFocus(applicationFocused);
             UnityEditor.PlayModeWindow.SetCustomRenderingResolution(1600, 900, "TurnZero QA");
 #endif
             yield return null;
         }
+
+#if UNITY_EDITOR
+        private static void SetGameViewFocus(bool focused)
+        {
+            // Synthetic input tests must also work while the editor's OS window is in the background.
+            typeof(UnityEditorInternal.InternalEditorUtility).GetMethod(
+                "OnGameViewFocus",
+                System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(null, new object[] { focused });
+        }
+#endif
 
         private IEnumerator Planning()
         {

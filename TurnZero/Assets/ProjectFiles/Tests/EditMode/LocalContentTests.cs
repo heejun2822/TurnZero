@@ -36,7 +36,7 @@ namespace TurnZero.Tests
             Assert.That(rules.BaseHealth, Is.EqualTo(30));
             Assert.That(rules.BaseVision, Is.EqualTo(3));
 
-            Assert.That(config.Fields.Length, Is.EqualTo(3));
+            Assert.That(config.Fields.Length, Is.EqualTo(4));
             Assert.That(config.Equipment.Length, Is.EqualTo(3));
 
             Assert.That(config.Fields.All(f => Mathf.Approximately(f.TileSpacing, 3)), Is.True);
@@ -57,6 +57,11 @@ namespace TurnZero.Tests
             for (int index = 0; index < config.Fields.Length; index++)
             {
                 FieldDefinition field = config.Fields[index];
+                if (AssetDatabase.GetAssetPath(field) == GameDefinitions.CyberpunkFieldPath)
+                {
+                    continue;
+                }
+
                 GameRules rules = config.CreateRules(index);
                 Assert.That(field.TerrainMap, Is.Not.Null, field.DisplayName);
                 Assert.That(field.TerrainMap.GetUsedTilesCount(), Is.Zero, field.DisplayName);

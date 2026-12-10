@@ -55,7 +55,7 @@ namespace TurnZero.Tests
             Assert.That(lobby == null, Is.True);
             Assert.That(battle.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
             Assert.That(battle.MapIndex, Is.EqualTo(2));
-            Assert.That(battle.Field.DisplayName, Is.EqualTo("Slate keep").IgnoreCase);
+            Assert.That(battle.Field, Is.SameAs(battle.Configuration.Fields[2]));
             Assert.That(battle.Match.Rules.Walls, Is.EquivalentTo(battle.Configuration.CreateRules(2).Walls));
             CollectionAssert.AreEqual(new[] { 1, 2 }, battle.Match.DebugSnapshot().EquipmentDecks[0]);
             Assert.That(Object.FindAnyObjectByType<LocalBattleSetupView>(), Is.Null);
