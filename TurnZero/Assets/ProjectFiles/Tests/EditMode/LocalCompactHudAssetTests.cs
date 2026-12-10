@@ -1,6 +1,8 @@
 using System;
 using System.Linq;
+using System.IO;
 using NUnit.Framework;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +11,33 @@ namespace TurnZero.Tests
 {
     public sealed class LocalCompactHudAssetTests
     {
+        [Test]
+        public void InlineAtlasContainsTheExactCanonicalHudIconPixels()
+        {
+            LocalHudIcons icons = AssetDatabase.LoadAssetAtPath<LocalHudIcons>(GameDefinitions.AssetRoot + "Data/LocalHudIcons.asset");
+            TMP_SpriteAsset inline = AssetDatabase.LoadAssetAtPath<TMP_SpriteAsset>(GameDefinitions.AssetRoot + "Data/LocalInlineIcons.asset");
+            Assert.That(inline.spriteCharacterTable.Count, Is.EqualTo(Enum.GetValues(typeof(HudIcon)).Length));
+            Texture2D atlas = new Texture2D(2, 2);
+            Texture2D source = new Texture2D(2, 2);
+            try
+            {
+                ImageConversion.LoadImage(atlas, File.ReadAllBytes(AssetDatabase.GetAssetPath(inline.spriteSheet)));
+                foreach (HudIcon icon in Enum.GetValues(typeof(HudIcon)))
+                {
+                    ImageConversion.LoadImage(source, File.ReadAllBytes(AssetDatabase.GetAssetPath(icons.Get(icon))));
+                    TMP_SpriteCharacter character = inline.spriteCharacterTable[(int)icon];
+                    Assert.That(character.name, Is.EqualTo(icon.ToString()));
+                    UnityEngine.TextCore.GlyphRect rect = character.glyph.glyphRect;
+                    CollectionAssert.AreEqual(source.GetPixels(), atlas.GetPixels(rect.x, rect.y, rect.width, rect.height), icon.ToString());
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(source);
+                UnityEngine.Object.DestroyImmediate(atlas);
+            }
+        }
+
         [Test]
         public void CanonicalIconsAreTransparentSquareSpritesAndHaveOneActionMapping()
         {
@@ -41,7 +70,12 @@ namespace TurnZero.Tests
                 Assert.That(main.GetComponentInChildren<LocalReadyButtonView>(true), Is.Not.Null);
                 Assert.That(main.IsChildOf(commands), Is.False);
                 Assert.That(root.GetComponentInChildren<LocalEquipmentView>(true).transform.IsChildOf(commands), Is.False);
-                Assert.That(root.GetComponentInChildren<LocalActionDetailsView>(true).GetComponentsInChildren<LocalStatTooltip>(true).Length, Is.EqualTo(6));
+                LocalActionDetailsView details = root.GetComponentInChildren<LocalActionDetailsView>(true);
+                Assert.That(details.GetComponentsInChildren<LocalStatTooltip>(true).Length, Is.EqualTo(3));
+                Assert.That(details.GetComponentInChildren<LocalActionTextTooltip>(true), Is.Not.Null);
+                Assert.That(details.transform.Find("Stat Damage"), Is.Null);
+                Assert.That(details.transform.Find("Stat Range"), Is.Null);
+                Assert.That(details.transform.Find("Stat Area"), Is.Null);
                 Assert.That(root.GetComponentsInChildren<Image>(true).Count(image => image.name == "World order icon"), Is.EqualTo(5));
             }
             finally

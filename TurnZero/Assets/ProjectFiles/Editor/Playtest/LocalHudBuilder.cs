@@ -511,8 +511,7 @@ namespace TurnZero.Editor
                 ("actionLabels", fields["actionLabels"]));
 
             LocalActionDetailsView details = Attach<LocalActionDetailsView>(
-                Host("actionInfo", true),
-                ("actionInfo", fields["actionInfo"]));
+                Host("actionInfo", true));
 
             LocalEquipmentConfirmationView confirmation = Attach<LocalEquipmentConfirmationView>(
                 Host("confirmPanel"),

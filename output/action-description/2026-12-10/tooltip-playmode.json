@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "duration": 9.47,
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "TurnZero.Tests.LocalPlaytestSmokeTests.CraftEntryStatsAndHoverTouchTooltipsUseCompactUi",
+      "Status": "Failed",
+      "Duration": 9.3716184,
+      "Message": "  Expected: greater than 0\r\n  But was:  0\r\n",
+      "StackTrace": "at TurnZero.Tests.LocalPlaytestSmokeTests+<CraftEntryStatsAndHoverTouchTooltipsUseCompactUi>d__25.MoveNext () [0x001ee] in C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Tests\\PlayMode\\LocalPlaytestSmokeTests.cs:1097\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    }
+  ]
+}

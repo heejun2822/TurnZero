@@ -295,18 +295,29 @@ namespace TurnZero.Editor
             Transform root = view.transform;
             TMP_Text title = Label(root, "Action title", "WAIT", 22, 0.18f, 0.83f, 0.97f, 0.99f);
             Image icon = Picture(root, "Detail action icon", icons.Get(HudIcon.Wait), 0.025f, 0.83f, 0.13f, 0.99f);
-            TMP_Text[] values = new TMP_Text[6];
-            HudIcon[] symbols = { HudIcon.AP, HudIcon.Phase, HudIcon.Cooldown, HudIcon.Damage, HudIcon.Range, HudIcon.Area };
-            for (int i = 0; i < 6; i++)
+            foreach (string oldStat in new[] { "Stat Damage", "Stat Range", "Stat Area" })
             {
-                float left = (i % 3) / 3f + 0.015f;
-                float bottom = i < 3 ? 0.61f : 0.40f;
-                RectTransform cell = Box(root, "Stat " + symbols[i], new Color(0.035f, 0.09f, 0.12f), left, bottom, left + 0.30f, bottom + 0.20f);
+                Transform old = root.Find(oldStat);
+                if (old != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(old.gameObject);
+                }
+            }
+
+            TMP_Text[] values = new TMP_Text[3];
+            HudIcon[] symbols = { HudIcon.AP, HudIcon.Phase, HudIcon.Cooldown };
+            string[] keywords = { "ap", "phase", "cooldown" };
+            for (int i = 0; i < symbols.Length; i++)
+            {
+                float left = i / 3f + 0.015f;
+                RectTransform cell = Box(root, "Stat " + symbols[i], new Color(0.035f, 0.09f, 0.12f), left, 0.67f, left + 0.30f, 0.82f);
                 Picture(cell, "Stat icon", icons.Get(symbols[i]), 0.07f, 0.16f, 0.42f, 0.84f);
-                values[i] = Label(cell, "Stat value", "-", 22, 0.44f, 0.05f, 0.98f, 0.95f);
+                values[i] = Label(cell, "Stat value", "-", 19, 0.44f, 0.05f, 0.98f, 0.95f);
                 values[i].alignment = TextAlignmentOptions.Center;
-                RectTransform tooltip = Box(cell, "Tooltip", new Color(0.02f, 0.035f, 0.05f), 0, 0.98f, 1, 1.62f);
-                Label(tooltip, "Tooltip label", symbols[i].ToString().ToUpperInvariant(), 12, 0.03f, 0.02f, 0.97f, 0.98f).alignment = TextAlignmentOptions.Center;
+                RectTransform tooltip = Box(cell, "Tooltip", new Color(0.02f, 0.035f, 0.05f), -i * 1.11f, 1.05f, 3.15f - i * 1.11f, 4.9f);
+                TMP_Text tip = Label(tooltip, "Tooltip label", LocalActionDescription.Tooltip(keywords[i]), 15, 0.035f, 0.05f, 0.965f, 0.95f);
+                tip.alignment = TextAlignmentOptions.MidlineLeft;
+                tooltip.GetComponent<Image>().raycastTarget = false;
                 LocalStatTooltip target = cell.GetComponent<LocalStatTooltip>();
                 if (target == null)
                 {
@@ -315,14 +326,78 @@ namespace TurnZero.Editor
                 LocalPlaytestBuilder.Wire(target, ("tooltip", tooltip.gameObject));
                 tooltip.gameObject.SetActive(false);
             }
+
+            RectTransform scrollRoot = Rect(root, "Description scroll", 0.035f, 0.10f, 0.965f, 0.64f);
+            Image scrollSurface = scrollRoot.GetComponent<Image>();
+            if (scrollSurface == null)
+            {
+                scrollSurface = scrollRoot.gameObject.AddComponent<Image>();
+            }
+            scrollSurface.color = Color.clear;
+            ScrollRect scroll = scrollRoot.GetComponent<ScrollRect>();
+            if (scroll == null)
+            {
+                scroll = scrollRoot.gameObject.AddComponent<ScrollRect>();
+            }
+            RectTransform viewport = Rect(scrollRoot, "Viewport", 0, 0, 0.96f, 1);
+            if (viewport.GetComponent<RectMask2D>() == null)
+            {
+                viewport.gameObject.AddComponent<RectMask2D>();
+            }
             TMP_Text description = Find<TMP_Text>(view, "Action information");
-            Place(description.rectTransform, 0.04f, 0.035f, 0.96f, 0.365f);
-            description.fontSize = 16;
-            description.enableAutoSizing = true;
-            description.fontSizeMin = 12;
-            description.fontSizeMax = 16;
+            description.transform.SetParent(viewport, false);
+            Place(description.rectTransform, 0, 1, 1, 1);
+            description.rectTransform.pivot = new Vector2(0.5f, 1);
+            description.fontSize = 18;
+            description.enableAutoSizing = false;
+            description.color = new Color(0.85f, 0.90f, 0.94f);
+            description.paragraphSpacing = 5;
             description.alignment = TextAlignmentOptions.TopLeft;
-            LocalPlaytestBuilder.Wire(view, ("title", title), ("values", values), ("icon", icon), ("icons", icons));
+            description.overflowMode = TextOverflowModes.Overflow;
+            description.textWrappingMode = TextWrappingModes.Normal;
+            description.richText = true;
+            description.raycastTarget = true;
+            description.spriteAsset = LocalInlineIconAuthoring.Build(icons);
+            ContentSizeFitter fitter = description.GetComponent<ContentSizeFitter>();
+            if (fitter == null)
+            {
+                fitter = description.gameObject.AddComponent<ContentSizeFitter>();
+            }
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            scroll.viewport = viewport;
+            scroll.content = description.rectTransform;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 24;
+            RectTransform track = Box(scrollRoot, "Scroll track", new Color(0.08f, 0.15f, 0.19f), 0.982f, 0, 0.997f, 1);
+            RectTransform handle = Box(track, "Handle", new Color(0.34f, 0.56f, 0.62f), 0, 0, 1, 1);
+            Scrollbar scrollbar = track.GetComponent<Scrollbar>();
+            if (scrollbar == null)
+            {
+                scrollbar = track.gameObject.AddComponent<Scrollbar>();
+            }
+            scrollbar.handleRect = handle;
+            scrollbar.targetGraphic = handle.GetComponent<Image>();
+            scrollbar.direction = Scrollbar.Direction.BottomToTop;
+            scroll.verticalScrollbar = scrollbar;
+            scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+
+            RectTransform bubble = Box(root, "Keyword tooltip", new Color(0.02f, 0.035f, 0.05f), 0.02f, 0.015f, 0.98f, 0.66f);
+            bubble.GetComponent<Image>().raycastTarget = false;
+            TMP_Text bubbleText = Label(bubble, "Keyword explanation", "", 15, 0.035f, 0.05f, 0.965f, 0.95f);
+            bubbleText.alignment = TextAlignmentOptions.MidlineLeft;
+            LocalActionTextTooltip links = description.GetComponent<LocalActionTextTooltip>();
+            if (links == null)
+            {
+                links = description.gameObject.AddComponent<LocalActionTextTooltip>();
+            }
+            LocalPlaytestBuilder.Wire(links, ("text", description), ("tooltip", bubble.gameObject), ("tooltipText", bubbleText), ("scroll", scroll));
+            bubble.gameObject.SetActive(false);
+            TMP_Text availability = Label(root, "Action availability", "", 14, 0.04f, 0.005f, 0.96f, 0.095f);
+            availability.color = new Color(0.95f, 0.72f, 0.38f);
+            availability.enableAutoSizing = true;
+            LocalPlaytestBuilder.Wire(view, ("title", title), ("values", values), ("icon", icon), ("icons", icons), ("description", links), ("availability", availability));
         }
 
         private static void Inventory(LocalBattleHud hud, LocalHudIcons icons)

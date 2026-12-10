@@ -238,8 +238,7 @@ namespace TurnZero.Tests
             session.Events.Craft(1, false);
             session.Events.SetAction(BattleAction.Equipment);
 
-            Assert.That(root.GetComponentInChildren<LocalActionDetailsView>().transform.Find("Stat Range/Stat value").GetComponent<TMP_Text>().text,
-                Is.EqualTo("∞"));
+            StringAssert.Contains("any living ally", root.GetComponentInChildren<LocalActionTextTooltip>().GetComponent<TMP_Text>().text);
 
             yield return Capture("turn-two-landscape.png");
             LogAssert.NoUnexpectedReceived();
@@ -1074,8 +1073,12 @@ namespace TurnZero.Tests
             session.Events.Select(1);
             Button("Action Move").onClick.Invoke();
             LocalActionDetailsView details = root.GetComponentInChildren<LocalActionDetailsView>(true);
-            Assert.That(details.transform.Find("Stat Damage/Stat value").GetComponent<TMP_Text>().text, Is.EqualTo("-"));
-            Assert.That(details.transform.Find("Stat Area/Stat value").GetComponent<TMP_Text>().text, Is.EqualTo("-"));
+            Assert.That(details.GetComponentsInChildren<LocalStatTooltip>(true).Length, Is.EqualTo(3));
+            LocalActionTextTooltip inline = details.GetComponentInChildren<LocalActionTextTooltip>(true);
+            TMP_Text body = inline.GetComponent<TMP_Text>();
+            Assert.That(body.enableAutoSizing, Is.False);
+            StringAssert.Contains("along a clear path", body.text);
+            StringAssert.DoesNotContain("damage", body.text);
             LocalStatTooltip tooltip = details.GetComponentInChildren<LocalStatTooltip>(true);
             GameObject bubble = tooltip.transform.Find("Tooltip").gameObject;
             PointerEventData pointer = new PointerEventData(EventSystem.current) { pointerId = -1 };
@@ -1088,7 +1091,28 @@ namespace TurnZero.Tests
             Assert.That(bubble.activeSelf, Is.True);
             tooltip.OnPointerClick(pointer);
             Assert.That(bubble.activeSelf, Is.False);
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            body.ForceMeshUpdate();
+            Assert.That(body.textInfo.characterInfo.Take(body.textInfo.characterCount).Count(character => character.elementType == TMP_TextElementType.Sprite), Is.GreaterThan(0));
+            Assert.That(body.textInfo.linkCount, Is.GreaterThan(0));
+            TMP_CharacterInfo first = body.textInfo.characterInfo[body.textInfo.linkInfo[0].linkTextfirstCharacterIndex];
+            Vector3 center = body.transform.TransformPoint((first.bottomLeft + first.topRight) * 0.5f);
+            pointer.position = RectTransformUtility.WorldToScreenPoint(null, center);
+            pointer.pointerId = -1;
+            GameObject inlineBubble = details.transform.Find("Keyword tooltip").gameObject;
+            inline.OnPointerMove(pointer);
+            Assert.That(inlineBubble.activeSelf, Is.True, "Hover the actual inline glyph rectangle.");
+            StringAssert.Contains("Maximum path length", inlineBubble.GetComponentInChildren<TMP_Text>().text);
+            inline.OnPointerExit(pointer);
+            Assert.That(inlineBubble.activeSelf, Is.False);
+            pointer.pointerId = 1;
+            inline.OnPointerClick(pointer);
+            Assert.That(inlineBubble.activeSelf, Is.True);
+            inline.OnPointerClick(pointer);
+            Assert.That(inlineBubble.activeSelf, Is.False);
             Button("Action Equipment").onClick.Invoke();
+            Assert.That(inlineBubble.activeSelf, Is.False);
             Assert.That(Button("Craft 0").gameObject.activeInHierarchy, Is.True);
             yield return null;
             Canvas.ForceUpdateCanvases();
@@ -1120,6 +1144,79 @@ namespace TurnZero.Tests
             Button("Keep equipment").onClick.Invoke();
             Assert.That(session.Selected.Equipment, Is.Zero);
             Assert.That(session.View.Materials, Is.EqualTo(1));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator NarrativeDescriptionsKeepAllEffectsReadableInsideTheFixedPanel()
+        {
+            configuration.InitialCraftMaterials = 10;
+            configuration.TurnIncome = configuration.MaximumAP;
+            session.Initialize(configuration);
+            session.Events.AutoDeploy();
+            yield return Planning();
+            LocalActionDetailsView details = root.GetComponentInChildren<LocalActionDetailsView>(true);
+            TMP_Text body = details.GetComponentInChildren<LocalActionTextTooltip>(true).GetComponent<TMP_Text>();
+            ScrollRect scroll = details.GetComponentInChildren<ScrollRect>(true);
+            RectTransform main = (RectTransform)root.GetComponentsInChildren<Transform>(true).Single(child => child.name == "AP and inventory");
+            Vector2 mainMinimum = main.anchorMin;
+            Vector2 mainMaximum = main.anchorMax;
+
+            for (int slot = 0; slot < GameDefinitions.CharactersPerTeam; slot++)
+            {
+                session.Events.Select(slot + 1);
+                foreach (BattleAction action in new[] { BattleAction.Move, BattleAction.Attack, BattleAction.Skill, BattleAction.Wait })
+                {
+                    session.Events.SetAction(action);
+                    yield return null;
+                    Canvas.ForceUpdateCanvases();
+                    body.ForceMeshUpdate();
+                    Assert.That(body.enableAutoSizing, Is.False);
+                    Assert.That(body.fontSize, Is.GreaterThanOrEqualTo(16));
+                    Assert.That(float.IsNaN(body.preferredHeight), Is.False);
+                    Assert.That(body.rectTransform.rect.height, Is.GreaterThanOrEqualTo(body.preferredHeight - 0.1f));
+                    Assert.That(scroll.content, Is.SameAs(body.rectTransform));
+                    Assert.That(main.anchorMin, Is.EqualTo(mainMinimum));
+                    Assert.That(main.anchorMax, Is.EqualTo(mainMaximum));
+                }
+            }
+
+            session.Events.Select(1);
+            for (int equipment = 0; equipment < configuration.Equipment.Length; equipment++)
+            {
+                session.Events.Craft(equipment, true);
+                session.Events.SetAction(BattleAction.Equipment);
+                yield return null;
+                Canvas.ForceUpdateCanvases();
+                body.ForceMeshUpdate();
+                Assert.That(body.rectTransform.rect.height, Is.GreaterThanOrEqualTo(body.preferredHeight - 0.1f));
+                scroll.verticalNormalizedPosition = 0;
+                yield return null;
+                if (body.preferredHeight > scroll.viewport.rect.height)
+                {
+                    Assert.That(scroll.verticalNormalizedPosition, Is.EqualTo(0).Within(0.01f));
+                }
+                session.Events.CancelTarget();
+            }
+
+            session.Events.SetAction(BattleAction.Equipment);
+            Vector2 originalViewport = scroll.viewport.anchorMax;
+            scroll.viewport.anchorMax = new Vector2(0.55f, originalViewport.y);
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            Assert.That(body.preferredHeight, Is.GreaterThan(scroll.viewport.rect.height), "Narrow layout must exercise a genuinely long description.");
+            scroll.verticalNormalizedPosition = 0;
+            yield return null;
+            Vector3[] contentCorners = new Vector3[4];
+            Vector3[] viewportCorners = new Vector3[4];
+            scroll.content.GetWorldCorners(contentCorners);
+            scroll.viewport.GetWorldCorners(viewportCorners);
+            Assert.That(contentCorners[0].y, Is.EqualTo(viewportCorners[0].y).Within(1), "The end of the description must be reachable.");
+            scroll.viewport.anchorMax = originalViewport;
+
+            session.Events.ClearSelection();
+            Assert.That(details.gameObject.activeInHierarchy, Is.False);
+            Assert.That(main.gameObject.activeInHierarchy, Is.True);
             LogAssert.NoUnexpectedReceived();
         }
 
