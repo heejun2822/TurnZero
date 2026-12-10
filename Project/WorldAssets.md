@@ -10,7 +10,7 @@
 | 포탈 입구·출구 | Synty `Props/SM_Prop_Pillar_03`, `Props/SM_Prop_ControlPanel_02` + Mech Spiders `Top_Weapon_Platform` | `Prefabs/World/PortalEntrance.prefab`, `PortalExit.prefab` |
 | 시야 관측기 | Synty `Props/SM_Prop_Antenna` + Mech Spiders `Backpack_Lt_Motor` | `Prefabs/World/VisionBeacon.prefab` |
 | 기지 지휘 코어 | Synty `Buildings/SM_Bld_Power_03`, `Props/SM_Prop_ControlPanel_02` + Mech Spiders `Backpack_Med_Frame`, `Antenna_Short` | `Art/Models/Base.prefab` |
-| 일반 투사체 | Mech Spiders `Projectile_Bullet` | `Prefabs/World/Projectile.prefab` |
+| 기존 탄환 모델 보관본 | Mech Spiders `Projectile_Bullet` | `Prefabs/World/Projectile.prefab` |
 
 Synty 원본 루트는 `Assets/External/Synty/PolygonSciFiCity/Prefabs`, Mech 원본 루트는 `Assets/External/Mech_Constructor_Spiders/Prefabs`다. 프로젝트 경로는 `Assets/ProjectFiles` 기준이다. 기지 HUD의 `Art/UI/Icons/base.png`도 새 지휘 코어에서 흰색 실루엣으로 촬영했다.
 
@@ -58,4 +58,139 @@ Synty 원본 루트는 `Assets/External/Synty/PolygonSciFiCity/Prefabs`, Mech �
 
 단계별 구현 방법과 같은 구도의 비교 이미지는 [가독성 작업 보고서](../output/world-readability/2026-11-28/README.md)에 둔다.
 
-전체 전장 재생성에서도 생성된 `Projectile.prefab`을 그대로 참조하며 기본 구체 투사체로 덮어쓰지 않는다.
+`Projectile.prefab`의 기존 모델은 보존한다. 현재 전투 재생의 투사체는 아래 Synty 이펙트 라이브러리의 캐릭터별 프리셋을 사용한다.
+
+## Synty 전투 이펙트 — 2026-12-05
+
+추가 VFX 팩은 `Assets/External/Synty/PolygonParticleFX`만 사용한다. 원본 프리팹·재질은 수정하지 않고, 중첩 프리팹을 `Assets/ProjectFiles/Prefabs/Effects`에 생성한다. `Data/BattleEffects.asset`은 캐릭터별 이동/포구/일반 투사체/착탄/스킬/사망/부활과 공통 효과를 참조하며 `LocalBattleConfiguration.Effects`로 연결한다.
+
+현재 게임 프리셋은 51개, 관측 마스크용 공유 재질은 29개다(2026-12-08 보정 포함). 최초 전장 검토 이미지와 재현 범위는 [작업 이미지 안내](../output/battle-effects/2026-12-05/README.md)에 둔다.
+
+아래는 실제 연결한 효과다. `FX_*.prefab`은 원본 이름이며 게임 프리셋은 크기·색·방출량·반복·수명을 조정한다. 사거리·피해·AP·쿨다운·공격 횟수는 바꾸지 않는다.
+
+| 발생 대상 | 발생 상황 | 발생 효과/표현 | 사용 원본 에셋 |
+|---|---|---|---|
+| Vanguard | 이동 스텝 | 발밑의 무거운 회색 먼지 | `FX_Dust_Small_01` |
+| Shade / Binder / Deadeye | 이동 스텝 | 작고 짧은 발끝 먼지 | `FX_Dust_Small_01` |
+| Pyre | 이동 스텝 | 궤도 밑을 따라가는 낮은 먼지 | `FX_Trail_Dust_01` |
+| Vanguard | 일반 공격 | 포구 섬광 → 청백색 포탄 → 중심 폭발 | `FX_CannonShot_01`, `FX_ArtilleryShell_01`, `FX_Explosion_01` |
+| Shade | 일반 공격 | 작은 포구 섬광 → 보라색 펄스탄 → 작은 착탄 | `FX_Gunshot_01`, `FX_Hexagon_01`, `FX_Impact_Small_01` |
+| Pyre | 일반 공격 | 화염 포구 → 소이탄 → 순간 화염 폭발. 지속 지대 없음 | `FX_Fire_Explosion_01`, `FX_Fireball_01` |
+| Binder | 일반 공격 | 전기 포구 → 녹색 펄스탄 → 방전. 고정 부여 없음 | `FX_Electricity_02`, `FX_Hexagon_02` |
+| Deadeye | 일반 공격 | 포구 섬광 → 가는 탄도 → 금속 착탄 | `FX_Gunshot_01`, `FX_Gunshot_Sniper_Line_01`, `FX_Impact_Metal_01` |
+| Vanguard | 강타 스킬 | 일반 공격보다 굵은 포탄과 큰 중심 폭발 | `FX_CannonShot_01`, `FX_ArtilleryShell_01`, `FX_Explosion_01` |
+| Shade | 은신 시작/종료 | 보라색 입자 수렴. 관측 가능한 기체는 디더 광학 위장/복귀 | `FX_PowerDraw_01`, 프로젝트 `ReadableObject.shader`의 `_Cloak` |
+| Pyre | 화염 지대 스킬 | 소이탄의 높은 비행 궤적과 화염 착탄 | `FX_Fireball_01`, `FX_Fire_Explosion_01` |
+| Binder | 고정 스킬 | 큰 전기 구체와 넓은 방전 | `FX_Fireball_01`의 녹색 변형, `FX_Electricity_01` |
+| Deadeye | 정밀 타격 스킬 | 일반탄보다 굵고 밝은 탄도와 한 타일 집중 착탄 | `FX_Gunshot_Sniper_Line_01`, `FX_Impact_Large_01` |
+| 관측 가능한 공격 범위 | 중심 외 영향 타일 | 작은 바닥 반응으로 맨해튼 범위와 벽에 잘린 영역 표시 | `FX_Impact_Small_01` |
+| 공격자 미관측 공격 | 공개된 착탄 영역 | 공격자별 포구/투사체 생략, 중립 착탄만 표시 | `FX_Impact_Small_01` |
+| 캐릭터 / 기지 / 설치물 | 실제 공개 피해 적용 | 대상 표면의 짧은 금속 스파크. 피해 이벤트에 동기화 | `FX_Impact_Metal_01` |
+| Vanguard | 사망 확정 | 넘어짐을 보조하는 짧은 내부 폭발 | `FX_Explosion_01` |
+| Shade / Binder | 사망 확정 | 보라색/녹색 전기 소멸 | `FX_Electricity_02` / `FX_Electricity_01` |
+| Pyre / Deadeye | 사망 확정 | 화염 폭발 / 금속 스파크 | `FX_Fire_Explosion_01` / `FX_Impact_Metal_01` |
+| 캐릭터 | 공개된 부활 실행 | 발밑에서 재가동 빛·회전 링 상승. 기존 복귀 애니메이션과 결합 | `FX_LevelUp_01` |
+| 고정 대상 | 다음 턴 적용 대기 | 옅은 발밑 육각 링 | `FX_Hexagon_01` |
+| 고정 대상 | 활성 / 만료 | 밝은 발밑 육각 링과 전기 / 상태 종료 시 즉시 제거 | `FX_Hexagon_01`, `FX_Electricity_01` |
+| 불타는 지대 | 유효 기간 | 실제 타일 범위에 낮은 반복 불꽃과 지속 테두리 | `FX_Fire_Small_03` |
+| 불타는 지대 | 후속 턴 피해 페이즈 | 짧은 불꽃 맥동. 시전자 포구/투사체 없음 | `FX_Fire_Small_03` |
+| 불타는 지대 | 만료 | 반복 화염과 해당 마스크 제거 | 동일 반복 효과의 수명 종료 |
+| 포털 입출구 | 설치 중 | 낮은 작업 스파크. 기존 남은 턴 표시 유지 | `FX_Sparks_01` |
+| 포털 입출구 | 턴별 진행 / 완성 | 진행 반응 / 활성화 육각 펄스 | `FX_Hexagon_02` |
+| 포털 입구 | 완성 후 작동 대기 | 얇은 포털과 전기 | `FX_Portal_Thin_01` |
+| 포털 출구 | 완성 후 작동 대기 | 둥근 포털과 전기 | `FX_Portal_Round_01` |
+| 포털 이용 캐릭터 | 출발 / 도착 | 입자 수렴 / 확장. 기체는 중간 공간을 횡단하지 않고 소멸·재등장 | `FX_PowerDraw_01`, `FX_Swirl_Fast_01` |
+| 포털 쌍 | 파괴 / 연결 해제 | HP가 소진된 장치는 작은 폭발, 연결만 해제된 쪽은 수렴·소등 | `FX_Explosion_01`, `FX_PowerDraw_01` |
+| 위치 교환 대상 쌍 | 유효 교환 실행 | 각각 출발·도착 입자와 순간 전환 | `FX_PowerDraw_01`, `FX_Swirl_Fast_01` |
+| 시야 관측기 | 설치 완료 / 작동 중 | 활성화 펄스 / 장치 주변의 낮은 육각 스캔 | `FX_Hexagon_02` |
+| 시야 관측기 | 파괴 | 작은 폭발 후 작동 효과 제거 | `FX_Explosion_01` |
+| 기지 | 평소 / 파괴 | 코어 주변의 작은 에너지 흐름 / 큰 폭발 | `FX_PowerDraw_01`, `FX_Explosion_Large_Dark_01` |
+| 제작 재료 상자 | 관측 중 새 생성 / 대기 | 작은 육각 등장 / 낮은 금색 반짝임 | `FX_Hexagon_01`, `FX_Sparkles_Small_01` |
+| 제작 재료 상자 | 관측된 획득 | 짧은 수렴 입자. 원래 필드 제거와 인벤토리 수량 갱신 유지 | `FX_ExperienceGain_01` |
+| 생존 아군 | 장비 제작·교체 확정 | 기체 주변의 작업 스파크 | `FX_Sparks_01` |
+
+### 정보 표현을 유지한 항목
+
+| 대상/상황 | 유지한 표현 | Synty 파티클로 대체하지 않은 이유 |
+|---|---|---|
+| 이동 가능 타일, 사거리, 피해 범위, 부활/설치 지정 | 기존 타일 마스크·윤곽 | 실제 유효 타일과 벽 차단을 정확하게 전달 |
+| 예약 경로·실제 이동 기록·도착점 | 기존 선과 마커 | 캐릭터별 선택 강조, 숨은 구간 단절, 포털 양 끝 기록 유지 |
+| 마지막 관측 실루엣 | 어두운 정지 모델·관측 경과 | 현재 행동·위치·HP를 공개하지 않음. 배기·빛·파티클 없음 |
+| 선택·예약·AP·쿨다운·인벤토리·턴 안내 | 기존 HUD와 필드 강조 | 이미 읽을 수 있는 정보를 큰 효과로 중복하지 않음 |
+| 관측기 시야/간파 범위 | 기존 관측·타일 정보 | 장치 주변의 장식 스캔이 실제 반경이나 벽 너머 간파를 뜻하지 않음 |
+
+### 수명과 공개 기준
+
+- 공격 착탄은 `ActionSeconds / 2` 뒤 판정을 적용하는 `ImpactRequested`, 대상 피격은 양수 피해의 `HitRequested`에 연결한다. 빈 타일 착탄으로 몸체 피격이나 피해 흔들림을 추가하지 않는다.
+- 캐릭터 사망 효과는 사망 확정 전후 상태의 변화에 한 번만 반응한다. 숨은 적의 공개 사망 카드 갱신만으로 옛 위치에 사망 모델/입자를 재생하지 않는다.
+- 반복 효과는 공개 가능한 현재 상태를 기준으로 생성·교체·제거한다. 과거 관측 아이템·장치에는 실시간 작동 효과가 없으며 재관측이나 시점 전환으로 설치 완료 효과를 소급 재생하지 않는다.
+- `ObservedParticle.shader`는 인스턴스별 타일 마스크로 입자·잔광·보조 범위를 픽셀 단위로 제한한다. 입자 중심을 기준으로 제거하면 허용 셀 안의 잔광까지 사라지므로 별도 중심 제거는 하지 않는다. 적 투사체는 공개된 경로와 착탄 구간만 표시한다.
+- 원본의 충돌·서브 이미터·개별 동적 광원을 끄고 입자 수와 수명을 제한한다. 원본 투사체의 자체 폭발/충돌에 피해 시점을 맡기지 않는다.
+- 투사체의 짧은 잔광은 Synty `FX_Additive_Soft_01` 재질을 기반으로 한 TrailRenderer를 사용하며 파티클과 동일한 타일 마스크를 적용한다.
+- 새 경기·시점 전환·재바인딩에는 효과와 관측 스냅샷을 비운다. 빠른 재생에서는 일회성 효과를 생략/제거하고 최종 반복 상태를 맞춘다.
+
+**재생성:** `TurnZero → Local Playtest → Apply Synty battle effects`. 전체 로컬 전장 생성에도 연결했다. 개별 시각 튜닝은 생성된 프리셋과 라이브러리에서 확인할 수 있으며, 재생성하면 저작 도구의 기본값으로 돌아간다.
+
+검사 결과와 실제 화면은 [Verification.md 38장](Verification.md#38-2026-12-05-synty-전투-이펙트)에 기록한다. 게임 프리셋 검토용 이미지는 [효과 미리보기](../output/battle-effects/2026-12-05/effect-contact-sheet.png)다.
+
+### 시뮬레이션 가독성 보정 — 2026-12-08
+
+R-UI-35 / DEC-160. 작은 투사체·착탄이 기본 게임 카메라에서 묻히는 문제를 보정했다. Synty 원본 참조와 재질의 관측 마스크는 유지하며 일반 공격/스킬 프리셋의 크기·방출·입자 수명·잔광을 조정했다. 원본 재질/서브 이미터/동적 광원을 무조건 복원하지 않는다.
+
+| 대상/상황 | 현재 표현과 수치 |
+|---|---|
+| 일반/스킬 투사체 | 특히 Pulse 0.14→0.45, Shock 0.22→0.45, Precision 0.4→0.7 크기. 작은 원본 메시도 발사체 중심이 최소 0.55 월드 단위가 되도록 입자 크기를 보정. 잔광 0.075→0.22초, 최소 폭 0.035→0.16 월드 단위 |
+| 방출·수명 | 기존 지속 방출량의 일괄 0.5배 처리를 제거. 입자 수 상한은 반복 64/일회성 256, 입자 수명 배율은 투사체 0.3~0.5/기타 0.5~1.1/반복 0.5~1.4 |
+| 공격자/방향 | 기존 행동 원·포구·잘 보이는 투사체/잔광. 별도 방향 화살표와 머리 위 ATTACK/SKILL 문구 없음 |
+| 공격 범위 안내 | 재생되는 공격의 실제 중심에서 기본 십자/마름모 전체를 표시. 필드 경계에서만 자르고 시야·벽에는 제한하지 않음. 중심 타일을 더 밝게 표시하며 전용 재질은 깊이 검사 Always. 실제 피해/임시 시야/입자 마스크와 구분. 금색→판정 시 주황색, 이후 1.7초 유지/마지막 0.35초 페이드 |
+| 대상 피격/결과 | 실제 HitRequested에서 금속 스파크 0.8초·기체 섬광 0.35초와 `-5` 같은 피해 숫자만 표시. 알려진 대상은 남은 HP까지의 손실량, 새 관측은 공개 피해값을 사용. HP 변화/격파/빗나감 문구와 연결선/피격 원 없음. 숫자는 1.7초 유지하며 서로 겹치지 않게 배치 |
+| 전장 캐릭터 번호/HP | HP 바 왼쪽에 어두운 바탕·팀색 테두리 번호 프레임. 기존 머리 위 번호/HP 수치는 숨김. 활성 ROOT·STEALTH는 HP 바 위에 표시하며 동시 상태는 두 줄로 배치하고 시작 전·해제 후에는 숨김. 바와 프레임을 함께 캐릭터 중심에 정렬하고 기존 HP 눈금 유지 |
+| 소형/전기 착탄 | Pulse/Shock/Precision/Lockdown/Rail 착탄에 `FX_Cartoony_Rings_01`을 중첩해 중앙 충격을 보강 |
+| 화염/고정 | 화염을 작은 구체 대신 불꽃 메시 `FX_Fire_Small_03`으로 교체. 원본 메시가 폭 0.12/높이 0.21 단위이므로 입자 크기를 30배 보정한다. 방출 초당 4개·시작 알파 0.55로 과도한 중첩을 줄인다. 고정 대기 0.65→1.1/활성 0.45→0.8 크기. 화염·고정에 지속 사각 테두리 추가 |
+
+이동/상시 효과의 크기는 유지한다. 정확한 예약 사거리·경로·실루엣·선택 HUD도 기존 표시를 사용한다. 신규 바닥 테두리/링 재질을 포함해 파생 재질은 29개이며 게임 프리셋은 51개다. 기본 행동 예고/실행/결과 시간은 DevelopmentPlan 5.6.1에서 관리한다. [검증 기록](Verification.md#39-2026-12-08-시뮬레이션-이펙트-가독성), [실제 재생 검토](../output/battle-effects/2026-12-08/README.md).
+
+광역 공격은 타일마다 입자를 복제하지 않는다. 범위 메시로 공격 영역을 안내하고 중앙 착탄 및 실제 맞은 대상에 효과를 집중해 첫 재생의 생성 지연과 입자 중첩을 줄였다. DEC-161 이후 안내의 전체 기하범위와 벽에 제한되는 실제 피해 영역은 구분한다.
+
+2026-12-08 / DEC-161에서 방향선과 머리 위 문구를 간소화하고 전체 기하범위 안내와 왼쪽 번호 프레임으로 바꿨다. 전체 범위가 표시되어도 숨은 적·HP·실제 피해·임시 시야는 새로 공개하지 않는다. [최신 재생 검토](../output/battle-effects/2026-12-08/simplified/README.md).
+
+## Cyberpunk Depot — 2026-12-09
+
+DEC-163 / R-UI-36. Courtyard와 같은 20×30 지형 판정을 별도 데이터로 복제한다. 2026-12-10 / DEC-167에서 로비 첫 번째이자 기본 선택으로 옮겼으며 순서는 Cyberpunk Depot → Courtyard → Moss garden → Slate keep다. 기존 3개 맵과 모델은 보존한다. 새 프리팹은 `Art/CyberpunkCity/Models`에 둔다.
+
+| 용도 | 사용한 CyberpunkCity 모델 | 표현 |
+|---|---|---|
+| 바닥 | SM_FloorCube, M_Concrete_02 | 평평한 콘크리트 바닥. 조명·그림자를 받는 URP 재질 |
+| 벽 | SM_Building_Wall_C/G, SM_Building_Column_C, SM_Roof_Wall_600, SM_FloorCube | 인접 타일의 내부 외벽을 생략하고 바닥·지붕을 연결한 건물 하부. 창 유리는 낮은 청회색 |
+| 낮은 장애물 | SM_Roof_Wall_600, SM_Building_Column_C, SM_FloorCube | 낮은 콘크리트 차단벽과 받침·보강대 |
+| 외곽 도시 | SM_MERGED_BP_Building9, SM_House_Shop_A_Front, SM_Plate_01 | 필드 밖 건물과 주변 데크. 추가 충돌체 제거 |
+| 기지 | SM_Roof_Square_Cap, SM_Block_Rest_03, SM_Vent_Square_C, SM_Building_Column_C | 사각 기반·장갑 본체·상부 지휘 타워·네 방향 보조 설비. 포털의 원형 모델은 사용하지 않음 |
+| 포털 입구/출구 | SM_Magnet_A | 낮은 원형 전송 패드. 안으로 모이는/바깥으로 퍼지는 방향 표시와 수평 작동 이펙트 |
+| 시야 관측기 | SM_Lamp_Low, SM_FloorCube | 짧은 원통형 램프와 받침. 완성 시 팀색 센서 렌즈와 기존 스캔 효과 |
+| 제작 재료 | SM_Block_Rest_03, SM_DumpsterCap, SM_Roof_Square_Cap, SM_Building_Sup_E, SM_Building_Column_C | 보강 뚜껑·손잡이·잠금장치·금색 표식이 있는 금속 보급 상자 |
+
+원본 `External/HIVEMIND/CyberpunkCity/HDRP(Default)`에는 HDRP 자료와 일부 URP 자료가 섞여 있고 `URP/CyberpunkCityURP.unitypackage`가 별도 제공된다. 패키지의 재질/그래프는 원본과 GUID가 같으므로 그대로 중복 임포트하지 않는다. `Tools/Checks/ImportCyberpunkUrp.ps1`은 재질·Shader Graph·Sub Graph 281개를 `Art/CyberpunkCity/URPSource`로 새 GUID와 함께 복사하고 메시·텍스처는 기존 임포트 자료를 재사용한다. 외부 원본 파일은 덮어쓰지 않는다. 재실행에는 `output/cyberpunk-city/2026-12-09/urp-package-paths.json`의 패키지 경로 목록을 사용한다.
+
+실제 게임 모델에는 해당 URP 재질의 BaseMap·NormalMap·EmissionMap과 바탕색을 읽어 `TurnZero/Readable Object`의 URP PBR 재질로 구성한다. 금속/매끄러움·림·발광 강도를 낮춰 전장 정보를 가리지 않게 한다. 맵 모델은 HIVEMIND 메시·텍스처만 사용하며 팀색/상태 면은 게임 자체의 단순 메시다. 캐릭터는 기존 Mech Constructor, 전투 입자는 기존 Synty를 유지한다. 도시 팩에는 메카나 전투 VFX의 대체 자원이 없다.
+
+`FieldAppearance`에 바닥 재질과 기지·아이템·설치물의 선택적 참조를 두어 맵 선택과 함께 적용한다. 기존 세 맵은 null 참조로 기존 모델을 사용한다. 비교 맵은 별도 지형 데이터에 64개 장애물의 LocalTileView를 저작하고 기존 painted 모델 경로를 사용한다. 공용 타일 사본의 기존 메시/재질을 교체하고 프리팹 연결을 풀어 Synty 모델을 참조하지 않는다. 나머지 536개 셀은 지형 판정만 저장한다. 재생성 메뉴는 **TurnZero > Local Playtest > Create Cyberpunk comparison field**다. 순서만 기본값으로 맞추는 메뉴는 **Use Cyberpunk as default field**다. 재생성 시 Courtyard 원본은 에셋 경로로 찾으며 맵 장식 도구는 배열 순서와 무관하게 Cyberpunk를 제외한 기존 3종만 대상으로 한다.
+
+### 연결형 도시 장애물·램프형 관측기
+
+2026-12-09 / DEC-164. 벽 40개·낮은 장애물 24개의 판정 위치는 유지한다. 벽은 상하좌우 연결을 저작 시 계산해 필요한 9종의 외벽 조합을 만들고, 내부 경계에는 외벽·난간을 세우지 않는다. 건물의 지붕과 받침은 3×3 타일 안에 맞추며 추가 충돌체 없이 기존 바닥 포인터 판정을 사용한다. 높은 벽은 약 2.28, 낮은 차단벽은 약 0.84 월드 단위로 구분한다. 이 단계에서는 기지·포털·아이템 모델을 유지했으며 아래 DEC-165에서 후속 교체했다. 필드 밖 건물은 앞선 구성을 유지한다.
+
+관측기는 SM_Lamp_Low의 전체 비례를 살린 1.65 높이의 본체와 팀색 렌즈를 사용한다. 설치 중 렌즈를 숨기고 완성 후에는 기존 readyEffect·관측 규칙과 스캔 VFX를 따른다. 새 회전 애니메이션이나 동적 광원은 추가하지 않는다. 실제 게임 화면과 확대 모델은 [디자인 검토](../output/cyberpunk-city/2026-12-09/connected/README.md)에 둔다.
+
+### 기지·포털·제작 재료 통일
+
+2026-12-09 / DEC-165. 공조 설비 기지와 제작 모듈, 콘크리트 문틀 포털을 교체했다. 기지는 지름 2.7의 원형 기반과 중앙 팀색 코어·상단 팀색 표시·네 개 보호 프레임으로 구성하며 높이는 약 1.56으로 월드 HP 문구 아래에 둔다. 포털은 지름 2.4, 높이 약 0.31의 낮은 패드이며 입구는 안쪽, 출구는 바깥쪽을 향하는 꺾쇠로 구분한다. 제작 재료는 폭 1.05의 금속 받침 위 금색 셀 세 개로 구성한다. 신호·셀은 게임 자체의 단순 메시와 음영을 받는 Device signal 재질을 사용한다.
+
+포털의 기존 Synty 입구/출구 프리셋을 새 `Art/CyberpunkCity/Effects` 래퍼 안에서 90도 눕히고 0.7배로 줄였다. 포털 면은 HorizontalBillboard로 맞추고 월드 공간의 전기 트레일은 이 래퍼에서만 숨긴다. FieldAppearance의 PortalEntranceEffect·PortalExitEffect를 완성된 포털에만 적용한다. 설치 중 효과와 기존 맵의 VFX는 원래 프리셋을 유지하며 관측 마스크·숨김·경기 종료 정리도 기존 경로를 따른다. 모델에는 새 충돌체나 동적 광원을 추가하지 않는다. [전체 장치 디자인·게임 화면](../output/cyberpunk-city/2026-12-09/devices/README.md).
+
+### 지휘 기지·보급 상자와 포털 방향 보정
+
+2026-12-09 / DEC-166. DEC-165의 원형 기지와 재료 셀은 위의 사각 지휘 기지와 금속 보급 상자로 교체했다. 기지의 기반은 2.95×2.95, 높이는 약 3.13으로 이전 원형 기지의 약 두 배다. 재사용 부품에는 M_Steel_03을 적용해 재질을 통일하고 포털의 SM_Magnet_A는 기지에서 제거했다. 기지 HP 문구는 모델 윗면보다 0.35 위에 두되 기존 저작 높이보다 낮추지 않으며 맵 복원 때 다시 맞춘다.
+
+보급 상자는 폭 1.5, 깊이 1.05, 높이 약 1.07이다. 금속 본체·곡면 뚜껑·보강대·모서리 기둥·손잡이와 금색 잠금장치를 사용한다. 지형 점유와 획득/인벤토리 규칙은 기존 재료 아이템과 같다.
+
+포털 꺾쇠의 막대 회전 부호가 반대여서 꼭짓점이 뒤집히던 오류를 수정했다. IN 네 방향 모두 중심 쪽, OUT은 바깥쪽을 향한다. 두 막대의 끝점을 이용해 실제 꼭짓점과 꼬리의 중심 거리를 비교하는 회귀 검사로 확인한다. [최신 디자인·실제 게임](../output/cyberpunk-city/2026-12-09/revision-2/README.md).
