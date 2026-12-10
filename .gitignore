@@ -65,6 +65,9 @@
 /TurnZero/*.apk
 /TurnZero/*.aab
 /TurnZero/*.unitypackage
+# Keep duplicated Asset Store import archives local; imported assets are versioned.
+/TurnZero/Assets/External/**/*.unitypackage
+/TurnZero/Assets/External/**/*.unitypackage.meta
 /TurnZero/*.app
 
 # Crashlytics generated file
@@ -111,3 +114,7 @@
 # Graphify local output
 /graphify-out/
 /TurnZero/graphify-out/
+
+# Personal planning documents stay local.
+/ProjectPlan.md
+/PlanTemplate.md
