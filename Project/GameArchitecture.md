@@ -148,7 +148,7 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | Message and log | LocalBattleMessageView | 안내 메시지와 최근 전투 로그 표시 |
 | Selection header | LocalSelectionView | 선택 캐릭터의 공개 초상·HP·상태·선택 해제. 중복 예약 문구 없음 |
 | Action buttons | LocalActionButtonsView | 행동 선택 버튼과 비용·쿨다운·사용 가능 상태 |
-| Action detail | LocalActionDetailsView / LocalStatTooltip | 3열×2행 아이콘 스펙·효과 설명 / 호버·터치 명칭 표시 |
+| Action detail | LocalActionDetailsView / LocalActionDescription / LocalActionTextTooltip / LocalStatTooltip | 공통 3스펙·현재 사용 상태 / 정의 기반 문장형 효과 텍스트 / 본문 키워드와 공통 스펙의 호버·터치 툴팁 |
 | Craft equipment popup / Equipment crafting | LocalEquipmentView | R/재료 슬롯에서 여는 제작 목록·재료·교체 확인 요청, R 버튼 하단 위치와 안전 영역 보정 |
 | Own base / Enemy base | LocalBaseStatusView | 공개 가능한 기지 HP·아이콘·체력 바 표시 |
 | World reserved commands | LocalOrderMarkersView | 아군 예약 아이콘/비용을 실제 모델 위 화면 좌표에 투영 |
@@ -175,10 +175,12 @@ LocalHudBuilder.WireViews와 LocalPlaytestBuilder.WireWorldViews가 기본 연�
 
 LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원본은 Art/UI/Icons의 256×256 PNG이며 버튼·로스터·전장 예약·AP가 같은 참조를 사용한다. 코드 판정은 아이콘이나 UI 오브젝트를 참조하지 않는다.
 
+LocalInlineIconAuthoring은 같은 원본 PNG를 1024×1024 아틀라스와 LocalInlineIcons TMP SpriteAsset으로 묶는다. LocalCompactHudAuthoring이 프리팹 본문에 연결하며 원본 Sprite 임포트 설정은 바꾸지 않는다. LocalActionDescription은 ActionSpec·CharacterSpec·EquipmentSpec·상태 정의에서 문구를 만들고, LocalActionDetailsView는 공통 수치/공개 범위/현재 사용 상태만 연결한다. LocalActionTextTooltip은 TMP link 영역의 마우스 호버·터치 토글과 설명 변경/비활성화 시 닫기를 담당한다. 본문은 고정 글자 크기와 ScrollRect/RectMask2D를 사용해 긴 장비 설명이 메인 창을 밀지 않는다. 전투 판정·예약·쿨다운은 UI에 의존하지 않는다.
+
 BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리하며 Match.Queue를 호출하지 않는다. SelectionClearRequested도 예약을 유지한다. T/대기는 기존 Queue를 통해 예약 예산을 해제한다. R 미장착은 CraftMenuRequested로 UI 선택창을 열고 실제 제작은 기존 CraftRequested와 교체 확인을 사용한다. 최초 미관측 최대 HP는 캐릭터 정의에서 표시하며 숨은 실제 MatchState를 조회하지 않는다.
 
 
-전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. LocalHealthBarTicks는 HP 1당 한 칸과 5 HP 단위의 굵은 눈금을 하나의 UI 메시로 그린다. 최대 HP가 바뀔 때만 눈금 메시를 갱신하며 칸마다 GameObject를 만들지 않는다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 캐릭터 발 위치를 화면 좌표로 바꾸고 아래에 여백을 더해 작은 예약 배지를 배치한다. 머리 위 번호/HP는 기존 약 2배, HP 바는 2.16×0.3 월드 단위이며 모델 크기는 바꾸지 않는다.
+전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. LocalHealthBarTicks는 HP 1당 한 칸과 5 HP 단위의 굵은 눈금을 하나의 UI 메시로 그린다. 최대 HP가 바뀔 때만 눈금 메시를 갱신하며 칸마다 GameObject를 만들지 않는다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 캐릭터 발 위치를 화면 좌표로 바꾸고 아래에 여백을 더해 작은 예약 배지를 배치한다. 번호는 HP 바 왼쪽 프레임, 활성 상태는 바 위에 표시하며 HP 바는 2.16×0.3 월드 단위이며 모델 크기는 바꾸지 않는다.
 
 LocalEquipmentView는 안전 영역 아래의 작은 팝업을 R 버튼의 월드 모서리에 맞춘다. 팝업이 열린 동안 LateUpdate에서 화면 크기/레이아웃 변화에 맞춰 위치를 보정하며 전체 화면 암막은 두지 않는다. 선택 변경·준비 잠금/재생 진입·선택 해제 시 기존 Render 경계에서 닫는다. 실제 제작/교체 확인은 기존 이벤트를 사용한다.
 
@@ -246,7 +248,7 @@ GameRules·ActionSpec·CharacterSpec·EquipmentSpec은 규칙 데이터다. Matc
 - 유지 지대는 생성 포함 SkillDuration 동안 유지하며 이후 턴의 원래 스킬 페이즈에 자동 발동한다.
 - 설치 직후 기록의 Active는 false다. 종료 단계에서 유효화하고, 포털은 정해진 턴의 페이즈 4 종료에 Completed가 된다.
 - BattlePlayback은 같은 이동 스텝의 큐를 같은 프레임에 보내며, 공격·교환은 자기 팀 → 상대 팀 번호순으로 재생한다. 유지 지대는 해당 소유 팀의 일반 공격보다 앞선다.
-- 적 이동의 숨은 끝점과 공격의 숨은 발사 위치·범위를 공개 큐에서 가린다. 공개 큐가 없는 이동 스텝은 카메라 전환과 재생 대기를 만들지 않는다.
+- 적 이동의 숨은 끝점과 공격의 숨은 발사 위치·대상 피해를 공개 큐에서 가린다. 관측된 공격의 중심은 실제 좌표를 유지하고 전체 기하범위를 안내한다. VisibleCells는 실제 관측 효과/피해용으로 따로 유지한다. 공개 큐가 없는 이동 스텝은 카메라 전환과 재생 대기를 만들지 않는다.
 - 공개 HP는 공격별로 갱신하고 최종 사망은 페이즈 종료 기록에서 갱신한다. 화면 재생은 실제 판정을 다시 실행하지 않는다.
 - 시뮬레이션 재생을 마치면 임시 공격 시야를 정리한다. 경기 종료와 다음 턴 진입에 같은 경계를 적용한다.
 - 사망은 전역 공개하되 숨은 사망 위치를 새로 전달하지 않는다. 숨은 부활은 재관측 전까지 기존 사망 기록을 유지한다.
@@ -268,9 +270,17 @@ LocalBattleWorld의 포인터 조회는 현재 모델의 충돌을 먼저 확인
 
 LocalMatchSetup이 양 팀이 공유할 맵 선택을 보관한다. FieldDefinition의 TerrainMap은 GameObject Brush로 배치한 3D 타일 프리팹을 보관한다. FieldTerrainCell은 프리팹의 지형 종류를 나타내며 FieldDefinition이 저장된 로컬 위치를 셀 좌표로 변환해 경기별 GameRules를 구성한다. FieldPalette 하나에 세 맵의 바닥·중립 바닥·낮은 장애물·벽 프리팹을 모은다. LocalTileHighlightsView와 LocalTileView가 전투 화면에 선택 맵의 지형을 표시한다. BattleTerrain은 타일 중심 사이의 벽 교차를 시야와 피해 범위 확산에 적용한다. BattleCombat.CanTarget은 전장 경계·맨해튼 사거리만 검사하고, IsInEffectArea/EffectArea는 지정 중심에서 각 효과 타일까지의 벽 차단을 추가한다. 예약 UI·피해·임시 시야·효과 재생·봇이 각각 같은 지정/범위 판정을 사용한다. 실행은 예약 중심까지의 벽 검사 없이 진행하며, 기존 BlockedByWall 큐와 벽 명중 전용 재생 분기는 제거했다. 경로 탐색·배치·부활·생성 후보도 같은 지형을 읽는다.
 
+BattleConfiguration.Fields의 배열 순서는 로비 버튼 순서이며 새 LocalMatchSetup의 MapIndex 0이 기본 선택이다. 현재 Cyberpunk Depot를 첫 번째로 둔다. CyberpunkCityAuthoring은 Courtyard 원본을 에셋 경로로 찾고 재생성 후 같은 기본 순서를 적용한다. 기존 맵의 장식·표현 검사는 선택 배열의 앞 세 항목을 가정하지 않는다.
+
 FieldDefinition의 FieldAppearance는 데크 메시와 지형·외곽 프리팹을 지정한다. LocalTileView는 기존 타일 충돌체와 범위 윤곽을 사용하며, 선택된 메시와 지형 프리팹에 관측 상태를 표현한다. LocalFieldMap은 선택된 외곽 프리팹의 수명을 관리한다. 전장 재생성 도구는 기존 공용 Tile 프리팹의 저작 상태를 사용한다.
 
+FieldAppearance의 선택적 DeckMaterial·BaseModel·Item·PortalEntrance·PortalExit·Beacon은 맵별 표현을 지정한다. LocalTileView는 원래 데크 재질을 보관해 다른 맵으로 돌아갈 때 복원하며, LocalActorsView와 LocalWorldMarkersView는 Unity의 null 비교로 빈/소멸한 참조를 판별해 기존 공통 모델을 사용한다. 모델은 초기 단계 외에도 참조가 달라진 경우 교체한다. UsePaintedModels가 false이면 논리 지형 데이터만 읽고 기본 타일의 외형을 해당 맵의 메시/재질로 바꾼다. Cyberpunk 비교 맵은 true로 두고 64개 장애물의 연결형 모델을 저작해 기존 painted 타일 경로로 복제한다. 연결 판정은 에디터 저작 시에만 계산한다. LocalTileView는 여러 재질의 기본색을 각각 보존하며 관측 틴트를 재질 슬롯별로 적용한다. 판정 셀·충돌체·시야 공개 규칙은 표현 선택과 분리한다.
+
 새 경기에서는 LocalFieldMap이 저장된 3D 타일을 전투용 Grid에 배치하고 이전 타일 오브젝트를 정리한다. LocalTileView는 프리팹에 저작된 메시·지형 모델에 시야 상태와 선택 표시를 적용한다. 배치에서 비어 있는 칸은 맵의 기본 외형을 사용한다.
+
+FieldAppearance의 선택적 PortalEntranceEffect·PortalExitEffect는 맵별 완성 포털의 작동 VFX를 지정한다. LocalBattleStateEffects는 해당 참조를 Unity null 비교로 확인하고 없으면 공용 BattleEffectLibrary의 기존 프리셋을 사용한다. Cyberpunk 패드용 프리팹은 기존 Synty 프리셋을 자식으로 둔 수평 래퍼이며 LocalParticleEffect의 관측 마스크·수명·제거를 그대로 사용한다. 설치 중 프리셋과 게임 규칙은 변경하지 않는다.
+
+LocalActorView는 기지 모델을 교체할 때 원래 HP 문구 높이를 보관하고 모델 경계의 윗면 + 0.35와 비교해 더 높은 위치에 배치한다. 낮은 모델로 돌아오면 보관한 저작 높이와 새 경계로 다시 계산한다. 캐릭터 상태 문구와 전투 판정은 이 보정 대상이 아니다.
 
 LocalBattleEffectsView는 같은 실행 시간 전반에 투사체를 이동시키고 명중 시점에 범위 효과를 표시한다. 숨은 공격자는 투사체를 생략하고 같은 명중 시점까지 기다린다. 빠른 재생에서는 표현 대기와 흔들림을 생략하며, 재시작/씬 종료 시 기존 세션의 코루틴·이벤트 수명을 따른다. 기본 표현 수치는 DevelopmentPlan.md 5.6.1과 BattleConfiguration에서 관리한다.
 
@@ -296,6 +306,14 @@ LocalBattleEffectsView는 같은 실행 시간 전반에 투사체를 이동시�
 현재 차이 목록은 Development.md에 관리한다. 구조 변경 시 이 문서의 책임·호출 관계를 함께 갱신한다.
 
 ## 5. 확장 경계와 관리
+
+전투 효과는 `BattleConfiguration.Effects → BattleEffectLibrary`의 에셋 참조를 사용한다. `CharacterBattleEffects`는 5종의 이동·포구·투사체·착탄·스킬·사망·부활 프리셋을 묶는다. `LocalBattleEffectsView`는 공개된 큐·실제 피격 이벤트를 재생하고, `LocalBattleStateEffects`는 공개 상태의 변화와 반복 효과를 동기화한다. `LocalActionFeedback`은 전체 기하범위 메시/외곽선/중심과 피해 숫자만 표현한다. 범위는 BattleVisibility.Area로 필드 경계만 제한하고 전용 재질의 깊이 검사를 Always로 설정해 벽 위에서도 표시한다. 실제 입자는 기존 VisibleCells 마스크를 사용한다. `LocalParticleEffect`는 입자와 보조 표시 인스턴스의 실시간 수명·추적·선택적인 픽셀 셀 마스크를 소유한다. 이 계층은 전투 상태나 피해 판정을 수정하지 않는다.
+
+피해 숫자는 실행 직전의 공개 대상 스냅샷과 실제 HitRequested를 연결한다. BattlePlayback은 피해 적용/뷰 갱신 후 모든 공격의 ImpactRequested(공개 피해 합계 포함)를 발행하고, 양수 피해일 때만 기존 HitRequested를 발행한다. 착탄·범위 색상과 유지 시간은 이 판정 이벤트를 기준으로 시작한다. 범위는 판정을 기다리는 동안 사라지지 않으며 빠른 재생/취소에는 함께 정리된다. 타일별 입자 폭발을 다수 생성하는 대신 범위 안내와 중앙 착탄/실제 피격 대상 효과를 사용한다.
+
+사망 갱신으로 모델이 숨겨져도 공개된 피격 위치에 피해 숫자를 표시한다. 알려진 대상은 남은 HP를 넘지 않는 손실량, 처음 드러난 대상은 공개된 명중 피해값을 쓰며 이전 HP를 역산하거나 표시하지 않는다. 행동·HP 변화·격파 문구와 결과 연결선/원은 만들지 않는다. LocalActorHealthView는 기존 눈금 바와 왼쪽 번호 프레임을 함께 표시하고 LocalActorsView는 공개된 유닛의 현재 턴 활성 상태만 ROOT·STEALTH로 조합하고 LocalActorView의 기존 Unit label로 HP 바 위에 표시한다. 효과 시작 전·해제 후 문구는 숨기며 숨은 유닛의 실제 상태를 읽지 않는다. 몸체의 `_HitFlash`는 LocalActorView가 짧게 적용·해제하고 기존 팀 색·은신 속성을 유지한다. 빠른 재생·Clear·시점 전환·씬 종료에는 보조 메시/재질/텍스트도 함께 정리한다. 이동·전환·발사와 재생 대기는 실제 시작 시각으로 계산한다.
+
+`LocalBattleEffectAuthoring`은 Synty 원본을 중첩 참조한 프로젝트 프리셋을 만들고 `BattleParticleMaterialAuthoring`은 원본 텍스처를 사용하는 관측 마스크용 재질을 생성한다. 원본 에셋은 덮어쓰지 않는다. 목록·상황별 표현·저작 메뉴는 [WorldAssets.md](WorldAssets.md#synty-전투-이펙트--2026-12-05)에 관리한다.
 
 - 온라인의 권위·복구 요구는 Q-22에서 정한다. 현재 전체 디버그 스냅샷을 정상 클라이언트 전송 규약으로 사용하지 않는다.
 - 저장·계정 성장·필드 편집 UI는 해당 요구사항을 정한 뒤 별도 책임으로 추가한다.
