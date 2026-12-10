@@ -27,6 +27,7 @@ namespace TurnZero
         public event Action RevealRequested;
         public event Action<int, bool> CraftRequested;
         public event Action<BattleCue> CueRequested;
+        public event Action<BattleCue, int> ImpactRequested;
         public event Action<BattleCue> HitRequested;
         public event Action<BattleCue> ActionFocusRequested;
         public event Action HelpRequested;
@@ -153,6 +154,11 @@ namespace TurnZero
         public void Hit(BattleCue cue)
         {
             HitRequested?.Invoke(cue);
+        }
+
+        public void Impact(BattleCue cue, int visibleDamage)
+        {
+            ImpactRequested?.Invoke(cue, visibleDamage);
         }
 
         public void FocusAction(BattleCue cue)

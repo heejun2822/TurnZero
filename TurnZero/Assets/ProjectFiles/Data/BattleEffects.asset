@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 405afd6593ec6f44a9db8213b1e3e22f, type: 3}
+  m_Name: BattleEffects
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.BattleEffectLibrary
+  Characters:
+  - Movement: {fileID: 3460342995969234937, guid: 2de238aa1207ecf439e2bc8e224b7d5c, type: 3}
+    Muzzle: {fileID: 3721851722232021887, guid: 5f51fb1c389581c4ca08289d69c6838b, type: 3}
+    Projectile: {fileID: 8593639399651383390, guid: 2ee3284df7683d7428e6751839f52fdf, type: 3}
+    Impact: {fileID: 3657281734957899634, guid: bb09a8daeffa2dd47bb92fe101ca0a24, type: 3}
+    SkillMuzzle: {fileID: 3721851722232021887, guid: 5f51fb1c389581c4ca08289d69c6838b, type: 3}
+    SkillProjectile: {fileID: 3213427359201984620, guid: a1c575752be47fc45928af876c822352, type: 3}
+    SkillImpact: {fileID: 8765359559022904024, guid: c9963dab4d08b3a4e97df23c5315648c, type: 3}
+    Death: {fileID: 6320560494706295240, guid: c7bc90d020fb7ea44abd229ddf26f3fe, type: 3}
+    Revive: {fileID: 6941278427624583516, guid: fc4ff815e5accdb4887bba220af74c51, type: 3}
+  - Movement: {fileID: 9088455168225946934, guid: b7d8e10862d12c64aa295a2ff7616a3c, type: 3}
+    Muzzle: {fileID: 4181527366772233460, guid: c97dbdd402691454a9ee81bb9f904fd7, type: 3}
+    Projectile: {fileID: 1392816874101546980, guid: 07c33637ff6a13c43b2b89b9de8c9899, type: 3}
+    Impact: {fileID: 1180754526002936105, guid: 801f808af523430458901058873124ed, type: 3}
+    SkillMuzzle: {fileID: 7073999339487421968, guid: 8097f6e14bc1a144dbb749b596696a96, type: 3}
+    SkillProjectile: {fileID: 0}
+    SkillImpact: {fileID: 7073999339487421968, guid: 8097f6e14bc1a144dbb749b596696a96, type: 3}
+    Death: {fileID: 5115830755216602293, guid: 0779fb463d0f0454fb34e3f06b1de06d, type: 3}
+    Revive: {fileID: 6941278427624583516, guid: fc4ff815e5accdb4887bba220af74c51, type: 3}
+  - Movement: {fileID: 6950195515586693112, guid: 732b2c862d973f542b21fad83ccddaa3, type: 3}
+    Muzzle: {fileID: 274170241427819758, guid: 8470c54851023a849b99b58d4037a116, type: 3}
+    Projectile: {fileID: 8160904327321217805, guid: 0586d393af02326488e0d25c75050548, type: 3}
+    Impact: {fileID: 6731799214714132290, guid: b2e3df72276e1f448ae6cae0a32498f5, type: 3}
+    SkillMuzzle: {fileID: 274170241427819758, guid: 8470c54851023a849b99b58d4037a116, type: 3}
+    SkillProjectile: {fileID: 8160904327321217805, guid: 0586d393af02326488e0d25c75050548, type: 3}
+    SkillImpact: {fileID: 6731799214714132290, guid: b2e3df72276e1f448ae6cae0a32498f5, type: 3}
+    Death: {fileID: 5285208605296767806, guid: 5842363beb9cf184aa0d7c26c397685b, type: 3}
+    Revive: {fileID: 6941278427624583516, guid: fc4ff815e5accdb4887bba220af74c51, type: 3}
+  - Movement: {fileID: 9088455168225946934, guid: b7d8e10862d12c64aa295a2ff7616a3c, type: 3}
+    Muzzle: {fileID: 115538564855590096, guid: c62cf4d0589bd7c4ea76ab1ffc25f3a1, type: 3}
+    Projectile: {fileID: 4243448809459574185, guid: 014f519d7db60f2468ace1e2cc56f086, type: 3}
+    Impact: {fileID: 6953386639894468436, guid: 824254abdd1ff8845872238536899777, type: 3}
+    SkillMuzzle: {fileID: 115538564855590096, guid: c62cf4d0589bd7c4ea76ab1ffc25f3a1, type: 3}
+    SkillProjectile: {fileID: 2459187021473284816, guid: 4d2e903cee583a44db1e90c0b1624178, type: 3}
+    SkillImpact: {fileID: 233160512637118770, guid: 9029ca0327d5ccc48ae8f329c492b75b, type: 3}
+    Death: {fileID: 6937947181740659407, guid: fbfffcd554cd04a40a9b9b570454bfe5, type: 3}
+    Revive: {fileID: 6941278427624583516, guid: fc4ff815e5accdb4887bba220af74c51, type: 3}
+  - Movement: {fileID: 9088455168225946934, guid: b7d8e10862d12c64aa295a2ff7616a3c, type: 3}
+    Muzzle: {fileID: 7511807836148121308, guid: 2364714548a401342be8be8793acfb40, type: 3}
+    Projectile: {fileID: 6683839255607924863, guid: 28f5ee8272059e44cadf5bacc23842e5, type: 3}
+    Impact: {fileID: 4523851194051056722, guid: 569d31f9ef9fc3849b63c87d2fca397b, type: 3}
+    SkillMuzzle: {fileID: 7511807836148121308, guid: 2364714548a401342be8be8793acfb40, type: 3}
+    SkillProjectile: {fileID: 3705118985197272196, guid: abf55e77e4e2c6a4680216014e926525, type: 3}
+    SkillImpact: {fileID: 7352434804381928457, guid: 3fb752fe061982248b67dfc0d629eb77, type: 3}
+    Death: {fileID: 6620122366307614559, guid: ab4258d79d64d6741a0b66edc3084008, type: 3}
+    Revive: {fileID: 6941278427624583516, guid: fc4ff815e5accdb4887bba220af74c51, type: 3}
+  GenericImpact: {fileID: 7534414723852651223, guid: 98699b6ca26087f4ea9e02f939f3d8c3, type: 3}
+  MetalHit: {fileID: 3606497031220599878, guid: 7266e75f398457b48bfad863002de6f9, type: 3}
+  FireTile: {fileID: 8246576642649873686, guid: c0904c30794c52140919b40e8e48aa90, type: 3}
+  FirePulse: {fileID: 7779098676297085200, guid: 6b18608bcb36da34a8ddedee892cd568, type: 3}
+  RootPending: {fileID: 1208425114790430704, guid: dc38cce0780ea4149a07ccca10e27536, type: 3}
+  RootActive: {fileID: 5111876576713931910, guid: 9ff857cc2abac4c4599e355653d29551, type: 3}
+  Stealth: {fileID: 7073999339487421968, guid: 8097f6e14bc1a144dbb749b596696a96, type: 3}
+  PortalBuilding: {fileID: 9089566597388713971, guid: 860811719f04668459f01d58f21cd0af, type: 3}
+  PortalEntrance: {fileID: 764034764376154684, guid: 57ca709554bf1e74993b6eb87ed2d1dc, type: 3}
+  PortalExit: {fileID: 4778401592102532040, guid: 6545f46303c4e3e43b13b6c1eb760151, type: 3}
+  StructureComplete: {fileID: 6300830620086012414, guid: a4941125c9138d64ab318f6d63c7eb95, type: 3}
+  StructureDeath: {fileID: 2741728178557398391, guid: 823c3e0d40be30447854c219bb87969a, type: 3}
+  TeleportDeparture: {fileID: 5842500800970633911, guid: 6c26c2bbdf7f72843ae3966ee1f55d41, type: 3}
+  TeleportArrival: {fileID: 5077851763828781170, guid: e44fb0af3d179c240b215eea8f9dfe56, type: 3}
+  Beacon: {fileID: 6923294854656907597, guid: f8af78096bc2d214f8d5ae9d1e91d024, type: 3}
+  BaseIdle: {fileID: 7446002782424087255, guid: 85b89f41c98b49a4595283b4eb9948eb, type: 3}
+  BaseDeath: {fileID: 4795048182744436780, guid: 770d92bc171ab014ab95b5a7b27a7ed4, type: 3}
+  ItemIdle: {fileID: 5044064282566735099, guid: c49b242b9be60bc49a76e4f4e71c5db9, type: 3}
+  ItemSpawn: {fileID: 7874686823090135860, guid: 2f1b433a28d066045aedfa35a9e9889b, type: 3}
+  ItemPickup: {fileID: 8410575285043503607, guid: 909c435e1b4b645409ae3e1cef8f4f87, type: 3}
+  EquipmentCraft: {fileID: 218912056469965677, guid: 0ac01ad904ff25f49887de60edf7f1a9, type: 3}

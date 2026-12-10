@@ -152,6 +152,7 @@ namespace TurnZero
                         {
                             announce($"{actor} / {cue.Label} / " + (damage > 0 ? $"HIT / {damage} DAMAGE" : "NO VISIBLE HIT"));
                             Refresh();
+                            events.Impact(cue, damage);
 
                             if (damage > 0)
                             {
@@ -315,11 +316,10 @@ namespace TurnZero
 
         private IEnumerator Delay(float seconds)
         {
-            float elapsed = 0;
+            float until = Time.unscaledTime + seconds;
 
-            while (!FastForward && elapsed < seconds)
+            while (!FastForward && Time.unscaledTime < until)
             {
-                elapsed += Time.unscaledDeltaTime;
                 yield return null;
             }
 

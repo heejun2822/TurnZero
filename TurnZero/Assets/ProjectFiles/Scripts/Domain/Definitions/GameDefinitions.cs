@@ -41,6 +41,8 @@ namespace TurnZero
         public const string PortalExitPrefabPath = AssetRoot + "Prefabs/World/PortalExit.prefab";
         public const string BeaconPrefabPath = AssetRoot + "Prefabs/World/VisionBeacon.prefab";
         public const string ProjectilePrefabPath = AssetRoot + "Prefabs/World/Projectile.prefab";
+        public const string BattleEffectsPath = AssetRoot + "Data/BattleEffects.asset";
+        public const string SyntyEffectsPrefabRoot = "Assets/External/Synty/PolygonParticleFX/Prefabs/";
         public const string SyntyCityPrefabRoot = "Assets/External/Synty/PolygonSciFiCity/Prefabs/";
         public const string MechSpiderPrefabRoot = "Assets/External/Mech_Constructor_Spiders/Prefabs/";
     }

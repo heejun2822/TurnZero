@@ -45,7 +45,7 @@ namespace TurnZero
             actors.Bind(value, camera);
             markers.Bind(value, camera);
             path.Bind(value);
-            effects.Bind(value);
+            effects.Bind(value, actors);
             session.Events.Changed += Refresh;
             session.Events.CueRequested += Cue;
         }
@@ -111,6 +111,7 @@ namespace TurnZero
             actors.Render(view);
             markers.Render(view);
             path.Render(view);
+            effects.Render(view);
 
             if (view.Phase == BattlePhase.Setup || view.Phase == BattlePhase.BasePlacement)
             {
@@ -120,11 +121,12 @@ namespace TurnZero
 
         private void Cue(BattleCue cue)
         {
-            if (cue.Kind == CueKind.Reward || actors.Play(cue))
+            if (cue.Kind == CueKind.Reward)
             {
                 return;
             }
 
+            actors.Play(cue);
             effects.Play(cue);
         }
 

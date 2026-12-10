@@ -11,5 +11,7 @@ namespace TurnZero
         public GameObject Wall;
         public GameObject LowObstacle;
         public GameObject Backdrop;
+        public GameObject PortalEntranceEffect;
+        public GameObject PortalExitEffect;
     }
 }

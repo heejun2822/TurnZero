@@ -211,7 +211,7 @@ namespace TurnZero
 
         private Bounds CueBounds(BattleCue cue)
         {
-            // Replay cues have already had hidden endpoints and affected cells removed.
+            // Observed attack centres are public; movement endpoints and hidden actors stay redacted.
             Bounds bounds = new Bounds(world.Position(cue.Target), Vector3.zero);
 
             if (cue.SourceVisible)
@@ -221,7 +221,7 @@ namespace TurnZero
 
             if (cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill)
             {
-                foreach (GridCell cell in cue.VisibleCells)
+                foreach (GridCell cell in BattleVisibility.Area(session.Rules, cue.Target, cue.Area))
                 {
                     bounds.Encapsulate(world.Position(cell));
                 }

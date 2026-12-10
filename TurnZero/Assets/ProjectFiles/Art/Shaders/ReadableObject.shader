@@ -3,7 +3,7 @@ Shader "TurnZero/Readable Object"
     Properties
     {
         _BaseMap("Albedo", 2D) = "white" {}
-        _BaseColor("Tint", Color) = (1, 1, 1, 1)
+        [MainColor] _BaseColor("Tint", Color) = (1, 1, 1, 1)
         _BumpMap("Normal", 2D) = "bump" {}
         _BumpScale("Normal scale", Float) = 1
         _MetallicGlossMap("Metallic / smoothness", 2D) = "white" {}
@@ -16,6 +16,8 @@ Shader "TurnZero/Readable Object"
         _RimColor("Rim color", Color) = (0.55, 0.72, 0.82, 1)
         _RimStrength("Rim strength", Range(0, 1)) = 0.45
         _Readability("Observed effects", Range(0, 1)) = 1
+        _Cloak("Optical cloak", Range(0, 1)) = 0
+        _HitFlash("Hit flash", Range(0, 1)) = 0
         _Cutoff("Alpha cutoff", Range(0, 1)) = 0.5
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
     }
@@ -38,9 +40,16 @@ Shader "TurnZero/Readable Object"
             half _OcclusionStrength;
             half _RimStrength;
             half _Readability;
+            half _Cloak;
+            half _HitFlash;
             half _Cutoff;
             half _Cull;
         CBUFFER_END
+        void ClipCloak(float2 pixel)
+        {
+            float noise = frac(52.9829189 * frac(dot(floor(pixel), float2(0.06711056, 0.00583715))));
+            clip(1 - _Cloak * 0.62 - noise);
+        }
         ENDHLSL
 
         Pass
@@ -105,6 +114,7 @@ Shader "TurnZero/Readable Object"
             half4 Frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(input);
+                ClipCloak(input.positionCS.xy);
                 half3 normalWS = normalize(input.normalWS);
                 #if defined(_NORMALMAP)
                     half3 tangent = normalize(input.tangentWS.xyz);
@@ -141,7 +151,9 @@ Shader "TurnZero/Readable Object"
                 half edge = pow(1 - saturate(dot(normalWS, lighting.viewDirectionWS)), 3);
                 surface.emission = (SampleEmission(input.uv, _EmissionColor.rgb, TEXTURE2D_ARGS(_EmissionMap, sampler_EmissionMap))
                     + _RimColor.rgb * edge * _RimStrength) * _Readability;
-                return UniversalFragmentPBR(lighting, surface);
+                half4 color = UniversalFragmentPBR(lighting, surface);
+                color.rgb = lerp(color.rgb, half3(1.5, 0.8, 0.55), _HitFlash * _Readability);
+                return color;
             }
             ENDHLSL
         }
@@ -154,10 +166,15 @@ Shader "TurnZero/Readable Object"
             ColorMask 0
             HLSLPROGRAM
             #pragma vertex ShadowPassVertex
-            #pragma fragment ShadowPassFragment
+            #pragma fragment CloakedShadow
             #pragma multi_compile_instancing
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            half4 CloakedShadow(Varyings input) : SV_Target
+            {
+                ClipCloak(input.positionCS.xy);
+                return ShadowPassFragment(input);
+            }
             ENDHLSL
         }
 
@@ -169,9 +186,14 @@ Shader "TurnZero/Readable Object"
             ColorMask R
             HLSLPROGRAM
             #pragma vertex DepthOnlyVertex
-            #pragma fragment DepthOnlyFragment
+            #pragma fragment CloakedDepth
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
+            half4 CloakedDepth(Varyings input) : SV_Target
+            {
+                ClipCloak(input.positionCS.xy);
+                return DepthOnlyFragment(input);
+            }
             ENDHLSL
         }
 
@@ -182,10 +204,15 @@ Shader "TurnZero/Readable Object"
             ZWrite On
             HLSLPROGRAM
             #pragma vertex DepthNormalsVertex
-            #pragma fragment DepthNormalsFragment
+            #pragma fragment CloakedNormals
             #pragma multi_compile_instancing
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthNormalsPass.hlsl"
+            void CloakedNormals(Varyings input, out half4 normal : SV_Target0)
+            {
+                ClipCloak(input.positionCS.xy);
+                DepthNormalsFragment(input, normal);
+            }
             ENDHLSL
         }
     }

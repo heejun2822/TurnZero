@@ -36,6 +36,8 @@ namespace TurnZero
         private bool wasDefeated;
         private bool acting;
         private Vector3 selectionScale;
+        private float hitUntil;
+        private bool hitFlash;
 
         public int EntityId => entityId;
         public GridCell Cell { get; private set; }
@@ -125,9 +127,15 @@ namespace TurnZero
             float modelSize = 1,
             bool defeated = false,
             bool animateDeath = true,
-            bool acting = false)
+            bool acting = false,
+            bool stealth = false)
         {
             this.acting = visible && acting && !ghost;
+            if (modelRoot != null)
+            {
+                modelRoot.SetActive(true);
+            }
+
             if (movement != null)
             {
                 StopCoroutine(movement);
@@ -183,7 +191,7 @@ namespace TurnZero
             label.text = text;
             label.color = ghost ? new Color(0.55f, 0.62f, 0.67f) : Color.white;
 
-            label.gameObject.SetActive(showLabel);
+            label.gameObject.SetActive(showLabel && !string.IsNullOrEmpty(text));
             if (contactShadow != null)
             {
                 contactShadow.gameObject.SetActive(!ghost);
@@ -207,8 +215,10 @@ namespace TurnZero
 
                 block.SetColor("_BaseColor", ghost ? new Color(0.12f, 0.16f, 0.19f) : original);
                 block.SetFloat("_Readability", ghost ? 0 : 1);
+                block.SetFloat("_Cloak", !ghost && stealth ? 1 : 0);
                 renderer.SetPropertyBlock(block);
-                renderer.shadowCastingMode = ghost ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
+                renderer.shadowCastingMode = ghost || stealth
+                    ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
             }
 
             foreach (Renderer renderer in teamParts)
@@ -245,14 +255,55 @@ namespace TurnZero
             modelAnimation?.Attack(target - transform.position, seconds);
         }
 
+        public void FlashHit()
+        {
+            hitUntil = Time.unscaledTime + 0.35f;
+            hitFlash = true;
+        }
+
+        public void TeleportTo(Vector3 target, float seconds)
+        {
+            if (movement != null)
+            {
+                StopCoroutine(movement);
+            }
+
+            modelAnimation?.Idle();
+            movement = StartCoroutine(Teleport(target, seconds));
+        }
+
+        private IEnumerator Teleport(Vector3 target, float seconds)
+        {
+            modelRoot.SetActive(false);
+            label.gameObject.SetActive(false);
+            healthBar.gameObject.SetActive(false);
+            float started = Time.unscaledTime;
+            while (Time.unscaledTime - started < seconds)
+            {
+                float elapsed = Time.unscaledTime - started;
+                if (elapsed >= seconds * 0.5f)
+                {
+                    transform.position = target;
+                }
+
+                yield return null;
+            }
+
+            transform.position = target;
+            modelRoot.SetActive(true);
+            label.gameObject.SetActive(!string.IsNullOrEmpty(label.text));
+            healthBar.gameObject.SetActive(true);
+            movement = null;
+        }
+
         private IEnumerator Move(Vector3 target, float seconds)
         {
             Vector3 start = transform.position;
-            float elapsed = 0;
+            float started = Time.unscaledTime;
 
-            while (elapsed < seconds)
+            while (Time.unscaledTime - started < seconds)
             {
-                elapsed += Time.unscaledDeltaTime;
+                float elapsed = Time.unscaledTime - started;
                 transform.position = Vector3.Lerp(start, target, Mathf.Clamp01(elapsed / Mathf.Max(0.001f, seconds)));
                 yield return null;
             }
@@ -278,6 +329,19 @@ namespace TurnZero
 
         private void LateUpdate()
         {
+            if (hitFlash)
+            {
+                float strength = Mathf.Clamp01((hitUntil - Time.unscaledTime) / 0.35f);
+                foreach (Renderer renderer in modelParts)
+                {
+                    renderer.GetPropertyBlock(block);
+                    block.SetFloat("_HitFlash", strength);
+                    renderer.SetPropertyBlock(block);
+                }
+
+                hitFlash = strength > 0;
+            }
+
             if (viewCamera != null)
             {
                 label.transform.rotation = viewCamera.transform.rotation;

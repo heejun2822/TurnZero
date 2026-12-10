@@ -33,6 +33,7 @@ namespace TurnZero.Editor
             LocalCharacterModelAuthoring.Apply(configuration);
             LocalCharacterPortraitAuthoring.Apply(configuration);
             LocalWorldPropAuthoring.Apply(configuration);
+            LocalBattleEffectAuthoring.Apply(configuration);
             rules = configuration.CreateRules();
 
             font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/External/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
@@ -221,8 +222,7 @@ namespace TurnZero.Editor
                     PrimitiveType.Cylinder,
                     new Vector3(0.62f, 0.025f, 0.62f),
                     new Color(1, 0.42f, 0.16f),
-                    false)),
-                ("projectilePrefab", AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.ProjectilePrefabPath)));
+                    false)));
 
             return world;
         }
@@ -357,9 +357,7 @@ namespace TurnZero.Editor
                 ("pathLine", line));
             LocalBattleEffectsView effects = Attach<LocalBattleEffectsView>(
                 Child("Battle effects"),
-                ("map", map),
-                ("impactPrefab", fields["impactPrefab"]),
-                ("projectilePrefab", fields["projectilePrefab"]));
+                ("map", map));
 
             Wire(
                 world,

@@ -62,6 +62,11 @@ namespace TurnZero
 
             foreach (FireZone fire in view.Fires)
             {
+                if (session.Configuration.Effects != null)
+                {
+                    continue;
+                }
+
                 foreach (GridCell cell in BattleCombat.EffectArea(rules, fire.Cell, fire.Area))
                 {
                     if (fire.Owner != view.Player && !view.Visible.Contains(cell))

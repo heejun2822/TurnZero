@@ -114,6 +114,7 @@ namespace TurnZero
                     }
                 }
 
+                bool stealth = unit != null && BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, view.Turn);
                 string text = unit == null
                     ? ""
                     : $"{unit.Slot + 1}  {unit.Health}/{rules.Characters[unit.Slot].Health}" + (unit.Rooted(view.Turn)
@@ -137,7 +138,8 @@ namespace TurnZero
                     1,
                     defeated,
                     !session.IsFastForwarding,
-                    session.IsActorActing(actor.EntityId));
+                    session.IsActorActing(actor.EntityId),
+                    stealth);
                 actor.RenderHealth(unit?.Health ?? 0, unit == null ? 0 : rules.Characters[unit.Slot].Health,
                     unit != null && unit.Owner == view.Player ? new Color(0.1f, 0.83f, 0.83f) : new Color(0.95f, 0.32f, 0.33f));
             }
@@ -200,7 +202,7 @@ namespace TurnZero
 
                     if (swapped != null && swapped.gameObject.activeSelf)
                     {
-                        swapped.MoveTo(map.Position(position.Value), session.Configuration.ActionSeconds);
+                        swapped.TeleportTo(map.Position(position.Value), session.Configuration.ActionSeconds);
                     }
                 }
 
@@ -213,7 +215,14 @@ namespace TurnZero
 
                 if (actor != null && actor.gameObject.activeSelf)
                 {
-                    actor.MoveTo(map.Position(cue.Target), session.Configuration.MoveSeconds);
+                    if (cue.Kind == CueKind.Portal)
+                    {
+                        actor.TeleportTo(map.Position(cue.Target), session.Configuration.MoveSeconds);
+                    }
+                    else
+                    {
+                        actor.MoveTo(map.Position(cue.Target), session.Configuration.MoveSeconds);
+                    }
                 }
 
                 return true;

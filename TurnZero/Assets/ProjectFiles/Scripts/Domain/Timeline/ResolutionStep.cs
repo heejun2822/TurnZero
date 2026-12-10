@@ -110,7 +110,7 @@ namespace TurnZero
                     {
                         copy.Target = copy.Source;
                     }
-                    else if (!motion && !after.Contains(copy.Target) && !before.Contains(copy.Target) && visibleCells.Count > 0)
+                    else if (!motion && !attack && !after.Contains(copy.Target) && !before.Contains(copy.Target) && visibleCells.Count > 0)
                     {
                         copy.Target = visibleCells[0];
                     }

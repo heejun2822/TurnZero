@@ -11,6 +11,7 @@ namespace TurnZero
         public EquipmentDefinition[] Equipment;
         public FieldDefinition[] Fields;
         public GameObject BaseModel;
+        public BattleEffectLibrary Effects;
         [Header("Match")]
         public int BaseHealth = 30;
         [Header("Match")]
@@ -30,10 +31,10 @@ namespace TurnZero
         [Header("Presentation and camera")]
         public float MoveSeconds = 0.45f;
         public float MoveStepGapSeconds = 0.2f;
-        public float ActionSeconds = 1.2f;
+        public float ActionSeconds = 1.6f;
         public float PhaseIntroSeconds = 1.1f;
-        public float ActionLeadSeconds = 0.4f;
-        public float ResultHoldSeconds = 0.7f;
+        public float ActionLeadSeconds = 0.5f;
+        public float ResultHoldSeconds = 0.9f;
         public float HitShakeSeconds = 0.25f;
         public float HitShakeStrength = 0.18f;
         public float CameraPitch = 56;
