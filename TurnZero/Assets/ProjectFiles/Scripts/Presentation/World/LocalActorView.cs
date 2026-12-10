@@ -60,7 +60,8 @@ namespace TurnZero
         public void Bind(Camera camera)
         {
             viewCamera = camera;
-            healthBar.Bind(camera);
+            healthBar.Bind(camera, entityId < GameDefinitions.FirstBaseId
+                ? (entityId - 1) % GameDefinitions.CharactersPerTeam + 1 : 0);
             if (selectionScale == Vector3.zero)
             {
                 selectionScale = selection.transform.localScale;

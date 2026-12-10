@@ -238,9 +238,10 @@ namespace TurnZero.Editor
 
             TMP_Text label = actor.transform.Find("Unit label").GetComponent<TMP_Text>();
             bool ghost = new SerializedObject(actor).FindProperty("ghostModel").boolValue;
-            label.transform.localPosition = Vector3.up * 2.65f;
-            label.fontSize = ghost ? 4.4f : 6;
+            label.transform.localPosition = Vector3.up * (ghost ? 2.65f : 3.15f);
+            label.fontSize = ghost ? 4.4f : 3.6f;
             label.rectTransform.sizeDelta = new Vector2(5.6f, 1.5f);
+            label.gameObject.SetActive(ghost);
         }
 
         internal static void AttachHealthBar(LocalActorView actor)
@@ -252,7 +253,10 @@ namespace TurnZero.Editor
             root.transform.SetParent(actor.transform, false);
             root.transform.localPosition = Vector3.up * 2.05f;
             root.transform.localScale = Vector3.one * 0.01f;
-            root.GetComponent<RectTransform>().sizeDelta = new Vector2(216, 30);
+            RectTransform trackRect = root.GetComponent<RectTransform>();
+            trackRect.sizeDelta = new Vector2(216, 30);
+            // Centre the bar together with its 44px badge and 4px gap.
+            trackRect.pivot = new Vector2(84f / 216, 0.5f);
             Canvas canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.overrideSorting = true;
@@ -291,7 +295,52 @@ namespace TurnZero.Editor
             ticks.rectTransform.offsetMax = new Vector2(0, -2);
             ticks.raycastTarget = false;
             ticks.color = new Color(0.075f, 0.12f, 0.15f);
-            Wire(root.GetComponent<LocalActorHealthView>(), ("fill", fill), ("ticks", ticks));
+            Transform existingSlot = root.transform.Find("Slot frame");
+            GameObject slotObject = existingSlot == null
+                ? new GameObject("Slot frame", typeof(RectTransform), typeof(Image))
+                : existingSlot.gameObject;
+            slotObject.transform.SetParent(root.transform, false);
+            Image slotFrame = slotObject.GetComponent<Image>();
+            slotFrame.rectTransform.anchorMin = new Vector2(0, 0.5f);
+            slotFrame.rectTransform.anchorMax = new Vector2(0, 0.5f);
+            slotFrame.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            slotFrame.rectTransform.anchoredPosition = new Vector2(-26, 0);
+            slotFrame.rectTransform.sizeDelta = new Vector2(44, 40);
+            slotFrame.raycastTarget = false;
+
+            Transform existingFace = slotObject.transform.Find("Slot face");
+            GameObject faceObject = existingFace == null
+                ? new GameObject("Slot face", typeof(RectTransform), typeof(Image))
+                : existingFace.gameObject;
+            faceObject.transform.SetParent(slotObject.transform, false);
+            Image face = faceObject.GetComponent<Image>();
+            face.rectTransform.anchorMin = Vector2.zero;
+            face.rectTransform.anchorMax = Vector2.one;
+            face.rectTransform.offsetMin = Vector2.one * 2;
+            face.rectTransform.offsetMax = Vector2.one * -2;
+            face.color = track.color;
+            face.raycastTarget = false;
+
+            Transform existingNumber = faceObject.transform.Find("Slot number");
+            GameObject numberObject = existingNumber == null
+                ? new GameObject("Slot number", typeof(RectTransform), typeof(TextMeshProUGUI))
+                : existingNumber.gameObject;
+            numberObject.transform.SetParent(faceObject.transform, false);
+            TextMeshProUGUI number = numberObject.GetComponent<TextMeshProUGUI>();
+            number.rectTransform.anchorMin = Vector2.zero;
+            number.rectTransform.anchorMax = Vector2.one;
+            number.rectTransform.offsetMin = Vector2.zero;
+            number.rectTransform.offsetMax = Vector2.zero;
+            number.font = TMP_Settings.defaultFontAsset;
+            number.fontSize = 34;
+            number.fontStyle = FontStyles.Bold;
+            number.alignment = TextAlignmentOptions.Center;
+            number.color = Color.white;
+            number.text = ((actor.EntityId - 1) % GameDefinitions.CharactersPerTeam + 1).ToString();
+            number.raycastTarget = false;
+            slotObject.SetActive(actor.EntityId < GameDefinitions.FirstBaseId);
+            Wire(root.GetComponent<LocalActorHealthView>(), ("fill", fill), ("ticks", ticks),
+                ("slotFrame", slotFrame), ("slotLabel", number));
             Wire(actor, ("healthBar", root.GetComponent<LocalActorHealthView>()));
             root.SetActive(false);
         }

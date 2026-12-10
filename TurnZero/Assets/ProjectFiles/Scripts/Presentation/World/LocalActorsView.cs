@@ -74,15 +74,10 @@ namespace TurnZero
                 }
                 Vector3 offset = Vector3.zero;
 
-                int stackCount = 1;
-                bool showLabel = true;
-
                 if (unit != null)
                 {
                     int index = 0;
-                    bool selectedInStack = false;
-
-                    stackCount = 0;
+                    int stackCount = 0;
 
                     foreach (BattleUnit other in view.Units)
                     {
@@ -98,7 +93,6 @@ namespace TurnZero
                             index++;
                         }
 
-                        selectedInStack |= other.Id == session.SelectedId;
                     }
 
                     if (stackCount > 1)
@@ -110,34 +104,29 @@ namespace TurnZero
                             (index % columns - (columns - 1) * 0.5f) * spacing,
                             0,
                             (index / columns - (rows - 1) * 0.5f) * spacing);
-                        showLabel = unit.Id == session.SelectedId || !selectedInStack && index == 0;
                     }
                 }
 
                 bool stealth = unit != null && BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, view.Turn);
-                string text = unit == null
-                    ? ""
-                    : $"{unit.Slot + 1}  {unit.Health}/{rules.Characters[unit.Slot].Health}" + (unit.Rooted(view.Turn)
-                    ? " ROOT"
-                    : BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, view.Turn) ? " HIDDEN" : "");
-
-                if (stackCount > 1)
+                string status = unit != null && unit.Rooted(view.Turn) ? "ROOT" : "";
+                if (stealth)
                 {
-                    text += $"\nSTACK {stackCount}";
+                    status += status.Length > 0 ? "\nSTEALTH" : "STEALTH";
                 }
 
                 actor.Render(
                     unit != null,
                     unit?.Cell ?? default,
                     unit == null ? Vector3.zero : map.Position(unit.Cell) + offset,
-                    text,
+                    status,
                     LocalBattleWorld.Team(unit?.Owner ?? 0),
                     unit?.Id == session.SelectedId,
                     false,
-                    showLabel,
+                    true,
                     1,
                     defeated,
-                    !session.IsFastForwarding,
+                    !session.IsFastForwarding &&
+                        ((actor.EntityId - 1) / GameDefinitions.CharactersPerTeam == view.Player || view.Visible.Contains(actor.Cell)),
                     session.IsActorActing(actor.EntityId),
                     stealth);
                 actor.RenderHealth(unit?.Health ?? 0, unit == null ? 0 : rules.Characters[unit.Slot].Health,

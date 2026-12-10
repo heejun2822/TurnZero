@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace TurnZero
 {
@@ -9,12 +10,18 @@ namespace TurnZero
         private Image fill;
         [SerializeField]
         private LocalHealthBarTicks ticks;
+        [SerializeField]
+        private Image slotFrame;
+        [SerializeField]
+        private TMP_Text slotLabel;
 
         private Camera viewCamera;
 
-        public void Bind(Camera camera)
+        public void Bind(Camera camera, int number)
         {
             viewCamera = camera;
+            slotFrame.gameObject.SetActive(number > 0);
+            slotLabel.text = number > 0 ? number.ToString() : "";
         }
 
         public void Render(int health, int maximum, Color color)
@@ -23,6 +30,7 @@ namespace TurnZero
             fill.rectTransform.anchorMax = new Vector2(maximum > 0 ? Mathf.Clamp01((float)health / maximum) : 0, 1);
             fill.color = color;
             fill.enabled = health > 0;
+            slotFrame.color = Color.Lerp(color, new Color(0.2f, 0.24f, 0.28f), 0.25f);
             ticks.Render(maximum);
         }
 
