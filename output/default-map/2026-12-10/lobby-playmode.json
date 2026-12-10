@@ -1,0 +1,48 @@
+{
+  "status": "completed",
+  "duration": 8.76,
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "TurnZero.Tests.LocalSceneFlowTests.BotSetupLocksOpponentAndQuickStartPlansWithoutManualOpponentInput",
+      "Status": "Passed",
+      "Duration": 3.1006339,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.LocalSceneFlowTests.DoubleStartDoesNotCreateMultipleSceneSessions",
+      "Status": "Passed",
+      "Duration": 1.2545629,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.LocalSceneFlowTests.EmptyDeckBlocksSceneLoadAndShowsAUsefulMessage",
+      "Status": "Passed",
+      "Duration": 0.5409912,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.LocalSceneFlowTests.LobbyHasOnlySetupAndTransfersAnIsolatedSelectionToBattle",
+      "Status": "Passed",
+      "Duration": 1.2387331,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.LocalSceneFlowTests.ReturnToLobbyKeepsSelectionAndNewMatchDiscardsOldBattleState",
+      "Status": "Passed",
+      "Duration": 2.557006,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

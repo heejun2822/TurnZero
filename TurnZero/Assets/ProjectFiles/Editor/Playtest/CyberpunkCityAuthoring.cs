@@ -125,6 +125,27 @@ namespace TurnZero.Editor
             };
             EditorUtility.SetDirty(field);
             AssetDatabase.SaveAssets();
+            UseAsDefault();
+        }
+
+        [MenuItem("TurnZero/Local Playtest/Use Cyberpunk as default field")]
+        public static void UseAsDefault()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                throw new InvalidOperationException("Exit Play mode before changing the default field.");
+            }
+
+            BattleConfiguration configuration = AssetDatabase.LoadAssetAtPath<BattleConfiguration>(GameDefinitions.BattleConfigurationPath);
+            FieldDefinition field = AssetDatabase.LoadAssetAtPath<FieldDefinition>(GameDefinitions.CyberpunkFieldPath);
+            if (field == null)
+            {
+                throw new InvalidOperationException("Create the Cyberpunk comparison field first.");
+            }
+
+            configuration.Fields = new[] { field }.Concat(configuration.Fields.Where(preset => preset != field)).ToArray();
+            EditorUtility.SetDirty(configuration);
+            AssetDatabase.SaveAssets();
             UpdateLobby(configuration);
         }
 
