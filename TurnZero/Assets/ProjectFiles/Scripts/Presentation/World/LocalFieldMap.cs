@@ -71,7 +71,7 @@ namespace TurnZero
                 cells.Add(tile.Cell, tile);
             }
 
-            if (field.TerrainMap == null)
+            if (field.TerrainMap == null || field.Appearance != null && !field.Appearance.UsePaintedModels)
             {
                 return cells.Values.ToArray();
             }

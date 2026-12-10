@@ -8,9 +8,16 @@ namespace TurnZero
     {
         public Mesh Deck;
         public Mesh NeutralDeck;
+        public Material DeckMaterial;
         public GameObject Wall;
         public GameObject LowObstacle;
         public GameObject Backdrop;
+        public bool UsePaintedModels = true;
+        public GameObject BaseModel;
+        public GameObject Item;
+        public GameObject PortalEntrance;
+        public GameObject PortalExit;
+        public GameObject Beacon;
         public GameObject PortalEntranceEffect;
         public GameObject PortalExitEffect;
     }

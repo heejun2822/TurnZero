@@ -34,6 +34,8 @@ namespace TurnZero
         public const string LocalBattleScenePath = AssetRoot + "Scenes/LocalBattle.unity";
         public const string LocalLobbyScenePath = AssetRoot + "Scenes/LocalLobby.unity";
         public const string BattleConfigurationPath = AssetRoot + "Data/LocalBattleConfiguration.asset";
+        public const string CyberpunkFieldPath = AssetRoot + "Data/Fields/Field-Cyberpunk.asset";
+        public const string CyberpunkArtRoot = AssetRoot + "Art/CyberpunkCity/";
         public const string FieldPalettePath = AssetRoot + "Prefabs/World/FieldPalette.prefab";
         public const string FieldBrushPath = AssetRoot + "Data/GameObjectBrush.asset";
         public const string ItemPrefabPath = AssetRoot + "Prefabs/World/Craftmaterial.prefab";

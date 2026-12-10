@@ -32,6 +32,7 @@ namespace TurnZero
         private Color? tileHighlight;
         private FieldTerrainCell authoredCell;
         private Mesh authoredDeck;
+        private Material authoredDeckMaterial;
         private GameObject authoredTerrainPrefab;
         private bool useAuthoredAppearance = true;
 
@@ -57,15 +58,22 @@ namespace TurnZero
             Color? highlight,
             TerrainKind terrainKind,
             Mesh deck,
-            GameObject terrainModel)
+            GameObject terrainModel,
+            Material deckMaterial = null)
         {
             if (block == null)
             {
                 block = new MaterialPropertyBlock();
                 authoredCell = GetComponent<FieldTerrainCell>();
                 authoredDeck = deckPanel != null ? deckPanel.sharedMesh : null;
+                authoredDeckMaterial = deckRenderer != null ? deckRenderer.sharedMaterial : null;
                 authoredTerrainPrefab = terrainPrefab;
                 terrainRenderers = terrainObject != null ? terrainObject.GetComponentsInChildren<Renderer>() : null;
+            }
+
+            if (deckRenderer != null)
+            {
+                deckRenderer.sharedMaterial = deckMaterial != null ? deckMaterial : authoredDeckMaterial;
             }
 
             if (useAuthoredAppearance && authoredCell != null && authoredCell.Kind == terrainKind)
@@ -127,7 +135,12 @@ namespace TurnZero
 
                 foreach (Renderer renderer in terrainRenderers)
                 {
-                    Paint(renderer, renderer.sharedMaterial.color * tint);
+                    Material[] materials = renderer.sharedMaterials;
+                    Paint(renderer, materials[0].color * tint);
+                    for (int index = 1; index < materials.Length; index++)
+                    {
+                        Paint(renderer, materials[index].color * tint, index);
+                    }
                 }
             }
 
@@ -214,11 +227,18 @@ namespace TurnZero
             terrainRenderers = terrainObject.GetComponentsInChildren<Renderer>();
         }
 
-        private void Paint(Renderer target, Color color)
+        private void Paint(Renderer target, Color color, int materialIndex = -1)
         {
             color.a = 1;
             block.SetColor(BaseColor, color);
-            target.SetPropertyBlock(block);
+            if (materialIndex < 0)
+            {
+                target.SetPropertyBlock(block);
+            }
+            else
+            {
+                target.SetPropertyBlock(block, materialIndex);
+            }
         }
     }
 }

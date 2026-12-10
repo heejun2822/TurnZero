@@ -198,7 +198,7 @@ namespace TurnZero
                 GameObject terrainModel = terrain == TerrainKind.Wall
                     ? appearance?.Wall
                     : terrain == TerrainKind.LowObstacle ? appearance?.LowObstacle : null;
-                tile.Render(ground, view.Sight(cell), highlight, terrain, deck, terrainModel);
+                tile.Render(ground, view.Sight(cell), highlight, terrain, deck, terrainModel, appearance?.DeckMaterial);
             }
 
         }

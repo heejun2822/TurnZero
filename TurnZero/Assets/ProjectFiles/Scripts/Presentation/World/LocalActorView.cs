@@ -38,6 +38,7 @@ namespace TurnZero
         private Vector3 selectionScale;
         private float hitUntil;
         private bool hitFlash;
+        private float authoredBaseLabelHeight = -1;
 
         public int EntityId => entityId;
         public GridCell Cell { get; private set; }
@@ -98,6 +99,19 @@ namespace TurnZero
 
             modelScale = modelRoot.transform.localScale;
             modelParts = modelRoot.GetComponentsInChildren<Renderer>(true);
+            if (entityId >= GameDefinitions.FirstBaseId && modelParts.Length > 0)
+            {
+                if (authoredBaseLabelHeight < 0)
+                {
+                    authoredBaseLabelHeight = label.transform.localPosition.y;
+                }
+
+                float top = modelParts.Max(part => part.bounds.max.y) - transform.position.y;
+                Vector3 position = label.transform.localPosition;
+                position.y = Mathf.Max(authoredBaseLabelHeight, top + 0.35f);
+                label.transform.localPosition = position;
+            }
+
             teamParts = modelParts.Where(r => r.name == "Team marker" || r.name.Contains("Scarf") || r.name.Contains("Banner")).ToArray();
             modelAnimation = modelRoot.GetComponent<LocalActorAnimation>();
             modelAnimation?.SetFrozen(ghostModel);

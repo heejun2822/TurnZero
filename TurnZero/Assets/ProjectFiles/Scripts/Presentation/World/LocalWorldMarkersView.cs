@@ -34,6 +34,13 @@ namespace TurnZero
         public void Render(BattleView view)
         {
             GameRules rules = session.Rules;
+            FieldAppearance appearance = session.Field.Appearance;
+            GameObject entrance = appearance?.PortalEntrance;
+            GameObject exit = appearance?.PortalExit;
+            GameObject beacon = appearance?.Beacon;
+            entrance = entrance != null ? entrance : structurePrefab;
+            exit = exit != null ? exit : portalExitPrefab;
+            beacon = beacon != null ? beacon : beaconPrefab;
 
             foreach (GameObject marker in markers.Values)
             {
@@ -42,15 +49,16 @@ namespace TurnZero
 
             foreach (GroundItem item in view.Items)
             {
-                Marker($"item/{item.Id}", itemPrefab, item.Cell, $"CRAFT", new Color(0.96f, 0.72f, 0.25f), true, view.Visible.Contains(item.Cell));
+                Marker($"item/{item.Id}", appearance?.Item != null ? appearance.Item : itemPrefab,
+                    item.Cell, $"CRAFT", new Color(0.96f, 0.72f, 0.25f), true, view.Visible.Contains(item.Cell));
             }
 
             foreach (BattleStructure structure in view.Structures)
             {
                 Marker(
                     $"structure/{structure.Id}",
-                    structure.Kind == StructureKind.Beacon ? beaconPrefab :
-                        structure.Kind == StructureKind.PortalExit ? portalExitPrefab : structurePrefab,
+                    structure.Kind == StructureKind.Beacon ? beacon :
+                        structure.Kind == StructureKind.PortalExit ? exit : entrance,
                     structure.Cell,
                     structure.Kind == StructureKind.Beacon
                     ? $"VISION\n{structure.Health} HP"

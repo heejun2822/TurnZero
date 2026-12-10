@@ -12,9 +12,11 @@ namespace TurnZero.Editor
         internal static void Apply(BattleConfiguration configuration)
         {
             Color[] colors = { new Color(0.4f, 0.8f, 0.95f), new Color(0.45f, 0.9f, 0.6f), new Color(0.7f, 0.6f, 1) };
-            for (int index = 0; index < configuration.Fields.Length; index++)
+            FieldDefinition[] fields = configuration.Fields
+                .Where(field => AssetDatabase.GetAssetPath(field) != GameDefinitions.CyberpunkFieldPath).Take(colors.Length).ToArray();
+            for (int index = 0; index < fields.Length; index++)
             {
-                string path = AssetDatabase.GetAssetPath(configuration.Fields[index].Appearance.Backdrop);
+                string path = AssetDatabase.GetAssetPath(fields[index].Appearance.Backdrop);
                 GameObject root = PrefabUtility.LoadPrefabContents(path);
                 try
                 {

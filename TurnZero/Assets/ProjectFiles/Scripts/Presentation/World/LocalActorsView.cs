@@ -33,15 +33,17 @@ namespace TurnZero
         public void Render(BattleView view)
         {
             GameRules rules = session.Rules;
-
-            if (view.Phase == BattlePhase.Setup)
+            GameObject baseModel = session.Field.Appearance?.BaseModel;
+            if (baseModel == null)
             {
-                foreach (LocalActorView actor in actors.Concat(ghosts))
-                {
-                    actor.EnsureModel(actor.EntityId >= GameDefinitions.FirstBaseId
-                        ? session.Configuration.BaseModel
-                        : session.Configuration.Characters[(actor.EntityId - 1) % GameDefinitions.CharactersPerTeam].Model);
-                }
+                baseModel = session.Configuration.BaseModel;
+            }
+
+            foreach (LocalActorView actor in actors.Concat(ghosts))
+            {
+                actor.EnsureModel(actor.EntityId >= GameDefinitions.FirstBaseId
+                    ? baseModel
+                    : session.Configuration.Characters[(actor.EntityId - 1) % GameDefinitions.CharactersPerTeam].Model);
             }
 
             foreach (LocalActorView actor in actors)
