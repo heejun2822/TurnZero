@@ -86,6 +86,12 @@
 # Packed Addressables
 /TurnZero/[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
 
+# Local scene recovery and playtest Addressables build state
+/TurnZero/Assets/_Recovery/
+/TurnZero/Assets/_Recovery.meta
+/TurnZero/Assets/ProjectFiles/Localization/Addressables/Windows/
+/TurnZero/Assets/ProjectFiles/Localization/Addressables/Windows.meta
+
 # Temporary auto-generated Android Assets
 /TurnZero/[Aa]ssets/[Ss]treamingAssets/aa.meta
 /TurnZero/[Aa]ssets/[Ss]treamingAssets/aa/*
