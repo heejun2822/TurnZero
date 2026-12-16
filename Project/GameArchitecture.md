@@ -377,3 +377,5 @@ LocalLocalizationAuthoring은 공식 CSV Import/Export와 프리팹 연결을 �
 ## 시야 경계 이동과 공격 예고
 
 ResolutionStep.VisibleCues는 경계를 건너는 인접 Move 큐에 BoundaryDirection만 추가한다. 숨은 Source/Target 좌표를 공개 타일로 치환하는 기존 필터와 이동 이력의 공개 끝점 제한은 유지한다. LocalActorsView는 방향으로 공개 타일의 경계를 계산하고 LocalActorView는 같은 스텝 시간 안에서 공개된 반 구간만 걷기/디더 페이드로 재생한다. ReadableObject 셰이더의 Visibility는 모델·깊이·그림자 패스에 적용한다. LocalActorHealthView는 함께 사라지는 UI의 투명도를 담당하며 진입 모델은 스텝 확정 전 숨은 HP를 읽지 않는다.
+
+BattlePlayback은 ActionPreviewRequested → 기존 ActionLeadSeconds → CueRequested → 기존 비행 시간 → ApplyCue/ImpactRequested 순서로 알린다. LocalBattleEffectsView는 예고에서 중심만 생성하고 LocalActionFeedback은 ImpactRequested에서 기존 전체 기하 범위로 확장한다. 이 이벤트는 자동 카메라 추적과 분리되어 수동 카메라에서도 동일하게 동작한다. 기존 LocalParticleEffect 수명과 시야 마스크를 재사용하며 빠른 재생·초기화·시점 전환·씬 종료의 정리 경로를 유지한다.

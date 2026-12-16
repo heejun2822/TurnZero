@@ -1,0 +1,30 @@
+{
+  "runs": [
+    {
+      "file": "20261211-visibility-preview-editmode.xml",
+      "result": "Passed",
+      "total": "162",
+      "passed": "162",
+      "failed": "0",
+      "duration": "91.574847"
+    },
+    {
+      "file": "20261211-visibility-preview-playmode.xml",
+      "result": "Failed(Child)",
+      "total": "45",
+      "passed": "44",
+      "failed": "1",
+      "duration": "89.665314"
+    },
+    {
+      "file": "20261211-visibility-preview-locale-playmode.xml",
+      "result": "Passed",
+      "total": "2",
+      "passed": "2",
+      "failed": "0",
+      "duration": "4.5917535"
+    }
+  ],
+  "unique_playmode_cases_passing_after_followup": 45,
+  "visual_captures": 6
+}

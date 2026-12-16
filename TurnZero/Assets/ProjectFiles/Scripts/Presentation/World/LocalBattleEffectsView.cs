@@ -28,6 +28,7 @@ namespace TurnZero
             {
                 session.Events.HitRequested -= Hit;
                 session.Events.ImpactRequested -= Impact;
+                session.Events.ActionPreviewRequested -= Preview;
             }
 
             Clear();
@@ -37,6 +38,7 @@ namespace TurnZero
             stateEffects = new LocalBattleStateEffects(this, map, actors, session);
             session.Events.HitRequested += Hit;
             session.Events.ImpactRequested += Impact;
+            session.Events.ActionPreviewRequested += Preview;
         }
 
         public void Render(BattleView view)
@@ -65,6 +67,11 @@ namespace TurnZero
             {
                 case CueKind.Attack:
                 case CueKind.Skill:
+                    if (currentAttack != cue)
+                    {
+                        Preview(cue);
+                    }
+
                     CaptureTargets(cue);
                     StartCoroutine(Attack(cue));
                     break;
@@ -97,6 +104,23 @@ namespace TurnZero
             {
                 effect.Remove();
             }
+        }
+
+        private void Preview(BattleCue cue)
+        {
+            if (library == null || session.IsFastForwarding ||
+                (cue.Kind != CueKind.Attack && cue.Kind != CueKind.Skill))
+            {
+                return;
+            }
+
+            if (currentFeedback != null)
+            {
+                currentFeedback.GetComponent<LocalParticleEffect>().Remove();
+            }
+
+            currentAttack = cue;
+            currentFeedback = LocalActionFeedback.Attack(transform, map, session, cue);
         }
 
         internal LocalParticleEffect Spawn(GameObject prefab, Vector3 point, IEnumerable<GridCell> cells, float seconds = 1.2f)
@@ -133,7 +157,6 @@ namespace TurnZero
                 flight.Add(cue.Source);
             }
 
-            currentFeedback = LocalActionFeedback.Attack(transform, map, session, cue);
             float duration = session.Configuration.ActionSeconds * 0.5f;
             Vector3 source = map.Position(cue.Source) + Vector3.up * 1.2f;
             Vector3 target = map.Position(cue.Target) + Vector3.up * 0.35f;
@@ -190,7 +213,8 @@ namespace TurnZero
 
             if (currentAttack == cue)
             {
-                currentFeedback?.Impact(session.Configuration.ActionSeconds * 0.5f + session.Configuration.ResultHoldSeconds);
+                currentFeedback?.Impact(map, session, cue,
+                    session.Configuration.ActionSeconds * 0.5f + session.Configuration.ResultHoldSeconds);
             }
             CharacterBattleEffects character = Character(cue.ActorId);
             bool skill = cue.Kind == CueKind.Skill;
@@ -349,7 +373,6 @@ namespace TurnZero
         private void CaptureTargets(BattleCue cue)
         {
             currentAttack = cue;
-            currentFeedback = null;
             attackUnits.Clear();
             attackPositions.Clear();
             attackStructures.Clear();
@@ -389,6 +412,7 @@ namespace TurnZero
             {
                 session.Events.HitRequested -= Hit;
                 session.Events.ImpactRequested -= Impact;
+                session.Events.ActionPreviewRequested -= Preview;
             }
         }
     }

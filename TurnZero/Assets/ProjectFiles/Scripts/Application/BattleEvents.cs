@@ -30,6 +30,7 @@ namespace TurnZero
         public event Action<BattleCue, int> ImpactRequested;
         public event Action<BattleCue> HitRequested;
         public event Action<BattleCue> ActionFocusRequested;
+        public event Action<BattleCue> ActionPreviewRequested;
         public event Action HelpRequested;
         public event Action<IReadOnlyList<BattleCue>, BattleView> MovementRequested;
         public event Action TargetCancelRequested;
@@ -164,6 +165,11 @@ namespace TurnZero
         public void FocusAction(BattleCue cue)
         {
             ActionFocusRequested?.Invoke(cue);
+        }
+
+        public void PreviewAction(BattleCue cue)
+        {
+            ActionPreviewRequested?.Invoke(cue);
         }
 
         public void Movement(IReadOnlyList<BattleCue> cues, BattleView initialView)

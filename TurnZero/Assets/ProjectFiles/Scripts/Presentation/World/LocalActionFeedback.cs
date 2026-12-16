@@ -27,15 +27,24 @@ namespace TurnZero
             float seconds = float.PositiveInfinity;
             LocalActionFeedback feedback = Create("Attack footprint", parent, seconds, new Color(1, 0.76f, 0.2f));
             feedback.impactAt = float.PositiveInfinity;
-            HashSet<GridCell> area = new HashSet<GridCell>(BattleVisibility.Area(session.Rules, cue.Target, cue.Area));
+            HashSet<GridCell> area = new HashSet<GridCell> { cue.Target };
             feedback.Tiles(map, area, cue.Target);
             feedback.material.SetFloat("_ZTest", (float)CompareFunction.Always);
             LocalParticleEffect.Attach(feedback.gameObject, map, session, area, seconds);
             return feedback;
         }
 
-        internal void Impact(float duration)
+        internal void Impact(LocalFieldMap map, BattleSession session, BattleCue cue, float duration)
         {
+            foreach (LineRenderer line in GetComponentsInChildren<LineRenderer>())
+            {
+                Destroy(line.gameObject);
+            }
+
+            Destroy(footprint);
+            HashSet<GridCell> area = new HashSet<GridCell>(BattleVisibility.Area(session.Rules, cue.Target, cue.Area));
+            Tiles(map, area, cue.Target);
+            GetComponent<LocalParticleEffect>().SetCells(area);
             impactAt = 0;
             seconds = Time.unscaledTime - started + duration;
             GetComponent<LocalParticleEffect>().ExpireAfter(duration);
@@ -80,9 +89,12 @@ namespace TurnZero
 
         private void Tiles(LocalFieldMap map, HashSet<GridCell> area, GridCell target)
         {
-            material = new Material(Shader.Find("TurnZero/Observed Particle"));
-            material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
-            material.SetColor("_BaseColor", color);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("TurnZero/Observed Particle"));
+                material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+                material.SetColor("_BaseColor", color);
+            }
             List<Vector3> vertices = new List<Vector3>();
             List<int> triangles = new List<int>();
             List<Color> colors = new List<Color>();
@@ -130,9 +142,18 @@ namespace TurnZero
             footprint.SetTriangles(triangles, 0);
             footprint.SetColors(colors);
             footprint.RecalculateBounds();
-            MeshFilter filter = gameObject.AddComponent<MeshFilter>();
+            MeshFilter filter = GetComponent<MeshFilter>();
+            if (filter == null)
+            {
+                filter = gameObject.AddComponent<MeshFilter>();
+            }
+
             filter.sharedMesh = footprint;
-            MeshRenderer renderer = gameObject.AddComponent<MeshRenderer>();
+            MeshRenderer renderer = GetComponent<MeshRenderer>();
+            if (renderer == null)
+            {
+                renderer = gameObject.AddComponent<MeshRenderer>();
+            }
             renderer.sharedMaterial = material;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
@@ -182,7 +203,7 @@ namespace TurnZero
             float elapsed = Time.unscaledTime - started;
             float alpha = Mathf.Clamp01((seconds - elapsed) / 0.35f);
             Color current = impactAt >= 0 && elapsed >= impactAt ? new Color(1, 0.38f, 0.13f) : color;
-            current.a = alpha;
+            current.a = alpha * (float.IsPositiveInfinity(impactAt) ? 0.75f + Mathf.Sin(elapsed * 8) * 0.25f : 1);
             if (material != null)
             {
                 material.SetColor("_BaseColor", current);

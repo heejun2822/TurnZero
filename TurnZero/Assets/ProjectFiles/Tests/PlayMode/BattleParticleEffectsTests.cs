@@ -274,10 +274,19 @@ namespace TurnZero.Tests
                 Target = cell,
                 VisibleCells = new System.Collections.Generic.List<GridCell> { cell, adjacent }
             };
-            session.Events.Cue(cue);
+            session.Events.PreviewAction(cue);
             LocalActionFeedback footprint = effects.GetComponentsInChildren<LocalActionFeedback>()
                 .Single(feedback => feedback.name == "Attack footprint");
             Mesh mesh = footprint.GetComponent<MeshFilter>().sharedMesh;
+            Assert.That(mesh.vertexCount, Is.EqualTo(4));
+            Assert.That(mesh.vertices.All(point => map.WorldToCell(point) == cell), Is.True);
+            Assert.That(effects.GetComponentsInChildren<ParticleSystem>().Any(system => system.name.Contains("projectile")), Is.False);
+            session.Events.Cue(cue);
+            Assert.That(footprint.GetComponent<MeshFilter>().sharedMesh.vertexCount, Is.EqualTo(4));
+            yield return new WaitForSecondsRealtime(configuration.ActionSeconds + configuration.ResultHoldSeconds + 0.2f);
+            Assert.That(footprint != null && footprint.isActiveAndEnabled, Is.True);
+            session.Events.Impact(cue, 0);
+            mesh = footprint.GetComponent<MeshFilter>().sharedMesh;
             Assert.That(mesh.vertexCount, Is.EqualTo(20));
             Assert.That(mesh.vertices.Any(point => map.WorldToCell(point) == adjacent), Is.True);
             Assert.That(mesh.vertices.All(point => cell.Distance(map.WorldToCell(point)) <= 1), Is.True);
@@ -285,9 +294,6 @@ namespace TurnZero.Tests
                 Is.EqualTo((float)UnityEngine.Rendering.CompareFunction.Always));
             Assert.That(footprint.GetComponentsInChildren<LineRenderer>().Any(line => line.name == "Attack direction"), Is.False);
             Assert.That(footprint.GetComponentInChildren<TMPro.TMP_Text>(), Is.Null);
-            yield return new WaitForSecondsRealtime(configuration.ActionSeconds + configuration.ResultHoldSeconds + 0.2f);
-            Assert.That(footprint != null && footprint.isActiveAndEnabled, Is.True);
-            session.Events.Impact(cue, 0);
             Assert.That(effects.GetComponentsInChildren<TMPro.TMP_Text>(), Is.Empty);
             effects.Clear();
             yield return null;
@@ -348,6 +354,7 @@ namespace TurnZero.Tests
             session.Events.Impact(cue, 3);
             session.Events.Hit(cue);
             Assert.That(effects.GetComponentsInChildren<TMPro.TMP_Text>().Single().text, Is.EqualTo("-3"));
+            Assert.That(effects.GetComponentsInChildren<TMPro.TMP_Text>().Single().font.name, Is.EqualTo("Pretendard-Bold SDF"));
         }
 
         [UnityTest]
@@ -387,13 +394,15 @@ namespace TurnZero.Tests
         [UnityTest]
         public IEnumerator AttackFootprintClipsOnlyAtTheFieldBoundary()
         {
-            session.Events.Cue(new BattleCue
+            BattleCue cue = new BattleCue
             {
                 Kind = CueKind.Attack,
                 Target = new GridCell(0, 0),
                 Area = 1,
                 VisibleCells = new System.Collections.Generic.List<GridCell> { new GridCell(0, 0) }
-            });
+            };
+            session.Events.Cue(cue);
+            session.Events.Impact(cue, 0);
             LocalActionFeedback footprint = effects.GetComponentsInChildren<LocalActionFeedback>()
                 .Single(feedback => feedback.name == "Attack footprint");
             Mesh mesh = footprint.GetComponent<MeshFilter>().sharedMesh;

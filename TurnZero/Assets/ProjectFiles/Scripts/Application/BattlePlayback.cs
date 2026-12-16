@@ -141,6 +141,7 @@ namespace TurnZero
 
                         if (!FastForward)
                         {
+                            events.PreviewAction(cue);
                             events.FocusAction(cue);
                         }
 

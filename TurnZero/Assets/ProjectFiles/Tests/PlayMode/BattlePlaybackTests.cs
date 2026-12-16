@@ -231,10 +231,12 @@ namespace TurnZero.Tests
             BattleTimeline timeline = AttackTimeline(3, 2);
             int initialHealth = timeline.Steps[0].Before.Units.Find(unit => unit.Id == 6).Health;
             List<float> starts = new List<float>();
+            List<float> previews = new List<float>();
             List<float> impacts = new List<float>();
             List<int> health = new List<int>();
             List<int> impactDamage = new List<int>();
             events.ImpactRequested += (cue, damage) => impactDamage.Add(damage);
+            events.ActionPreviewRequested += cue => previews.Add(Time.unscaledTime);
             events.CueRequested += cue =>
             {
                 starts.Add(Time.unscaledTime);
@@ -251,6 +253,9 @@ namespace TurnZero.Tests
             Time.timeScale = 0;
             yield return replay.Play(timeline, session.Rules, 0, false, message => { });
             Assert.That(starts.Count, Is.EqualTo(2));
+            Assert.That(previews.Count, Is.EqualTo(2));
+            Assert.That(starts[0] - previews[0], Is.GreaterThanOrEqualTo(configuration.ActionLeadSeconds - 0.005f));
+            Assert.That(starts[1] - previews[1], Is.GreaterThanOrEqualTo(configuration.ActionLeadSeconds - 0.005f));
             Assert.That(impacts.Count, Is.EqualTo(2));
             CollectionAssert.AreEqual(new[] { 3, 2 }, impactDamage);
             Assert.That(impacts[0] - starts[0], Is.GreaterThanOrEqualTo(0.06f));
