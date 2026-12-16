@@ -28,6 +28,7 @@ namespace TurnZero.Editor
             {
                 Apply(root.GetComponentInChildren<LocalBattleHud>(true));
                 LocalLocalizationAuthoring.Apply(root);
+                LocalMechUiAuthoring.ApplyBattle(root.GetComponentInChildren<LocalBattleHud>(true));
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally

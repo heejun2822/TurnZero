@@ -24,7 +24,7 @@ namespace TurnZero
         public void Render(BattleView view)
         {
             BattleBase home = enemy ? view.EnemyBase : view.OwnBase;
-            Color team = enemy ? new Color(0.95f, 0.32f, 0.33f) : new Color(0.1f, 0.83f, 0.83f);
+            Color team = enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally;
             icon.color = team;
             health.text = home == null ? $"-/{session.Rules.BaseHealth}" : $"{home.Health}/{session.Rules.BaseHealth}";
             healthFill.color = team;

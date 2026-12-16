@@ -127,6 +127,7 @@ Movement Camera Maximum Distance Ratio의 초기값은 0.72다. 자동 이동 �
 
 ### 3.2. 재생성 도구
 
+**TurnZero > Local Playtest > Apply mech UI skin**은 기존 로비·인게임 프리팹에 SF 메카 스타일을 재적용한다. 로비의 초상 로스터와 공개 지형 미리보기, 장비 덱, 언어 버튼과 시작 버튼을 배치하며 인게임의 패널·프레임·표시 색을 통일한다. 메인 HUD의 영역과 선택 시에만 보이는 상세, 같은 원본 행동 아이콘·문장 설명·인벤토리·예약 동작을 유지한다. 팔레트는 LocalUiPalette, 시각 저작은 LocalMechUiAuthoring, 생성 스프라이트는 Art/UI/MechSkin에서 관리한다. 표준 씬/HUD/기본 맵 저작 경로에도 연결되어 있다.
 
 **TurnZero > Local Playtest > Apply character and field presentation**는 현재 캐릭터/HP 바·사망 표시와 3×3 필드/팔레트를 적용한다. 원본 편집을 보관한 뒤 저작 도구를 사용한다.
 

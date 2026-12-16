@@ -48,8 +48,9 @@ namespace TurnZero.Tests
                 Is.EqualTo(GameText.Get(lobby.IsBotMatch ? "ui.mode.bot" : "ui.mode.local")));
             Assert.That(GameObject.Find("Battlefield 1").GetComponentInChildren<TMP_Text>().text, Does.Contain("사이버펑크"));
             Assert.That(GameObject.Find("P1 equipment slot 1").GetComponentInChildren<TMP_Text>().text, Does.Contain("포탈"));
-            TMP_Text roster = lobby.GetComponentsInChildren<TMP_Text>().First(label => label.name == "Roster list");
+            TMP_Text roster = lobby.GetComponentsInChildren<TMP_Text>().First(label => label.name == "Unit summary");
             Assert.That(roster.text, Does.Contain("뱅가드"));
+            Assert.That(roster.font.name, Is.EqualTo("Pretendard-Regular SDF"));
             yield return null;
             LogAssert.NoUnexpectedReceived();
         }

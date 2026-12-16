@@ -120,6 +120,7 @@ namespace TurnZero.Editor
             AssetDatabase.SaveAssets();
 
             LocalLocalizationAuthoring.Apply(root);
+            LocalMechUiAuthoring.ApplyBattle(root.GetComponentInChildren<LocalBattleHud>(true));
             PrefabUtility.SaveAsPrefabAssetAndConnect(
                 root,
                 GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab",

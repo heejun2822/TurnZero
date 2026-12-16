@@ -1,0 +1,110 @@
+using System.Linq;
+using NUnit.Framework;
+using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace TurnZero.Tests
+{
+    public sealed class LocalMechUiAssetTests
+    {
+        [Test]
+        public void SkinSpritesHaveFixedCornersAndNoMipmaps()
+        {
+            foreach (string name in new[] { "Surface", "Frame" })
+            {
+                string path = GameDefinitions.AssetRoot + "Art/UI/MechSkin/" + name + ".png";
+                Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                Assert.That(sprite, Is.Not.Null);
+                Assert.That(sprite.texture.width, Is.EqualTo(64));
+                Assert.That(sprite.texture.height, Is.EqualTo(64));
+                Assert.That(sprite.border, Is.EqualTo(new Vector4(12, 12, 12, 12)));
+                TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                Assert.That(importer.mipmapEnabled, Is.False);
+                Assert.That(importer.alphaIsTransparency, Is.True);
+            }
+        }
+
+        [Test]
+        public void LobbyHasPortraitRosterTerrainPreviewsAndClearPrimaryAction()
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalLobby.prefab");
+            try
+            {
+                LocalBattleSetupView view = root.GetComponentInChildren<LocalBattleSetupView>(true);
+                SerializedObject serialized = new SerializedObject(view);
+                Assert.That(serialized.FindProperty("characterLabels").arraySize, Is.EqualTo(GameDefinitions.CharactersPerTeam));
+                Assert.That(serialized.FindProperty("fieldFrames").arraySize, Is.EqualTo(4));
+                Image[] previews = root.GetComponentsInChildren<Image>(true).Where(image => image.name == "Field preview").ToArray();
+                Assert.That(previews.Length, Is.EqualTo(4));
+                foreach (Image preview in previews)
+                {
+                    Assert.That(preview.sprite, Is.Not.Null);
+                    Assert.That(Mathf.IsPowerOfTwo(preview.sprite.texture.width), Is.True);
+                    Assert.That(Mathf.IsPowerOfTwo(preview.sprite.texture.height), Is.True);
+                    Assert.That(preview.raycastTarget, Is.False);
+                }
+
+                Button start = root.GetComponentsInChildren<Button>(true).Single(button => button.name == "Start deployment");
+                Assert.That(start.GetComponentInChildren<TMP_Text>().color.grayscale,
+                    Is.LessThan(start.targetGraphic.color.grayscale * 0.4f), "Bright primary buttons need a dark label.");
+                foreach (Image decoration in root.GetComponentsInChildren<Image>(true).Where(image => image.name == "Tech frame"))
+                {
+                    Assert.That(decoration.raycastTarget, Is.False);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [Test]
+        public void LanguageControlKeepsItsHitAreaWhenLocalizationIsReapplied()
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalLobby.prefab");
+            try
+            {
+                TurnZero.Editor.LocalLocalizationAuthoring.Apply(root);
+                Button language = root.GetComponentsInChildren<Button>(true).Single(button => button.name == "Language selection");
+                Vector2 size = ((RectTransform)language.transform).sizeDelta;
+                Assert.That(size.x, Is.GreaterThanOrEqualTo(184));
+                Assert.That(size.y, Is.GreaterThanOrEqualTo(34));
+                foreach (TMP_Text summary in root.GetComponentsInChildren<TMP_Text>(true).Where(label => label.name == "Unit summary"))
+                {
+                    Assert.That(summary.font.name, Is.EqualTo("Pretendard-Regular SDF"));
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [Test]
+        public void BattleSkinKeepsResourceControlsOutsideConditionalDetails()
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab");
+            try
+            {
+                Transform main = root.GetComponentsInChildren<Transform>(true).Single(child => child.name == "AP and inventory");
+                Transform command = root.GetComponentsInChildren<Transform>(true).Single(child => child.name == "Command panel");
+                Assert.That(main.IsChildOf(command), Is.False);
+                Assert.That(main.GetComponent<Image>().color.a, Is.EqualTo(1));
+                Assert.That(command.GetComponent<Image>().color.a, Is.EqualTo(1));
+                Assert.That(main.GetComponentsInChildren<Transform>(true).Count(child => child.name.StartsWith("Inventory slot ")), Is.EqualTo(8));
+                LocalActionButtonsView actions = root.GetComponentInChildren<LocalActionButtonsView>(true);
+                foreach (Button button in actions.GetComponentsInChildren<Button>(true))
+                {
+                    Assert.That(button.GetComponent<Image>().sprite.name, Is.EqualTo("Frame"));
+                    Assert.That(button.transform.Find("Button surface/Tech frame"), Is.Null, "Action buttons have one state border.");
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+    }
+}

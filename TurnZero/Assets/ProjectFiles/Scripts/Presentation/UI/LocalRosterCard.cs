@@ -82,8 +82,8 @@ namespace TurnZero
             Color healthColor = visible ? Color.white : new Color(0.435f, 0.482f, 0.518f);
             portrait.color = visible ? Color.white : new Color(0.45f, 0.47f, 0.5f);
             accent.color = session.SelectedId == id
-                ? enemy ? new Color(0.95f, 0.32f, 0.33f) : new Color(0.1f, 0.83f, 0.83f)
-                : new Color(0.47f, 0.54f, 0.59f);
+                ? enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally
+                : LocalUiPalette.Frame;
             background.color = Color.clear;
             nameText.text = (slot + 1).ToString();
             int health = known?.Health ?? definition.Values.Health;
@@ -95,7 +95,7 @@ namespace TurnZero
             healthFill.rectTransform.anchorMax = new Vector2(healthRatio, 1);
             healthFill.enabled = healthRatio > 0;
             healthFill.color = visible
-                ? enemy ? new Color(0.95f, 0.32f, 0.33f) : new Color(0.1f, 0.83f, 0.83f)
+                ? enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally
                 : enemy ? new Color(0.49f, 0.17f, 0.18f) : new Color(0.045f, 0.3f, 0.3f);
             healthTrack.color = visible ? new Color(0.16f, 0.25f, 0.3f) : new Color(0.094f, 0.153f, 0.192f);
             observationBadge.SetActive(enemy && unit == null);

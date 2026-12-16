@@ -175,6 +175,7 @@ LocalHudBuilder.WireViews와 LocalPlaytestBuilder.WireWorldViews가 기본 연�
 
 LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원본은 Art/UI/Icons의 256×256 PNG이며 버튼·로스터·전장 예약·AP가 같은 참조를 사용한다. 코드 판정은 아이콘이나 UI 오브젝트를 참조하지 않는다.
 
+LocalUiPalette는 로비·HUD의 표시 색을 공유한다. LocalMechUiAuthoring은 기존 View와 버튼 참조를 유지하며 두 UI 프리팹에 절삭 프레임·패널·글자 위계와 로비 배치를 적용한다. Art/UI/MechSkin의 Surface/Frame은 64×64 9-slice 스프라이트이고 전장 이미지는 공개 GameRules 지형과 FieldDefinition 바닥 색에서 만든 128×64 홀로그램 미리보기다. LocalBattleSetupView의 fieldFrames·characterLabels는 선택 표시와 실제 로스터 수치·번역을 갱신한다. 프레임·미리보기는 raycastTarget을 끄며 전투 입력/규칙에 관여하지 않는다. 일반 저작·콤팩트 HUD 갱신·로비/기본 맵 재생성 경로도 같은 스킨을 재적용한다.
 
 LocalInlineIconAuthoring은 같은 원본 PNG를 1024×1024 아틀라스와 LocalInlineIcons TMP SpriteAsset으로 묶는다. LocalCompactHudAuthoring이 프리팹 본문에 연결하며 원본 Sprite 임포트 설정은 바꾸지 않는다. LocalActionDescription은 ActionSpec·CharacterSpec·EquipmentSpec·상태 정의에서 문구를 만들고, LocalActionDetailsView는 공통 수치/공개 범위/현재 사용 상태만 연결한다. LocalActionTextTooltip은 TMP link 영역의 마우스 호버·터치 토글과 설명 변경/비활성화 시 닫기를 담당한다. 본문은 고정 글자 크기와 ScrollRect/RectMask2D를 사용해 긴 장비 설명이 메인 창을 밀지 않는다. 전투 판정·예약·쿨다운은 UI에 의존하지 않는다.
 

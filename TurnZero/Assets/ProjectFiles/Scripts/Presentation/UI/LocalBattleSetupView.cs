@@ -26,6 +26,10 @@ namespace TurnZero
         private TMP_Text modeLabel;
         [SerializeField]
         private TMP_Text[] rosterTexts;
+        [SerializeField]
+        private Image[] fieldFrames = new Image[0];
+        [SerializeField]
+        private TMP_Text[] characterLabels = new TMP_Text[0];
         private UnityAction[] fieldHandlers;
         private UnityAction[] deckHandlers;
 
@@ -74,6 +78,12 @@ namespace TurnZero
                 fieldLabels[i].text = (session.Setup.MapIndex == i ? "> " : "") + (i < session.Configuration.Fields.Length
                     ? LocalContentText.Field(session.Configuration.Fields[i])
                     : GameText.Get("ui.empty"));
+
+                if (i < fieldFrames.Length)
+                {
+                    fieldFrames[i].color = session.Setup.MapIndex == i ? LocalUiPalette.Ally : LocalUiPalette.Edge;
+                    fieldLabels[i].color = session.Setup.MapIndex == i ? LocalUiPalette.Target : LocalUiPalette.Text;
+                }
             }
 
             for (int i = 0; i < deckButtons.Length; i++)
@@ -89,6 +99,13 @@ namespace TurnZero
             foreach (TMP_Text text in rosterTexts)
             {
                 text.text = roster;
+            }
+
+            for (int i = 0; i < characterLabels.Length; i++)
+            {
+                CharacterSpec character = rules.Characters[i];
+                characterLabels[i].text = $"<color=#899FAA><size=70%>{i + 1:00}</size></color>  <b>{LocalContentText.Character(character)}</b>\n" +
+                    $"<size=70%><color=#899FAA><sprite index={(int)HudIcon.Health} tint=1> {character.Health} HP</color></size>";
             }
 
             startButton.interactable = !LocalSceneFlow.IsLoading;

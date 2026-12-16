@@ -97,8 +97,8 @@ namespace TurnZero
             for (int i = 0; i < pips.Count; i++)
             {
                 pips[i].color = i < available
-                    ? new Color(0.1f, 0.83f, 0.83f)
-                    : i < view.AP ? new Color(0.96f, 0.69f, 0.21f) : new Color(0.25f, 0.33f, 0.39f);
+                    ? LocalUiPalette.Ally
+                    : i < view.AP ? LocalUiPalette.Reserved : LocalUiPalette.Empty;
             }
             if (rewardFlash == null)
             {
