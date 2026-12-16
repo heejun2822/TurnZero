@@ -42,20 +42,20 @@ namespace TurnZero
             CharacterDefinition definition = session.SelectedId <= 0 ? null : session.Configuration.Characters[slot];
             bool enemy = session.SelectedId > 0 && (session.SelectedId - 1) / GameDefinitions.CharactersPerTeam != view.Player;
 
-            selectedName.text = definition == null ? "SELECT A CHARACTER" : $"#{slot + 1}  {definition.Values.Name.ToUpperInvariant()}";
+            selectedName.text = definition == null ? GameText.Get("ui.select") : $"#{slot + 1}  {LocalContentText.Character(definition.Values)}";
             selectedName.color = Color.white;
             selectedHealth.text = definition == null ? "-/-" : $"{unit?.Health ?? definition.Values.Health}/{definition.Values.Health}";
             selectedStatus.text = unit == null
-                ? enemy ? "NOT OBSERVED" : ""
+                ? enemy ? GameText.Get("ui.unobserved") : ""
                 : unit.Owner != view.Player && view.FindUnit(unit.Id) == null
-                ? "LAST OBSERVED / READ ONLY"
+                ? GameText.Get("ui.last_observed")
                 : !unit.Alive
-                ? unit.Owner != view.Player ? "DEFEATED / READ ONLY"
-                : unit.DiedTurn >= view.Turn ? "DEFEATED / REVIVE NEXT TURN" : "DEFEATED / SELECT REVIVE"
+                ? unit.Owner != view.Player ? GameText.Get("ui.enemy_dead")
+                : unit.DiedTurn >= view.Turn ? GameText.Get("ui.dead_next") : GameText.Get("ui.dead_revive")
                 : unit.Rooted(view.Turn)
-                ? "ROOT / CANNOT MOVE"
+                ? GameText.Get("ui.rooted")
                 : BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, view.Turn)
-                ? "STEALTH / ENEMY CANNOT SEE"
+                ? GameText.Get("ui.stealthed")
                 : "";
 
             selectedPortrait.sprite = definition?.Portrait;

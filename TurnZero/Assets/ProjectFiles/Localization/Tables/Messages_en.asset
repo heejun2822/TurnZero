@@ -1,0 +1,396 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Messages_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: e2694dad427abd1469b114c4d7148c33, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 6369957057759543442
+  m_TableData:
+  - m_Id: 2862595076096
+    m_Localized: Not enough available AP. Cancel or replace another action.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573568
+    m_Localized: Plan one action per character. TAB switches player. ENTER readies
+      your team.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573569
+    m_Localized: BOT READY / Plan your team. ENTER starts resolution.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573570
+    m_Localized: P1 / Place your base on your field. Then deploy five characters
+      inside base vision.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573571
+    m_Localized: Both teams deployed. The first turn starts with 10 AP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573572
+    m_Localized: This enemy has not been observed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573573
+    m_Localized: Q move / W attack / E skill / R equipment / T wait. Double-click
+      a card to focus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573574
+    m_Localized: Enemy information is limited to the latest observation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573575
+    m_Localized: Target selection canceled. Reserved order kept.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573576
+    m_Localized: Choose 1 to 5 distinct equipment types for each team.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573577
+    m_Localized: Available on turn {0}.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862670573578
+    m_Localized: ROOT prevents this movement action this turn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573579
+    m_Localized: Choose an explored entrance, then an explored exit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573580
+    m_Localized: Click a target tile. Right-click moves immediately; drag the selected
+      character to draw a path.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767872
+    m_Localized: P{0} / Place your base on your own field.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767873
+    m_Localized: P{0} / Deploy {1} within base vision.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767874
+    m_Localized: Select a living ally first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767875
+    m_Localized: Choose an explored entrance within range.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767876
+    m_Localized: Entrance set. Choose the portal exit (up to 10 tiles away).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767877
+    m_Localized: Order canceled. Reserved AP released.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767878
+    m_Localized: '{0} reserved. AP is spent when it executes.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767879
+    m_Localized: Team ready. Press READY again to unlock while time remains.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767880
+    m_Localized: Ready canceled. Planning time is unchanged.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767881
+    m_Localized: P{0} perspective. Enemy orders and AP stay private. Your field is
+      below.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767882
+    m_Localized: LOCAL TEST / Planning clock paused. Both ready and Resolve still
+      work.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767883
+    m_Localized: Planning clock resumed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767884
+    m_Localized: DEBUG VISION / Both teams are revealed for local testing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767885
+    m_Localized: Player-limited vision restored.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767886
+    m_Localized: This equipment is not in your chosen deck.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767887
+    m_Localized: '{0} equipped. One crafting material used.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767888
+    m_Localized: Fast-forwarding this resolution.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767889
+    m_Localized: Match complete. Review the result or start a rematch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767890
+    m_Localized: Resolution complete. AP carries over into the next turn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767891
+    m_Localized: LOADING BATTLE...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767892
+    m_Localized: T{0:00}  {1}
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767893
+    m_Localized: PHASE {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767894
+    m_Localized: '{0} / COMPLETE'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767895
+    m_Localized: '{0} / STEP {1} / {2} MOVING'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767896
+    m_Localized: '{0} / {1}'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767897
+    m_Localized: '{0} / {1} / HIT / {2} DAMAGE'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767898
+    m_Localized: '{0} / {1} / NO VISIBLE HIT'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767899
+    m_Localized: KILL REWARD +{0} AP
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767900
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767901
+    m_Localized: This planning phase is closed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767902
+    m_Localized: Select one of your characters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767903
+    m_Localized: Unknown action.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767904
+    m_Localized: Revive next turn while an ally is still alive.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767905
+    m_Localized: This character is defeated. Select REVIVE.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767906
+    m_Localized: Craft an equipment item first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767907
+    m_Localized: Choose a tile on the battlefield.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767908
+    m_Localized: ROOT prevents movement this turn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767909
+    m_Localized: Draw a path within movement range.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767910
+    m_Localized: The path must use adjacent tiles and avoid bases and obstacles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767911
+    m_Localized: Target is outside action range.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767912
+    m_Localized: Choose a valid structure tile within range.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767913
+    m_Localized: Choose an explored structure tile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767914
+    m_Localized: Choose a separate exit within portal range.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767915
+    m_Localized: Portal entrance and exit must be explored.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767916
+    m_Localized: Place on an empty tile in your own field.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767917
+    m_Localized: Deploy inside your base vision.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767918
+    m_Localized: Deployment is finished.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767919
+    m_Localized: This team is not placing characters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767920
+    m_Localized: The automatic deployment preset is invalid for this field or base
+      vision.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767921
+    m_Localized: Craft for a living ally during planning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767922
+    m_Localized: No crafting material or invalid equipment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767923
+    m_Localized: Replacing equipment destroys the current item. Confirm replacement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767924
+    m_Localized: Invalid local match setup.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767925
+    m_Localized: Choose a valid battlefield.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767926
+    m_Localized: A scene is already loading.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767927
+    m_Localized: Scene is not enabled in Build Settings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767928
+    m_Localized: P{0} / Choose a valid equipment deck.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767929
+    m_Localized: P{0} / Unknown equipment.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767930
+    m_Localized: P{0} / Equipment types must be distinct.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767931
+    m_Localized: P{0} / Choose at least one equipment type.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  - m_Id: 2862674767932
+    m_Localized: Deployment complete. Turn 01 begins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767933
+    m_Localized: Planning is closed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767934
+    m_Localized: The submitted turn has ended.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767935
+    m_Localized: Revive inside your base vision on your field.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767936
+    m_Localized: Choose another living ally to swap.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767937
+    m_Localized: Add {0} to the build scene list.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543442
+  references:
+    version: 2
+    RefIds:
+    - rid: 6369957057759543442
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2862670573577
+        - id: 2862674767872
+        - id: 2862674767873
+        - id: 2862674767878
+        - id: 2862674767881
+        - id: 2862674767887
+        - id: 2862674767892
+        - id: 2862674767893
+        - id: 2862674767894
+        - id: 2862674767895
+        - id: 2862674767896
+        - id: 2862674767897
+        - id: 2862674767898
+        - id: 2862674767899
+        - id: 2862674767900
+        - id: 2862674767928
+        - id: 2862674767929
+        - id: 2862674767930
+        - id: 2862674767931
+        - id: 2862674767937

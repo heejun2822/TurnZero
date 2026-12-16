@@ -10,6 +10,7 @@ namespace TurnZero.Tests
 {
     public sealed class MechPresentationTests
     {
+        private LocalTestLocale localeScope;
         private BattleSession session;
         private BattleConfiguration configuration;
         private LocalActorsView actors;
@@ -18,6 +19,8 @@ namespace TurnZero.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            localeScope = new LocalTestLocale();
+            yield return localeScope.Initialize("en");
             timeScale = Time.timeScale;
             yield return SceneManager.LoadSceneAsync(GameDefinitions.LocalBattleScenePath);
             session = Object.FindAnyObjectByType<BattleSession>();
@@ -35,6 +38,7 @@ namespace TurnZero.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            localeScope.Dispose();
             Time.timeScale = timeScale;
             Object.Destroy(session.gameObject);
             Object.Destroy(configuration);

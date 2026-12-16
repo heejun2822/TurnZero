@@ -27,6 +27,7 @@ namespace TurnZero.Editor
             try
             {
                 Apply(root.GetComponentInChildren<LocalBattleHud>(true));
+                LocalLocalizationAuthoring.Apply(root);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally
@@ -315,7 +316,7 @@ namespace TurnZero.Editor
                 values[i] = Label(cell, "Stat value", "-", 19, 0.44f, 0.05f, 0.98f, 0.95f);
                 values[i].alignment = TextAlignmentOptions.Center;
                 RectTransform tooltip = Box(cell, "Tooltip", new Color(0.02f, 0.035f, 0.05f), -i * 1.11f, 1.05f, 3.15f - i * 1.11f, 4.9f);
-                TMP_Text tip = Label(tooltip, "Tooltip label", LocalActionDescription.Tooltip(keywords[i]), 15, 0.035f, 0.05f, 0.965f, 0.95f);
+                TMP_Text tip = Label(tooltip, "Tooltip label", LocalLocalizationAuthoring.EditorText("ui.tooltip." + keywords[i]), 15, 0.035f, 0.05f, 0.965f, 0.95f);
                 tip.alignment = TextAlignmentOptions.MidlineLeft;
                 tooltip.GetComponent<Image>().raycastTarget = false;
                 LocalStatTooltip target = cell.GetComponent<LocalStatTooltip>();

@@ -55,7 +55,8 @@ namespace TurnZero
         public bool RevealAll { get; private set; }
         public bool ShowHelp { get; private set; }
         public bool Running { get; private set; }
-        public string Message { get; private set; }
+        public string Message => currentMessage?.ToString();
+        private LocalMessage currentMessage;
         public GridCell? HoverCell { get; private set; }
         public GridCell? PortalEntrance { get; private set; }
         public int MapIndex => setup.MapIndex;
@@ -63,7 +64,7 @@ namespace TurnZero
         public int[][] EquipmentDecks => setup.EquipmentDecks;
 
         private LocalMatchSetup setup;
-        public List<string> History { get; } = new List<string>();
+        public List<LocalMessage> History { get; } = new List<LocalMessage>();
         public List<GridCell> PathPreview { get; } = new List<GridCell>();
 
         private BattlePlayback replay;
@@ -115,7 +116,7 @@ namespace TurnZero
             HoverCell = null;
             PathPreview.Clear();
             Action = View.FindOrder(SelectedId)?.Action ?? BattleAction.Wait;
-            Message = "Not enough available AP. Cancel or replace another action.";
+            currentMessage = new LocalMessage("message.ap_insufficient");
             Events.Refresh();
             return false;
         }
@@ -198,11 +199,11 @@ namespace TurnZero
 
             if (Match.Tick(clock))
             {
-                Message = "Plan one action per character. TAB switches player. ENTER readies your team.";
+                currentMessage = new LocalMessage("message.planning_intro");
                 if (IsBotMatch)
                 {
                     bot.Prepare(clock);
-                    Message = "BOT READY / Plan your team. ENTER starts resolution.";
+                    currentMessage = new LocalMessage("message.bot_ready");
                 }
 
                 Events.Refresh();
@@ -245,7 +246,7 @@ namespace TurnZero
             PathPreview.Clear();
             ApplyDecks();
             Match.BeginPlacement();
-            Message = "P1 / Place your base on your field. Then deploy five characters inside base vision.";
+            currentMessage = new LocalMessage("message.deploy_intro");
 
             if (setup.QuickDeploy)
             {
@@ -259,7 +260,7 @@ namespace TurnZero
         {
             if (!LocalSceneFlow.ReturnToLobby(out string error))
             {
-                Message = error;
+                currentMessage = LocalErrorText.From(error);
                 Events.Refresh();
             }
         }
@@ -287,14 +288,14 @@ namespace TurnZero
             if (!deployed)
             {
                 Player = Match.PlacementPlayer;
-                Message = error;
+                currentMessage = LocalErrorText.From(error);
                 Events.Refresh();
                 return;
             }
 
             Player = 0;
             SelectedId = 1;
-            Message = "Both teams deployed. The first turn starts with 10 AP.";
+            currentMessage = new LocalMessage("message.auto_deployed");
             Events.Refresh();
         }
 
@@ -314,7 +315,7 @@ namespace TurnZero
             if (id < 1 || id > GameDefinitions.PlayerCount * GameDefinitions.CharactersPerTeam ||
                 unit == null && (id - 1) / GameDefinitions.CharactersPerTeam == Player)
             {
-                Message = "This enemy has not been observed.";
+                currentMessage = new LocalMessage("message.not_observed");
                 Events.Refresh();
 
                 return;
@@ -334,9 +335,9 @@ namespace TurnZero
                 Events.Focus(unit.Owner == Player && !unit.Alive ? view.OwnBase.Cell : unit.Cell);
             }
 
-            Message = unit != null && unit.Owner == Player
-                ? "Q move / W attack / E skill / R equipment / T wait. Double-click a card to focus."
-                : "Enemy information is limited to the latest observation.";
+            currentMessage = unit != null && unit.Owner == Player
+                ? new LocalMessage("message.select_help")
+                : new LocalMessage("message.enemy_info");
             Events.Refresh();
         }
 
@@ -352,7 +353,7 @@ namespace TurnZero
             HoverCell = null;
             PathPreview.Clear();
             Action = View.FindOrder(SelectedId)?.Action ?? BattleAction.Wait;
-            Message = "Target selection canceled. Reserved order kept.";
+            currentMessage = new LocalMessage("message.target_cancel");
             Events.Refresh();
         }
 
@@ -377,7 +378,7 @@ namespace TurnZero
             {
                 if (!Match.SetEquipmentDeck(player, EquipmentDecks[player].Where(i => i >= 0).ToArray()))
                 {
-                    Message = "Choose 1 to 5 distinct equipment types for each team.";
+                    currentMessage = new LocalMessage("message.invalid_deck");
                     Events.Refresh();
 
                     return false;
@@ -427,7 +428,7 @@ namespace TurnZero
 
             if ((int)action < GameDefinitions.CooldownActionCount && Selected.ReadyOn[(int)action] > Match.Turn)
             {
-                Message = $"Available on turn {Selected.ReadyOn[(int)action]}.";
+                currentMessage = new LocalMessage("message.ready_turn", Selected.ReadyOn[(int)action]);
                 Events.Refresh();
 
                 return;
@@ -443,7 +444,7 @@ namespace TurnZero
 
             if (rootBlocked)
             {
-                Message = "ROOT prevents this movement action this turn.";
+                currentMessage = new LocalMessage("message.root_action");
                 Events.Refresh();
 
                 return;
@@ -459,11 +460,11 @@ namespace TurnZero
             PortalEntrance = null;
             HoverCell = null;
 
-            Message = action == BattleAction.Equipment &&
+            currentMessage = action == BattleAction.Equipment &&
                 Selected.Equipment >= 0 &&
                 Rules.Equipment[Selected.Equipment].Effect == EquipmentEffect.Portal
-                ? "Choose an explored entrance, then an explored exit."
-                : "Click a target tile. Right-click moves immediately; drag the selected character to draw a path.";
+                ? new LocalMessage("message.target_portal")
+                : new LocalMessage("message.target_tile");
             Events.Refresh();
         }
 
@@ -483,7 +484,7 @@ namespace TurnZero
 
                 if (!Match.Place(Player, cell, clock, out string error))
                 {
-                    Message = error;
+                    currentMessage = LocalErrorText.From(error);
                 }
                 else
                 {
@@ -492,7 +493,7 @@ namespace TurnZero
                     {
                         if (!bot.Deploy(clock, out string botError))
                         {
-                            Message = botError;
+                            currentMessage = LocalErrorText.From(botError);
                             Events.Refresh();
                             return;
                         }
@@ -508,11 +509,11 @@ namespace TurnZero
                         SelectedId = 1;
                     }
 
-                    Message = Match.Phase == BattlePhase.BasePlacement
-                        ? $"P{Player + 1} / Place your base."
+                    currentMessage = Match.Phase == BattlePhase.BasePlacement
+                        ? new LocalMessage("message.deploy_base", Player + 1)
                         : Match.Phase == BattlePhase.UnitPlacement
-                        ? $"P{Player + 1} / Deploy {Rules.Characters[View.PlacementSlot].Name} within base vision."
-                        : "Deployment complete. Turn 01 begins.";
+                        ? new LocalMessage("message.deploy_character", Player + 1, new LocalMessage("content.character." + Rules.Characters[View.PlacementSlot].Id))
+                        : new LocalMessage("message.deployment_complete");
                 }
 
                 Events.Refresh();
@@ -529,7 +530,7 @@ namespace TurnZero
             {
                 if (Selected == null || Selected.Owner != Player || !Selected.Alive)
                 {
-                    Message = "Select a living ally first.";
+                    currentMessage = new LocalMessage("message.select_living");
                     Events.Refresh();
 
                     return;
@@ -594,14 +595,14 @@ namespace TurnZero
                             Selected.Cell.Distance(cell) > equipment.Action.Range ||
                             cell == View.OwnBase.Cell)
                         {
-                            Message = "Choose an explored entrance within range.";
+                            currentMessage = new LocalMessage("message.portal_entrance");
                             Events.Refresh();
 
                             return;
                         }
 
                         PortalEntrance = cell;
-                        Message = "Entrance set. Choose the portal exit (up to 10 tiles away).";
+                        currentMessage = new LocalMessage("message.portal_exit");
                         Events.Refresh();
 
                         return;
@@ -697,11 +698,11 @@ namespace TurnZero
                 PathPreview.Clear();
             }
 
-            Message = accepted
+            currentMessage = accepted
                 ? order.Action == BattleAction.Wait
-                ? "Order canceled. Reserved AP released."
-                : $"{order.Action.ToString().ToUpperInvariant()} reserved. AP is spent when it executes."
-                : error;
+                ? new LocalMessage("message.order_cancel")
+                : new LocalMessage("message.order_reserved", new LocalMessage("ui.action." + order.Action.ToString().ToLowerInvariant()))
+                : LocalErrorText.From(error);
 
             Events.Refresh();
 
@@ -731,9 +732,9 @@ namespace TurnZero
             }
 
             Armed = false;
-            Message = View.Ready
-                ? "Team ready. Press READY again to unlock while time remains."
-                : "Ready canceled. Planning time is unchanged.";
+            currentMessage = View.Ready
+                ? new LocalMessage("message.team_ready")
+                : new LocalMessage("message.unready");
 
             Events.Refresh();
 
@@ -759,7 +760,7 @@ namespace TurnZero
             PortalEntrance = null;
             HoverCell = null;
 
-            Message = $"P{Player + 1} perspective. Enemy orders and AP stay private. Your field is below.";
+            currentMessage = new LocalMessage("message.perspective", Player + 1);
             Events.Refresh();
         }
 
@@ -771,14 +772,14 @@ namespace TurnZero
             }
 
             Paused = !Paused;
-            Message = Paused ? "LOCAL TEST / Planning clock paused. Both ready and Resolve still work." : "Planning clock resumed.";
+            currentMessage = Paused ? new LocalMessage("message.paused") : new LocalMessage("message.resumed");
             Events.Refresh();
         }
 
         private void ToggleReveal()
         {
             RevealAll = !RevealAll;
-            Message = RevealAll ? "DEBUG VISION / Both teams are revealed for local testing." : "Player-limited vision restored.";
+            currentMessage = RevealAll ? new LocalMessage("message.debug_on") : new LocalMessage("message.debug_off");
             Events.Refresh();
         }
 
@@ -797,15 +798,15 @@ namespace TurnZero
 
             if (!EquipmentDecks[Player].Contains(index))
             {
-                Message = "This equipment is not in your chosen deck.";
+                currentMessage = new LocalMessage("message.not_in_deck");
                 Events.Refresh();
 
                 return;
             }
 
-            Message = Match.Craft(Player, SelectedId, index, replace, out string error, clock)
-                ? $"{Rules.Equipment[index].Name} equipped. One crafting material used."
-                : error;
+            currentMessage = Match.Craft(Player, SelectedId, index, replace, out string error, clock)
+                ? new LocalMessage("message.equipped", new LocalMessage("content.equipment." + Rules.Equipment[index].Id))
+                : LocalErrorText.From(error);
             Events.Refresh();
         }
 
@@ -814,7 +815,7 @@ namespace TurnZero
             if (Running)
             {
                 replay.FastForward = true;
-                Message = "Fast-forwarding this resolution.";
+                currentMessage = new LocalMessage("message.fast_forward");
                 Events.Refresh();
 
                 return;
@@ -845,8 +846,8 @@ namespace TurnZero
                 RevealAll,
                 message =>
                 {
-                    Message = message;
-                    History.Add($"T{Match.Turn:00}  {message}");
+                    currentMessage = message;
+                    History.Add(new LocalMessage("message.log", Match.Turn, message));
 
                     if (History.Count > 32)
                     {
@@ -858,9 +859,9 @@ namespace TurnZero
             Running = false;
             playback = null;
 
-            Message = Match.Phase == BattlePhase.Finished
-                ? "Match complete. Review the result or start a rematch."
-                : "Resolution complete. AP carries over into the next turn.";
+            currentMessage = Match.Phase == BattlePhase.Finished
+                ? new LocalMessage("message.match_complete")
+                : new LocalMessage("message.resolution_complete");
             Events.Refresh();
         }
 

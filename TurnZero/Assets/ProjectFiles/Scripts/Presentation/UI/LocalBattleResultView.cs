@@ -29,8 +29,8 @@ namespace TurnZero
             if (finished)
             {
                 resultText.text = view.Winner == BattleWinner.Draw
-                    ? "DRAW\n<size=28%>THE BATTLE IS OVER</size>"
-                    : $"PLAYER {(view.Winner == BattleWinner.PlayerOne ? 1 : 2)} WINS\n<size=28%>BATTLE COMPLETE / TURN {view.Turn:00}</size>";
+                    ? GameText.Get("ui.draw")
+                    : GameText.Get("ui.win", view.Winner == BattleWinner.PlayerOne ? 1 : 2, view.Turn);
             }
         }
 

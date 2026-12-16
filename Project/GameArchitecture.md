@@ -175,6 +175,7 @@ LocalHudBuilder.WireViews와 LocalPlaytestBuilder.WireWorldViews가 기본 연�
 
 LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원본은 Art/UI/Icons의 256×256 PNG이며 버튼·로스터·전장 예약·AP가 같은 참조를 사용한다. 코드 판정은 아이콘이나 UI 오브젝트를 참조하지 않는다.
 
+
 LocalInlineIconAuthoring은 같은 원본 PNG를 1024×1024 아틀라스와 LocalInlineIcons TMP SpriteAsset으로 묶는다. LocalCompactHudAuthoring이 프리팹 본문에 연결하며 원본 Sprite 임포트 설정은 바꾸지 않는다. LocalActionDescription은 ActionSpec·CharacterSpec·EquipmentSpec·상태 정의에서 문구를 만들고, LocalActionDetailsView는 공통 수치/공개 범위/현재 사용 상태만 연결한다. LocalActionTextTooltip은 TMP link 영역의 마우스 호버·터치 토글과 설명 변경/비활성화 시 닫기를 담당한다. 본문은 고정 글자 크기와 ScrollRect/RectMask2D를 사용해 긴 장비 설명이 메인 창을 밀지 않는다. 전투 판정·예약·쿨다운은 UI에 의존하지 않는다.
 
 BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리하며 Match.Queue를 호출하지 않는다. SelectionClearRequested도 예약을 유지한다. T/대기는 기존 Queue를 통해 예약 예산을 해제한다. R 미장착은 CraftMenuRequested로 UI 선택창을 열고 실제 제작은 기존 CraftRequested와 교체 확인을 사용한다. 최초 미관측 최대 HP는 캐릭터 정의에서 표시하며 숨은 실제 MatchState를 조회하지 않는다.
@@ -362,3 +363,13 @@ DefaultMode는 BattleConfiguration의 실행 기본값이며 설정 화면에서
 LocalBattleVisualAuthoring은 기존 세션 프리팹의 ID를 보존하면서 HP 바·사망 표식·Grid·범위 윤곽·팔레트를 갱신한다. LocalFieldMapBuilder.UpdateGeometry는 기존 논리 칸을 FieldDefinition에 맞는 Tilemap으로 옮기고 확대 시 새 칸을 채운다. LocalCharacterModelAuthoring은 모델 GUID를 유지하면서 원본 Mount 소켓에 메카를 조립하고 세션의 실제 모델·Renderer 참조를 갱신한다. MechMaterialAuthoring은 원본 UV별 프로젝트 머티리얼, MechAnimationAuthoring은 복사한 클립과 공통 상태 컨트롤러를 생성한다. 기본 씬 재생성도 같은 캐릭터/HP 바와 사망 표식 저작 경로를 사용한다. 자세한 편집 절차는 MechAssets.md를 따른다.
 
 LocalBattleReadabilityAuthoring은 전장 가독성 재질·접지 그림자·장치 신호·공유 보조광을 생성하고 기존 저작 흐름 뒤에 연결한다. 전경 재질은 별도 경로에 복제해 외곽 장식과 분리한다. LocalTileView는 바닥/지형 시야색을, LocalActorView와 LocalWorldMarkerView는 공개된 관측 상태에 따른 림·발광·접지 그림자를 갱신한다. 셰이더는 재질 표현만 계산하고 경기 상태를 조회하지 않는다. 접지 Quad는 별도 충돌체나 Update 없이 상위 오브젝트를 따라가며, 비공개 모델은 기존 활성화 판정을 따른다.
+
+
+
+## Localization
+
+LocalLocalizationView는 씬의 Localization 초기화·테이블 로딩·언어 버튼·선택 저장·화면 재표시를 관리한다. 앱 기본 Locale은 ko이며 저장된 ko/en 선택을 복원한다. 패키지 초기화와 테이블 프리로드가 완료되기 전에는 HUD CanvasGroup의 표시/입력을 잠근다. Locale 이벤트와 코루틴은 씬 종료 시 정리한다.
+
+GameText는 UI·Content·Messages의 로드된 StringTable을 조회한다. 캐시는 앱 수명에 속하고 SubsystemRegistration에서 초기화한다. 매 프레임 비동기 로딩이나 대기를 하지 않는다. 정적 라벨은 Unity LocalizeStringEvent, 상황별 라벨은 기존 Render와 LocalActionDescription을 사용한다. LocalContentText는 기존 캐릭터/장비 ID와 전장의 LocalizationKey를 표시 키로 연결한다. LocalMessage는 키·인자를 보관해 과거 로그도 현재 언어로 표시하며 코어의 진단 문자열은 LocalErrorText에서 표시 키로 변환한다. Domain은 Localization 패키지를 참조하지 않는다.
+
+LocalLocalizationAuthoring은 공식 CSV Import/Export와 프리팹 연결을 담당한다. 기존 스크립트가 갱신하는 TMP_Text에는 정적 라벨 이벤트를 겹쳐 붙이지 않는다. 제목·주요 수치는 Bold, 버튼은 Medium, 본문은 Regular로 저작하며 BattleConfiguration.DamageNumberFont는 런타임 피해 숫자에 Bold를 전달한다. 원본 SO 수치·이름/ID와 전투 판정·관측 필터는 유지한다. 시야 밖 공격 큐는 ActorId 0을 익명 문구로 처리한다. [결과물과 관리 절차](Localization.md).

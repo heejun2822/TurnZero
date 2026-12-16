@@ -14,6 +14,7 @@ namespace TurnZero.Tests
 {
     public sealed class BattlePresentationTests
     {
+        private LocalTestLocale localeScope;
         private BattleSession session;
         private BattleConfiguration configuration;
         private CharacterDefinition fragile;
@@ -23,6 +24,8 @@ namespace TurnZero.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            localeScope = new LocalTestLocale();
+            yield return localeScope.Initialize("en");
             yield return SceneManager.LoadSceneAsync(GameDefinitions.LocalBattleScenePath);
             session = Object.FindAnyObjectByType<BattleSession>();
             configuration = Object.Instantiate(session.Configuration);
@@ -46,6 +49,7 @@ namespace TurnZero.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            localeScope.Dispose();
             Object.Destroy(session.gameObject);
             Object.Destroy(configuration);
             Object.Destroy(fragile);

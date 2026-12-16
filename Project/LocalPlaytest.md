@@ -127,6 +127,7 @@ Movement Camera Maximum Distance Ratio의 초기값은 0.72다. 자동 이동 �
 
 ### 3.2. 재생성 도구
 
+
 **TurnZero > Local Playtest > Apply character and field presentation**는 현재 캐릭터/HP 바·사망 표시와 3×3 필드/팔레트를 적용한다. 원본 편집을 보관한 뒤 저작 도구를 사용한다.
 
 로비 첫 번째이자 기본 선택은 **CYBERPUNK DEPOT**다. 순서는 **Cyberpunk Depot → Courtyard → Moss garden → Slate keep**이며 기존 세 전장은 그대로 선택할 수 있다. Courtyard와 같은 지형 배치를 HIVEMIND 콘크리트·설비·도시 외곽으로 표현하며 기지·아이템·포털·관측기도 함께 바뀐다. 새 조합 프리팹의 재생성은 **TurnZero > Local Playtest > Create Cyberpunk comparison field**, 기본 순서만 적용하는 메뉴는 **Use Cyberpunk as default field**다. 원본 팩을 직접 편집하지 않으며 사용 모델과 URP 준비 방식은 WorldAssets.md에서 관리한다.
@@ -171,6 +172,8 @@ dotnet run --project Tools/Checks/TurnZero.Checks.csproj
 이전 씬 Assets/ProjectFiles/Prototype/Scenes/Battle.unity는 회귀용이다. [보관 프로토타입 가이드](Archive/2026-10-28/Prototype.md)의 16×24 맵·4인 편성·옛 조작을 현재 LocalBattle 가이드에 섞지 않는다.
 
 모델 수정 후 **TurnZero → Local Playtest → Update character portraits**로 5종 초상화를 다시 촬영할 수 있다. 모델 외형 일괄 저작과 전체 로컬 콘텐츠 생성에도 같은 촬영 경로가 연결되어 있다.
+
+한글용 TMP 폰트는 `Art/Fonts`의 Pretendard Regular·Medium·Bold SDF 에셋을 사용한다. Dynamic·1024×1024·Multi Atlas와 빌드 시 동적 캐시 초기화를 설정했다. TMP_Text의 Font Asset에 연결하며 원본 OTF는 `Assets/External/Fonts/Pretendard`에 유지한다. [설정·사용법·검증](../TurnZero/Assets/ProjectFiles/Art/Fonts/README.md)에 자세히 정리했다. 로비·인게임 UI와 피해 숫자에 역할별 굵기를 연결했으며 생성 도구도 같은 연결을 유지한다. 로비 오른쪽 위 또는 인게임 설정 창에서 한국어/영어를 바꿀 수 있다. 첫 실행은 한국어이며 선택을 저장한다. [테이블·CSV 위치와 편집 방법](Localization.md)을 따른다.
 
 전장 가독성은 **TurnZero → Local Playtest → Apply battlefield readability**로 갱신한다. 바닥 패턴 대비·전경 림·접지 그림자·아이템 위치 표시와 세션 보조광을 함께 적용한다. 전경 재질은 `Art/Materials/Readability`, 셰이더는 `Art/Shaders`에 있으며 기존 메카/월드 소품 갱신과 전체 씬 재생성 후에도 다시 연결된다. [표현과 관측 기준](WorldAssets.md#전장-가독성), [단계별 화면](../output/world-readability/2026-11-28/README.md)
 

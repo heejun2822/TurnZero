@@ -25,7 +25,7 @@ namespace TurnZero
         public void Render(BattleView view)
         {
             bool autoCamera = cameraRig.CanResumeAuto;
-            readyLabel.text = autoCamera ? "AUTO CAMERA   /   C" : view.Ready ? "UNREADY   /   ENTER" : "READY   /   ENTER";
+            readyLabel.text = GameText.Get(autoCamera ? "ui.auto_camera" : view.Ready ? "ui.unready" : "ui.ready");
             readyButton.interactable = autoCamera || view.Phase == BattlePhase.Planning && !session.Running;
         }
 

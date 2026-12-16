@@ -1,0 +1,348 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Messages Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Messages
+  m_TableCollectionNameGuidString: e2694dad427abd1469b114c4d7148c33
+  m_Entries:
+  - m_Id: 2862595076096
+    m_Key: message.ap_insufficient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573568
+    m_Key: message.planning_intro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573569
+    m_Key: message.bot_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573570
+    m_Key: message.deploy_intro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573571
+    m_Key: message.auto_deployed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573572
+    m_Key: message.not_observed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573573
+    m_Key: message.select_help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573574
+    m_Key: message.enemy_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573575
+    m_Key: message.target_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573576
+    m_Key: message.invalid_deck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573577
+    m_Key: message.ready_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573578
+    m_Key: message.root_action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573579
+    m_Key: message.target_portal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862670573580
+    m_Key: message.target_tile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767872
+    m_Key: message.deploy_base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767873
+    m_Key: message.deploy_character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767874
+    m_Key: message.select_living
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767875
+    m_Key: message.portal_entrance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767876
+    m_Key: message.portal_exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767877
+    m_Key: message.order_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767878
+    m_Key: message.order_reserved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767879
+    m_Key: message.team_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767880
+    m_Key: message.unready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767881
+    m_Key: message.perspective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767882
+    m_Key: message.paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767883
+    m_Key: message.resumed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767884
+    m_Key: message.debug_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767885
+    m_Key: message.debug_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767886
+    m_Key: message.not_in_deck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767887
+    m_Key: message.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767888
+    m_Key: message.fast_forward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767889
+    m_Key: message.match_complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767890
+    m_Key: message.resolution_complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767891
+    m_Key: message.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767892
+    m_Key: message.log
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767893
+    m_Key: message.phase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767894
+    m_Key: message.phase_complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767895
+    m_Key: message.movement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767896
+    m_Key: message.action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767897
+    m_Key: message.hit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767898
+    m_Key: message.miss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767899
+    m_Key: message.reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767900
+    m_Key: message.literal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767901
+    m_Key: message.error.planning_closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767902
+    m_Key: message.error.own_character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767903
+    m_Key: message.error.unknown_action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767904
+    m_Key: message.error.revive_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767905
+    m_Key: message.error.defeated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767906
+    m_Key: message.error.craft_first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767907
+    m_Key: message.error.field_tile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767908
+    m_Key: message.error.root_move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767909
+    m_Key: message.error.path_range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767910
+    m_Key: message.error.path_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767911
+    m_Key: message.error.attack_range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767912
+    m_Key: message.error.structure_tile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767913
+    m_Key: message.error.structure_explored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767914
+    m_Key: message.error.portal_exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767915
+    m_Key: message.error.portal_explored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767916
+    m_Key: message.error.own_tile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767917
+    m_Key: message.error.base_vision
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767918
+    m_Key: message.error.deployment_finished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767919
+    m_Key: message.error.not_placing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767920
+    m_Key: message.error.auto_deploy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767921
+    m_Key: message.error.craft_living
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767922
+    m_Key: message.error.craft_material
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767923
+    m_Key: message.error.replace_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767924
+    m_Key: message.error.setup_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767925
+    m_Key: message.error.field_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767926
+    m_Key: message.error.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767927
+    m_Key: message.error.scene_missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767928
+    m_Key: message.error.deck_invalid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767929
+    m_Key: message.error.equipment_unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767930
+    m_Key: message.error.equipment_distinct
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767931
+    m_Key: message.error.equipment_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767932
+    m_Key: message.deployment_complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767933
+    m_Key: message.error.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767934
+    m_Key: message.error.turn_ended
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767935
+    m_Key: message.error.revive_tile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767936
+    m_Key: message.error.swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2862674767937
+    m_Key: message.error.build_scene
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6369957057759543431
+  references:
+    version: 2
+    RefIds:
+    - rid: 6369957057759543431
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796905938797

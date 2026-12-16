@@ -44,7 +44,10 @@ namespace TurnZero
         public void Render(BattleView view)
         {
             switchButton.interactable = !session.IsBotMatch;
-            switchLabel.text = session.IsBotMatch ? "VS BOT" : $"VIEW P{2 - view.Player}";
+            switchLabel.text = session.IsBotMatch ? GameText.Get("ui.vs_bot") : GameText.Get("ui.view_player", 2 - view.Player);
+            pauseLabel.text = GameText.Get("ui.static.p_pause");
+            resolveLabel.text = GameText.Get("ui.static.space_resolve");
+            revealLabel.text = GameText.Get("ui.static.vision_player");
         }
 
         private void Unbind()

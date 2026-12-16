@@ -1,9 +1,35 @@
+using System.Collections;
 using NUnit.Framework;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.TestTools;
 
 namespace TurnZero.Tests
 {
     public sealed class LocalActionDescriptionTests
     {
+        private Locale previousLocale;
+
+        [UnitySetUp]
+        public IEnumerator InitializeEnglish()
+        {
+            yield return LocalizationSettings.InitializationOperation;
+            previousLocale = LocalizationSettings.SelectedLocale;
+            if (previousLocale == null)
+            {
+                previousLocale = UnityEditor.Localization.LocalizationEditorSettings.GetLocale("ko");
+            }
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en");
+            yield return GameText.Load(LocalizationSettings.SelectedLocale);
+        }
+
+        [UnityTearDown]
+        public IEnumerator RestoreLocale()
+        {
+            LocalizationSettings.SelectedLocale = previousLocale;
+            yield return GameText.Load(previousLocale);
+        }
+
         [Test]
         public void AttackUsesLiveValuesAndDistinguishesSingleTileFromRadius()
         {

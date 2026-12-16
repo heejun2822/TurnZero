@@ -50,7 +50,7 @@ namespace TurnZero
             foreach (GroundItem item in view.Items)
             {
                 Marker($"item/{item.Id}", appearance?.Item != null ? appearance.Item : itemPrefab,
-                    item.Cell, $"CRAFT", new Color(0.96f, 0.72f, 0.25f), true, view.Visible.Contains(item.Cell));
+                    item.Cell, GameText.Get("ui.action.craft"), new Color(0.96f, 0.72f, 0.25f), true, view.Visible.Contains(item.Cell));
             }
 
             foreach (BattleStructure structure in view.Structures)
@@ -61,8 +61,11 @@ namespace TurnZero
                         structure.Kind == StructureKind.PortalExit ? exit : entrance,
                     structure.Cell,
                     structure.Kind == StructureKind.Beacon
-                    ? $"VISION\n{structure.Health} HP"
-                    : $"{(structure.Kind == StructureKind.PortalEntrance ? "IN" : "OUT")}\n{(structure.Completed ? "READY" : $"{structure.ReadyTurn - view.Turn} T")} / {structure.Health} HP",
+                    ? GameText.Get("ui.structure.beacon", structure.Health)
+                    : GameText.Get("ui.structure.portal",
+                        GameText.Get(structure.Kind == StructureKind.PortalEntrance ? "ui.structure.in" : "ui.structure.out"),
+                        structure.Completed ? GameText.Get("ui.structure.ready") : GameText.Get("ui.turns_short", structure.ReadyTurn - view.Turn),
+                        structure.Health),
                     LocalBattleWorld.Team(structure.Owner),
                     structure.Kind == StructureKind.Beacon ? structure.Operational : structure.Completed && structure.Operational,
                     structure.Owner == view.Player || view.Visible.Contains(structure.Cell));

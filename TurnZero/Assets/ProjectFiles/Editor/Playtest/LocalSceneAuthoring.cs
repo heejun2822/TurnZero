@@ -36,6 +36,7 @@ namespace TurnZero.Editor
             module.cancel = null;
             module.move = null;
 
+            LocalLocalizationAuthoring.Apply(root);
             PrefabUtility.SaveAsPrefabAssetAndConnect(
                 root,
                 GameDefinitions.AssetRoot + "Prefabs/LocalLobby.prefab",

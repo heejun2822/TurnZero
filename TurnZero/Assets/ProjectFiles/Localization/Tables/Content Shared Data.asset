@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Content Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Content
+  m_TableCollectionNameGuidString: fd90242198ebc674b978025509aec69e
+  m_Entries:
+  - m_Id: 2859935887360
+    m_Key: content.character.CHR-01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996224
+    m_Key: content.character.CHR-02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996225
+    m_Key: content.character.CHR-03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996226
+    m_Key: content.character.CHR-04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996227
+    m_Key: content.character.CHR-05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996228
+    m_Key: content.skill.CHR-01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996229
+    m_Key: content.skill.CHR-02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996230
+    m_Key: content.skill.CHR-03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996231
+    m_Key: content.skill.CHR-04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996232
+    m_Key: content.skill.CHR-05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996233
+    m_Key: content.equipment.EQP-01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996234
+    m_Key: content.equipment.EQP-02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996235
+    m_Key: content.equipment.EQP-03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996236
+    m_Key: content.equipment_action.EQP-01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996237
+    m_Key: content.equipment_action.EQP-02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996238
+    m_Key: content.equipment_action.EQP-03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996239
+    m_Key: content.equipment_desc.EQP-01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996240
+    m_Key: content.equipment_desc.EQP-02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996241
+    m_Key: content.equipment_desc.EQP-03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996242
+    m_Key: content.burning_ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996243
+    m_Key: content.field.cyberpunk_depot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996244
+    m_Key: content.field.courtyard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996245
+    m_Key: content.field.moss_garden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2860002996246
+    m_Key: content.field.slate_keep
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6369957057759543430
+  references:
+    version: 2
+    RefIds:
+    - rid: 6369957057759543430
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796905938598

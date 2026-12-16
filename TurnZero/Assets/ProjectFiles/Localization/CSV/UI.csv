@@ -1,0 +1,232 @@
+﻿Key,Id,Shared Comments,English(en),English(en) Comments,Korean(ko),Korean(ko) Comments
+"ui.action.move",2859231244288,"","MOVE","","이동",""
+"ui.action.attack",2859369656320,"","ATTACK","","공격",""
+"ui.action.skill",2859373850624,"","SKILL","","스킬",""
+"ui.action.equipment",2859373850625,"","EQUIPMENT","","장비",""
+"ui.action.wait",2859373850626,"","WAIT","","대기",""
+"ui.action.revive",2859373850627,"","REVIVE","","부활",""
+"ui.action.craft",2859373850628,"","CRAFT","","제작",""
+"ui.action.observation",2859373850629,"","OBSERVATION","","관측 정보",""
+"ui.action.craft_equipment",2859373850630,"","CRAFT EQUIPMENT","","장비 제작",""
+"ui.empty",2859373850631,"","EMPTY","","비어 있음",""
+"ui.mode.bot",2859373850632,"","HUMAN VS BOT","","사람 대 봇",""
+"ui.mode.local",2859373850633,"","LOCAL TWO PLAYER","","로컬 2인 대전",""
+"ui.lobby.hint",2859378044928,"","Choose a battlefield and equipment deck, then start a local match.","","전장과 장비 덱을 선택하고 경기를 시작하세요.",""
+"ui.lobby.roster",2859378044929,"","STARTER ROSTER / FIVE DISTINCT CHARACTERS
+{0}","","기본 편성 / 서로 다른 캐릭터 5종
+{0}",""
+"ui.lobby.character",2859378044930,"","{0} {1}HP","","{0} {1}HP",""
+"ui.language",2859378044931,"","English / 한국어","","한국어 / English",""
+"ui.observation",2859378044932,"","Opponent commands are private. Health and status update only when observed; unseen values are last known.","","상대의 예약 행동은 비공개입니다. HP와 상태는 관측할 때 갱신하며, 시야 밖에서는 마지막 관측값을 표시합니다.",""
+"ui.revive_next",2859378044933,"","Revival available next turn","","다음 턴부터 부활 가능",""
+"ui.needs_material",2859378044934,"","Requires a crafting material","","제작 재료 필요",""
+"ui.cooldown",2859378044935,"","On cooldown · Ready on turn {0}","","재사용 대기 중 · {0}턴에 사용 가능",""
+"ui.root_blocks",2859378044936,"","ROOT prevents this action","","고정 상태에서는 사용할 수 없습니다",""
+"ui.ap_insufficient",2859378044937,"","Not enough available AP","","사용 가능한 AP 부족",""
+"ui.phase",2859378044938,"","PHASE {0}","","{0}페이즈",""
+"ui.turn_wrap",2859378044939,"","TURN WRAP","","턴 마무리",""
+"ui.resolving",2859378044940,"","RESOLVING","","시뮬레이션",""
+"ui.turn",2859378044941,"","TURN {0:00}","","{0:00}턴",""
+"ui.phase.setup",2859378044942,"","MATCH SETUP","","경기 설정",""
+"ui.phase.baseplacement",2859378044943,"","DEPLOY BASE","","기지 배치",""
+"ui.phase.unitplacement",2859378044944,"","DEPLOY {0} / 5","","캐릭터 배치 {0} / 5",""
+"ui.phase.turnstart",2859378044945,"","TURNSTART","","턴 시작",""
+"ui.phase.planning",2859378044946,"","PLANNING","","준비",""
+"ui.phase.finished",2859378044947,"","FINISHED","","경기 종료",""
+"ui.header.turn",2859378044948,"","TURN {0:00}  /  {1}","","{0:00}턴  /  {1}",""
+"ui.perspective",2859378044949,"","P{0} PERSPECTIVE","","P{0} 시점",""
+"ui.vs_bot",2859378044950,"","VS BOT","","봇 대전",""
+"ui.debug",2859378044951,"","DEBUG VISION","","전체 시야",""
+"ui.view_player",2859378044952,"","VIEW P{0}","","P{0} 보기",""
+"ui.ready",2859378044953,"","READY   /   ENTER","","준비 완료   /   ENTER",""
+"ui.unready",2859378044954,"","UNREADY   /   ENTER","","준비 취소   /   ENTER",""
+"ui.auto_camera",2859378044955,"","AUTO CAMERA   /   C","","자동 카메라   /   C",""
+"ui.get_ready",2859378044956,"","GET READY","","턴 준비",""
+"ui.turn_banner",2859378044957,"","TURN {0:00}
+<size=35%>+{1} AP  /  PLAN YOUR NEXT MOVE</size>","","{0:00}턴
+<size=35%>+{1} AP  /  다음 행동을 준비하세요</size>",""
+"ui.phase_banner",2859378044958,"","TURN {0:00}
+<size=45%>{1}</size>","","{0:00}턴
+<size=45%>{1}</size>",""
+"ui.draw",2859378044959,"","DRAW
+<size=28%>THE BATTLE IS OVER</size>","","무승부
+<size=28%>경기가 종료되었습니다</size>",""
+"ui.win",2859378044960,"","PLAYER {0} WINS
+<size=28%>BATTLE COMPLETE / TURN {1:00}</size>","","플레이어 {0} 승리
+<size=28%>경기 종료 / {1:00}턴</size>",""
+"ui.select",2859378044961,"","SELECT A CHARACTER","","캐릭터를 선택하세요",""
+"ui.unobserved",2859378044962,"","NOT OBSERVED","","관측되지 않음",""
+"ui.last_observed",2859378044963,"","LAST OBSERVED / READ ONLY","","마지막 관측 / 조회 전용",""
+"ui.enemy_dead",2859378044964,"","DEFEATED / READ ONLY","","사망 / 조회 전용",""
+"ui.dead_next",2859378044965,"","DEFEATED / REVIVE NEXT TURN","","사망 / 다음 턴 부활 가능",""
+"ui.dead_revive",2859378044966,"","DEFEATED / SELECT REVIVE","","사망 / 부활을 선택하세요",""
+"ui.rooted",2859378044967,"","ROOT / CANNOT MOVE","","고정 / 이동 불가",""
+"ui.stealthed",2859378044968,"","STEALTH / ENEMY CANNOT SEE","","은신 / 상대에게 보이지 않음",""
+"ui.status.root",2859378044969,"","ROOT","","고정",""
+"ui.status.stealth",2859378044970,"","STEALTH","","은신",""
+"ui.turns_short",2859378044971,"","{0}T","","{0}턴",""
+"ui.last_seen",2859378044972,"","{0}
+{1} T AGO / {2} HP","","{0}
+{1}턴 전 / {2} HP",""
+"ui.base",2859378044973,"","P{0} BASE
+{1} / {2}","","P{0} 기지
+{1} / {2}",""
+"ui.ap_cap",2859378044974,"","AP CAP","","AP 상한",""
+"ui.craft_info",2859378044975,"","CRAFT / {0} MATERIALS
+One material, no AP. Replacement destroys the current equipment.","","장비 제작 / 재료 {0}개
+재료 1개를 사용하며 AP는 들지 않습니다. 교체하면 기존 장비가 파괴됩니다.",""
+"ui.units.tiles",2859378044976,"","{0} {0:plural:tile|tiles}","","{0}칸",""
+"ui.units.turns",2859378044977,"","{0} {0:plural:turn|turns}","","{0}턴",""
+"ui.units.damage",2859378044978,"","{0} damage","","{0}의 피해",""
+"ui.units.hp",2859378044979,"","{0} HP","","{0} HP",""
+"ui.units.material",2859378044980,"","{0} material","","재료 {0}개",""
+"ui.units.one_tile",2859378044981,"","one tile","","한 칸",""
+"ui.units.radius",2859378044982,"","radius {0}","","반경 {0}칸",""
+"ui.units.ally",2859378044983,"","any living ally","","살아 있는 아군",""
+"ui.units.next_turn",2859382239232,"","next turn","","다음 턴",""
+"ui.units.after_turns",2859382239233,"","after {0} turns","","{0}턴 후",""
+"ui.description.wait",2859382239234,"","Take no action this turn.
+Replaces the previous command and releases its reserved AP.","","이번 턴에 행동하지 않습니다.
+기존 예약을 취소하고 예약 AP를 해제합니다.",""
+"ui.description.revive",2859382239235,"","Return with {0} on a home tile within {1} of your base.
+Requires a living ally and an intact base. Uses this turn's action.","","기지에서 {1} 이내의 자기 진영 타일에 부활해 HP를 {0}까지 회복합니다.
+살아 있는 아군과 온전한 기지가 필요하며, 이번 턴의 행동을 사용합니다.",""
+"ui.description.craft",2859382239236,"","Spend {0} to equip an item from your deck.
+No AP or turn action. Use the material slot to replace equipment.","","{0}를 사용해 덱의 장비를 장착합니다.
+AP나 턴 행동을 사용하지 않습니다. 재료 슬롯으로 장비를 교체할 수 있습니다.",""
+"ui.description.move",2859382239237,"","Move up to {0} along a clear path.","","막히지 않은 경로를 따라 최대 {0} 이동합니다.",""
+"ui.description.move_blocked",2859382239238,"","
+Walls and low obstacles block movement.","","
+벽과 낮은 장애물은 통과할 수 없습니다.",""
+"ui.description.stealth",2859382239239,"","
+Gain {0} before moving for {1}, including this turn.","","
+이동 전에 {0}을 얻으며 이번 턴을 포함해 {1} 유지합니다.",""
+"ui.description.portal",2859382239240,"","Place an entrance within {0}, then an exit within {1} of it.
+Build for {2}, including this turn; opens after phase {3}. Each end has {4}.
+Explored tiles required.","","{0} 이내에 입구를, 입구에서 {1} 이내에 출구를 설치합니다.
+이번 턴을 포함해 {2} 건설하며, 마지막 건설 턴의 {3}페이즈 종료 후 열립니다. 각 끝점은 {4}입니다.
+탐색한 타일에만 설치할 수 있습니다.",""
+"ui.description.swap",2859382239241,"","Choose {0}, anywhere.
+Swap your positions. {1} prevents use.","","거리 제한 없이 {0}을 선택해 위치를 교환합니다.
+{1} 상태에서는 사용할 수 없습니다.",""
+"ui.description.beacon",2859382239242,"","Place a {0} beacon within {1}.
+Reveals {2} and detects {3} after phase {4} ends.
+Explored tiles required; lasts until destroyed.","","{1} 이내에 {0} 관측기를 설치합니다.
+{2} 범위를 밝히고 {4}페이즈 종료 후 {3}을 탐지합니다.
+탐색한 타일에만 설치하며 파괴될 때까지 유지됩니다.",""
+"ui.description.target",2859382239243,"","Target a tile within {0}.
+","","{0} 이내의 타일을 지정합니다.
+",""
+"ui.description.burn",2859382239244,"","Ignite {0} for {1}, including this turn.
+Deal {2} now and each phase {3}; no entry damage.","","{0}에 이번 턴을 포함해 {1} 유지되는 불타는 지대를 만듭니다.
+생성 시와 이후 {3}페이즈마다 {2}를 주며, 이동 진입 피해는 없습니다.",""
+"ui.description.hit",2859382239245,"","Deal {0} to enemies in {1}.","","{1}의 적에게 {0}를 줍니다.",""
+"ui.description.hit_one",2859382239246,"","Deal {0} to enemies on {1}.","","{1}에 있는 적에게 {0}를 줍니다.",""
+"ui.description.root",2859382239247,"","
+Damaged characters gain {0} {1} for {2}.","","
+피해를 입은 적 캐릭터에게 {1}부터 {2} 동안 {0}을 적용합니다.",""
+"ui.tooltip.ap",2859382239248,"","AP is shared by your team. Reserving an action holds AP; it is spent only when the action starts.","","AP는 팀이 공유합니다. 행동 예약 시 AP를 확보하고 실제 행동을 시작할 때 소비합니다.",""
+"ui.tooltip.phase",2859382239249,"","Action phase: lower numbers resolve first. New structures become active after their phase ends.","","행동 페이즈는 번호가 낮을수록 먼저 진행합니다. 새 구조물은 해당 페이즈가 끝난 뒤 활성화됩니다.",""
+"ui.tooltip.cooldown",2859382239250,"","Turns from execution until reuse. Cooldown 1: use on turn T, ready on T+1. Reservation does not start cooldown.","","실행 후 다시 사용할 때까지의 턴 수입니다. 쿨다운 1은 T턴 사용 후 T+1턴에 재사용할 수 있습니다. 예약만으로는 시작하지 않습니다.",""
+"ui.tooltip.range",2859382239251,"","Target distance in orthogonal tiles. Attacks target a fixed tile, even if unseen; they do not track enemies. Structures require explored tiles.","","상하좌우 기준 지정 거리입니다. 공격은 시야와 관계없이 고정 타일을 겨냥하며 적을 추적하지 않습니다. 구조물은 탐색한 타일에 설치합니다.",""
+"ui.tooltip.area",2859382239252,"","Radius from the target in orthogonal tiles. Radius 0 affects one tile. Walls block damage beyond them; low obstacles do not.","","지정 중심에서 상하좌우로 잰 반경입니다. 범위 0은 한 칸입니다. 피해 범위는 벽에 막히며 낮은 장애물은 통과합니다.",""
+"ui.tooltip.damage",2859382239253,"","Each enemy character, base or structure in the affected tiles takes this damage. Allies are not damaged.","","범위 안의 적 캐릭터·기지·구조물이 각각 받는 피해입니다. 아군은 피해를 받지 않습니다.",""
+"ui.tooltip.movement",2859382239254,"","Maximum path length in orthogonal tiles. Walls and low obstacles block the path; units may share tiles. ROOT prevents movement.","","상하좌우 기준 최대 이동 경로 길이입니다. 벽과 낮은 장애물은 통과할 수 없고 캐릭터는 같은 타일에 설 수 있습니다. 고정 상태에서는 이동할 수 없습니다.",""
+"ui.tooltip.root",2859382239255,"","ROOT prevents movement, stealth movement and position swaps. Binding Shot applies it next turn to damaged enemy characters.","","고정은 이동·은신 이동·위치 교환을 막습니다. 속박 사격으로 피해를 입은 적 캐릭터에게 다음 턴 적용됩니다.",""
+"ui.tooltip.stealth",2859382239256,"","STEALTH begins before moving. Enemy beacons can detect it; attacking does not remove it early.","","이동하기 전에 은신이 시작됩니다. 적 관측기에 탐지될 수 있으며 공격해도 일찍 해제되지 않습니다.",""
+"ui.tooltip.burn",2859382239257,"","Creation deals damage immediately. Later ticks use the original skill phase. Entering the field does not deal extra damage.","","생성 즉시 피해를 줍니다. 이후 피해는 원래 스킬의 페이즈에 발생하며 이동으로 진입해도 추가 피해는 없습니다.",""
+"ui.tooltip.portal",2859382239258,"","Creation counts as the first build turn. Opens at the end of its action phase on the final build turn. Builder death does not stop construction.","","생성 턴부터 건설 기간을 셉니다. 마지막 건설 턴의 해당 페이즈 종료 시 열리며 시전자가 죽어도 건설은 계속됩니다.",""
+"ui.tooltip.exit",2859382239259,"","Exit distance is measured from the entrance. Both endpoints must be on explored or currently visible tiles.","","입구에서 출구까지의 거리입니다. 입구와 출구는 모두 탐색했거나 현재 보이는 타일이어야 합니다.",""
+"ui.tooltip.structure",2859382239260,"","Structure HP. A beacon lasts until destroyed. Destroying either portal end removes the pair.","","구조물의 HP입니다. 관측기는 파괴될 때까지 유지되며 포탈 끝점 하나가 파괴되면 양쪽이 사라집니다.",""
+"ui.tooltip.global",2859382239261,"","No distance limit. Choose another living ally. If the target dies before execution, no AP or cooldown is spent.","","거리 제한 없이 다른 살아 있는 아군을 선택합니다. 실행 전에 대상이 사망하면 AP와 쿨다운을 소비하지 않습니다.",""
+"ui.tooltip.revive",2859382239262,"","Choose a valid home tile inside base vision. Revival is available from the turn after death and restores full HP.","","기지 시야 안의 유효한 자기 진영 타일을 선택합니다. 사망 다음 턴부터 부활할 수 있으며 HP를 모두 회복합니다.",""
+"ui.tooltip.health",2859382239263,"","Maximum character HP. Revival restores this amount.","","캐릭터의 최대 HP이며 부활 시 이 수치까지 회복합니다.",""
+"ui.tooltip.craft",2859382239264,"","Crafting consumes one material, no AP and no turn action. Replacing equipment requires confirmation and resets its cooldown.","","제작은 재료 1개를 사용하며 AP나 턴 행동을 사용하지 않습니다. 장비 교체는 확인이 필요하고 장비 쿨다운을 초기화합니다.",""
+"ui.static.two_teams_one_battlefield_your_test_bench",2859382239265,"","TWO TEAMS. ONE BATTLEFIELD. YOUR TEST BENCH.","","두 팀, 하나의 전장. 전략을 시험하세요.",""
+"ui.static.turnzero_lobby",2859382239266,"","TURNZERO / LOBBY","","TURNZERO / 로비",""
+"ui.static.20_x_30_field_five_characters_per_team_simultaneous_turns",2859382239267,"","20 x 30 FIELD  /  FIVE CHARACTERS PER TEAM  /  SIMULTANEOUS TURNS","","20 × 30 전장  /  팀당 캐릭터 5명  /  동시 턴 진행",""
+"ui.static.player_01",2859382239268,"","PLAYER 01","","플레이어 01",""
+"ui.static.player_02",2859382239269,"","PLAYER 02","","플레이어 02",""
+"ui.static.equipment_deck_click_a_slot_to_cycle",2859382239270,"","EQUIPMENT DECK / CLICK A SLOT TO CYCLE","","장비 덱 / 슬롯을 눌러 변경",""
+"ui.static.start_match",2859382239271,"","START MATCH","","경기 시작",""
+"ui.static.quick_deploy",2859382239272,"","QUICK DEPLOY","","빠른 배치",""
+"ui.static.battlefield",2859382239273,"","BATTLEFIELD","","전장",""
+"ui.static.local_playtest_v0_2",2859382239274,"","LOCAL PLAYTEST   /   v0.2","","로컬 플레이테스트   /   v0.2",""
+"ui.static.opponent_intel",2859382239275,"","OPPONENT / INTEL","","상대 / 관측 정보",""
+"ui.static.live_when_seen_last_observed",2859382239276,"","LIVE WHEN SEEN  /  * LAST OBSERVED","","관측 시 갱신  /  * 마지막 관측값",""
+"ui.static.double_click_an_observed_card_to_focus_unknown_information_stays_hidd",2859382239277,"","Double-click an observed card to focus.
+Unknown information stays hidden.","","관측한 카드를 두 번 클릭하면 카메라를 이동합니다.
+알 수 없는 정보는 공개하지 않습니다.",""
+"ui.static.no_equipment",2859382239278,"","NO EQUIPMENT","","장비 없음",""
+"ui.static.ready",2859382239279,"","READY","","준비 완료",""
+"ui.static.wait_0_ap",2859382239280,"","WAIT / 0 AP","","대기 / 0 AP",""
+"ui.static.action_points",2859382239281,"","ACTION POINTS","","행동력",""
+"ui.static.25_ap",2859382239282,"","/ 25 AP","","/ 25 AP",""
+"ui.static.0_reserved",2859382239283,"","0 RESERVED","","예약 0",""
+"ui.static.enter_ready",2859382239284,"","ENTER / READY","","ENTER / 준비 완료",""
+"ui.static.craft_2_upgrade_consumable",2859382239285,"","CRAFT 2 / UPGRADE -- / CONSUMABLE --","","제작 재료 2 / 강화 -- / 소비 --",""
+"ui.static.hp",2859382239286,"","-- / -- HP","","-- / -- HP",""
+"ui.static.click_a_model_or_card",2859382239287,"","CLICK A MODEL OR CARD","","모델 또는 카드를 선택하세요",""
+"ui.static.reserved_wait",2859382239288,"","RESERVED / WAIT","","예약 / 대기",""
+"ui.static.choose_an_action_to_inspect_range_cost_and_priority",2859382239289,"","Choose an action to inspect range, cost and priority.","","행동을 선택해 사거리·비용·페이즈를 확인하세요.",""
+"ui.static.deploy_your_teams_to_begin",2859382239290,"","Deploy your teams to begin.","","양 팀을 배치하고 시작하세요.",""
+"ui.static.command_field_guide",2859382239291,"","COMMAND FIELD GUIDE","","전장 조작 가이드",""
+"ui.static.back_to_battle",2859382239292,"","BACK TO BATTLE","","전투로 돌아가기",""
+"ui.static.tab_view_p2",2859382239293,"","TAB / VIEW P2","","TAB / P2 보기",""
+"ui.static.p_pause",2859382239294,"","P / PAUSE","","P / 일시정지",""
+"ui.static.space_resolve",2859382239295,"","SPACE / RESOLVE","","SPACE / 시뮬레이션",""
+"ui.static.vision_player",2859382239296,"","VISION / PLAYER","","시야 / 플레이어",""
+"ui.static.lobby",2859382239297,"","LOBBY","","로비",""
+"ui.static.battle_complete",2859382239298,"","BATTLE COMPLETE","","경기 종료",""
+"ui.static.the_final_simulation_result_is_shared_by_both_perspectives_restart_to",2859382239299,"","The final simulation result is shared by both perspectives.
+Restart to adjust a field or equipment deck and test again.","","최종 경기 결과는 양 팀에 동일하게 표시됩니다.
+로비에서 전장과 장비 덱을 바꿔 새 경기를 시작할 수 있습니다.",""
+"ui.static.back_to_lobby",2859382239300,"","BACK TO LOBBY","","로비로 돌아가기",""
+"ui.static.inventory_2_craft_materials",2859382239301,"","INVENTORY / 2 CRAFT MATERIALS","","인벤토리 / 제작 재료 2개",""
+"ui.static.close",2859382239302,"","CLOSE","","닫기",""
+"ui.static.replace_equipment",2859382239303,"","REPLACE EQUIPMENT?","","장비를 교체할까요?",""
+"ui.static.the_current_item_is_destroyed_one_crafting_material_will_be_consumed",2859382239304,"","The current item is destroyed.
+One crafting material will be consumed.","","기존 장비가 파괴됩니다.
+제작 재료 1개를 사용합니다.",""
+"ui.static.replace",2859382239305,"","REPLACE","","교체",""
+"ui.static.keep_current",2859382239306,"","KEEP CURRENT","","유지",""
+"ui.static.local_playtest_choose_local_two_player_or_human_vs_bot_below_in_bot",2859382239307,"","LOCAL PLAYTEST / Choose LOCAL TWO PLAYER or HUMAN VS BOT below.
+In bot mode, deploy P1; P2 deploys and readies automatically. Equipment types form a distinct crafting list.
+QUICK DEPLOY is a test shortcut. TAB changes teams only in local two-player mode.","","로컬 플레이테스트 / 아래에서 로컬 2인 또는 사람 대 봇을 선택하세요.
+봇 대전에서는 P1만 배치하면 P2는 자동으로 배치하고 준비합니다. 장비 덱은 서로 다른 제작 장비 목록입니다.
+빠른 배치는 테스트용입니다. TAB 시점 변경은 로컬 2인 모드에서만 가능합니다.",""
+"ui.static.color_39d1be_select_focus_color_click_a_model_or_card_1_5_selec",2859386433536,"","<color=#39D1BE>SELECT & FOCUS</color>
+Click a model or card. 1-5 selects your roster; repeat a key quickly or double-click a card to focus. Click a stacked tile again to cycle observed characters.
+
+<color=#39D1BE>PLAN ONE ACTION</color>
+Q move / W attack / E skill / R equipment / T wait. ESC cancels targeting and keeps your reserved command. Choose an action, then click a tile. Right-click moves immediately. Drag the selected character to draw a manual path. REVIVE appears on defeated ally cards.
+
+<color=#39D1BE>CAMERA & TOUCH</color>
+Drag empty battlefield space to pan. Scroll to zoom. On mobile: drag to pan, pinch to zoom, drag a selected character to draw a path, double-tap a card to focus. Drag or zoom during playback to take control. Press C or AUTO CAMERA to resume.
+
+<color=#E7B768>SOLO TESTING</color>
+HUMAN VS BOT provides an automatic opponent. TAB switches teams in LOCAL TWO PLAYER; each sees their own field below. ENTER locks your team; both ready resolves immediately. P pauses the planning clock. SPACE resolves or fast-forwards. VISION toggles clearly marked debug sight. LOBBY returns to deck and field setup.
+
+Amber AP is reserved; teal is available. Dark slots are empty. Dim enemy values are last observed. A dash means never observed. Local rule assumptions are recorded in DevelopmentPlan.md and the configuration asset.","","<color=#39D1BE>선택과 카메라 이동</color>
+모델이나 카드를 클릭하세요. 숫자 1~5로 캐릭터를 고르고, 같은 키를 빠르게 반복하거나 카드를 두 번 클릭하면 카메라를 이동합니다. 겹친 타일은 반복 클릭으로 관측한 캐릭터를 순환합니다.
+
+<color=#39D1BE>캐릭터마다 행동 하나 예약</color>
+Q 이동 / W 공격 / E 스킬 / R 장비 / T 대기. ESC는 기존 예약을 유지하고 목표 지정을 취소합니다. 행동을 고른 뒤 타일을 클릭하세요. 우클릭으로 즉시 이동하거나 선택한 캐릭터를 드래그해 경로를 그릴 수 있습니다. 사망한 아군은 부활을 선택할 수 있습니다.
+
+<color=#39D1BE>카메라와 터치</color>
+빈 전장을 드래그해 이동하고 휠로 확대합니다. 모바일에서는 드래그로 이동, 두 손가락으로 확대, 선택한 캐릭터 드래그로 경로 지정, 카드 두 번 터치로 카메라 이동을 합니다. 재생 중 드래그·확대하면 수동 제어로 바뀝니다. C 또는 자동 카메라로 복귀합니다.
+
+<color=#E7B768>혼자 테스트하기</color>
+사람 대 봇에서는 상대가 자동으로 행동합니다. 로컬 2인에서는 TAB으로 시점을 바꾸며 자기 진영은 아래에 표시됩니다. ENTER로 준비를 완료하고 양 팀이 완료하면 즉시 시뮬레이션을 시작합니다. P는 준비 시간 정지, SPACE는 시뮬레이션·빠른 재생, 시야는 디버그 공개 전환, 로비는 전장·덱 설정으로 복귀합니다.
+
+금색 AP는 예약, 청록색은 사용 가능한 AP입니다. 어두운 슬롯은 비어 있고, 어두운 상대 정보는 마지막 관측값입니다. -는 아직 관측하지 않았다는 뜻입니다.",""
+"ui.structure.beacon",2859386433537,"","VISION
+{0} HP","","시야
+{0} HP",""
+"ui.structure.in",2859386433538,"","IN","","입구",""
+"ui.structure.out",2859386433539,"","OUT","","출구",""
+"ui.structure.ready",2859386433540,"","READY","","가동",""
+"ui.structure.portal",2859386433541,"","{0}
+{1} / {2} HP","","{0}
+{1} / {2} HP",""
+"ui.unseen_attack",6997331570688,"","UNSEEN ATTACK","","시야 밖 공격",""

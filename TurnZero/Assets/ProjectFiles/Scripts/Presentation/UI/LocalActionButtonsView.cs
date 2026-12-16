@@ -22,7 +22,6 @@ namespace TurnZero
         [SerializeField]
         private Image craftMaterial;
 
-        private static readonly string[] ActionNames = { "MOVE", "ATTACK", "SKILL", "EQUIPMENT", "WAIT" };
         private BattleSession session;
         private UnityAction[] handlers;
         private bool layoutStored;
@@ -83,7 +82,7 @@ namespace TurnZero
                     unit.Equipment >= 0 &&
                     rules.Equipment[unit.Equipment].Effect == EquipmentEffect.Swap);
 
-                actionLabels[i].text = revive ? "REVIVE" : craft ? "CRAFT" : ActionNames[i];
+                actionLabels[i].text = GameText.Get(revive ? "ui.action.revive" : craft ? "ui.action.craft" : "ui.action." + ((BattleAction)i).ToString().ToLowerInvariant());
                 costs[i].text = revive
                     ? $"{BattleCommands.Cost(rules, unit, BattleAction.Revive, view.Turn)} AP"
                     : craft ? "1" : i == 4 ? "0 AP" : spec == null ? "-" : $"{spec.Cost} AP";
@@ -109,12 +108,12 @@ namespace TurnZero
 
                 if (rooted)
                 {
-                    costs[i].text = "ROOT";
+                    costs[i].text = GameText.Get("ui.status.root");
                 }
 
                 if (unit != null && i < 4 && unit.ReadyOn[i] > view.Turn && !revive)
                 {
-                    costs[i].text = $"{unit.ReadyOn[i] - view.Turn}T";
+                    costs[i].text = GameText.Get("ui.turns_short", unit.ReadyOn[i] - view.Turn);
                 }
             }
 

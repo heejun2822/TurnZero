@@ -1,0 +1,832 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 0885873af8414b04082cd0957abd69d0, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 6369957057759543438
+  m_TableData:
+  - m_Id: 2859231244288
+    m_Localized: MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859369656320
+    m_Localized: ATTACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850624
+    m_Localized: SKILL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850625
+    m_Localized: EQUIPMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850626
+    m_Localized: WAIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850627
+    m_Localized: REVIVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850628
+    m_Localized: CRAFT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850629
+    m_Localized: OBSERVATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850630
+    m_Localized: CRAFT EQUIPMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850631
+    m_Localized: EMPTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850632
+    m_Localized: HUMAN VS BOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850633
+    m_Localized: LOCAL TWO PLAYER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044928
+    m_Localized: Choose a battlefield and equipment deck, then start a local match.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044929
+    m_Localized: 'STARTER ROSTER / FIVE DISTINCT CHARACTERS
+
+      {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044930
+    m_Localized: '{0} {1}HP'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044931
+    m_Localized: "English / \uD55C\uAD6D\uC5B4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044932
+    m_Localized: Opponent commands are private. Health and status update only when
+      observed; unseen values are last known.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044933
+    m_Localized: Revival available next turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044934
+    m_Localized: Requires a crafting material
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044935
+    m_Localized: "On cooldown \xB7 Ready on turn {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044936
+    m_Localized: ROOT prevents this action
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044937
+    m_Localized: Not enough available AP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044938
+    m_Localized: PHASE {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044939
+    m_Localized: TURN WRAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044940
+    m_Localized: RESOLVING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044941
+    m_Localized: TURN {0:00}
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044942
+    m_Localized: MATCH SETUP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044943
+    m_Localized: DEPLOY BASE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044944
+    m_Localized: DEPLOY {0} / 5
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044945
+    m_Localized: TURNSTART
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044946
+    m_Localized: PLANNING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044947
+    m_Localized: FINISHED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044948
+    m_Localized: TURN {0:00}  /  {1}
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044949
+    m_Localized: P{0} PERSPECTIVE
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044950
+    m_Localized: VS BOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044951
+    m_Localized: DEBUG VISION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044952
+    m_Localized: VIEW P{0}
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044953
+    m_Localized: READY   /   ENTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044954
+    m_Localized: UNREADY   /   ENTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044955
+    m_Localized: AUTO CAMERA   /   C
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044956
+    m_Localized: GET READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044957
+    m_Localized: 'TURN {0:00}
+
+      <size=35%>+{1} AP  /  PLAN YOUR NEXT MOVE</size>'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044958
+    m_Localized: 'TURN {0:00}
+
+      <size=45%>{1}</size>'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044959
+    m_Localized: 'DRAW
+
+      <size=28%>THE BATTLE IS OVER</size>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044960
+    m_Localized: 'PLAYER {0} WINS
+
+      <size=28%>BATTLE COMPLETE / TURN {1:00}</size>'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044961
+    m_Localized: SELECT A CHARACTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044962
+    m_Localized: NOT OBSERVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044963
+    m_Localized: LAST OBSERVED / READ ONLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044964
+    m_Localized: DEFEATED / READ ONLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044965
+    m_Localized: DEFEATED / REVIVE NEXT TURN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044966
+    m_Localized: DEFEATED / SELECT REVIVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044967
+    m_Localized: ROOT / CANNOT MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044968
+    m_Localized: STEALTH / ENEMY CANNOT SEE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044969
+    m_Localized: ROOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044970
+    m_Localized: STEALTH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044971
+    m_Localized: '{0}T'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044972
+    m_Localized: '{0}
+
+      {1} T AGO / {2} HP'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044973
+    m_Localized: 'P{0} BASE
+
+      {1} / {2}'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044974
+    m_Localized: AP CAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044975
+    m_Localized: 'CRAFT / {0} MATERIALS
+
+      One material, no AP. Replacement destroys
+      the current equipment.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044976
+    m_Localized: '{0} {0:plural:tile|tiles}'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044977
+    m_Localized: '{0} {0:plural:turn|turns}'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044978
+    m_Localized: '{0} damage'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044979
+    m_Localized: '{0} HP'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044980
+    m_Localized: '{0} material'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044981
+    m_Localized: one tile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044982
+    m_Localized: radius {0}
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859378044983
+    m_Localized: any living ally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239232
+    m_Localized: next turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239233
+    m_Localized: after {0} turns
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239234
+    m_Localized: 'Take no action this turn.
+
+      Replaces the previous command
+      and releases its reserved AP.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239235
+    m_Localized: 'Return with {0} on a home tile within {1} of your base.
+
+      Requires
+      a living ally and an intact base. Uses this turn''s action.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239236
+    m_Localized: 'Spend {0} to equip an item from your deck.
+
+      No AP or turn
+      action. Use the material slot to replace equipment.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239237
+    m_Localized: Move up to {0} along a clear path.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239238
+    m_Localized: '
+
+      Walls and low obstacles block movement.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239239
+    m_Localized: '
+
+      Gain {0} before moving for {1}, including this turn.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239240
+    m_Localized: 'Place an entrance within {0}, then an exit within {1} of it.
+
+      Build
+      for {2}, including this turn; opens after phase {3}. Each end has {4}.
+
+      Explored
+      tiles required.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239241
+    m_Localized: 'Choose {0}, anywhere.
+
+      Swap your positions. {1} prevents
+      use.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239242
+    m_Localized: 'Place a {0} beacon within {1}.
+
+      Reveals {2} and detects {3}
+      after phase {4} ends.
+
+      Explored tiles required; lasts until destroyed.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239243
+    m_Localized: 'Target a tile within {0}.
+
+'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239244
+    m_Localized: 'Ignite {0} for {1}, including this turn.
+
+      Deal {2} now and
+      each phase {3}; no entry damage.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239245
+    m_Localized: Deal {0} to enemies in {1}.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239246
+    m_Localized: Deal {0} to enemies on {1}.
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239247
+    m_Localized: '
+
+      Damaged characters gain {0} {1} for {2}.'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859382239248
+    m_Localized: AP is shared by your team. Reserving an action holds AP; it is spent
+      only when the action starts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239249
+    m_Localized: 'Action phase: lower numbers resolve first. New structures become
+      active after their phase ends.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239250
+    m_Localized: 'Turns from execution until reuse. Cooldown 1: use on turn T, ready
+      on T+1. Reservation does not start cooldown.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239251
+    m_Localized: Target distance in orthogonal tiles. Attacks target a fixed tile,
+      even if unseen; they do not track enemies. Structures require explored tiles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239252
+    m_Localized: Radius from the target in orthogonal tiles. Radius 0 affects one
+      tile. Walls block damage beyond them; low obstacles do not.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239253
+    m_Localized: Each enemy character, base or structure in the affected tiles takes
+      this damage. Allies are not damaged.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239254
+    m_Localized: Maximum path length in orthogonal tiles. Walls and low obstacles
+      block the path; units may share tiles. ROOT prevents movement.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239255
+    m_Localized: ROOT prevents movement, stealth movement and position swaps. Binding
+      Shot applies it next turn to damaged enemy characters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239256
+    m_Localized: STEALTH begins before moving. Enemy beacons can detect it; attacking
+      does not remove it early.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239257
+    m_Localized: Creation deals damage immediately. Later ticks use the original
+      skill phase. Entering the field does not deal extra damage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239258
+    m_Localized: Creation counts as the first build turn. Opens at the end of its
+      action phase on the final build turn. Builder death does not stop construction.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239259
+    m_Localized: Exit distance is measured from the entrance. Both endpoints must
+      be on explored or currently visible tiles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239260
+    m_Localized: Structure HP. A beacon lasts until destroyed. Destroying either
+      portal end removes the pair.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239261
+    m_Localized: No distance limit. Choose another living ally. If the target dies
+      before execution, no AP or cooldown is spent.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239262
+    m_Localized: Choose a valid home tile inside base vision. Revival is available
+      from the turn after death and restores full HP.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239263
+    m_Localized: Maximum character HP. Revival restores this amount.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239264
+    m_Localized: Crafting consumes one material, no AP and no turn action. Replacing
+      equipment requires confirmation and resets its cooldown.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239265
+    m_Localized: TWO TEAMS. ONE BATTLEFIELD. YOUR TEST BENCH.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239266
+    m_Localized: TURNZERO / LOBBY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239267
+    m_Localized: 20 x 30 FIELD  /  FIVE CHARACTERS PER TEAM  /  SIMULTANEOUS TURNS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239268
+    m_Localized: PLAYER 01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239269
+    m_Localized: PLAYER 02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239270
+    m_Localized: EQUIPMENT DECK / CLICK A SLOT TO CYCLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239271
+    m_Localized: START MATCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239272
+    m_Localized: QUICK DEPLOY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239273
+    m_Localized: BATTLEFIELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239274
+    m_Localized: LOCAL PLAYTEST   /   v0.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239275
+    m_Localized: OPPONENT / INTEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239276
+    m_Localized: LIVE WHEN SEEN  /  * LAST OBSERVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239277
+    m_Localized: 'Double-click an observed card to focus.
+
+      Unknown information
+      stays hidden.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239278
+    m_Localized: NO EQUIPMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239279
+    m_Localized: READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239280
+    m_Localized: WAIT / 0 AP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239281
+    m_Localized: ACTION POINTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239282
+    m_Localized: / 25 AP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239283
+    m_Localized: 0 RESERVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239284
+    m_Localized: ENTER / READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239285
+    m_Localized: CRAFT 2 / UPGRADE -- / CONSUMABLE --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239286
+    m_Localized: -- / -- HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239287
+    m_Localized: CLICK A MODEL OR CARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239288
+    m_Localized: RESERVED / WAIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239289
+    m_Localized: Choose an action to inspect range, cost and priority.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239290
+    m_Localized: Deploy your teams to begin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239291
+    m_Localized: COMMAND FIELD GUIDE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239292
+    m_Localized: BACK TO BATTLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239293
+    m_Localized: TAB / VIEW P2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239294
+    m_Localized: P / PAUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239295
+    m_Localized: SPACE / RESOLVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239296
+    m_Localized: VISION / PLAYER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239297
+    m_Localized: LOBBY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239298
+    m_Localized: BATTLE COMPLETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239299
+    m_Localized: 'The final simulation result is shared by both perspectives.
+
+      Restart
+      to adjust a field or equipment deck and test again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239300
+    m_Localized: BACK TO LOBBY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239301
+    m_Localized: INVENTORY / 2 CRAFT MATERIALS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239302
+    m_Localized: CLOSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239303
+    m_Localized: REPLACE EQUIPMENT?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239304
+    m_Localized: 'The current item is destroyed.
+
+      One crafting material will
+      be consumed.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239305
+    m_Localized: REPLACE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239306
+    m_Localized: KEEP CURRENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239307
+    m_Localized: 'LOCAL PLAYTEST / Choose LOCAL TWO PLAYER or HUMAN VS BOT below.
+
+      In
+      bot mode, deploy P1; P2 deploys and readies automatically. Equipment types
+      form a distinct crafting list.
+
+      QUICK DEPLOY is a test shortcut. TAB
+      changes teams only in local two-player mode.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433536
+    m_Localized: '<color=#39D1BE>SELECT & FOCUS</color>
+
+      Click a model or card.
+      1-5 selects your roster; repeat a key quickly or double-click a card to focus.
+      Click a stacked tile again to cycle observed characters.
+
+
+      <color=#39D1BE>PLAN
+      ONE ACTION</color>
+
+      Q move / W attack / E skill / R equipment / T wait.
+      ESC cancels targeting and keeps your reserved command. Choose an action, then
+      click a tile. Right-click moves immediately. Drag the selected character to
+      draw a manual path. REVIVE appears on defeated ally cards.
+
+
+      <color=#39D1BE>CAMERA
+      & TOUCH</color>
+
+      Drag empty battlefield space to pan. Scroll to zoom.
+      On mobile: drag to pan, pinch to zoom, drag a selected character to draw a
+      path, double-tap a card to focus. Drag or zoom during playback to take control.
+      Press C or AUTO CAMERA to resume.
+
+
+      <color=#E7B768>SOLO TESTING</color>
+
+      HUMAN
+      VS BOT provides an automatic opponent. TAB switches teams in LOCAL TWO PLAYER;
+      each sees their own field below. ENTER locks your team; both ready resolves
+      immediately. P pauses the planning clock. SPACE resolves or fast-forwards.
+      VISION toggles clearly marked debug sight. LOBBY returns to deck and field
+      setup.
+
+
+      Amber AP is reserved; teal is available. Dark slots are empty.
+      Dim enemy values are last observed. A dash means never observed. Local rule
+      assumptions are recorded in DevelopmentPlan.md and the configuration asset.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433537
+    m_Localized: 'VISION
+
+      {0} HP'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 2859386433538
+    m_Localized: IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433539
+    m_Localized: OUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433540
+    m_Localized: READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433541
+    m_Localized: '{0}
+
+      {1} / {2} HP'
+    m_Metadata:
+      m_Items:
+      - rid: 6369957057759543438
+  - m_Id: 6997331570688
+    m_Localized: UNSEEN ATTACK
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6369957057759543438
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2859378044929
+        - id: 2859378044930
+        - id: 2859378044935
+        - id: 2859378044938
+        - id: 2859378044941
+        - id: 2859378044944
+        - id: 2859378044948
+        - id: 2859378044949
+        - id: 2859378044952
+        - id: 2859378044957
+        - id: 2859378044958
+        - id: 2859378044960
+        - id: 2859378044971
+        - id: 2859378044972
+        - id: 2859378044973
+        - id: 2859378044975
+        - id: 2859378044976
+        - id: 2859378044977
+        - id: 2859378044978
+        - id: 2859378044979
+        - id: 2859378044980
+        - id: 2859378044982
+        - id: 2859382239233
+        - id: 2859382239235
+        - id: 2859382239236
+        - id: 2859382239237
+        - id: 2859382239239
+        - id: 2859382239240
+        - id: 2859382239241
+        - id: 2859382239242
+        - id: 2859382239243
+        - id: 2859382239244
+        - id: 2859382239245
+        - id: 2859382239246
+        - id: 2859382239247
+        - id: 2859386433537
+        - id: 2859386433541

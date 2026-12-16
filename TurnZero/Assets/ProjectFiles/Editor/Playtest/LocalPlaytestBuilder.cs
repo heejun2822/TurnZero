@@ -119,6 +119,7 @@ namespace TurnZero.Editor
             Canvas.ForceUpdateCanvases();
             AssetDatabase.SaveAssets();
 
+            LocalLocalizationAuthoring.Apply(root);
             PrefabUtility.SaveAsPrefabAssetAndConnect(
                 root,
                 GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab",

@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 namespace TurnZero
@@ -29,6 +30,7 @@ namespace TurnZero
         public int RandomSeed = 2471;
         public LocalBattleMode DefaultMode = LocalBattleMode.TwoPlayers;
         [Header("Presentation and camera")]
+        public TMP_FontAsset DamageNumberFont;
         public float MoveSeconds = 0.45f;
         public float MoveStepGapSeconds = 0.2f;
         public float ActionSeconds = 1.6f;

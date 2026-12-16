@@ -14,6 +14,7 @@ namespace TurnZero.Tests
 {
     public sealed class BattlePlaybackTests
     {
+        private LocalTestLocale localeScope;
         private BattleSession session;
         private BattleConfiguration configuration;
         private float timeScale;
@@ -21,6 +22,8 @@ namespace TurnZero.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            localeScope = new LocalTestLocale();
+            yield return localeScope.Initialize("en");
             timeScale = Time.timeScale;
             yield return SceneManager.LoadSceneAsync(GameDefinitions.LocalBattleScenePath);
             session = Object.FindAnyObjectByType<BattleSession>();
@@ -42,6 +45,7 @@ namespace TurnZero.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            localeScope.Dispose();
             Time.timeScale = timeScale;
             Object.Destroy(session.gameObject);
             Object.Destroy(configuration);
@@ -119,7 +123,7 @@ namespace TurnZero.Tests
                 Assert.That(Time.unscaledTime - phaseStart, Is.GreaterThanOrEqualTo(0.06f));
             };
 
-            yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
+            yield return replay.Play(timeline, session.Rules, 0, false, message => messages.Add(message.ToString()));
             CollectionAssert.AreEqual(new[] { 3 }, phases);
             Assert.That(messages.Where(message => message.StartsWith("PHASE")),
                 Is.EquivalentTo(new[] { "PHASE 3", "PHASE 3 / COMPLETE" }));
@@ -178,7 +182,7 @@ namespace TurnZero.Tests
             };
             events.CueRequested += cue => cues++;
 
-            Assert.That(replay.Play(timeline, session.Rules, 0, false, messages.Add).MoveNext(), Is.False);
+            Assert.That(replay.Play(timeline, session.Rules, 0, false, message => messages.Add(message.ToString())).MoveNext(), Is.False);
             Assert.That(phases, Is.Empty);
             Assert.That(messages, Is.Empty);
             Assert.That(cues, Is.Zero);
@@ -189,7 +193,7 @@ namespace TurnZero.Tests
             Assert.That(replay.Display, Is.Null);
 
             replay.FastForward = true;
-            yield return replay.Play(timeline, session.Rules, 0, true, messages.Add);
+            yield return replay.Play(timeline, session.Rules, 0, true, message => messages.Add(message.ToString()));
             CollectionAssert.AreEquivalent(new[] { 2 }, phases);
             Assert.That(cues, Is.EqualTo(1));
         }
@@ -210,7 +214,7 @@ namespace TurnZero.Tests
             int observedAP = before.AP[0];
             events.CueRequested += cue => observedAP = replay.Display.AP[0];
 
-            yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
+            yield return replay.Play(timeline, session.Rules, 0, false, message => messages.Add(message.ToString()));
             Assert.That(messages, Does.Contain("TURN WRAP"));
             Assert.That(messages, Does.Contain("TURN WRAP / COMPLETE"));
             Assert.That(observedAP, Is.EqualTo(after.AP[0]));
@@ -269,7 +273,7 @@ namespace TurnZero.Tests
             List<int> impactDamage = new List<int>();
             events.ImpactRequested += (cue, damage) => impactDamage.Add(damage);
             events.HitRequested += cue => hits++;
-            yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
+            yield return replay.Play(timeline, session.Rules, 0, false, message => messages.Add(message.ToString()));
             Assert.That(hits, Is.EqualTo(1));
             CollectionAssert.AreEqual(new[] { 1, 0, 0 }, impactDamage);
             Assert.That(messages.Any(message => message.Contains("1 DAMAGE")), Is.True);
@@ -280,7 +284,7 @@ namespace TurnZero.Tests
             BattleStatusEffects.Apply(hidden, GameDefinitions.Stealth, timeline.Final.Turn, hidden.Id);
             Assert.That(timeline.Steps[0].VisibleCues(session.Rules, 0, false).Single().UnitDamage, Is.Empty);
             hits = 0;
-            yield return replay.Play(timeline, session.Rules, 0, false, messages.Add);
+            yield return replay.Play(timeline, session.Rules, 0, false, message => messages.Add(message.ToString()));
             Assert.That(hits, Is.Zero);
         }
 

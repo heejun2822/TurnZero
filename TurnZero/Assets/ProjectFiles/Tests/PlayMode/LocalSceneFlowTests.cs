@@ -12,11 +12,14 @@ namespace TurnZero.Tests
 {
     public sealed class LocalSceneFlowTests
     {
+        private LocalTestLocale localeScope;
         private LocalLobbySession lobby;
 
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            localeScope = new LocalTestLocale();
+            yield return localeScope.Initialize("en");
             yield return SceneManager.LoadSceneAsync(GameDefinitions.LocalLobbyScenePath);
             yield return null;
             lobby = Object.FindAnyObjectByType<LocalLobbySession>();
@@ -32,6 +35,12 @@ namespace TurnZero.Tests
             {
                 lobby.Setup.EquipmentDecks[player] = new[] { 0, 1, 2, -1, -1 };
             }
+        }
+
+        [TearDown]
+        public void RestoreLocale()
+        {
+            localeScope.Dispose();
         }
 
         [UnityTest]
@@ -166,6 +175,7 @@ namespace TurnZero.Tests
             yield return null;
             Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(path));
             Assert.That(LocalSceneFlow.IsLoading, Is.False);
+            yield return LocalTestLocale.WaitForUi();
         }
     }
 }

@@ -36,9 +36,9 @@ namespace TurnZero
 
             if (unit == null || unit.Owner != view.Player)
             {
-                title.text = "OBSERVATION";
+                title.text = GameText.Get("ui.action.observation");
                 icon.sprite = icons.Get(HudIcon.Health);
-                description.SetText("Opponent commands are private. Health and status update only when observed; unseen values are last known.");
+                description.SetText(GameText.Get("ui.observation"));
                 return;
             }
 
@@ -46,35 +46,35 @@ namespace TurnZero
             icon.sprite = icons.ForAction(action);
             if (!unit.Alive && action != BattleAction.Wait)
             {
-                title.text = "REVIVE";
+                title.text = GameText.Get("ui.action.revive");
                 icon.sprite = icons.ForAction(BattleAction.Revive);
                 values[0].text = BattleCommands.Cost(session.Rules, unit, BattleAction.Revive, view.Turn).ToString();
                 values[1].text = GameDefinitions.RevivePhase.ToString();
                 description.SetText(LocalActionDescription.Body(session.Rules, unit, BattleAction.Revive));
-                availability.text = unit.DiedTurn >= view.Turn ? "Revival available next turn" : Availability(view, unit, BattleAction.Revive);
+                availability.text = unit.DiedTurn >= view.Turn ? GameText.Get("ui.revive_next") : Availability(view, unit, BattleAction.Revive);
                 return;
             }
 
             if (action == BattleAction.Equipment && unit.Equipment < 0)
             {
-                title.text = "CRAFT EQUIPMENT";
+                title.text = GameText.Get("ui.action.craft_equipment");
                 icon.sprite = icons.Get(HudIcon.Craft);
                 values[0].text = "0";
                 description.SetText(LocalActionDescription.Body(session.Rules, unit, action));
-                availability.text = view.Materials < 1 ? "Requires a crafting material" : "";
+                availability.text = view.Materials < 1 ? GameText.Get("ui.needs_material") : "";
                 return;
             }
 
             ActionSpec spec = BattleCommands.Spec(session.Rules, unit, action);
             if (spec == null || action == BattleAction.Wait)
             {
-                title.text = "WAIT";
+                title.text = GameText.Get("ui.action.wait");
                 values[0].text = "0";
                 description.SetText(LocalActionDescription.Body(session.Rules, unit, BattleAction.Wait));
                 return;
             }
 
-            title.text = spec.Name.ToUpperInvariant();
+            title.text = LocalContentText.Action(session.Rules, unit, action);
             values[0].text = spec.Cost.ToString();
             values[1].text = spec.Priority.ToString();
             values[2].text = spec.Cooldown.ToString();
@@ -86,7 +86,7 @@ namespace TurnZero
         {
             if ((int)action < GameDefinitions.CooldownActionCount && unit.ReadyOn[(int)action] > view.Turn)
             {
-                return $"On cooldown · Ready on turn {unit.ReadyOn[(int)action]}";
+                return GameText.Get("ui.cooldown", unit.ReadyOn[(int)action]);
             }
 
             bool movement = action == BattleAction.Move ||
@@ -94,10 +94,10 @@ namespace TurnZero
                 action == BattleAction.Equipment && unit.Equipment >= 0 && session.Rules.Equipment[unit.Equipment].Effect == EquipmentEffect.Swap;
             if (unit.Rooted(view.Turn) && movement)
             {
-                return "ROOT prevents this action";
+                return GameText.Get("ui.root_blocks");
             }
 
-            return session.CanAffordAction(action) ? "" : "Not enough available AP";
+            return session.CanAffordAction(action) ? "" : GameText.Get("ui.ap_insufficient");
         }
     }
 }

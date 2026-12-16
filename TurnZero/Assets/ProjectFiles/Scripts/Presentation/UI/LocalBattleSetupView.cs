@@ -72,8 +72,8 @@ namespace TurnZero
                     i < session.Configuration.Fields.Length;
 
                 fieldLabels[i].text = (session.Setup.MapIndex == i ? "> " : "") + (i < session.Configuration.Fields.Length
-                    ? session.Configuration.Fields[i].DisplayName.ToUpperInvariant()
-                    : "EMPTY");
+                    ? LocalContentText.Field(session.Configuration.Fields[i])
+                    : GameText.Get("ui.empty"));
             }
 
             for (int i = 0; i < deckButtons.Length; i++)
@@ -81,10 +81,10 @@ namespace TurnZero
                 int type = session.Setup.EquipmentDecks[i / GameDefinitions.EquipmentDeckSlots][i % GameDefinitions.EquipmentDeckSlots];
                 deckButtons[i].interactable = !LocalSceneFlow.IsLoading && (!session.IsBotMatch || i / GameDefinitions.EquipmentDeckSlots == 0);
 
-                deckLabels[i].text = $"{i % GameDefinitions.EquipmentDeckSlots + 1}\n" + (type < 0 ? "EMPTY" : rules.Equipment[type].Name.ToUpperInvariant());
+                deckLabels[i].text = $"{i % GameDefinitions.EquipmentDeckSlots + 1}\n" + (type < 0 ? GameText.Get("ui.empty") : LocalContentText.Equipment(rules.Equipment[type]));
             }
 
-            string roster = "STARTER ROSTER / FIVE DISTINCT CHARACTERS\n" + string.Join(" / ", rules.Characters.Select(c => $"{c.Name.ToUpperInvariant()} {c.Health}HP"));
+            string roster = GameText.Get("ui.lobby.roster", string.Join(" / ", rules.Characters.Select(c => GameText.Get("ui.lobby.character", LocalContentText.Character(c), c.Health))));
 
             foreach (TMP_Text text in rosterTexts)
             {
@@ -94,8 +94,8 @@ namespace TurnZero
             startButton.interactable = !LocalSceneFlow.IsLoading;
             autoDeployButton.interactable = !LocalSceneFlow.IsLoading;
             modeButton.interactable = !LocalSceneFlow.IsLoading;
-            messageText.text = session.Message ?? "Choose a battlefield and equipment deck, then start a local match.";
-            modeLabel.text = session.IsBotMatch ? "HUMAN VS BOT" : "LOCAL TWO PLAYER";
+            messageText.text = session.Message ?? GameText.Get("ui.lobby.hint");
+            modeLabel.text = GameText.Get(session.IsBotMatch ? "ui.mode.bot" : "ui.mode.local");
         }
 
         private void ToggleMode()

@@ -16,7 +16,8 @@ namespace TurnZero
         public GameRules Rules { get; private set; }
         public LocalMatchSetup Setup { get; private set; }
         public bool IsBotMatch => Setup.Mode == LocalBattleMode.HumanVsBot;
-        public string Message { get; private set; }
+        public string Message => currentMessage?.ToString();
+        private LocalMessage currentMessage;
 
         private void Awake()
         {
@@ -44,7 +45,7 @@ namespace TurnZero
             }
 
             Setup.MapIndex = field;
-            Message = null;
+            currentMessage = null;
             Changed?.Invoke();
         }
 
@@ -75,7 +76,7 @@ namespace TurnZero
             while (duplicate);
 
             deck[slot] = candidate;
-            Message = null;
+            currentMessage = null;
             Changed?.Invoke();
         }
 
@@ -96,7 +97,7 @@ namespace TurnZero
                 }
             }
 
-            Message = null;
+            currentMessage = null;
             Changed?.Invoke();
         }
 
@@ -115,7 +116,7 @@ namespace TurnZero
             LocalMatchSetup selection = Setup.Copy();
             selection.QuickDeploy = quickDeploy;
             bool started = LocalSceneFlow.StartMatch(configuration, selection, out string error);
-            Message = started ? "LOADING BATTLE..." : error;
+            currentMessage = started ? new LocalMessage("message.loading") : LocalErrorText.From(error);
             Changed?.Invoke();
         }
 

@@ -117,7 +117,7 @@ namespace TurnZero
 
         private IEnumerator Reward(int amount)
         {
-            headingText.text = amount > 0 ? $"+{amount} AP" : "AP CAP";
+            headingText.text = amount > 0 ? $"+{amount} AP" : GameText.Get("ui.ap_cap");
             for (float elapsed = 0; elapsed < 0.7f; elapsed += Time.unscaledDeltaTime)
             {
                 headingText.color = Color.Lerp(Color.white, new Color(1, 0.72f, 0.2f), Mathf.PingPong(elapsed * 4, 1));

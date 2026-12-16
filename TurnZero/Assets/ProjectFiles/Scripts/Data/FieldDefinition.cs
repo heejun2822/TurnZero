@@ -9,6 +9,7 @@ namespace TurnZero
     public sealed class FieldDefinition : ScriptableObject
     {
         public string DisplayName = "Stone courtyard";
+        public string LocalizationKey;
         public int Width = GameDefinitions.DefaultFieldWidth;
         public int HomeHeight = GameDefinitions.DefaultHomeHeight;
         public int NeutralHeight = GameDefinitions.DefaultNeutralHeight;

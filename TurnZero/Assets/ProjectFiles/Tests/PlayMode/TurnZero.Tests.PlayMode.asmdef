@@ -1,6 +1,18 @@
 {
   "name": "TurnZero.Tests.PlayMode",
   "rootNamespace": "TurnZero.Tests",
-  "references": ["TurnZero.Domain", "TurnZero.Runtime", "Unity.Cinemachine", "Unity.InputSystem", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.RenderPipelines.Universal.Runtime"],
-  "optionalUnityReferences": ["TestAssemblies"]
+  "references": [
+    "TurnZero.Domain",
+    "TurnZero.Runtime",
+    "Unity.Cinemachine",
+    "Unity.InputSystem",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.Localization",
+    "Unity.ResourceManager"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
 }

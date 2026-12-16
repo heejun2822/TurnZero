@@ -20,6 +20,7 @@ namespace TurnZero.Tests
 {
     public sealed class LocalPlaytestSmokeTests
     {
+        private LocalTestLocale localeScope;
         private BattleSession session;
         private GameObject root;
         private BattleConfiguration configuration;
@@ -42,6 +43,8 @@ namespace TurnZero.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            localeScope = new LocalTestLocale();
+            yield return localeScope.Initialize("en");
             background = InputSystem.settings.backgroundBehavior;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 
@@ -80,6 +83,7 @@ namespace TurnZero.Tests
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            localeScope.Dispose();
             Object.Destroy(root);
             Object.Destroy(configuration);
             InputSystem.settings.backgroundBehavior = background;
@@ -283,6 +287,7 @@ namespace TurnZero.Tests
             yield return null;
             Assert.That(SceneManager.GetActiveScene().path, Is.EqualTo(GameDefinitions.LocalLobbyScenePath));
             Assert.That(previous == null, Is.True);
+            yield return LocalTestLocale.WaitForUi();
             LocalLobbySession lobby = Object.FindAnyObjectByType<LocalLobbySession>();
             Assert.That(lobby, Is.Not.Null);
             Button mode = GameObject.Find("Match mode").GetComponent<Button>();

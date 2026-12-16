@@ -24,11 +24,11 @@ namespace TurnZero
 
             if (phaseStarting)
             {
-                phaseBannerText.text = $"TURN {view.Turn:00}\n<size=45%>{BattlePlayback.PhaseTitle(session.PlaybackPhase)}</size>";
+                phaseBannerText.text = GameText.Get("ui.phase_banner", view.Turn, BattlePlayback.PhaseTitle(session.PlaybackPhase));
             }
             else if (starting)
             {
-                phaseBannerText.text = $"TURN {view.Turn:00}\n<size=35%>+{session.Rules.TurnIncome} AP  /  PLAN YOUR NEXT MOVE</size>";
+                phaseBannerText.text = GameText.Get("ui.turn_banner", view.Turn, session.Rules.TurnIncome);
             }
         }
     }

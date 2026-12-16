@@ -13,6 +13,7 @@ namespace TurnZero
         private BattlePhase renderedPhase;
         private int renderedSeconds = -1;
         private bool rendered;
+        private string renderedLocale;
 
         public void Bind(BattleSession value)
         {
@@ -37,17 +38,18 @@ namespace TurnZero
         {
             int seconds = Mathf.CeilToInt((float)session.SecondsLeft);
 
-            if (rendered && renderedPhase == phase && renderedSeconds == seconds)
+            if (rendered && renderedPhase == phase && renderedSeconds == seconds && renderedLocale == GameText.LocaleCode)
             {
                 return;
             }
 
             rendered = true;
+            renderedLocale = GameText.LocaleCode;
             renderedPhase = phase;
             renderedSeconds = seconds;
             timerText.text = phase == BattlePhase.Planning
                 ? $"{seconds / 60:00}:{seconds % 60:00}"
-                : phase == BattlePhase.TurnStart ? "GET READY" : "--";
+                : phase == BattlePhase.TurnStart ? GameText.Get("ui.get_ready") : "--";
         }
     }
 }

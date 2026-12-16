@@ -49,15 +49,20 @@ namespace TurnZero
 
         public static string PhaseTitle(int phase)
         {
-            if (phase >= GameDefinitions.RevivePhase && phase <= GameDefinitions.LastActionPhase)
-            {
-                return $"PHASE {phase}";
-            }
-
-            return phase == GameDefinitions.TurnWrapPhase ? "TURN WRAP" : "RESOLVING";
+            return PhaseMessage(phase).ToString();
         }
 
-        public IEnumerator Play(BattleTimeline timeline, GameRules rules, int player, bool revealAll, Action<string> announce)
+        private static LocalMessage PhaseMessage(int phase)
+        {
+            if (phase >= GameDefinitions.RevivePhase && phase <= GameDefinitions.LastActionPhase)
+            {
+                return new LocalMessage("message.phase", phase);
+            }
+
+            return new LocalMessage(phase == GameDefinitions.TurnWrapPhase ? "ui.turn_wrap" : "ui.resolving");
+        }
+
+        public IEnumerator Play(BattleTimeline timeline, GameRules rules, int player, bool revealAll, Action<LocalMessage> announce)
         {
             int movementStep = 0;
             bool movementFramed = false;
@@ -76,7 +81,7 @@ namespace TurnZero
                     PhaseStarting = true;
                     movementStep = 0;
                     movementFramed = false;
-                    announce(PhaseTitle(Phase));
+                    announce(PhaseMessage(Phase));
                     Refresh();
                     yield return Delay(configuration.PhaseIntroSeconds);
                     PhaseStarting = false;
@@ -95,7 +100,7 @@ namespace TurnZero
 
                         Refresh();
                         movementStep++;
-                        announce($"{PhaseTitle(Phase)} / STEP {movementStep} / {cues.Length} MOVING");
+                        announce(new LocalMessage("message.movement", PhaseMessage(Phase), movementStep, cues.Length));
                         if (!FastForward && !movementFramed)
                         {
                             movementFramed = FrameMovement(timeline, index, rules, player, revealAll, cues);
@@ -123,7 +128,7 @@ namespace TurnZero
                         string actor = cue.ActorId > 0
                             ? $"P{cue.Owner + 1} #{(cue.ActorId - 1) % GameDefinitions.CharactersPerTeam + 1}"
                             : $"P{cue.Owner + 1}";
-                        announce($"{actor} / {cue.Label}");
+                        announce(new LocalMessage("message.action", actor, LocalContentText.Cue(rules, cue)));
 
                         if (cue.Kind == CueKind.Reward)
                         {
@@ -150,7 +155,7 @@ namespace TurnZero
 
                         if (attack)
                         {
-                            announce($"{actor} / {cue.Label} / " + (damage > 0 ? $"HIT / {damage} DAMAGE" : "NO VISIBLE HIT"));
+                            announce(new LocalMessage(damage > 0 ? "message.hit" : "message.miss", actor, LocalContentText.Cue(rules, cue), damage));
                             Refresh();
                             events.Impact(cue, damage);
 
@@ -201,7 +206,7 @@ namespace TurnZero
                 if (Phase == step.Phase &&
                     (index == timeline.Steps.Count - 1 || timeline.Steps[index + 1].Phase != Phase))
                 {
-                    announce($"{PhaseTitle(Phase)} / COMPLETE");
+                    announce(new LocalMessage("message.phase_complete", PhaseMessage(Phase)));
                     Refresh();
                     yield return Delay(configuration.ResultHoldSeconds);
                 }

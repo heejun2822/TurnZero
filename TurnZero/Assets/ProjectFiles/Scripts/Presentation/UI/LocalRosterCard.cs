@@ -99,7 +99,7 @@ namespace TurnZero
                 : enemy ? new Color(0.49f, 0.17f, 0.18f) : new Color(0.045f, 0.3f, 0.3f);
             healthTrack.color = visible ? new Color(0.16f, 0.25f, 0.3f) : new Color(0.094f, 0.153f, 0.192f);
             observationBadge.SetActive(enemy && unit == null);
-            statusText.text = observation == null ? "-" : $"{Mathf.Max(0, view.Turn - observation.Turn)}T";
+            statusText.text = observation == null ? "-" : GameText.Get("ui.turns_short", Mathf.Max(0, view.Turn - observation.Turn));
             equipmentText.gameObject.SetActive(false);
             BattleOrder order = view.FindOrder(id);
             BattleAction action = order?.Action ?? BattleAction.Wait;

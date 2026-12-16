@@ -1,0 +1,632 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: 0885873af8414b04082cd0957abd69d0
+  m_Entries:
+  - m_Id: 2859231244288
+    m_Key: ui.action.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859369656320
+    m_Key: ui.action.attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850624
+    m_Key: ui.action.skill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850625
+    m_Key: ui.action.equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850626
+    m_Key: ui.action.wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850627
+    m_Key: ui.action.revive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850628
+    m_Key: ui.action.craft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850629
+    m_Key: ui.action.observation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850630
+    m_Key: ui.action.craft_equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850631
+    m_Key: ui.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850632
+    m_Key: ui.mode.bot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859373850633
+    m_Key: ui.mode.local
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044928
+    m_Key: ui.lobby.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044929
+    m_Key: ui.lobby.roster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044930
+    m_Key: ui.lobby.character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044931
+    m_Key: ui.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044932
+    m_Key: ui.observation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044933
+    m_Key: ui.revive_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044934
+    m_Key: ui.needs_material
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044935
+    m_Key: ui.cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044936
+    m_Key: ui.root_blocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044937
+    m_Key: ui.ap_insufficient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044938
+    m_Key: ui.phase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044939
+    m_Key: ui.turn_wrap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044940
+    m_Key: ui.resolving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044941
+    m_Key: ui.turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044942
+    m_Key: ui.phase.setup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044943
+    m_Key: ui.phase.baseplacement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044944
+    m_Key: ui.phase.unitplacement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044945
+    m_Key: ui.phase.turnstart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044946
+    m_Key: ui.phase.planning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044947
+    m_Key: ui.phase.finished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044948
+    m_Key: ui.header.turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044949
+    m_Key: ui.perspective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044950
+    m_Key: ui.vs_bot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044951
+    m_Key: ui.debug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044952
+    m_Key: ui.view_player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044953
+    m_Key: ui.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044954
+    m_Key: ui.unready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044955
+    m_Key: ui.auto_camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044956
+    m_Key: ui.get_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044957
+    m_Key: ui.turn_banner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044958
+    m_Key: ui.phase_banner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044959
+    m_Key: ui.draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044960
+    m_Key: ui.win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044961
+    m_Key: ui.select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044962
+    m_Key: ui.unobserved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044963
+    m_Key: ui.last_observed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044964
+    m_Key: ui.enemy_dead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044965
+    m_Key: ui.dead_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044966
+    m_Key: ui.dead_revive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044967
+    m_Key: ui.rooted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044968
+    m_Key: ui.stealthed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044969
+    m_Key: ui.status.root
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044970
+    m_Key: ui.status.stealth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044971
+    m_Key: ui.turns_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044972
+    m_Key: ui.last_seen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044973
+    m_Key: ui.base
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044974
+    m_Key: ui.ap_cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044975
+    m_Key: ui.craft_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044976
+    m_Key: ui.units.tiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044977
+    m_Key: ui.units.turns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044978
+    m_Key: ui.units.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044979
+    m_Key: ui.units.hp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044980
+    m_Key: ui.units.material
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044981
+    m_Key: ui.units.one_tile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044982
+    m_Key: ui.units.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859378044983
+    m_Key: ui.units.ally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239232
+    m_Key: ui.units.next_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239233
+    m_Key: ui.units.after_turns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239234
+    m_Key: ui.description.wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239235
+    m_Key: ui.description.revive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239236
+    m_Key: ui.description.craft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239237
+    m_Key: ui.description.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239238
+    m_Key: ui.description.move_blocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239239
+    m_Key: ui.description.stealth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239240
+    m_Key: ui.description.portal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239241
+    m_Key: ui.description.swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239242
+    m_Key: ui.description.beacon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239243
+    m_Key: ui.description.target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239244
+    m_Key: ui.description.burn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239245
+    m_Key: ui.description.hit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239246
+    m_Key: ui.description.hit_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239247
+    m_Key: ui.description.root
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239248
+    m_Key: ui.tooltip.ap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239249
+    m_Key: ui.tooltip.phase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239250
+    m_Key: ui.tooltip.cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239251
+    m_Key: ui.tooltip.range
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239252
+    m_Key: ui.tooltip.area
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239253
+    m_Key: ui.tooltip.damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239254
+    m_Key: ui.tooltip.movement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239255
+    m_Key: ui.tooltip.root
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239256
+    m_Key: ui.tooltip.stealth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239257
+    m_Key: ui.tooltip.burn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239258
+    m_Key: ui.tooltip.portal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239259
+    m_Key: ui.tooltip.exit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239260
+    m_Key: ui.tooltip.structure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239261
+    m_Key: ui.tooltip.global
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239262
+    m_Key: ui.tooltip.revive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239263
+    m_Key: ui.tooltip.health
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239264
+    m_Key: ui.tooltip.craft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239265
+    m_Key: ui.static.two_teams_one_battlefield_your_test_bench
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239266
+    m_Key: ui.static.turnzero_lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239267
+    m_Key: ui.static.20_x_30_field_five_characters_per_team_simultaneous_turns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239268
+    m_Key: ui.static.player_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239269
+    m_Key: ui.static.player_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239270
+    m_Key: ui.static.equipment_deck_click_a_slot_to_cycle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239271
+    m_Key: ui.static.start_match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239272
+    m_Key: ui.static.quick_deploy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239273
+    m_Key: ui.static.battlefield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239274
+    m_Key: ui.static.local_playtest_v0_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239275
+    m_Key: ui.static.opponent_intel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239276
+    m_Key: ui.static.live_when_seen_last_observed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239277
+    m_Key: ui.static.double_click_an_observed_card_to_focus_unknown_information_stays_hidd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239278
+    m_Key: ui.static.no_equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239279
+    m_Key: ui.static.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239280
+    m_Key: ui.static.wait_0_ap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239281
+    m_Key: ui.static.action_points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239282
+    m_Key: ui.static.25_ap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239283
+    m_Key: ui.static.0_reserved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239284
+    m_Key: ui.static.enter_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239285
+    m_Key: ui.static.craft_2_upgrade_consumable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239286
+    m_Key: ui.static.hp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239287
+    m_Key: ui.static.click_a_model_or_card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239288
+    m_Key: ui.static.reserved_wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239289
+    m_Key: ui.static.choose_an_action_to_inspect_range_cost_and_priority
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239290
+    m_Key: ui.static.deploy_your_teams_to_begin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239291
+    m_Key: ui.static.command_field_guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239292
+    m_Key: ui.static.back_to_battle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239293
+    m_Key: ui.static.tab_view_p2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239294
+    m_Key: ui.static.p_pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239295
+    m_Key: ui.static.space_resolve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239296
+    m_Key: ui.static.vision_player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239297
+    m_Key: ui.static.lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239298
+    m_Key: ui.static.battle_complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239299
+    m_Key: ui.static.the_final_simulation_result_is_shared_by_both_perspectives_restart_to
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239300
+    m_Key: ui.static.back_to_lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239301
+    m_Key: ui.static.inventory_2_craft_materials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239302
+    m_Key: ui.static.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239303
+    m_Key: ui.static.replace_equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239304
+    m_Key: ui.static.the_current_item_is_destroyed_one_crafting_material_will_be_consumed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239305
+    m_Key: ui.static.replace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239306
+    m_Key: ui.static.keep_current
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859382239307
+    m_Key: ui.static.local_playtest_choose_local_two_player_or_human_vs_bot_below_in_bot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433536
+    m_Key: ui.static.color_39d1be_select_focus_color_click_a_model_or_card_1_5_selec
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433537
+    m_Key: ui.structure.beacon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433538
+    m_Key: ui.structure.in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433539
+    m_Key: ui.structure.out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433540
+    m_Key: ui.structure.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2859386433541
+    m_Key: ui.structure.portal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6997331570688
+    m_Key: ui.unseen_attack
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 6369957057759543429
+  references:
+    version: 2
+    RefIds:
+    - rid: 6369957057759543429
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796905937858

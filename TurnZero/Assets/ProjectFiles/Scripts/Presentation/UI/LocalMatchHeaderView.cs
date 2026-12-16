@@ -24,15 +24,15 @@ namespace TurnZero
             GameRules rules = session.Rules;
 
             phaseText.text = view.Phase == BattlePhase.Setup
-                ? "MATCH SETUP"
+                ? GameText.Get("ui.phase.setup")
                 : view.Phase == BattlePhase.BasePlacement
-                ? "DEPLOY BASE"
+                ? GameText.Get("ui.phase.baseplacement")
                 : view.Phase == BattlePhase.UnitPlacement
-                ? $"DEPLOY {view.PlacementSlot + 1} / 5"
+                ? GameText.Get("ui.phase.unitplacement", view.PlacementSlot + 1)
                 : view.Phase == BattlePhase.Resolving
-                ? $"TURN {view.Turn:00}  /  {BattlePlayback.PhaseTitle(session.PlaybackPhase)}"
-                : $"TURN {view.Turn:00}  /  {view.Phase.ToString().ToUpperInvariant()}";
-            perspectiveText.text = $"P{view.Player + 1} PERSPECTIVE" + (session.IsBotMatch ? " / VS BOT" : "") + (session.RevealAll ? "  /  DEBUG VISION" : "");
+                ? GameText.Get("ui.header.turn", view.Turn, BattlePlayback.PhaseTitle(session.PlaybackPhase))
+                : GameText.Get("ui.header.turn", view.Turn, GameText.Get("ui.phase." + view.Phase.ToString().ToLowerInvariant()));
+            perspectiveText.text = GameText.Get("ui.perspective", view.Player + 1) + (session.IsBotMatch ? " / " + GameText.Get("ui.vs_bot") : "") + (session.RevealAll ? "  /  " + GameText.Get("ui.debug") : "");
             baseText.text = $"P{view.Player + 1}  {view.OwnBase.Health}/{rules.BaseHealth}     VS     P{2 - view.Player}  " + (view.EnemyBase == null
                 ? "?/?"
                 : $"{view.EnemyBase.Health}/{rules.BaseHealth}{(view.EnemyBaseVisible ? "" : " *")}");

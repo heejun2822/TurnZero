@@ -51,7 +51,7 @@ namespace TurnZero
 
             float seconds = session.Configuration.ActionSeconds * 0.5f + session.Configuration.ResultHoldSeconds;
             LocalActionFeedback feedback = Create("Damage number", parent, seconds, new Color(1, 0.5f, 0.35f));
-            feedback.Text($"-{damage}", point + Vector3.up * 3.5f);
+            feedback.Text($"-{damage}", point + Vector3.up * 3.5f, session.Configuration.DamageNumberFont);
             LocalParticleEffect.Attach(feedback.gameObject, null, session, null, seconds);
         }
 
@@ -156,16 +156,16 @@ namespace TurnZero
             line.receiveShadows = false;
         }
 
-        private void Text(string text, Vector3 position)
+        private void Text(string text, Vector3 position, TMP_FontAsset font)
         {
             GameObject child = new GameObject("Feedback label", typeof(TextMeshPro));
             child.transform.SetParent(transform, true);
             child.transform.position = position;
             labelAnchor = position;
             label = child.GetComponent<TextMeshPro>();
-            label.font = TMP_Settings.defaultFontAsset;
+            label.font = font != null ? font : TMP_Settings.defaultFontAsset;
             label.fontSize = 4.8f;
-            label.fontStyle = FontStyles.Bold;
+            label.fontStyle = FontStyles.Normal;
             label.alignment = TextAlignmentOptions.Center;
             label.rectTransform.sizeDelta = new Vector2(8, 2);
             label.textWrappingMode = TextWrappingModes.NoWrap;

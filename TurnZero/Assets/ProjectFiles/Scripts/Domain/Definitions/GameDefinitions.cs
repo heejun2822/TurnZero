@@ -2,6 +2,7 @@ namespace TurnZero
 {
     public static class GameDefinitions
     {
+        public const string LanguagePreference = "TurnZero.Language";
         // Fixed match structure; editable balance values remain in GameRules and data assets.
         public const int PlayerCount = 2;
         public const int CharactersPerTeam = 5;

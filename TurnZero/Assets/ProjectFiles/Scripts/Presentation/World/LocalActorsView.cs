@@ -59,7 +59,7 @@ namespace TurnZero
                         visible,
                         home?.Cell ?? default,
                         visible ? map.Position(home.Cell) : Vector3.zero,
-                        home == null ? "" : $"P{owner + 1} BASE\n{home.Health} / {rules.BaseHealth}",
+                        home == null ? "" : GameText.Get("ui.base", owner + 1, home.Health, rules.BaseHealth),
                         LocalBattleWorld.Team(owner),
                         false,
                         owner != view.Player && !view.EnemyBaseVisible);
@@ -110,10 +110,10 @@ namespace TurnZero
                 }
 
                 bool stealth = unit != null && BattleStatusEffects.Has(unit, StatusEffectKind.Stealth, view.Turn);
-                string status = unit != null && unit.Rooted(view.Turn) ? "ROOT" : "";
+                string status = unit != null && unit.Rooted(view.Turn) ? GameText.Get("ui.status.root") : "";
                 if (stealth)
                 {
-                    status += status.Length > 0 ? "\nSTEALTH" : "STEALTH";
+                    status += (status.Length > 0 ? "\n" : "") + GameText.Get("ui.status.stealth");
                 }
 
                 actor.Render(
@@ -145,7 +145,7 @@ namespace TurnZero
                     seen == null ? Vector3.zero : map.Position(seen.Unit.Cell),
                     seen == null
                     ? ""
-                    : $"{rules.Characters[seen.Unit.Slot].Name}\n{view.Turn - seen.Turn} T AGO / {seen.Unit.Health} HP",
+                    : GameText.Get("ui.last_seen", LocalContentText.Character(rules.Characters[seen.Unit.Slot]), view.Turn - seen.Turn, seen.Unit.Health),
                     seen == null ? Color.gray : LocalBattleWorld.Team(seen.Unit.Owner),
                     seen?.Unit.Id == session.SelectedId,
                     true);

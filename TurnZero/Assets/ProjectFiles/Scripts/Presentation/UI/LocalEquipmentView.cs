@@ -55,12 +55,15 @@ namespace TurnZero
                 Close();
             }
 
-            craftInfo.text = $"CRAFT / {view.Materials} MATERIALS\nOne material, no AP. Replacement destroys the current equipment.";
+            craftInfo.text = GameText.Get("ui.craft_info", view.Materials);
 
             for (int i = 0; i < craftButtons.Length; i++)
             {
                 craftLabels[i].text = i < rules.Equipment.Length
-                    ? rules.Equipment[i].Name.ToUpperInvariant() + $"\n<size=75%>{rules.Equipment[i].Action.Description}</size>"
+                    ? LocalContentText.Equipment(rules.Equipment[i]) + "\n<size=75%>" +
+                        GameText.Get("content.equipment_desc." + rules.Equipment[i].Id,
+                            rules.Equipment[i].Effect == EquipmentEffect.Portal ? rules.Equipment[i].Duration : rules.Equipment[i].Health,
+                            rules.Equipment[i].Action.Area) + "</size>"
                     : "--";
                 craftButtons[i].interactable = edit &&
                     unit.Alive &&
