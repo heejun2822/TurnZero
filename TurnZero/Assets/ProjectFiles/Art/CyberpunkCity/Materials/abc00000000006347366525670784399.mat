@@ -12,6 +12,7 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _ARM_MAP
   - _EMISSION
   - _NORMALMAP
   m_InvalidKeywords: []
@@ -25,6 +26,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _ArmMap:
+        m_Texture: {fileID: 2800000, guid: abc00000000015329343687322859419, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: abc00000000001199402543682238909, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -55,11 +60,13 @@ Material:
     - _Metallic: 0.05
     - _OcclusionStrength: 1
     - _Readability: 1
-    - _RimStrength: 0.06
-    - _Smoothness: 0.22
+    - _RimStrength: 0.08
+    - _Roughness: 1
+    - _Smoothness: 0.25
+    - _Visibility: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _EmissionColor: {r: 0.18, g: 0.18, b: 0.18, a: 0.18}
+    - _EmissionColor: {r: 0.6, g: 0.6, b: 0.6, a: 0.6}
     - _RimColor: {r: 0.54999995, g: 0.72, b: 0.82, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

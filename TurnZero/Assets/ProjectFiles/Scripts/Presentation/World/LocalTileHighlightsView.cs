@@ -152,7 +152,7 @@ namespace TurnZero
                     {
                         highlight = session.Action == BattleAction.Move || session.Action == BattleAction.Revive
                             ? new Color(0.06f, 0.45f, 0.45f)
-                            : new Color(0.54f, 0.31f, 0.12f);
+                            : new Color(0.32f, 0.22f, 0.12f);
                     }
 
                     int previewRadius = spec == null ? 0 : spec.Area;

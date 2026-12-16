@@ -40,9 +40,9 @@ namespace TurnZero
         public float HitShakeSeconds = 0.25f;
         public float HitShakeStrength = 0.18f;
         public float CameraPitch = 56;
-        public float MinimumZoom = 0.18f;
-        public float MaximumZoom = 0.36f;
-        public float InitialZoom = 0.36f;
+        public float MinimumZoom = 0.14f;
+        public float MaximumZoom = 0.28f;
+        public float InitialZoom = 0.28f;
         public float ZoomSensitivity = 2.4f;
         public float MovementCameraMaximumDistanceRatio = 0.72f;
         [TextArea(6, 16)]

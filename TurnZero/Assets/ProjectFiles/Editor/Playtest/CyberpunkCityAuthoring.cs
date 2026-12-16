@@ -20,6 +20,18 @@ namespace TurnZero.Editor
         private const string Root = GameDefinitions.CyberpunkArtRoot;
         private static readonly Dictionary<Material, Material> materials = new Dictionary<Material, Material>();
 
+        public static void RefreshMaterials()
+        {
+            materials.Clear();
+            foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { Source + "Materials" }))
+            {
+                if (File.Exists(Root + "Materials/" + guid + ".mat"))
+                {
+                    MaterialFor(AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid)));
+                }
+            }
+        }
+
         [MenuItem("TurnZero/Local Playtest/Create Cyberpunk comparison field")]
         public static void Build()
         {
@@ -177,6 +189,7 @@ namespace TurnZero.Editor
 
                 LocalPlaytestBuilder.Wire(view, ("fieldButtons", fields.ToArray()),
                     ("fieldLabels", fields.Select(button => button.GetComponentInChildren<TMP_Text>()).ToArray()));
+                LocalMechUiAuthoring.ApplyLobby(root);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally
@@ -276,23 +289,41 @@ namespace TurnZero.Editor
                 urp.HasProperty("_BumpMap") ? urp.GetTexture("_BumpMap") : null;
             Texture emission = urp.HasProperty("_EmissiveMap") ? urp.GetTexture("_EmissiveMap") :
                 urp.HasProperty("_EmissionMap") ? urp.GetTexture("_EmissionMap") : null;
+            Texture arm = urp.HasProperty("_ARM") ? urp.GetTexture("_ARM") : null;
 
             material.SetTexture("_BaseMap", albedo);
             material.SetTexture("_BumpMap", normal);
             material.SetTexture("_EmissionMap", emission);
-            material.SetColor("_BaseColor", urp.HasProperty("_BaseColor") ? urp.GetColor("_BaseColor") : Color.white);
+            material.SetTexture("_ArmMap", arm);
+            Color tint = urp.HasProperty("_BaseColor") ? urp.GetColor("_BaseColor") :
+                urp.HasProperty("_Tint") ? urp.GetColor("_Tint") : Color.white;
+            tint.a = 1;
+            material.SetColor("_BaseColor", tint);
             if (relative.Contains("WinGlass"))
             {
                 material.SetColor("_BaseColor", new Color(0.22f, 0.33f, 0.37f));
             }
 
-            material.SetColor("_EmissionColor", emission != null ? Color.white * 0.18f :
+            material.SetColor("_EmissionColor", emission != null ? Color.white * 0.6f :
                 relative.Contains("Emissive") ? new Color(0.3f, 0.21f, 0.09f) : Color.black);
-            material.SetFloat("_Metallic", relative.Contains("Steel") || relative.Contains("Metal") ? 0.3f : 0.05f);
-            material.SetFloat("_Smoothness", 0.22f);
-            material.SetFloat("_RimStrength", 0.06f);
+            material.SetFloat("_Metallic", relative.Contains("Steel") || relative.Contains("Metal") ? 0.7f : 0.05f);
+            material.SetFloat("_Smoothness", relative.Contains("Steel") || relative.Contains("Metal") ? 0.55f : 0.25f);
+            bool concrete = relative.Contains("Concrete") || relative.Contains("Asphalt");
+            float roughness = urp.HasProperty("_Roughness") ? urp.GetFloat("_Roughness") : 1;
+            material.SetFloat("_Roughness", concrete ? Mathf.Max(1.4f, roughness) : roughness);
+            material.SetFloat("_BumpScale", concrete ? 0.45f : 1);
+            material.SetFloat("_RimStrength", 0.08f);
+            if (arm != null)
+            {
+                material.EnableKeyword("_ARM_MAP");
+            }
+            else
+            {
+                material.DisableKeyword("_ARM_MAP");
+            }
             material.SetFloat("_Cull", 0);
             material.enableInstancing = true;
+            EditorUtility.SetDirty(material);
             if (normal != null)
             {
                 material.EnableKeyword("_NORMALMAP");

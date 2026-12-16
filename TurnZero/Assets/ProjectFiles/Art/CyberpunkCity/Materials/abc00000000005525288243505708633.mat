@@ -24,6 +24,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _ArmMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _BaseMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -54,8 +58,10 @@ Material:
     - _Metallic: 0.05
     - _OcclusionStrength: 1
     - _Readability: 1
-    - _RimStrength: 0.06
-    - _Smoothness: 0.22
+    - _RimStrength: 0.08
+    - _Roughness: 1
+    - _Smoothness: 0.25
+    - _Visibility: 1
     m_Colors:
     - _BaseColor: {r: 0.42352942, g: 0.4, b: 0.36470586, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

@@ -11,6 +11,8 @@ Shader "TurnZero/Readable Object"
         _Smoothness("Smoothness", Range(0, 1)) = 0.35
         _OcclusionMap("Occlusion", 2D) = "white" {}
         _OcclusionStrength("Occlusion strength", Range(0, 1)) = 1
+        _ArmMap("Occlusion / roughness / metallic", 2D) = "white" {}
+        _Roughness("Roughness scale", Range(0, 2)) = 1
         _EmissionMap("Emission", 2D) = "black" {}
         [HDR] _EmissionColor("Emission color", Color) = (0, 0, 0, 1)
         _RimColor("Rim color", Color) = (0.55, 0.72, 0.82, 1)
@@ -39,6 +41,7 @@ Shader "TurnZero/Readable Object"
             half _Metallic;
             half _Smoothness;
             half _OcclusionStrength;
+            half _Roughness;
             half _RimStrength;
             half _Readability;
             half _Cloak;
@@ -66,9 +69,13 @@ Shader "TurnZero/Readable Object"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #pragma shader_feature_local _NORMALMAP
             #pragma shader_feature_local _METALLICSPECGLOSSMAP
+            #pragma shader_feature_local _ARM_MAP
             #pragma shader_feature_local_fragment _EMISSION
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
@@ -76,6 +83,8 @@ Shader "TurnZero/Readable Object"
             SAMPLER(sampler_MetallicGlossMap);
             TEXTURE2D(_OcclusionMap);
             SAMPLER(sampler_OcclusionMap);
+            TEXTURE2D(_ArmMap);
+            SAMPLER(sampler_ArmMap);
 
             struct Attributes
             {
@@ -150,6 +159,14 @@ Shader "TurnZero/Readable Object"
                     surface.smoothness *= metal.a;
                 #endif
                 surface.occlusion = lerp(1, SAMPLE_TEXTURE2D(_OcclusionMap, sampler_OcclusionMap, input.uv).g, _OcclusionStrength);
+                #if defined(_ARM_MAP)
+                    half3 arm = SAMPLE_TEXTURE2D(_ArmMap, sampler_ArmMap, input.uv).rgb;
+                    surface.occlusion = lerp(1, arm.r, _OcclusionStrength);
+                    surface.smoothness = 1 - clamp(arm.g * _Roughness, 0.12h, 1.0h);
+                    surface.metallic = arm.b;
+                #endif
+                surface.metallic *= _Readability;
+                surface.smoothness = lerp(0.05h, surface.smoothness, _Readability);
                 half edge = pow(1 - saturate(dot(normalWS, lighting.viewDirectionWS)), 3);
                 surface.emission = (SampleEmission(input.uv, _EmissionColor.rgb, TEXTURE2D_ARGS(_EmissionMap, sampler_EmissionMap))
                     + _RimColor.rgb * edge * _RimStrength) * _Readability;

@@ -49,14 +49,24 @@ Synty 원본 루트는 `Assets/External/Synty/PolygonSciFiCity/Prefabs`, Mech �
 
 **TurnZero → Local Playtest → Apply battlefield readability**로 바닥 재질, 전경 재질, 접지 그림자와 신호부, 세션 보조광을 갱신한다. 메카·월드 소품 갱신과 전체 씬 재생성에도 연결되어 있다. 외부 에셋과 전투 데이터는 변경하지 않는다.
 
-- 바닥은 `Art/Shaders/BattlefieldFloor.shader`와 기존 Battlefield 재질을 사용한다. 패널 아틀라스의 대비 0.55·채도 0.6을 적용하며 시야별 밝기는 `LocalTileView`에서 정한다. 데크를 2.94 폭으로 표시해 3 단위 Grid의 검은 틈을 줄인다. 콜라이더·논리 좌표는 그대로다.
+- 기존 맵 바닥은 그림자를 받는 `Art/Shaders/BattlefieldFloor.shader`와 Battlefield 재질을 사용한다. 패널 아틀라스의 대비 0.4·채도 0.4를 적용하며 시야별 밝기는 `LocalTileView`에서 정한다. 데크를 2.98 폭으로 표시해 3 단위 Grid의 검은 틈을 줄인다. 콜라이더·논리 좌표는 그대로다.
 - 메카·기지·아이템·장치의 전경용 재질은 `Art/Materials/Readability`에 분리한다. `ReadableObject.shader`는 URP PBR 조명과 기존 알베도·노멀·금속/거칠기·가림·발광 맵을 사용하고, 시선과 표면 법선으로 계산한 약한 림을 더한다. 전경 재질이 외곽 장식의 재질을 덮어쓰지 않는다.
-- 세션의 `Object Fill Light`는 강도 0.55의 공유 방향광이며 추가 그림자는 만들지 않는다. 오브젝트마다 개별 광원을 만들지 않는다.
+- 세션의 `Object Fill Light`는 강도 0.35의 차가운 공유 방향광이다. 42도·강도 1.8의 따뜻한 주광과 함께 사용하며 보조광은 추가 그림자를 만들지 않는다. 오브젝트마다 개별 광원을 만들지 않는다.
 - `GroundShadow.shader`는 발밑 Quad 한 장에 부드러운 원형 감쇠를 그린다. Unlit 바닥에서도 보이며 충돌체·입력·실시간 그림자 계산이 없다. 캐릭터 이동과 함께 따라가며 선택·행동 표시와 독립적이다.
 - 보급 상자에는 짧은 황금색 위치 핀, 포탈에는 상단 가동등, 관측기에는 센서 표시, 기지에는 코어 표시를 더한다. 새 장치 표시도 기존 `Ready effect`와 팀/아이템 색을 따른다.
 - 잔상과 미관측 상대 장치는 `_Readability`를 0으로 두어 재질 림·발광을 끄고 접지 그림자도 숨긴다. 미가동 장치에는 가동등을 표시하지 않는다. 현재·과거·미탐색 시야 구분과 기존 선택·행동 강조는 유지한다.
 
 단계별 구현 방법과 같은 구도의 비교 이미지는 [가독성 작업 보고서](../output/world-readability/2026-11-28/README.md)에 둔다.
+
+### 2026-12-12 렌더링·카메라 개선
+
+- `LocalBattleRenderingAuthoring`이 PC 그림자 거리 140·4096 주광 그림자와 Mobile 거리 110·2048 그림자를 설정한다. 두 파이프라인의 Render Scale은 1.0이다.
+- 전투 카메라는 SMAA High와 `BattleVolumeProfile`의 ACES·약한 Bloom·색 보정을 사용한다. HUD는 Overlay Canvas로 후처리에서 분리한다. MSAA와 후처리 조합에서 발생한 청록색 색 오염을 피해 MSAA는 사용하지 않는다.
+- 전투 씬은 위·수평·아래가 구분된 환경광과 정적인 스튜디오 반사 큐브맵을 사용한다. 반사에 미관측 유닛이나 지형의 현재 상태를 넣지 않는다.
+- Cyberpunk 재질은 원본 ARM의 R=AO·G=거칠기·B=금속성을 보존한다. 콘크리트는 거칠기 배율을 최소 1.4로 하고 노멀 강도를 0.45로 낮춰 바닥의 젖은 광택과 잡음을 억제한다. 금속은 원본 표면 차이를 유지한다.
+- `ReadableObject`와 바닥 셰이더에 SSAO 수신을 연결한다. 시야 밖 타일의 금속 반사·광택·발광은 시야 단계에 맞춰 낮추고, 메카의 관측 잔상은 기존 `_Readability` 제어를 따른다.
+- 카메라 최소·최대·시작 거리를 전체 필드 기준 0.14·0.28·0.28배로 줄인다. 1600×900의 기존 기본 전투 구도에서 약 27~54가 21~42로 줄어드는 값이며, 화면 비율에 따라 실제 거리는 달라진다.
+- 갱신 메뉴는 기존 **Apply battlefield readability**에 연결한다. **Apply battle rendering**은 렌더 설정·조명·환경만 다시 적용한다. 수정 전후 원본은 [렌더링 개선 보고서](../output/graphics/2026-12-12/README.md)에 둔다.
 
 `Projectile.prefab`의 기존 모델은 보존한다. 현재 전투 재생의 투사체는 아래 Synty 이펙트 라이브러리의 캐릭터별 프리셋을 사용한다.
 

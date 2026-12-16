@@ -944,7 +944,7 @@ namespace TurnZero.Tests
             LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
             LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
 
-            Assert.That(rig.Zoom, Is.EqualTo(0.36f).Within(0.0001f));
+            Assert.That(rig.Zoom, Is.EqualTo(0.28f).Within(0.0001f));
             Assert.That(configuration.MaximumZoom, Is.EqualTo(configuration.MinimumZoom * 2).Within(0.0001f));
 
             foreach (GridCell cell in session.View.Units.Where(u => u.Owner == session.Player && u.Alive)
@@ -959,7 +959,7 @@ namespace TurnZero.Tests
             }
 
             session.Events.Zoom(0.1f);
-            Assert.That(rig.Zoom, Is.EqualTo(0.36f * Mathf.Exp(-0.24f)).Within(0.0001f));
+            Assert.That(rig.Zoom, Is.EqualTo(0.28f * Mathf.Exp(-0.24f)).Within(0.0001f));
 
             session.Events.Zoom(100);
             Assert.That(rig.Zoom, Is.EqualTo(configuration.MinimumZoom));
@@ -970,10 +970,10 @@ namespace TurnZero.Tests
             session.Events.Restart();
             Assert.That(rig.Zoom, Is.EqualTo(configuration.InitialZoom));
 
-            configuration.InitialZoom = 0.3f;
+            configuration.InitialZoom = 0.24f;
             session.Initialize(configuration);
 
-            Assert.That(rig.Zoom, Is.EqualTo(0.3f));
+            Assert.That(rig.Zoom, Is.EqualTo(0.24f));
             LogAssert.NoUnexpectedReceived();
         }
 

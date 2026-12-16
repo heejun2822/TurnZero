@@ -365,6 +365,7 @@ LocalBattleVisualAuthoring은 기존 세션 프리팹의 ID를 보존하면서 H
 
 LocalBattleReadabilityAuthoring은 전장 가독성 재질·접지 그림자·장치 신호·공유 보조광을 생성하고 기존 저작 흐름 뒤에 연결한다. 전경 재질은 별도 경로에 복제해 외곽 장식과 분리한다. LocalTileView는 바닥/지형 시야색을, LocalActorView와 LocalWorldMarkerView는 공개된 관측 상태에 따른 림·발광·접지 그림자를 갱신한다. 셰이더는 재질 표현만 계산하고 경기 상태를 조회하지 않는다. 접지 Quad는 별도 충돌체나 Update 없이 상위 오브젝트를 따라가며, 비공개 모델은 기존 활성화 판정을 따른다.
 
+LocalBattleRenderingAuthoring은 같은 갱신 흐름에서 품질 프로필·전투 카메라의 SMAA·Volume·공유 방향광과 전투 씬 환경을 저작한다. BattleVolumeProfile과 BattleStudioReflection은 프로젝트 소유 에셋이며 런타임에 숨은 월드를 반사 캡처하지 않는다. CyberpunkCityAuthoring.RefreshMaterials는 맵 재조립 없이 기존 프로젝트 재질에 원본 ARM/노멀 맵을 연결한다. ReadableObject는 패킹 채널과 SSAO를 처리하고, LocalTileView의 관측 단계별 _Readability 값으로 시야 밖의 광택·금속 반사·발광을 낮춘다. 이 저작 경로는 경기 규칙이나 입력 수명에 새 책임을 추가하지 않는다.
 
 
 ## Localization

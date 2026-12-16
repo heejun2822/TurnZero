@@ -23,6 +23,7 @@ namespace TurnZero.Editor
             Directory.CreateDirectory(Materials);
             AssetDatabase.Refresh();
             ConfigureDecks();
+            CyberpunkCityAuthoring.RefreshMaterials();
             BattleConfiguration configuration = AssetDatabase.LoadAssetAtPath<BattleConfiguration>(GameDefinitions.BattleConfigurationPath);
             foreach (CharacterDefinition character in configuration.Characters)
             {
@@ -37,6 +38,7 @@ namespace TurnZero.Editor
             }
 
             ConfigureSession();
+            LocalBattleRenderingAuthoring.Apply();
             AssetDatabase.SaveAssets();
         }
 
@@ -48,8 +50,8 @@ namespace TurnZero.Editor
                 if (material.name.IndexOf("deck", StringComparison.OrdinalIgnoreCase) >= 0 && !material.name.Contains("seams"))
                 {
                     material.shader = Shader.Find("TurnZero/Battlefield Floor");
-                    material.SetFloat("_TextureContrast", 0.55f);
-                    material.SetFloat("_Saturation", 0.6f);
+                    material.SetFloat("_TextureContrast", 0.4f);
+                    material.SetFloat("_Saturation", 0.4f);
                     material.enableInstancing = true;
                     EditorUtility.SetDirty(material);
                 }
@@ -96,7 +98,7 @@ namespace TurnZero.Editor
 
                     if (source.shader.name == "TurnZero/Readable Object")
                     {
-                        source.SetFloat("_RimStrength", 0.45f);
+                        source.SetFloat("_RimStrength", 0.24f);
                         EditorUtility.SetDirty(source);
                         continue;
                     }
@@ -112,7 +114,7 @@ namespace TurnZero.Editor
                     material.CopyPropertiesFromMaterial(source);
                     material.shader = Shader.Find("TurnZero/Readable Object");
                     material.SetColor("_RimColor", new Color(0.55f, 0.72f, 0.82f));
-                    material.SetFloat("_RimStrength", 0.45f);
+                    material.SetFloat("_RimStrength", 0.24f);
                     material.SetFloat("_Readability", 1);
                     material.enableInstancing = true;
                     EditorUtility.SetDirty(material);
