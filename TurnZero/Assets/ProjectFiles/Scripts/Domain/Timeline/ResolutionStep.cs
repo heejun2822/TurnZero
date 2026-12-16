@@ -55,6 +55,11 @@ namespace TurnZero
 
                 copy.SourceVisible = source && !cue.Persistent;
                 copy.TargetVisible = target;
+                if (cue.Kind == CueKind.Move && source != target && cue.Source.Distance(cue.Target) == 1)
+                {
+                    // Publish the crossing direction, never the hidden endpoint.
+                    copy.BoundaryDirection = new GridCell(cue.Target.X - cue.Source.X, cue.Target.Y - cue.Source.Y);
+                }
 
                 copy.VisibleCells = visibleCells;
 

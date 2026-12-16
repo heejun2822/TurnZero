@@ -18,6 +18,7 @@ Shader "TurnZero/Readable Object"
         _Readability("Observed effects", Range(0, 1)) = 1
         _Cloak("Optical cloak", Range(0, 1)) = 0
         _HitFlash("Hit flash", Range(0, 1)) = 0
+        _Visibility("Visibility transition", Range(0, 1)) = 1
         _Cutoff("Alpha cutoff", Range(0, 1)) = 0.5
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("Cull", Float) = 2
     }
@@ -42,13 +43,14 @@ Shader "TurnZero/Readable Object"
             half _Readability;
             half _Cloak;
             half _HitFlash;
+            half _Visibility;
             half _Cutoff;
             half _Cull;
         CBUFFER_END
         void ClipCloak(float2 pixel)
         {
             float noise = frac(52.9829189 * frac(dot(floor(pixel), float2(0.06711056, 0.00583715))));
-            clip(1 - _Cloak * 0.62 - noise);
+            clip(_Visibility * (1 - _Cloak * 0.62) - noise - 0.0001);
         }
         ENDHLSL
 

@@ -15,6 +15,7 @@ namespace TurnZero
         public string Label;
         public bool SourceVisible;
         public bool TargetVisible;
+        public GridCell BoundaryDirection;
         public bool Persistent;
         public int CreatedTurn;
         public int EffectId;

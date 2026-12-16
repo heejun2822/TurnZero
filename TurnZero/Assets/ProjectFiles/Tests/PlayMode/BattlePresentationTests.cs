@@ -455,6 +455,77 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep()
+        {
+            configuration.MoveSeconds = 0.8f;
+            LocalActorsView actors = session.GetComponentInChildren<LocalActorsView>();
+            LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
+            LocalActorView actor = actors.FindActor(6);
+            GridCell seen = new GridCell(0, session.Rules.Height - 2);
+            GridCell hidden = new GridCell(1, seen.Y);
+            Vector3 observed = map.Position(seen);
+            Vector3 boundary = (observed + map.Position(hidden)) * 0.5f;
+
+            foreach (bool entering in new[] { false, true })
+            {
+                MatchState before = session.Match.DebugSnapshot();
+                before.Revealed[0].Clear();
+                before.Revealed[0].Add(seen);
+                before.Units.Find(unit => unit.Id == 6).Cell = entering ? hidden : seen;
+                MatchState after = before.Copy();
+                after.Units.Find(unit => unit.Id == 6).Cell = entering ? seen : hidden;
+                ResolutionStep step = new ResolutionStep { Before = before, After = after, SimultaneousMovement = true };
+                step.Cues.Add(new BattleCue
+                {
+                    Kind = CueKind.Move,
+                    ActorId = 6,
+                    Owner = 1,
+                    Source = entering ? hidden : seen,
+                    Target = entering ? seen : hidden
+                });
+                BattleCue published = step.VisibleCues(session.Rules, 0, false).Single();
+                actors.Render(BattleVisibility.View(before, session.Rules, 0, 0));
+                session.Events.Cue(published);
+                bool animated = false;
+                bool fading = false;
+                bool translated = false;
+                Vector3 initial = actor.transform.position;
+                Renderer model = actor.transform.Find("Model").GetComponentInChildren<Renderer>();
+                LocalActorAnimation animation = actor.transform.Find("Model").GetComponent<LocalActorAnimation>();
+                MaterialPropertyBlock properties = new MaterialPropertyBlock();
+                float until = Time.unscaledTime + configuration.MoveSeconds + 0.1f;
+                while (Time.unscaledTime < until)
+                {
+                    if (actor.gameObject.activeSelf)
+                    {
+                        Assert.That(actor.transform.position.x, Is.InRange(Mathf.Min(observed.x, boundary.x) - 0.01f,
+                            Mathf.Max(observed.x, boundary.x) + 0.01f));
+                        animated |= animation.IsMoving;
+                        translated |= Vector3.Distance(initial, actor.transform.position) > 0.05f;
+                        model.GetPropertyBlock(properties);
+                        float opacity = properties.GetFloat("_Visibility");
+                        fading |= opacity > 0.01f && opacity < 0.99f;
+                    }
+
+                    yield return null;
+                }
+
+                Assert.That(animated && translated && fading, Is.True, entering ? "Entering" : "Leaving");
+                Assert.That(actor.gameObject.activeSelf, Is.EqualTo(entering));
+                Assert.That(published.Source, Is.EqualTo(seen));
+                Assert.That(published.Target, Is.EqualTo(seen));
+                actors.Render(BattleVisibility.View(after, session.Rules, 0, 0));
+                if (entering)
+                {
+                    Assert.That(actor.transform.position, Is.EqualTo(observed));
+                    Assert.That(actor.GetComponentInChildren<LocalActorHealthView>().gameObject.activeSelf, Is.True);
+                    model.GetPropertyBlock(properties);
+                    Assert.That(properties.GetFloat("_Visibility"), Is.EqualTo(1));
+                }
+            }
+        }
+
+        [UnityTest]
         public IEnumerator WorldHealthTicksFollowMaximumAndEmphasizeEveryFiveHealth()
         {
             LocalActorHealthView bar = session.GetComponentInChildren<LocalActorsView>().FindActor(1)

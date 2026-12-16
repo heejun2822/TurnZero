@@ -247,6 +247,7 @@ namespace TurnZero
 
             block.SetColor("_BaseColor", this.acting ? new Color(1, 0.75f, 0.12f) : team);
             selection.SetPropertyBlock(block);
+            SetVisibility(1);
         }
 
         public void RenderHealth(int health, int maximum, Color color)
@@ -263,6 +264,70 @@ namespace TurnZero
 
             modelAnimation?.Move(target - transform.position, seconds);
             movement = StartCoroutine(Move(target, seconds));
+        }
+
+        public void MoveAcrossVisibilityBoundary(Vector3 boundary, Vector3 observed, bool entering, float seconds)
+        {
+            if (movement != null)
+            {
+                StopCoroutine(movement);
+            }
+
+            movement = StartCoroutine(MoveBoundary(boundary, observed, entering, seconds));
+        }
+
+        private IEnumerator MoveBoundary(Vector3 boundary, Vector3 observed, bool entering, float seconds)
+        {
+            Vector3 start = entering ? boundary : transform.position;
+            Vector3 target = entering ? observed : boundary;
+            transform.position = start;
+            if (entering)
+            {
+                SetVisibility(0);
+                float hiddenUntil = Time.unscaledTime + seconds * 0.5f;
+                while (Time.unscaledTime < hiddenUntil)
+                {
+                    yield return null;
+                }
+            }
+
+            float duration = seconds * 0.5f;
+            float started = Time.unscaledTime;
+            modelAnimation?.Move(target - start, duration);
+            while (Time.unscaledTime - started < duration)
+            {
+                float progress = Mathf.Clamp01((Time.unscaledTime - started) / Mathf.Max(0.001f, duration));
+                transform.position = Vector3.Lerp(start, target, progress);
+                SetVisibility(Mathf.Clamp01((entering ? progress : 1 - progress) * 3));
+                yield return null;
+            }
+
+            transform.position = target;
+            SetVisibility(entering ? 1 : 0);
+            modelAnimation?.Idle();
+            movement = null;
+            if (!entering)
+            {
+                gameObject.SetActive(false);
+            }
+        }
+
+        private void SetVisibility(float opacity)
+        {
+            foreach (Renderer renderer in modelParts)
+            {
+                renderer.GetPropertyBlock(block);
+                block.SetFloat("_Visibility", opacity);
+                renderer.SetPropertyBlock(block);
+            }
+
+            label.alpha = opacity;
+            healthBar.SetOpacity(opacity);
+            selection.enabled = opacity > 0.5f;
+            if (contactShadow != null)
+            {
+                contactShadow.enabled = opacity > 0.5f;
+            }
         }
 
         public void PlayAttack(Vector3 target, float seconds)

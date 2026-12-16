@@ -373,3 +373,7 @@ LocalLocalizationView는 씬의 Localization 초기화·테이블 로딩·언어
 GameText는 UI·Content·Messages의 로드된 StringTable을 조회한다. 캐시는 앱 수명에 속하고 SubsystemRegistration에서 초기화한다. 매 프레임 비동기 로딩이나 대기를 하지 않는다. 정적 라벨은 Unity LocalizeStringEvent, 상황별 라벨은 기존 Render와 LocalActionDescription을 사용한다. LocalContentText는 기존 캐릭터/장비 ID와 전장의 LocalizationKey를 표시 키로 연결한다. LocalMessage는 키·인자를 보관해 과거 로그도 현재 언어로 표시하며 코어의 진단 문자열은 LocalErrorText에서 표시 키로 변환한다. Domain은 Localization 패키지를 참조하지 않는다.
 
 LocalLocalizationAuthoring은 공식 CSV Import/Export와 프리팹 연결을 담당한다. 기존 스크립트가 갱신하는 TMP_Text에는 정적 라벨 이벤트를 겹쳐 붙이지 않는다. 제목·주요 수치는 Bold, 버튼은 Medium, 본문은 Regular로 저작하며 BattleConfiguration.DamageNumberFont는 런타임 피해 숫자에 Bold를 전달한다. 원본 SO 수치·이름/ID와 전투 판정·관측 필터는 유지한다. 시야 밖 공격 큐는 ActorId 0을 익명 문구로 처리한다. [결과물과 관리 절차](Localization.md).
+
+## 시야 경계 이동과 공격 예고
+
+ResolutionStep.VisibleCues는 경계를 건너는 인접 Move 큐에 BoundaryDirection만 추가한다. 숨은 Source/Target 좌표를 공개 타일로 치환하는 기존 필터와 이동 이력의 공개 끝점 제한은 유지한다. LocalActorsView는 방향으로 공개 타일의 경계를 계산하고 LocalActorView는 같은 스텝 시간 안에서 공개된 반 구간만 걷기/디더 페이드로 재생한다. ReadableObject 셰이더의 Visibility는 모델·깊이·그림자 패스에 적용한다. LocalActorHealthView는 함께 사라지는 UI의 투명도를 담당하며 진입 모델은 스텝 확정 전 숨은 HP를 읽지 않는다.

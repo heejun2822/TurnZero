@@ -204,6 +204,36 @@ namespace TurnZero
             {
                 LocalActorView actor = FindActor(cue.ActorId);
 
+                if (actor != null && cue.Kind == CueKind.Move && cue.SourceVisible != cue.TargetVisible &&
+                    cue.BoundaryDirection.Distance(default) == 1)
+                {
+                    GridCell seen = cue.SourceVisible ? cue.Source : cue.Target;
+                    Vector3 observed = map.Position(seen);
+                    Vector3 direction = map.Position(new GridCell(seen.X + cue.BoundaryDirection.X, seen.Y + cue.BoundaryDirection.Y)) - observed;
+                    bool entering = cue.TargetVisible;
+                    Vector3 boundary = observed + direction * (entering ? -0.5f : 0.5f);
+                    if (entering)
+                    {
+                        actor.Render(true, seen, boundary, "", LocalBattleWorld.Team(cue.Owner),
+                            actor.EntityId == session.SelectedId, acting: session.IsActorActing(actor.EntityId));
+                        actor.RenderHealth(0, 0, LocalBattleWorld.Team(cue.Owner));
+                        foreach (LocalActorView ghost in ghosts)
+                        {
+                            if (ghost.EntityId == actor.EntityId)
+                            {
+                                ghost.gameObject.SetActive(false);
+                            }
+                        }
+                    }
+
+                    if (actor.gameObject.activeSelf)
+                    {
+                        actor.MoveAcrossVisibilityBoundary(boundary, observed, entering, session.Configuration.MoveSeconds);
+                    }
+
+                    return true;
+                }
+
                 if (actor != null && actor.gameObject.activeSelf)
                 {
                     if (cue.Kind == CueKind.Portal)

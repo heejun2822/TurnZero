@@ -680,6 +680,9 @@ namespace TurnZero.Tests
 
                 Assert.That(cue.Source, Is.EqualTo(seen));
                 Assert.That(cue.Target, Is.EqualTo(seen));
+                Assert.That(cue.BoundaryDirection, Is.EqualTo(new GridCell(entering ? -1 : 1, 0)));
+                Assert.That(cue.SourceVisible, Is.EqualTo(!entering));
+                Assert.That(cue.TargetVisible, Is.EqualTo(entering));
             }
         }
 
