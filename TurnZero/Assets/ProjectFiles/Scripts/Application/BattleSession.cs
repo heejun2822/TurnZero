@@ -56,6 +56,7 @@ namespace TurnZero
         public bool ShowHelp { get; private set; }
         public bool Running { get; private set; }
         public string Message => currentMessage?.ToString();
+        public LocalMessage CurrentMessage => currentMessage;
         private LocalMessage currentMessage;
         public GridCell? HoverCell { get; private set; }
         public GridCell? PortalEntrance { get; private set; }

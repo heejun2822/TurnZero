@@ -79,18 +79,11 @@ namespace TurnZero.Editor
             module.cancel = null;
             module.move = null;
 
-            GameObject audioObject = new GameObject("Battle Audio", typeof(AudioSource), typeof(BattleAudio));
+            GameObject audioObject = new GameObject("Battle Audio", typeof(BattleAudio));
 
             audioObject.transform.SetParent(root.transform, false);
 
-            AudioSource audio = audioObject.GetComponent<AudioSource>();
-
-            audio.playOnAwake = false;
-
-            Wire(
-                audioObject.GetComponent<BattleAudio>(),
-                ("source", audio),
-                ("turnStart", LocalGameContent.TurnSound()));
+            LocalBattleAudioAuthoring.Configure(root);
 
             GameObject sunObject = new GameObject("Soft Key Light", typeof(Light));
 
@@ -121,6 +114,7 @@ namespace TurnZero.Editor
 
             LocalLocalizationAuthoring.Apply(root);
             LocalMechUiAuthoring.ApplyBattle(root.GetComponentInChildren<LocalBattleHud>(true));
+            LocalBattleAudioAuthoring.Configure(root);
             PrefabUtility.SaveAsPrefabAssetAndConnect(
                 root,
                 GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab",

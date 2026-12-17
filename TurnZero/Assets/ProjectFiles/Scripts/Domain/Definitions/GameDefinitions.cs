@@ -48,6 +48,7 @@ namespace TurnZero
         public const string BeaconPrefabPath = AssetRoot + "Prefabs/World/VisionBeacon.prefab";
         public const string ProjectilePrefabPath = AssetRoot + "Prefabs/World/Projectile.prefab";
         public const string BattleEffectsPath = AssetRoot + "Data/BattleEffects.asset";
+        public const string BattleAudioPath = AssetRoot + "Data/BattleAudio.asset";
         public const string SyntyEffectsPrefabRoot = "Assets/External/Synty/PolygonParticleFX/Prefabs/";
         public const string SyntyCityPrefabRoot = "Assets/External/Synty/PolygonSciFiCity/Prefabs/";
         public const string MechSpiderPrefabRoot = "Assets/External/Mech_Constructor_Spiders/Prefabs/";
@@ -153,5 +154,24 @@ namespace TurnZero
     {
         Stealth = 0,
         Root = 1
+    }
+
+    public enum BattleSoundGroup
+    {
+        UI,
+        System,
+        Movement,
+        Action,
+        Impact
+    }
+
+    public enum BattleSoundId
+    {
+        Click, Select, Confirm, Cancel, Error,
+        TurnStart, PhaseStart, Warning, Victory, Defeat,
+        Pickup, Craft, Deploy, Complete, Destroy, Revive, Portal, Swap, Impact, FireImpact,
+        VanguardMove, ShadeMove, PyreMove, BinderMove, DeadeyeMove,
+        VanguardAttack, ShadeAttack, PyreAttack, BinderAttack, DeadeyeAttack,
+        VanguardSkill, ShadeSkill, PyreSkill, BinderSkill, DeadeyeSkill
     }
 }

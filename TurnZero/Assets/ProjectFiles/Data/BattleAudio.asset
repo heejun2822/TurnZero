@@ -1,0 +1,242 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eddcf068d2f320e4b9a5bd0accb0316a, type: 3}
+  m_Name: BattleAudio
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.BattleAudioLibrary
+  Sounds:
+  - Id: 0
+    Group: 0
+    Clips:
+    - {fileID: 8300000, guid: 605e760a9f640514f819c0407359cf20, type: 3}
+    Volume: 0.24
+    MinimumInterval: 0.1
+  - Id: 1
+    Group: 0
+    Clips:
+    - {fileID: 8300000, guid: 5b82c23e139c0924c8fa59c90b88fd46, type: 3}
+    Volume: 0.32
+    MinimumInterval: 0.1
+  - Id: 2
+    Group: 0
+    Clips:
+    - {fileID: 8300000, guid: 766e29714f4fcb6499ce4dc207516f55, type: 3}
+    Volume: 0.32
+    MinimumInterval: 0.1
+  - Id: 3
+    Group: 0
+    Clips:
+    - {fileID: 8300000, guid: fcb23c9cc0cdd784c94d1bc62e46a42b, type: 3}
+    Volume: 0.28
+    MinimumInterval: 0.1
+  - Id: 4
+    Group: 0
+    Clips:
+    - {fileID: 8300000, guid: 869681a484ec13e4ea699952b788be4f, type: 3}
+    Volume: 0.34
+    MinimumInterval: 0.35
+  - Id: 5
+    Group: 1
+    Clips:
+    - {fileID: 8300000, guid: 531bc0aa88ae3404eaf46cbb5b301542, type: 3}
+    Volume: 0.45
+    MinimumInterval: 0.5
+  - Id: 6
+    Group: 1
+    Clips:
+    - {fileID: 8300000, guid: 70ca49a5b25af284ba975108f5093f4e, type: 3}
+    Volume: 0.28
+    MinimumInterval: 0.3
+  - Id: 7
+    Group: 1
+    Clips:
+    - {fileID: 8300000, guid: 9f4c138f37eb9b941886fa12d26926b9, type: 3}
+    Volume: 0.35
+    MinimumInterval: 1
+  - Id: 8
+    Group: 1
+    Clips:
+    - {fileID: 8300000, guid: 9d74def34f2b10a47b51885108f7b7af, type: 3}
+    Volume: 0.46
+    MinimumInterval: 1
+  - Id: 9
+    Group: 1
+    Clips:
+    - {fileID: 8300000, guid: c796d88cb0a513e45a7e1a5f2ef79b7b, type: 3}
+    Volume: 0.42
+    MinimumInterval: 1
+  - Id: 10
+    Group: 0
+    Clips:
+    - {fileID: 8300000, guid: 91e67723206008b4fa52d16aeb38134d, type: 3}
+    Volume: 0.35
+    MinimumInterval: 0.18
+  - Id: 11
+    Group: 0
+    Clips:
+    - {fileID: 8300000, guid: 1d9185da7925e1a4794e04a3a656dcc0, type: 3}
+    Volume: 0.38
+    MinimumInterval: 0.1
+  - Id: 12
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: b37bb4de655879b42bf269b792c17265, type: 3}
+    Volume: 0.32
+    MinimumInterval: 0.1
+  - Id: 13
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: 084c0ae98ba799a459effdcbe8e45850, type: 3}
+    Volume: 0.33
+    MinimumInterval: 0.2
+  - Id: 14
+    Group: 4
+    Clips:
+    - {fileID: 8300000, guid: c7a4cd7ae71982a4a85a940e652ace1d, type: 3}
+    - {fileID: 8300000, guid: c02507ddb9f12b549b8d598a2f9172a1, type: 3}
+    Volume: 0.48
+    MinimumInterval: 0.12
+  - Id: 15
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: 53fe2d66f26085d4ea7f5f1aa1be1560, type: 3}
+    Volume: 0.4
+    MinimumInterval: 0.1
+  - Id: 16
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: 3c24abdc487cc7c4fa39e7327872f54c, type: 3}
+    Volume: 0.36
+    MinimumInterval: 0.15
+  - Id: 17
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: cd891e3c6bf721d44a217a9ffe749f4c, type: 3}
+    Volume: 0.34
+    MinimumInterval: 0.1
+  - Id: 18
+    Group: 4
+    Clips:
+    - {fileID: 8300000, guid: 942cbfbe5d67a8f43a7956a21c8a18b8, type: 3}
+    - {fileID: 8300000, guid: c440199b1b4be8842b07540b2999be08, type: 3}
+    Volume: 0.33
+    MinimumInterval: 0.06
+  - Id: 19
+    Group: 4
+    Clips:
+    - {fileID: 8300000, guid: 61edb141d28fa4c4c9867c65dea1dde2, type: 3}
+    Volume: 0.32
+    MinimumInterval: 0.14
+  - Id: 20
+    Group: 2
+    Clips:
+    - {fileID: 8300000, guid: 8c14eaa56861f404dbd2d481e3b71d2c, type: 3}
+    - {fileID: 8300000, guid: d7f70531968a57b439c6faa0cb56ec2c, type: 3}
+    Volume: 0.24
+    MinimumInterval: 0.12
+  - Id: 21
+    Group: 2
+    Clips:
+    - {fileID: 8300000, guid: 90d23c5c53acf7742a76526e1f510770, type: 3}
+    - {fileID: 8300000, guid: 0e388b6ce1999dc4388f706411fe5425, type: 3}
+    Volume: 0.24
+    MinimumInterval: 0.12
+  - Id: 22
+    Group: 2
+    Clips:
+    - {fileID: 8300000, guid: 61ba097271a2e394a8103813fd00aa0c, type: 3}
+    - {fileID: 8300000, guid: 722da489314bebb40a29a22d19d9fe0a, type: 3}
+    Volume: 0.24
+    MinimumInterval: 0.12
+  - Id: 23
+    Group: 2
+    Clips:
+    - {fileID: 8300000, guid: 43d89eecc86b39a4195e76c12bb538a5, type: 3}
+    - {fileID: 8300000, guid: d7dea3deacbe926449805092a3ccfcdb, type: 3}
+    Volume: 0.24
+    MinimumInterval: 0.12
+  - Id: 24
+    Group: 2
+    Clips:
+    - {fileID: 8300000, guid: 38e82759a65b28846b2946bc0dfcaa56, type: 3}
+    - {fileID: 8300000, guid: 73647a62d77a5144ca145aa1554ad220, type: 3}
+    Volume: 0.24
+    MinimumInterval: 0.12
+  - Id: 25
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: c14a368f57b6892418a065177b622d0a, type: 3}
+    - {fileID: 8300000, guid: d6fde9262442908429073c97cad6c075, type: 3}
+    Volume: 0.46
+    MinimumInterval: 0.1
+  - Id: 26
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: 36fcb96f272646949a5cbf912f47ce0f, type: 3}
+    - {fileID: 8300000, guid: 319ce68f65f56a84cb8f20f60fa9ab53, type: 3}
+    Volume: 0.46
+    MinimumInterval: 0.1
+  - Id: 27
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: dd0bd28f5dece354293c0e10c4c6a79e, type: 3}
+    - {fileID: 8300000, guid: a1c8c789603cf3641b349b3b1605c712, type: 3}
+    Volume: 0.46
+    MinimumInterval: 0.1
+  - Id: 28
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: 3f84254a850b1694aa8224a73af3f6af, type: 3}
+    - {fileID: 8300000, guid: 0a8366a5d2ec46c4fa11e3556e713982, type: 3}
+    Volume: 0.46
+    MinimumInterval: 0.1
+  - Id: 29
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: 9c1ee12e1e108f348a3afae2d5ae03ce, type: 3}
+    - {fileID: 8300000, guid: 32d15f251f928ae42bbbef4aa046016a, type: 3}
+    Volume: 0.46
+    MinimumInterval: 0.1
+  - Id: 30
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: f230ce258298ba145a911cbca451efa2, type: 3}
+    - {fileID: 8300000, guid: a88f13f18f6a6794ba820ff7a3ce18dd, type: 3}
+    Volume: 0.48
+    MinimumInterval: 0.1
+  - Id: 31
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: d8f08122ca9479d43ace014f4bd89025, type: 3}
+    - {fileID: 8300000, guid: 5450154b2a8780149828fa04c6ee7038, type: 3}
+    Volume: 0.48
+    MinimumInterval: 0.1
+  - Id: 32
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: eb2cf074d57fc4e438bffe066238164d, type: 3}
+    - {fileID: 8300000, guid: ae30c5dc1365fd9468a093f0e4a37c64, type: 3}
+    Volume: 0.48
+    MinimumInterval: 0.1
+  - Id: 33
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: 4b98d3c5439adda4eb8c9a71c9d8022d, type: 3}
+    - {fileID: 8300000, guid: d5fa0007375dd2341830706cd28f7abf, type: 3}
+    Volume: 0.48
+    MinimumInterval: 0.1
+  - Id: 34
+    Group: 3
+    Clips:
+    - {fileID: 8300000, guid: d76e714dad7b4e44a821b6335ade9f23, type: 3}
+    - {fileID: 8300000, guid: f7f5d62b283a53f499e729fd4e9f0ebd, type: 3}
+    Volume: 0.48
+    MinimumInterval: 0.1

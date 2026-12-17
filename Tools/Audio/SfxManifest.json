@@ -1,0 +1,770 @@
+{
+  "Entries": [
+    {
+      "Id": "Click",
+      "Group": "UI",
+      "Volume": 0.24,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Click-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_blip_button_simple_01.wav",
+          "SourceSeconds": 1.0648979591836734,
+          "StartSeconds": 0.0,
+          "Seconds": 0.16,
+          "Peak": 0.6951398149996002
+        }
+      ]
+    },
+    {
+      "Id": "Select",
+      "Group": "UI",
+      "Volume": 0.32,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Select-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_select_click_01.wav",
+          "SourceSeconds": 0.921156462585034,
+          "StartSeconds": 0.0,
+          "Seconds": 0.26,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Confirm",
+      "Group": "UI",
+      "Volume": 0.32,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Confirm-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_confirm_upgrade_04.wav",
+          "SourceSeconds": 1.5,
+          "StartSeconds": 0.0,
+          "Seconds": 0.48,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Cancel",
+      "Group": "UI",
+      "Volume": 0.28,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Cancel-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_cancel_negative_03.wav",
+          "SourceSeconds": 1.1550566893424037,
+          "StartSeconds": 0.0,
+          "Seconds": 0.3,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Error",
+      "Group": "UI",
+      "Volume": 0.34,
+      "MinimumInterval": 0.35,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Error-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_cancel_negative_07.wav",
+          "SourceSeconds": 1.9,
+          "StartSeconds": 0.0,
+          "Seconds": 0.48,
+          "Peak": 0.6322016844040385
+        }
+      ]
+    },
+    {
+      "Id": "TurnStart",
+      "Group": "System",
+      "Volume": 0.45,
+      "MinimumInterval": 0.5,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/TurnStart-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_notification_03.wav",
+          "SourceSeconds": 1.5277777777777777,
+          "StartSeconds": 0.002199546485260771,
+          "Seconds": 1.0,
+          "Peak": 0.7200000000000001
+        }
+      ]
+    },
+    {
+      "Id": "PhaseStart",
+      "Group": "System",
+      "Volume": 0.28,
+      "MinimumInterval": 0.3,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/PhaseStart-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_blip_notification_02.wav",
+          "SourceSeconds": 0.3,
+          "StartSeconds": 0.0,
+          "Seconds": 0.3,
+          "Peak": 0.5977634405944492
+        }
+      ]
+    },
+    {
+      "Id": "Warning",
+      "Group": "System",
+      "Volume": 0.35,
+      "MinimumInterval": 1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Warning-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_beep_button_02.wav",
+          "SourceSeconds": 0.06390022675736962,
+          "StartSeconds": 0.0,
+          "Seconds": 0.06390022675736962,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Victory",
+      "Group": "System",
+      "Volume": 0.46,
+      "MinimumInterval": 1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Victory-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_confirm_upgrade_10.wav",
+          "SourceSeconds": 1.5,
+          "StartSeconds": 0.0,
+          "Seconds": 0.9664172335600907,
+          "Peak": 0.7199999999999999
+        }
+      ]
+    },
+    {
+      "Id": "Defeat",
+      "Group": "System",
+      "Volume": 0.42,
+      "MinimumInterval": 1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Defeat-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_cancel_negative_06.wav",
+          "SourceSeconds": 1.8885260770975056,
+          "StartSeconds": 0.0,
+          "Seconds": 1.3763945578231294,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Pickup",
+      "Group": "UI",
+      "Volume": 0.35,
+      "MinimumInterval": 0.18,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Pickup-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_confirm_upgrade_02.wav",
+          "SourceSeconds": 1.6617233560090703,
+          "StartSeconds": 0.0,
+          "Seconds": 0.55,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Craft",
+      "Group": "UI",
+      "Volume": 0.38,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Craft-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_piston_single_02.wav",
+          "SourceSeconds": 1.057437641723356,
+          "StartSeconds": 0.00981859410430839,
+          "Seconds": 0.65,
+          "Peak": 0.7200000000000001
+        }
+      ]
+    },
+    {
+      "Id": "Deploy",
+      "Group": "Action",
+      "Volume": 0.32,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Deploy-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_airlock_01.wav",
+          "SourceSeconds": 2.0551927437641724,
+          "StartSeconds": 0.0,
+          "Seconds": 0.65,
+          "Peak": 0.49311297458333664
+        }
+      ]
+    },
+    {
+      "Id": "Complete",
+      "Group": "Action",
+      "Volume": 0.33,
+      "MinimumInterval": 0.2,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Complete-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Energy/scifi_energy_appear_01.wav",
+          "SourceSeconds": 0.5714285714285714,
+          "StartSeconds": 0.12020408163265306,
+          "Seconds": 0.4512244897959184,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Destroy",
+      "Group": "Impact",
+      "Volume": 0.48,
+      "MinimumInterval": 0.12,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Destroy-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/Destroy-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_broken_03.wav",
+          "SourceSeconds": 3.3105895691609977,
+          "StartSeconds": 0.0,
+          "Seconds": 1.2,
+          "Peak": 0.6286631703905028
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_broken_05.wav",
+          "SourceSeconds": 1.8516553287981858,
+          "StartSeconds": 0.0,
+          "Seconds": 1.2,
+          "Peak": 0.7200000000000001
+        }
+      ]
+    },
+    {
+      "Id": "Revive",
+      "Group": "Action",
+      "Volume": 0.4,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Revive-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/MagicSpells/scifi_magic_spell_healing_01.wav",
+          "SourceSeconds": 3.3374149659863948,
+          "StartSeconds": 0.012108843537414966,
+          "Seconds": 1.25,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Portal",
+      "Group": "Action",
+      "Volume": 0.36,
+      "MinimumInterval": 0.15,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Portal-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_portal_03.wav",
+          "SourceSeconds": 5.0,
+          "StartSeconds": 0.009387755102040816,
+          "Seconds": 0.8,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Swap",
+      "Group": "Action",
+      "Volume": 0.34,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Swap-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Energy/scifi_energy_whoosh_02.wav",
+          "SourceSeconds": 0.6090702947845805,
+          "StartSeconds": 0.030839002267573697,
+          "Seconds": 0.5306122448979592,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "Impact",
+      "Group": "Impact",
+      "Volume": 0.33,
+      "MinimumInterval": 0.06,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/Impact-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/Impact-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Energy/scifi_energy_sparks_deactivation_01.wav",
+          "SourceSeconds": 2.967891156462585,
+          "StartSeconds": 0.02387755102040816,
+          "Seconds": 0.4,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Energy/scifi_energy_sparks_deactivation_02.wav",
+          "SourceSeconds": 4.965034013605442,
+          "StartSeconds": 0.02945578231292517,
+          "Seconds": 0.4,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "FireImpact",
+      "Group": "Impact",
+      "Volume": 0.32,
+      "MinimumInterval": 0.14,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/FireImpact-1.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/MagicSpells/scifi_magic_spell_fire_02.wav",
+          "SourceSeconds": 3.3,
+          "StartSeconds": 0.11077097505668934,
+          "Seconds": 0.65,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "VanguardMove",
+      "Group": "Movement",
+      "Volume": 0.24,
+      "MinimumInterval": 0.12,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/VanguardMove-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/VanguardMove-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_servo_01.wav",
+          "SourceSeconds": 4.026145124716553,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_servo_02.wav",
+          "SourceSeconds": 4.723718820861678,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "ShadeMove",
+      "Group": "Movement",
+      "Volume": 0.24,
+      "MinimumInterval": 0.12,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/ShadeMove-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/ShadeMove-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Robotic/scifi_robotic_motion_metal_01.wav",
+          "SourceSeconds": 1.0811111111111111,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Robotic/scifi_robotic_motion_metal_02.wav",
+          "SourceSeconds": 1.5,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.599906441852426
+        }
+      ]
+    },
+    {
+      "Id": "PyreMove",
+      "Group": "Movement",
+      "Volume": 0.24,
+      "MinimumInterval": 0.12,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/PyreMove-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/PyreMove-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_tank_01.wav",
+          "SourceSeconds": 22.75,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_tank_02.wav",
+          "SourceSeconds": 24.0,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.7134594590924843
+        }
+      ]
+    },
+    {
+      "Id": "BinderMove",
+      "Group": "Movement",
+      "Volume": 0.24,
+      "MinimumInterval": 0.12,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/BinderMove-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/BinderMove-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Robotic/scifi_robotic_motion_metal_03.wav",
+          "SourceSeconds": 1.0229931972789115,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.6948513203020827
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Robotic/scifi_robotic_motion_metal_04.wav",
+          "SourceSeconds": 1.4891836734693877,
+          "StartSeconds": 0.0014739229024943311,
+          "Seconds": 0.32,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "DeadeyeMove",
+      "Group": "Movement",
+      "Volume": 0.24,
+      "MinimumInterval": 0.12,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/DeadeyeMove-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/DeadeyeMove-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_servo_04.wav",
+          "SourceSeconds": 9.0,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.7199999999999999
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Mechanisms/scifi_mechanism_servo_05.wav",
+          "SourceSeconds": 1.7597505668934241,
+          "StartSeconds": 0.0,
+          "Seconds": 0.32,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "VanguardAttack",
+      "Group": "Action",
+      "Volume": 0.46,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/VanguardAttack-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/VanguardAttack-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Imphenzia/Blasters/Sound_Effects/1X_SINGLE_SHOT/1X_SINGLE_SHOT/01_SHORT/02_AVERAGE/BLASTER_Short_Average_LowMid_001_mono.wav",
+          "SourceSeconds": 0.10113378684807256,
+          "StartSeconds": 0.0,
+          "Seconds": 0.10113378684807256,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Imphenzia/Blasters/Sound_Effects/1X_SINGLE_SHOT/1X_SINGLE_SHOT/01_SHORT/02_AVERAGE/BLASTER_Short_Average_Mid_001_mono.wav",
+          "SourceSeconds": 0.17444444444444446,
+          "StartSeconds": 0.0,
+          "Seconds": 0.17444444444444446,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "ShadeAttack",
+      "Group": "Action",
+      "Volume": 0.46,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/ShadeAttack-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/ShadeAttack-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Imphenzia/Blasters/Sound_Effects/1X_SINGLE_SHOT/1X_SINGLE_SHOT/01_SHORT/02_AVERAGE/BLASTER_Short_Average_High_003_mono.wav",
+          "SourceSeconds": 0.0644671201814059,
+          "StartSeconds": 0.0,
+          "Seconds": 0.0644671201814059,
+          "Peak": 0.7200000000000001
+        },
+        {
+          "Source": "TurnZero/Assets/External/Imphenzia/Blasters/Sound_Effects/1X_SINGLE_SHOT/1X_SINGLE_SHOT/01_SHORT/02_AVERAGE/BLASTER_Short_Average_High_004_mono.wav",
+          "SourceSeconds": 0.19541950113378684,
+          "StartSeconds": 0.0,
+          "Seconds": 0.19541950113378684,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "PyreAttack",
+      "Group": "Action",
+      "Volume": 0.46,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/PyreAttack-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/PyreAttack-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_rocket_mono_01.wav",
+          "SourceSeconds": 7.25,
+          "StartSeconds": 0.0,
+          "Seconds": 0.85,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_rocket_mono_02.wav",
+          "SourceSeconds": 7.25,
+          "StartSeconds": 0.0,
+          "Seconds": 0.85,
+          "Peak": 0.6347535387478693
+        }
+      ]
+    },
+    {
+      "Id": "BinderAttack",
+      "Group": "Action",
+      "Volume": 0.46,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/BinderAttack-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/BinderAttack-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_lasergun_mono_07.wav",
+          "SourceSeconds": 1.046077097505669,
+          "StartSeconds": 0.0,
+          "Seconds": 0.5028571428571429,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_lasergun_mono_08.wav",
+          "SourceSeconds": 0.3838321995464853,
+          "StartSeconds": 0.0,
+          "Seconds": 0.37741496598639457,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "DeadeyeAttack",
+      "Group": "Action",
+      "Volume": 0.46,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/DeadeyeAttack-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/DeadeyeAttack-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_rifle_mono_03.wav",
+          "SourceSeconds": 1.7,
+          "StartSeconds": 0.0,
+          "Seconds": 0.6926530612244898,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_rifle_mono_04.wav",
+          "SourceSeconds": 0.8,
+          "StartSeconds": 0.0,
+          "Seconds": 0.36882086167800454,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "VanguardSkill",
+      "Group": "Action",
+      "Volume": 0.48,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/VanguardSkill-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/VanguardSkill-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/MagicSpells/scifi_magic_spell_impulse_01.wav",
+          "SourceSeconds": 1.7287301587301587,
+          "StartSeconds": 0.03768707482993197,
+          "Seconds": 1.1499546485260772,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/MagicSpells/scifi_magic_spell_impulse_02.wav",
+          "SourceSeconds": 2.240362811791383,
+          "StartSeconds": 0.028049886621315193,
+          "Seconds": 1.1499546485260772,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "ShadeSkill",
+      "Group": "Action",
+      "Volume": 0.48,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/ShadeSkill-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/ShadeSkill-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Energy/scifi_energy_whoosh_03.wav",
+          "SourceSeconds": 0.6197278911564625,
+          "StartSeconds": 0.03276643990929705,
+          "Seconds": 0.584625850340136,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Energy/scifi_energy_whoosh_04.wav",
+          "SourceSeconds": 0.6141269841269841,
+          "StartSeconds": 0.023764172335600908,
+          "Seconds": 0.5903401360544218,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "PyreSkill",
+      "Group": "Action",
+      "Volume": 0.48,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/PyreSkill-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/PyreSkill-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_flamethrower_mono_02.wav",
+          "SourceSeconds": 3.8346485260770975,
+          "StartSeconds": 0.0007029478458049886,
+          "Seconds": 1.1499546485260772,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_flamethrower_mono_03.wav",
+          "SourceSeconds": 6.4793877551020405,
+          "StartSeconds": 0.0007029478458049886,
+          "Seconds": 1.1499546485260772,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "BinderSkill",
+      "Group": "Action",
+      "Volume": 0.48,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/BinderSkill-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/BinderSkill-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/MagicSpells/scifi_magic_spell_frozen_01.wav",
+          "SourceSeconds": 2.4750566893424035,
+          "StartSeconds": 0.01163265306122449,
+          "Seconds": 1.1499546485260772,
+          "Peak": 0.7199999999999999
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/MagicSpells/scifi_magic_spell_frozen_02.wav",
+          "SourceSeconds": 3.53281179138322,
+          "StartSeconds": 0.21108843537414965,
+          "Seconds": 1.1499546485260772,
+          "Peak": 0.72
+        }
+      ]
+    },
+    {
+      "Id": "DeadeyeSkill",
+      "Group": "Action",
+      "Volume": 0.48,
+      "MinimumInterval": 0.1,
+      "Paths": [
+        "Assets/ProjectFiles/Art/Audio/Sfx/DeadeyeSkill-1.wav",
+        "Assets/ProjectFiles/Art/Audio/Sfx/DeadeyeSkill-2.wav"
+      ],
+      "Sources": [
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_lasergun_mono_20.wav",
+          "SourceSeconds": 0.5646712018140589,
+          "StartSeconds": 0.0,
+          "Seconds": 0.4769160997732426,
+          "Peak": 0.72
+        },
+        {
+          "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/Weapons/scifi_weapon_lasergun_mono_21.wav",
+          "SourceSeconds": 0.6,
+          "StartSeconds": 0.0,
+          "Seconds": 0.40718820861678007,
+          "Peak": 0.72
+        }
+      ]
+    }
+  ]
+}

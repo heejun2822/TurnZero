@@ -689,6 +689,7 @@ GameObject:
   - component: {fileID: 100900104091112054}
   - component: {fileID: 8311569566627844797}
   - component: {fileID: 5357299079027588415}
+  - component: {fileID: 3178824089230879914}
   m_Layer: 0
   m_Name: Language selection
   m_TagString: Untagged
@@ -799,6 +800,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3178824089230879914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 401100450838977987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &437389652950455211
 GameObject:
   m_ObjectHideFlags: 0
@@ -811,6 +825,7 @@ GameObject:
   - component: {fileID: 1580649670320703453}
   - component: {fileID: 1238565342129020682}
   - component: {fileID: 4176936943093530056}
+  - component: {fileID: 4136996447650292414}
   m_Layer: 5
   m_Name: P1 equipment slot 5
   m_TagString: Untagged
@@ -921,6 +936,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4136996447650292414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437389652950455211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &506707484522454528
 GameObject:
   m_ObjectHideFlags: 0
@@ -1743,6 +1771,7 @@ GameObject:
   - component: {fileID: 1224964732931173581}
   - component: {fileID: 702577707421888547}
   - component: {fileID: 4249859803316831087}
+  - component: {fileID: 6792962059003727399}
   m_Layer: 5
   m_Name: Start deployment
   m_TagString: Untagged
@@ -1853,6 +1882,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6792962059003727399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1166332448548824408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &1181456931514212012
 GameObject:
   m_ObjectHideFlags: 0
@@ -2464,6 +2506,7 @@ GameObject:
   - component: {fileID: 1043756168885545421}
   - component: {fileID: 413240527931755403}
   - component: {fileID: 8461256481519067473}
+  - component: {fileID: 6067471077845838815}
   m_Layer: 5
   m_Name: P1 equipment slot 4
   m_TagString: Untagged
@@ -2574,6 +2617,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6067471077845838815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1736760621418507715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &1746399602629720509
 GameObject:
   m_ObjectHideFlags: 0
@@ -3088,6 +3144,7 @@ GameObject:
   - component: {fileID: 2906334037818287357}
   - component: {fileID: 7112721726871578904}
   - component: {fileID: 5642590198142052891}
+  - component: {fileID: 5709163390373371240}
   m_Layer: 5
   m_Name: Battlefield 1
   m_TagString: Untagged
@@ -3199,6 +3256,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5709163390373371240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2020020346899480807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &2071965659613561924
 GameObject:
   m_ObjectHideFlags: 0
@@ -3211,6 +3281,7 @@ GameObject:
   - component: {fileID: 480631423576481294}
   - component: {fileID: 4530608117599180702}
   - component: {fileID: 8119065673257487811}
+  - component: {fileID: 5466747153786031551}
   m_Layer: 5
   m_Name: Battlefield 5
   m_TagString: Untagged
@@ -3322,6 +3393,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5466747153786031551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2071965659613561924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &2134183314551704365
 GameObject:
   m_ObjectHideFlags: 0
@@ -3621,6 +3705,7 @@ GameObject:
   - component: {fileID: 472382194441907691}
   - component: {fileID: 2565647364353999394}
   - component: {fileID: 5525158847521579129}
+  - component: {fileID: 8215804780102340653}
   m_Layer: 5
   m_Name: P1 equipment slot 2
   m_TagString: Untagged
@@ -3731,6 +3816,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8215804780102340653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2960456622224663652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &2969755254111527572
 GameObject:
   m_ObjectHideFlags: 0
@@ -3818,6 +3916,7 @@ GameObject:
   - component: {fileID: 3854993836831611567}
   - component: {fileID: 1914690584830642724}
   - component: {fileID: 840218609295819751}
+  - component: {fileID: 3075568826693312947}
   m_Layer: 5
   m_Name: P1 equipment slot 3
   m_TagString: Untagged
@@ -3928,6 +4027,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3075568826693312947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3050709285651468922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &3104139783524876421
 GameObject:
   m_ObjectHideFlags: 0
@@ -4712,6 +4824,7 @@ GameObject:
   - component: {fileID: 1491871065488759586}
   - component: {fileID: 6450685090127083387}
   - component: {fileID: 4569258486568433062}
+  - component: {fileID: 8692507521572969105}
   m_Layer: 5
   m_Name: P2 equipment slot 1
   m_TagString: Untagged
@@ -4822,6 +4935,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8692507521572969105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3791496249252561056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &3832842516989629892
 GameObject:
   m_ObjectHideFlags: 0
@@ -4971,6 +5097,7 @@ GameObject:
   - component: {fileID: 3490159214395361454}
   - component: {fileID: 2769533175576898708}
   - component: {fileID: 3387442152756458246}
+  - component: {fileID: 8841808173154898318}
   m_Layer: 5
   m_Name: P2 equipment slot 4
   m_TagString: Untagged
@@ -5081,6 +5208,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8841808173154898318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3836813235199725819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &4058762589600091603
 GameObject:
   m_ObjectHideFlags: 0
@@ -5815,6 +5955,7 @@ GameObject:
   - component: {fileID: 2089322903420993897}
   - component: {fileID: 7904666094811547076}
   - component: {fileID: 6045494081911443338}
+  - component: {fileID: 5389830784113249957}
   m_Layer: 5
   m_Name: Battlefield 4
   m_TagString: Untagged
@@ -5926,6 +6067,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5389830784113249957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4247303717110979654}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &4345698762690469196
 GameObject:
   m_ObjectHideFlags: 0
@@ -6767,6 +6921,7 @@ GameObject:
   - component: {fileID: 7803937964157086456}
   - component: {fileID: 2341922517280934807}
   - component: {fileID: 1372812405758873199}
+  - component: {fileID: 5241414676963234953}
   m_Layer: 5
   m_Name: Quick deploy
   m_TagString: Untagged
@@ -6877,6 +7032,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5241414676963234953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5290158015018663962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &5320736629132988811
 GameObject:
   m_ObjectHideFlags: 0
@@ -6964,6 +7132,7 @@ GameObject:
   - component: {fileID: 6798254154268935058}
   - component: {fileID: 8098490933619110629}
   - component: {fileID: 3410260614538277150}
+  - component: {fileID: 4589179792235833810}
   m_Layer: 5
   m_Name: P1 equipment slot 1
   m_TagString: Untagged
@@ -7074,6 +7243,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4589179792235833810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5341062800598894293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &5344224535992922292
 GameObject:
   m_ObjectHideFlags: 0
@@ -7086,6 +7268,7 @@ GameObject:
   - component: {fileID: 451301150239642925}
   - component: {fileID: 2725727416327021278}
   - component: {fileID: 6388612365018706972}
+  - component: {fileID: 9166071993704892622}
   m_Layer: 5
   m_Name: Battlefield 2
   m_TagString: Untagged
@@ -7197,6 +7380,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &9166071993704892622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5344224535992922292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &5347809130932446817
 GameObject:
   m_ObjectHideFlags: 0
@@ -7359,6 +7555,7 @@ GameObject:
   - component: {fileID: 3835840109868351298}
   - component: {fileID: 1629090662226821724}
   - component: {fileID: 2062148542806739474}
+  - component: {fileID: 427009138611712644}
   m_Layer: 5
   m_Name: Battlefield 3
   m_TagString: Untagged
@@ -7470,6 +7667,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &427009138611712644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5488353112432923961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &5589512889971946268
 GameObject:
   m_ObjectHideFlags: 0
@@ -8209,6 +8419,7 @@ GameObject:
   - component: {fileID: 7774499745432738160}
   - component: {fileID: 4191234785296481793}
   - component: {fileID: 928333212093758294}
+  - component: {fileID: 1279345994824187086}
   m_Layer: 5
   m_Name: Match mode
   m_TagString: Untagged
@@ -8319,6 +8530,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1279345994824187086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6522376370707110756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &6544539936692494915
 GameObject:
   m_ObjectHideFlags: 0
@@ -8858,6 +9082,7 @@ GameObject:
   - component: {fileID: 5494052745987225735}
   - component: {fileID: 1182554627574813608}
   - component: {fileID: 2507681819556106314}
+  - component: {fileID: 4889272334126305247}
   m_Layer: 5
   m_Name: P2 equipment slot 2
   m_TagString: Untagged
@@ -8968,6 +9193,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4889272334126305247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7107173708620258907}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &7238174699849228875
 GameObject:
   m_ObjectHideFlags: 0
@@ -9411,6 +9649,7 @@ GameObject:
   - component: {fileID: 8029740759714410485}
   - component: {fileID: 4869518356034233378}
   - component: {fileID: 803201406598820602}
+  - component: {fileID: 8792335253986782103}
   m_Layer: 5
   m_Name: P2 equipment slot 3
   m_TagString: Untagged
@@ -9521,6 +9760,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8792335253986782103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7524910619258923388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &7532840917945947288
 GameObject:
   m_ObjectHideFlags: 0
@@ -9531,6 +9783,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2603856247234986443}
   - component: {fileID: 4474892211354060622}
+  - component: {fileID: 7438675689630720973}
   m_Layer: 0
   m_Name: Lobby Camera
   m_TagString: Untagged
@@ -9604,6 +9857,14 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!81 &7438675689630720973
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7532840917945947288}
+  m_Enabled: 1
 --- !u!1 &7630107472466561509
 GameObject:
   m_ObjectHideFlags: 0
@@ -10657,6 +10918,51 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &8683599499833626362
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8876999816194436972}
+  - component: {fileID: 85491465634354377}
+  m_Layer: 0
+  m_Name: Sound player
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8876999816194436972
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8683599499833626362}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5325525292347344218}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &85491465634354377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8683599499833626362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e3d938157c28da4fad396d86099518c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalSoundPlayer
+  library: {fileID: 11400000, guid: 261c9023506dbc847b5cd21c4178c5a0, type: 2}
 --- !u!1 &8706986915302696230
 GameObject:
   m_ObjectHideFlags: 0
@@ -11218,6 +11524,7 @@ Transform:
   - {fileID: 7067601835172369026}
   - {fileID: 2603856247234986443}
   - {fileID: 9185608075064618230}
+  - {fileID: 8876999816194436972}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &637986182123887993
@@ -11260,6 +11567,7 @@ GameObject:
   - component: {fileID: 1562346425047493105}
   - component: {fileID: 1400756882248870893}
   - component: {fileID: 2225144401243684359}
+  - component: {fileID: 6512804832009872309}
   m_Layer: 5
   m_Name: P2 equipment slot 5
   m_TagString: Untagged
@@ -11370,6 +11678,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6512804832009872309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9111058003830134353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8bb54e7f8077e4459d0245d8d4ed1b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
+  player: {fileID: 85491465634354377}
 --- !u!1 &9123469356444677380
 GameObject:
   m_ObjectHideFlags: 0

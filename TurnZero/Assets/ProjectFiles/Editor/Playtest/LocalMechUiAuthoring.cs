@@ -36,6 +36,7 @@ namespace TurnZero.Editor
             try
             {
                 apply(root);
+                LocalBattleAudioAuthoring.Configure(root);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally

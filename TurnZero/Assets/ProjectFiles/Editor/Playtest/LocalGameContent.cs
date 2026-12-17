@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Text;
 using UnityEditor;
 using UnityEngine;
 
@@ -291,44 +290,5 @@ namespace TurnZero.Editor
             return saved;
         }
 
-        internal static AudioClip TurnSound()
-        {
-            string path = GameDefinitions.AssetRoot + "Art/Audio/TurnStart.wav";
-
-            if (!File.Exists(path))
-            {
-                const int rate = 22050;
-                const int count = rate / 4;
-
-                using (BinaryWriter stream = new BinaryWriter(File.Create(path)))
-                {
-                    stream.Write(Encoding.ASCII.GetBytes("RIFF"));
-                    stream.Write(36 + count * 2);
-                    stream.Write(Encoding.ASCII.GetBytes("WAVEfmt "));
-
-                    stream.Write(16);
-                    stream.Write((short)1);
-                    stream.Write((short)1);
-                    stream.Write(rate);
-                    stream.Write(rate * 2);
-                    stream.Write((short)2);
-                    stream.Write((short)16);
-
-                    stream.Write(Encoding.ASCII.GetBytes("data"));
-                    stream.Write(count * 2);
-
-                    for (int i = 0; i < count; i++)
-                    {
-                        double t = (double)i / rate;
-                        double envelope = Math.Min(1, t * 80) * Math.Exp(-t * 14);
-
-                        stream.Write((short)(Math.Sin(t * Math.PI * 2 * (t < 0.1 ? 523.25 : 659.25)) * envelope * 8000));
-                    }
-                }
-                AssetDatabase.ImportAsset(path);
-            }
-
-            return AssetDatabase.LoadAssetAtPath<AudioClip>(path);
-        }
     }
 }

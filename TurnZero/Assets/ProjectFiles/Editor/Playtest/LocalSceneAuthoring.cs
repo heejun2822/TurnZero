@@ -38,6 +38,7 @@ namespace TurnZero.Editor
                 LocalPlaytestBuilder.Wire(view, ("fieldButtons", fields.ToArray()),
                     ("fieldLabels", fields.Select(button => button.GetComponentInChildren<TMP_Text>()).ToArray()));
                 LocalMechUiAuthoring.ApplyLobby(root);
+                LocalBattleAudioAuthoring.Configure(root);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally
@@ -72,6 +73,7 @@ namespace TurnZero.Editor
 
             LocalLocalizationAuthoring.Apply(root);
             LocalMechUiAuthoring.ApplyLobby(root);
+            LocalBattleAudioAuthoring.Configure(root);
             PrefabUtility.SaveAsPrefabAssetAndConnect(
                 root,
                 GameDefinitions.AssetRoot + "Prefabs/LocalLobby.prefab",
