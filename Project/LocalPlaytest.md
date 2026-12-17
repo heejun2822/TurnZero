@@ -116,6 +116,8 @@ Movement Camera Maximum Distance Ratio의 초기값은 0.72다. 자동 이동 �
 
 맵을 바꿀 때는 [Data/Fields](../TurnZero/Assets/ProjectFiles/Data/Fields)에서 **Field-01**, **Field-02**, **Field-03** 중 하나를 선택하고 Inspector의 **Edit Terrain Tilemap**을 누른다. 해당 맵의 3D 프리팹과 **FieldPalette**가 열리고 **GameObject Brush**가 선택된다. 씬의 LocalFieldMap Inspector에서도 같은 버튼으로 연결된 맵을 열 수 있다.
 
+추가 전장 **Field-RelayFoundry**도 같은 버튼으로 편집한다. 이 맵은 **Art/RelayFoundry/FoundryPalette**의 Ground tile·Wall tile·Cover tile을 사용하며 Grid 규격과 논리 좌표는 같다. **TurnZero > Local Playtest > Create Relay Foundry field**로 전장·외곽·기지·아이템·설치물과 로비 슬롯을 재생성한다. 생성 에셋의 수동 수정을 유지하려면 별도 복제하거나 저작 코드에 반영한다. 자세한 선택 근거와 모델 구성은 [에셋 선택](AssetSelection.md)에 둔다.
+
 1. 팔레트에는 Courtyard·Moss Garden·Slate Keep 세 묶음이 있다. 각 묶음의 **Ground**, **Neutral Ground**, **Low Obstacle**, **Wall** 중 배치할 3D 프리팹을 고른다.
 2. 다른 프리팹으로 바꿀 칸은 먼저 지우고 칠한다. 셀당 프리팹 하나를 유지한다. 지운 칸은 전투에서 일반 바닥으로 판정한다.
 3. 논리 X=0~19, Y=0~29, Z=0 범위에서 작업한다. 3D 월드에서는 XZY Grid를 사용하므로 전후 방향이 월드 Z다. P1은 논리 Y=0~11, 중립은 Y=12~17, P2는 Y=18~29다.
@@ -131,7 +133,7 @@ Movement Camera Maximum Distance Ratio의 초기값은 0.72다. 자동 이동 �
 
 **TurnZero > Local Playtest > Apply character and field presentation**는 현재 캐릭터/HP 바·사망 표시와 3×3 필드/팔레트를 적용한다. 원본 편집을 보관한 뒤 저작 도구를 사용한다.
 
-로비 첫 번째이자 기본 선택은 **CYBERPUNK DEPOT**다. 순서는 **Cyberpunk Depot → Courtyard → Moss garden → Slate keep**이며 기존 세 전장은 그대로 선택할 수 있다. Courtyard와 같은 지형 배치를 HIVEMIND 콘크리트·설비·도시 외곽으로 표현하며 기지·아이템·포털·관측기도 함께 바뀐다. 새 조합 프리팹의 재생성은 **TurnZero > Local Playtest > Create Cyberpunk comparison field**, 기본 순서만 적용하는 메뉴는 **Use Cyberpunk as default field**다. 원본 팩을 직접 편집하지 않으며 사용 모델과 URP 준비 방식은 WorldAssets.md에서 관리한다.
+로비 첫 번째이자 기본 선택은 **CYBERPUNK DEPOT**다. 순서는 **Cyberpunk Depot → Courtyard → Moss garden → Slate keep → Relay Foundry**이며 기존 세 전장은 그대로 선택할 수 있다. Cyberpunk Depot는 Courtyard와 같은 지형 배치를 HIVEMIND 콘크리트·설비·도시 외곽으로 표현하며 기지·아이템·포털·관측기도 함께 바뀐다. 새 조합 프리팹의 재생성은 **TurnZero > Local Playtest > Create Cyberpunk comparison field**, 기본 순서만 적용하는 메뉴는 **Use Cyberpunk as default field**다. 원본 팩을 직접 편집하지 않으며 사용 모델과 URP 준비 방식은 WorldAssets.md에서 관리한다.
 
 **TurnZero > Local Playtest > Build scene and missing defaults**는 없는 기본 에셋을 만들고 씬·세션 프리팹을 다시 저작한다. 기존 SO 수치는 유지하지만 직접 편집한 씬/프리팹 배치는 재생성 전에 보관한다. 일반 실행에는 Open game을 사용한다.
 

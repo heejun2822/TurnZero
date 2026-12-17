@@ -936,3 +936,22 @@ PC 그림자 거리 140·4096, SMAA High, Cyberpunk 원본 ARM/노멀 맵, 그�
 | 안정성 | MSAA+후처리의 색 오염을 피한 SMAA High 구성을 새 Play 세션에서 확인. 현재 컴파일/콘솔 오류 0, LocalLobby·Play 정지·미저장 씬 변경 없음. [상태](../output/graphics/2026-12-12/final-state.json), [콘솔](../output/graphics/2026-12-12/final-console.json) |
 
 모바일 실기기 성능·플레이어 빌드·전체 PlayMode 묶음은 이번 범위에서 수행하지 않았다. 해상도와 그림자 품질 상승의 기기별 비용은 별도 측정이 필요하다. 기존 로비/HUD·현지화 등 미커밋 작업은 유지하며 커밋은 만들지 않았다.
+
+## 52. 2026-12-17 에셋 비교와 Relay Foundry
+
+DEC-173 / R-MAP-04·09. 로컬 원본과 기존 네 맵의 활성 LOD0 메시·재질 슬롯·참조 텍스처를 비교해 Synty Sci-Fi City를 선택했다. 새 릴레이 공장은 로비 다섯 번째에 추가하며, 기존 기본 맵·지형·외형은 보존한다. [선택 근거](AssetSelection.md), [실제 화면·원본 수치](../output/asset-review/2026-12-17/README.md).
+
+| 검사 | 결과와 증거 |
+|---|---|
+| 전체 EditMode | **171/171** 통과. 기존 규칙·지형·Localization·UI·맵 자산과 새 맵 검사 포함. [결과](../output/asset-review/2026-12-17/editmode.json) |
+| 로비 전환 PlayMode | **5/5** 통과. 시작·빠른 배치·설정 격리·복귀/재시작·중복 시작 방지. [결과](../output/asset-review/2026-12-17/scene-flow-tests.json) |
+| 최종 맵 자산 | **3/3** 재통과. 대칭·연결·기본 배치, 실제 브러시 칠하기/지우기와 프리팹·좌표·판정, 유효 메시 좌표·셰이더·실루엣·불필요한 충돌체/의존성·신호 병합. [결과](../output/asset-review/2026-12-17/foundry-tests-final.json) |
+| 편집기 연결 | Inspector와 같은 경로로 Foundry terrain 프리팹·FoundryPalette·GameObjectBrush·Terrain 대상을 열었다. [연결](../output/asset-review/2026-12-17/brush-editor.json) |
+| 지형 | 600셀, 벽 44·엄폐 20, 일반 타일 536개 연결, 기본 기지 사이 최단 13칸. [BFS 결과](../output/asset-review/2026-12-17/level-metrics.json) |
+| 실제 렌더링 | 1600×900 로비와 새 맵의 정상 계획 화면, 검토용 전체 시야/임시 카메라, 1600×500 실제 장치 모델을 촬영했다. AI 시안이 아니다. [화면](../output/asset-review/2026-12-17/README.md) |
+
+최초 전체 실행에서 외부 오디오 데모의 Unity.UI.Text까지 제품 UI 검사에 포함하던 범위와 프리팹 에셋의 Tilemap.layoutGrid가 null인 검사 가정을 바로잡았다. 외부 데모는 그대로 두고 제품 소유 ProjectFiles의 UI 검사를 유지한다. 이후 전체 171개가 통과했다. 합성 배경의 높이 0인 평면 크기 계산을 보정하고 비유한 좌표 회귀 검사를 추가해 실제 화면의 잘못된 면을 제거했다.
+
+소스 폴더 용량은 미사용 자료·데모를 포함하고 설치용 unitypackage는 따로 집계했다. 배경 비용은 활성 LOD0의 합이며 전체 프레임·GPU 시간과 다르다. 텍스처는 중복 제거한 Editor 객체 메모리로 VRAM·빌드 크기와 구분한다. 모바일 실기기, 실행 파일 빌드, 전체 PlayMode 묶음은 이번 범위에서 수행하지 않았다. 다섯 맵이 현재 설정에 모두 참조되므로 Cyberpunk 리소스의 빌드 제외도 아직 수행하지 않았다.
+
+최초 팔레트 미리보기 생성 때 Editor GUI의 finite 좌표 assertion 3건이 발생했다. 메시·실제 그리드 좌표가 유효함을 확인하고 팔레트를 닫아 새로 여는 경로로 재확인했으며 재발하지 않았다. [최초 콘솔](../output/asset-review/2026-12-17/palette-initial-console.json), [재확인](../output/asset-review/2026-12-17/palette-final-console.json). 종료 시 LocalLobby 비변경·Play 정지·1600×900·컴파일/콘솔 오류 0으로 복원했다. `graphify update .` 결과는 3729 nodes / 8092 edges이며 커밋은 만들지 않았다.

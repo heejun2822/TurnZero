@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e283cdd25776fef4aa4820aa1a927f28, type: 3}
+  m_Name: LocalBattleConfiguration
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.BattleConfiguration
+  Characters:
+  - {fileID: 11400000, guid: 284255d1c58680a419723d46b745a606, type: 2}
+  - {fileID: 11400000, guid: a86576742f9a929428f78126fadfc395, type: 2}
+  - {fileID: 11400000, guid: 239c67215314bb645a5b20ca7a34cf80, type: 2}
+  - {fileID: 11400000, guid: d60c2e49f8e12554c9879209d97a9009, type: 2}
+  - {fileID: 11400000, guid: dbeb6a1637f941646941af4452a82dca, type: 2}
+  Equipment:
+  - {fileID: 11400000, guid: 28a6e99449e0176459e760329bc9283e, type: 2}
+  - {fileID: 11400000, guid: 852b9a152b8941244a3912763de2136e, type: 2}
+  - {fileID: 11400000, guid: 68bb3c047ccb03e4685adb4dc21d0e98, type: 2}
+  Fields:
+  - {fileID: 11400000, guid: aa6679503246c0e48b23ef9371b10199, type: 2}
+  - {fileID: 11400000, guid: 9a14c485cd8077c42a016d24b11f0e73, type: 2}
+  - {fileID: 11400000, guid: ab22d1b12f4042b47afadc3d949bf22d, type: 2}
+  - {fileID: 11400000, guid: 8c4b62d0e565f584481a21ec00f1e459, type: 2}
+  BaseModel: {fileID: 2341813006007178603, guid: 853febb0ad4835c4f80f5e97b37ee904, type: 3}
+  Effects: {fileID: 11400000, guid: 59dadf7d15041924b946dfadb20ff789, type: 2}
+  BaseHealth: 30
+  BaseVision: 3
+  CharacterVision: 2
+  TurnIncome: 10
+  MaximumAP: 25
+  KillReward: 4
+  ReviveCost: 15
+  MinimumReviveCost: 10
+  InitialCraftMaterials: 2
+  TurnStartSeconds: 2
+  PlanningSeconds: 30
+  RandomSeed: 2471
+  DefaultMode: 0
+  DamageNumberFont: {fileID: 11400000, guid: 4ea5a9fa03e7e9744999923b02fd571f, type: 2}
+  MoveSeconds: 0.45
+  MoveStepGapSeconds: 0.2
+  ActionSeconds: 1.6
+  PhaseIntroSeconds: 1.1
+  ActionLeadSeconds: 0.5
+  ResultHoldSeconds: 0.9
+  HitShakeSeconds: 0.25
+  HitShakeStrength: 0.18
+  CameraPitch: 56
+  MinimumZoom: 0.14
+  MaximumZoom: 0.28
+  InitialZoom: 0.28
+  ZoomSensitivity: 2.4
+  MovementCameraMaximumDistanceRatio: 0.72
+  LocalProfileNotes: "LOCAL PLAYTEST PROFILE v2 \u2014 local controls and undefined
+    content remain provisional.\nManhattan ranges and effect radius N. Attacks retain
+    their reserved target and range eligibility. Same-phase attacks remain valid;
+    HP updates per attack and deaths settle at phase end.\nPhases 0\u20134: revive
+    at 0; movement advances concurrently by tile within each movement phase. First
+    item contact wins; contacts tied in one step award each team once and remove
+    the item immediately.\nBurn hits on creation and at its original skill phase
+    on later turns; duration includes the creation turn and has no movement-entry
+    damage. Stealth and root share status-effect definitions; operational beacons
+    detect stealth.\nKill AP is awarded at turn wrap, capped at 25, with a visible
+    actual-increase cue. Death clears all cooldowns. Revive next turn at full HP
+    in own base vision, cost 15 decreasing to 10, clearing status effects and preventing
+    another action that turn.\nEquipment decks contain 1\u20135 distinct reusable
+    crafting choices; only three item types are currently defined. Crafting replaces
+    equipment only after confirmation and resets its cooldown. Overlapping swaps
+    and installation claims fail without cost. Portal progress includes its creation
+    turn and completes at phase 4 end; linked ends die together.\nReady may be unlocked
+    before planning ends; both ready or the deadline starts one resolution. Enemy
+    identity and confirmed death are public; hidden revival requires observation,
+    and hidden paths or attack sources are not replayed.\nUndefined upgrades, consumables,
+    progression, online play and final input choices await their documented decisions."

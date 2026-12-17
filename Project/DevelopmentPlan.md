@@ -188,7 +188,7 @@
 | R-MAP-06 | 기지가 있는 타일에는 캐릭터가 존재할 수 없다. |
 | R-MAP-07 | 하나의 타일에 진영과 관계없이 여러 캐릭터가 함께 서 있을 수 있다. 아군끼리·적군끼리·아군과 적군이 섞인 중첩을 허용한다. |
 | R-MAP-08 | 각 플레이어에게 자기 필드는 아래쪽, 상대 필드는 위쪽으로 표시한다. |
-| R-MAP-09 | 기존 전장 3종의 지형은 양쪽 진영에 대칭이며, 모든 일반 타일은 상하좌우로 연결된다. 로비에서 고른 전장의 지형을 배치·이동·시야·공격·봇 판단에 공통 적용한다. 기본 선택인 Cyberpunk Depot는 Courtyard와 같은 지형 판정을 사용하고 외형만 바꾼다. 로비 순서는 Cyberpunk Depot, Courtyard, Moss garden, Slate keep다. |
+| R-MAP-09 | 기존 전장 3종과 추가 전장 Relay Foundry의 지형은 양쪽 진영에 대칭이며, 모든 일반 타일은 상하좌우로 연결된다. 로비에서 고른 전장의 지형을 배치·이동·시야·공격·봇 판단에 공통 적용한다. 기본 선택인 Cyberpunk Depot는 Courtyard와 같은 지형 판정을 사용하고 외형만 바꾼다. 로비 순서는 Cyberpunk Depot, Courtyard, Moss garden, Slate keep, Relay Foundry다. |
 
 **거리와 점유**
 
@@ -216,6 +216,7 @@
 | Courtyard | 열린 중앙에서 관측과 광역 피해 확산을 확보하거나, 시야를 끊는 벽을 따라 측면으로 접근한다. 지형 너머로 공격 중심을 지정하면서 아군은 별도 통로로 전진할 수 있다. [VALORANT Ascent](https://playvalorant.com/en-us/maps/) | 24 / 40 | 11칸 |
 | Moss Garden | 중앙과 좌우의 세 진입로를 교차 통로로 잇는다. 중앙 시야는 벽에서 끊기므로 정찰을 보내거나, 다음 턴에 옆 통로로 돌아 기지 측면을 노린다. [League of Legends 전장 안내](https://www.leagueoflegends.com/en-us/how-to-play/) | 24 / 56 | 15칸 |
 | Slate Keep | 세 칸 너비의 정면 관문이 가장 짧다. 정면에 공격을 집중할지, 먼 좌우 통로로 갈라져 상대 기지가 있는 진영 안에서 합류할지 결정한다. [StarCraft II Shattered Temple·Omega Sector](https://news.blizzard.com/en-gb/article/9986658/starcraft-ii-patch-1-3-map-changes) | 20 / 98 | 11칸 |
+| Relay Foundry | Synty 전력 중계·정비 시설. 세 갈래 진입로와 교차 통로로 접근하고, 중립 구역의 엄폐를 우회해 사격·관측 지점을 선택한다. GameObject Brush 전용 팔레트로 편집하며 주변 서비스 데크·창고·관로·적재장이 이어진다. | 20 / 44 | 13칸 |
 
 기지 간 거리는 빠른 배치의 기지 좌표를 기준으로, 일반 타일을 따라 잰 상하좌우 최단 거리다. 직접 배치한 기지의 거리는 위치에 따라 달라진다. 맵별 배치는 [Field-01~03](../TurnZero/Assets/ProjectFiles/Data/Fields)에 연결된 [Terrain Tilemap 프리팹](../TurnZero/Assets/ProjectFiles/Prefabs/World/Terrain)에 저장한다.
 

@@ -368,6 +368,8 @@ LocalBattleReadabilityAuthoring은 전장 가독성 재질·접지 그림자·�
 LocalBattleRenderingAuthoring은 같은 갱신 흐름에서 품질 프로필·전투 카메라의 SMAA·Volume·공유 방향광과 전투 씬 환경을 저작한다. BattleVolumeProfile과 BattleStudioReflection은 프로젝트 소유 에셋이며 런타임에 숨은 월드를 반사 캡처하지 않는다. CyberpunkCityAuthoring.RefreshMaterials는 맵 재조립 없이 기존 프로젝트 재질에 원본 ARM/노멀 맵을 연결한다. ReadableObject는 패킹 채널과 SSAO를 처리하고, LocalTileView의 관측 단계별 _Readability 값으로 시야 밖의 광택·금속 반사·발광을 낮춘다. 이 저작 경로는 경기 규칙이나 입력 수명에 새 책임을 추가하지 않는다.
 
 
+RelayFoundryAuthoring은 Synty 기반 추가 FieldDefinition·600개 GameObject Brush 타일·전용 팔레트와 한국어/영어 이름을 저작한다. RelayFoundryModels는 기지·아이템·관측기·방향 패드와 공유 재질을 만들고 정적 메시를 재질별로 병합한다. RelayFoundryBackdrop은 연속된 서비스 기반과 외곽 설비 배치를 담당한다. 프로젝트 소유의 생성 메시만 갱신하며 외부 원본과 경기 판정을 수정하지 않는다. LocalFieldMapAuthoring은 해당 필드의 편집 요청을 전용 팔레트로 연결하고, Cyberpunk와 Foundry의 로비 버튼 갱신은 LocalSceneAuthoring.UpdateLobbyFields를 공유한다.
+
 ## Localization
 
 LocalLocalizationView는 씬의 Localization 초기화·테이블 로딩·언어 버튼·선택 저장·화면 재표시를 관리한다. 앱 기본 Locale은 ko이며 저장된 ko/en 선택을 복원한다. 패키지 초기화와 테이블 프리로드가 완료되기 전에는 HUD CanvasGroup의 표시/입력을 잠근다. Locale 이벤트와 코루틴은 씬 종료 시 정리한다.

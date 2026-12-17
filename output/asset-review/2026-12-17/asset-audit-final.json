@@ -1,0 +1,1297 @@
+{
+  "output": null,
+  "diagnostics": [],
+  "success": true,
+  "result": {
+    "fields": [
+      {
+        "DisplayName": "Cyberpunk Depot",
+        "path": "Assets/ProjectFiles/Data/Fields/Field-Cyberpunk.asset",
+        "terrain": {
+          "name": "Terrain",
+          "path": "Assets/ProjectFiles/Art/CyberpunkCity/Models/Depot terrain.prefab",
+          "renderersLOD0": 640,
+          "trianglesLOD0": 155504,
+          "verticesLOD0": 167864,
+          "materialSlotsLOD0": 712,
+          "uniqueMaterials": 6,
+          "uniqueTextures": 6,
+          "textureRuntimeMiB": 192.17,
+          "textures": [
+            {
+              "name": "T_old_concrete_basecolor",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_basecolor.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_normal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_normal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_ARM",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_ARM.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            },
+            {
+              "name": "T_Wood_Painted_Base_Color",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_Base_Color.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            },
+            {
+              "name": "T_Wood_Painted_Normal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_Normal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_Wood_Painted_AO_Rough_Metal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_AO_Rough_Metal.png",
+              "runtimeBytes": 22370544,
+              "format": "DXT5"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Readable Object"
+          ]
+        },
+        "backdrop": {
+          "name": "Depot perimeter",
+          "path": "Assets/ProjectFiles/Art/CyberpunkCity/Models/Depot perimeter.prefab",
+          "renderersLOD0": 14,
+          "trianglesLOD0": 1260630,
+          "verticesLOD0": 926618,
+          "materialSlotsLOD0": 38,
+          "uniqueMaterials": 5,
+          "uniqueTextures": 9,
+          "textureRuntimeMiB": 224.22,
+          "textures": [
+            {
+              "name": "T_Wood_Painted_Base_Color",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_Base_Color.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            },
+            {
+              "name": "T_Wood_Painted_Normal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_Normal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_Wood_Painted_AO_Rough_Metal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_AO_Rough_Metal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_basecolor",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_basecolor.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_normal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_normal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_ARM",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_ARM.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            },
+            {
+              "name": "T_Roof_01_basecolor",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Roof/T_Roof_01_basecolor.png",
+              "runtimeBytes": 2797112,
+              "format": "DXT1"
+            },
+            {
+              "name": "T_Roof_01_normal",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Roof/T_Roof_01_normal.png",
+              "runtimeBytes": 5593328,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_Roof_01_ARM",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Roof/T_Roof_01_ARM.png",
+              "runtimeBytes": 2797112,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Readable Object"
+          ]
+        },
+        "wall": {
+          "name": "Wall",
+          "path": "Assets/ProjectFiles/Art/CyberpunkCity/Models/Wall.prefab",
+          "renderersLOD0": 18,
+          "trianglesLOD0": 5456,
+          "verticesLOD0": 6216,
+          "materialSlotsLOD0": 22,
+          "uniqueMaterials": 6,
+          "uniqueTextures": 6,
+          "textureRuntimeMiB": 213.55,
+          "textures": [
+            {
+              "name": "T_old_concrete_basecolor",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_basecolor.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_normal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_normal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_ARM",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_ARM.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            },
+            {
+              "name": "T_Wood_Painted_Base_Color",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_Base_Color.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            },
+            {
+              "name": "T_Wood_Painted_Normal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_Normal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_Wood_Painted_AO_Rough_Metal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Wood/T_Wood_Painted_AO_Rough_Metal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Readable Object"
+          ]
+        },
+        "cover": {
+          "name": "Low obstacle",
+          "path": "Assets/ProjectFiles/Art/CyberpunkCity/Models/Low obstacle.prefab",
+          "renderersLOD0": 4,
+          "trianglesLOD0": 874,
+          "verticesLOD0": 890,
+          "materialSlotsLOD0": 4,
+          "uniqueMaterials": 3,
+          "uniqueTextures": 3,
+          "textureRuntimeMiB": 106.77,
+          "textures": [
+            {
+              "name": "T_old_concrete_basecolor",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_basecolor.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_normal",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_normal.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "T_old_concrete_ARM",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Textures/Tileable/Concrete/T_old_concrete_ARM.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Readable Object"
+          ]
+        },
+        "deckMesh": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Meshes/Cube.fbx",
+        "deckTriangles": 48
+      },
+      {
+        "DisplayName": "Courtyard",
+        "path": "Assets/ProjectFiles/Data/Fields/Field-01.asset",
+        "terrain": {
+          "name": "Terrain",
+          "path": "Assets/ProjectFiles/Prefabs/World/Terrain/Courtyard Terrain.prefab",
+          "renderersLOD0": 976,
+          "trianglesLOD0": 121768,
+          "verticesLOD0": 208812,
+          "materialSlotsLOD0": 976,
+          "uniqueMaterials": 6,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Battlefield Floor",
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "backdrop": {
+          "name": "Courtyard perimeter",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Courtyard perimeter.prefab",
+          "renderersLOD0": 124,
+          "trianglesLOD0": 41018,
+          "verticesLOD0": 71438,
+          "materialSlotsLOD0": 124,
+          "uniqueMaterials": 8,
+          "uniqueTextures": 7,
+          "textureRuntimeMiB": 181.55,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            },
+            {
+              "name": "PolygonSciFiCity_01_Normals",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+              "runtimeBytes": 44783828,
+              "format": "RGBA32"
+            },
+            {
+              "name": "PolygonScifi_01_Emissive",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            },
+            {
+              "name": "MC_Spiders_Diffuse_White",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/Mech_Constructor_Spiders/Materials/MC_Spiders_Diffuse_White.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            },
+            {
+              "name": "MC_Spiders_Normal_Clean",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/Mech_Constructor_Spiders/Materials/MC_Spiders_Normal_Clean.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "MC_Spiders_Metallic_Smoothness",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/Mech_Constructor_Spiders/Materials/MC_Spiders_Metallic_Smoothness.png",
+              "runtimeBytes": 44783856,
+              "format": "DXT5"
+            },
+            {
+              "name": "MC_Spiders_Emission",
+              "width": 4096,
+              "height": 4096,
+              "path": "Assets/External/Mech_Constructor_Spiders/Materials/MC_Spiders_Emission.png",
+              "runtimeBytes": 22392376,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "wall": {
+          "name": "Courtyard wall",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Courtyard wall.prefab",
+          "renderersLOD0": 7,
+          "trianglesLOD0": 570,
+          "verticesLOD0": 988,
+          "materialSlotsLOD0": 7,
+          "uniqueMaterials": 3,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "cover": {
+          "name": "Courtyard low obstacle",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Courtyard low obstacle.prefab",
+          "renderersLOD0": 4,
+          "trianglesLOD0": 282,
+          "verticesLOD0": 508,
+          "materialSlotsLOD0": 4,
+          "uniqueMaterials": 3,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "deckMesh": "Assets/External/Synty/PolygonSciFiCity/Models/SM_Env_Ground_Tile_05.fbx",
+        "deckTriangles": 150
+      },
+      {
+        "DisplayName": "Moss garden",
+        "path": "Assets/ProjectFiles/Data/Fields/Field-02.asset",
+        "terrain": {
+          "name": "Terrain",
+          "path": "Assets/ProjectFiles/Prefabs/World/Terrain/Moss Garden Terrain.prefab",
+          "renderersLOD0": 944,
+          "trianglesLOD0": 168096,
+          "verticesLOD0": 273224,
+          "materialSlotsLOD0": 944,
+          "uniqueMaterials": 7,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Battlefield Floor",
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "backdrop": {
+          "name": "Moss Garden perimeter",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Moss Garden perimeter.prefab",
+          "renderersLOD0": 84,
+          "trianglesLOD0": 38634,
+          "verticesLOD0": 69896,
+          "materialSlotsLOD0": 84,
+          "uniqueMaterials": 7,
+          "uniqueTextures": 3,
+          "textureRuntimeMiB": 53.42,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            },
+            {
+              "name": "PolygonSciFiCity_01_Normals",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+              "runtimeBytes": 44783828,
+              "format": "RGBA32"
+            },
+            {
+              "name": "PolygonScifi_01_Emissive",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "wall": {
+          "name": "Moss Garden wall",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Moss Garden wall.prefab",
+          "renderersLOD0": 4,
+          "trianglesLOD0": 1140,
+          "verticesLOD0": 1907,
+          "materialSlotsLOD0": 4,
+          "uniqueMaterials": 3,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "cover": {
+          "name": "Moss Garden low obstacle",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Moss Garden low obstacle.prefab",
+          "renderersLOD0": 5,
+          "trianglesLOD0": 661,
+          "verticesLOD0": 1095,
+          "materialSlotsLOD0": 5,
+          "uniqueMaterials": 3,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "deckMesh": "Assets/External/Synty/PolygonSciFiCity/Models/SM_Env_Ground_Tile_04.fbx",
+        "deckTriangles": 128
+      },
+      {
+        "DisplayName": "Slate keep",
+        "path": "Assets/ProjectFiles/Data/Fields/Field-03.asset",
+        "terrain": {
+          "name": "Terrain",
+          "path": "Assets/ProjectFiles/Prefabs/World/Terrain/Slate Keep Terrain.prefab",
+          "renderersLOD0": 1288,
+          "trianglesLOD0": 157576,
+          "verticesLOD0": 261928,
+          "materialSlotsLOD0": 1288,
+          "uniqueMaterials": 7,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Battlefield Floor",
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "backdrop": {
+          "name": "Slate Keep perimeter",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Slate Keep perimeter.prefab",
+          "renderersLOD0": 96,
+          "trianglesLOD0": 35602,
+          "verticesLOD0": 65422,
+          "materialSlotsLOD0": 96,
+          "uniqueMaterials": 7,
+          "uniqueTextures": 3,
+          "textureRuntimeMiB": 53.42,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            },
+            {
+              "name": "PolygonSciFiCity_01_Normals",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+              "runtimeBytes": 44783828,
+              "format": "RGBA32"
+            },
+            {
+              "name": "PolygonScifi_01_Emissive",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "wall": {
+          "name": "Slate Keep wall",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Slate Keep wall.prefab",
+          "renderersLOD0": 6,
+          "trianglesLOD0": 504,
+          "verticesLOD0": 978,
+          "materialSlotsLOD0": 6,
+          "uniqueMaterials": 3,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "cover": {
+          "name": "Slate Keep low obstacle",
+          "path": "Assets/ProjectFiles/Prefabs/World/Battlefield/Slate Keep low obstacle.prefab",
+          "renderersLOD0": 5,
+          "trianglesLOD0": 661,
+          "verticesLOD0": 1095,
+          "materialSlotsLOD0": 5,
+          "uniqueMaterials": 3,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit"
+          ]
+        },
+        "deckMesh": "Assets/External/Synty/PolygonSciFiCity/Models/SM_Env_Ground_Tile_09.fbx",
+        "deckTriangles": 86
+      },
+      {
+        "DisplayName": "Relay Foundry",
+        "path": "Assets/ProjectFiles/Data/Fields/Field-RelayFoundry.asset",
+        "terrain": {
+          "name": "Terrain",
+          "path": "Assets/ProjectFiles/Art/RelayFoundry/Models/Foundry terrain.prefab",
+          "renderersLOD0": 664,
+          "trianglesLOD0": 66840,
+          "verticesLOD0": 112672,
+          "materialSlotsLOD0": 664,
+          "uniqueMaterials": 2,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Battlefield Floor",
+            "TurnZero/Readable Object"
+          ]
+        },
+        "backdrop": {
+          "name": "Service yard",
+          "path": "Assets/ProjectFiles/Art/RelayFoundry/Models/Service yard.prefab",
+          "renderersLOD0": 2,
+          "trianglesLOD0": 50016,
+          "verticesLOD0": 81075,
+          "materialSlotsLOD0": 2,
+          "uniqueMaterials": 2,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Readable Object"
+          ]
+        },
+        "wall": {
+          "name": "Bulkhead",
+          "path": "Assets/ProjectFiles/Art/RelayFoundry/Models/Bulkhead.prefab",
+          "renderersLOD0": 1,
+          "trianglesLOD0": 1380,
+          "verticesLOD0": 2308,
+          "materialSlotsLOD0": 1,
+          "uniqueMaterials": 1,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Readable Object"
+          ]
+        },
+        "cover": {
+          "name": "Cover",
+          "path": "Assets/ProjectFiles/Art/RelayFoundry/Models/Cover.prefab",
+          "renderersLOD0": 1,
+          "trianglesLOD0": 246,
+          "verticesLOD0": 436,
+          "materialSlotsLOD0": 1,
+          "uniqueMaterials": 1,
+          "uniqueTextures": 1,
+          "textureRuntimeMiB": 5.36,
+          "textures": [
+            {
+              "name": "PolygonScifi_01_A",
+              "width": 2048,
+              "height": 2048,
+              "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+              "runtimeBytes": 5615160,
+              "format": "DXT1"
+            }
+          ],
+          "shaders": [
+            "TurnZero/Readable Object"
+          ]
+        },
+        "deckMesh": "Assets/External/Synty/PolygonSciFiCity/Models/SM_Env_Floor_01.fbx",
+        "deckTriangles": 2
+      }
+    ],
+    "sources": [
+      {
+        "name": "SM_Bld_Power_01",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_01.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 1104,
+        "verticesLOD0": 1835,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Bld_Power_02",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_02.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 1380,
+        "verticesLOD0": 2308,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Bld_Power_03",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_03.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 552,
+        "verticesLOD0": 986,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Bld_Power_04",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_04.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 512,
+        "verticesLOD0": 935,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Bld_Warehouse_01",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Warehouse_01.prefab",
+        "renderersLOD0": 5,
+        "trianglesLOD0": 6478,
+        "verticesLOD0": 9784,
+        "materialSlotsLOD0": 5,
+        "uniqueMaterials": 2,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Prop_Crate_Military_01",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Crate_Military_01.prefab",
+        "renderersLOD0": 2,
+        "trianglesLOD0": 625,
+        "verticesLOD0": 1023,
+        "materialSlotsLOD0": 2,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Prop_Box_RobotParts_01",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Box_RobotParts_01.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 2258,
+        "verticesLOD0": 4194,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Prop_Antenna",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Antenna.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 192,
+        "verticesLOD0": 353,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Prop_Barrier_03",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Barrier_03.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 246,
+        "verticesLOD0": 436,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Bld_Section_Wall_01",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Section_Wall_01.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 92,
+        "verticesLOD0": 140,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Prop_Pillar_03",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pillar_03.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 104,
+        "verticesLOD0": 168,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Env_Floor_01",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Environments/SM_Env_Floor_01.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 2,
+        "verticesLOD0": 4,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      },
+      {
+        "name": "SM_Env_Ground_Tile_01",
+        "path": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Environments/SM_Env_Ground_Tile_01.prefab",
+        "renderersLOD0": 1,
+        "trianglesLOD0": 172,
+        "verticesLOD0": 256,
+        "materialSlotsLOD0": 1,
+        "uniqueMaterials": 1,
+        "uniqueTextures": 3,
+        "textureRuntimeMiB": 53.42,
+        "textures": [
+          {
+            "name": "PolygonScifi_01_A",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Alts/PolygonScifi_01_A.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonScifi_01_Emissive",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Emissive/PolygonScifi_01_Emissive.png",
+            "runtimeBytes": 5615160,
+            "format": "DXT1"
+          },
+          {
+            "name": "PolygonSciFiCity_01_Normals",
+            "width": 2048,
+            "height": 2048,
+            "path": "Assets/External/Synty/PolygonSciFiCity/Textures/Normals/PolygonSciFiCity_01_Normals.png",
+            "runtimeBytes": 44783828,
+            "format": "RGBA32"
+          }
+        ],
+        "shaders": [
+          "Synty/Generic_Basic"
+        ]
+      }
+    ]
+  }
+}

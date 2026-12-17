@@ -204,3 +204,20 @@ DEC-163 / R-UI-36. Courtyard와 같은 20×30 지형 판정을 별도 데이터�
 보급 상자는 폭 1.5, 깊이 1.05, 높이 약 1.07이다. 금속 본체·곡면 뚜껑·보강대·모서리 기둥·손잡이와 금색 잠금장치를 사용한다. 지형 점유와 획득/인벤토리 규칙은 기존 재료 아이템과 같다.
 
 포털 꺾쇠의 막대 회전 부호가 반대여서 꼭짓점이 뒤집히던 오류를 수정했다. IN 네 방향 모두 중심 쪽, OUT은 바깥쪽을 향한다. 두 막대의 끝점을 이용해 실제 꼭짓점과 꼬리의 중심 거리를 비교하는 회귀 검사로 확인한다. [최신 디자인·실제 게임](../output/cyberpunk-city/2026-12-09/revision-2/README.md).
+
+## Relay Foundry — 2026-12-17
+
+DEC-173. 로컬 성능·재질·모델 구성 조사에 따라 새 전장은 Synty Sci-Fi City를 사용한다. Mech Constructor와 Synty Particle FX는 유지하고 HIVEMIND 모델은 이 맵에 혼합하지 않는다. [비교와 선택 근거](AssetSelection.md).
+
+`Art/RelayFoundry`에 모델·공유 재질·병합 메시·전용 팔레트를 둔다. 20×30의 GameObject Brush 지형과 연속된 외곽 서비스 데크·창고·관로·전력 설비를 만들었다. 배경은 재질별 2개 렌더러이며 지형이나 경기 판정을 담당하지 않는다.
+
+| 용도 | 주요 원본과 형태 |
+|---|---|
+| 기지 | Power_01/04·제어 패널·플랫폼을 조합한 높은 지휘 원자로 |
+| 제작 재료 | Box_RobotParts_01의 열린 부품 상자·금색 잠금/위치 표시 |
+| 관측기 | Antenna·Pillar_03·팀색 센서 렌즈 |
+| 포탈 | 낮은 Pillar_03 패드·입구는 안쪽/출구는 바깥쪽 꺾쇠·수평 Synty 효과 |
+| 벽/엄폐 | Power_02 차폐 설비 / Barrier_03 낮은 장벽 |
+| 주변 배경 | Warehouse_01·Power_02/03·Pipes_03·상자·안테나·제어 단말 |
+
+상태 표시는 Ready effect 아래 하나의 병합 렌더러이며 설치·관측·파괴 수명은 기존 LocalWorldMarkerView를 따른다. Inspector의 Edit Terrain Tilemap은 공용 GameObject Brush와 FoundryPalette를 연다. 생성 메뉴는 **TurnZero → Local Playtest → Create Relay Foundry field**이며 수동 수정한 생성물은 재생성 전에 별도 보관한다. 기존 네 맵과 기본 선택을 보존한다. [실제 화면과 검사](../output/asset-review/2026-12-17/README.md).

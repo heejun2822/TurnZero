@@ -1,0 +1,69 @@
+{
+  "entries": [
+    {
+      "seq": 74,
+      "timestampUtc": "2026-12-16T18:27:20.268305Z",
+      "level": "error",
+      "logType": "Error",
+      "message": "Assets\\ProjectFiles\\Prototype\\Tests\\Editor\\SceneAuthoringTests.cs(21,46): error CS0103: The name 'GameDefinitions' does not exist in the current context",
+      "stackTrace": "",
+      "seeded": false
+    },
+    {
+      "seq": 75,
+      "timestampUtc": "2026-12-16T18:28:44.8112573Z",
+      "level": "error",
+      "logType": "Error",
+      "message": "Assets\\ProjectFiles\\Prototype\\Tests\\Editor\\SceneAuthoringTests.cs(21,46): error CS0103: The name 'GameDefinitions' does not exist in the current context",
+      "stackTrace": "",
+      "seeded": false
+    },
+    {
+      "seq": 174,
+      "timestampUtc": "2026-12-16T19:01:35.7124001Z",
+      "level": "error",
+      "logType": "Assert",
+      "message": "Assertion failed on expression: 'math::all(math::isfinite(origin))'",
+      "stackTrace": "UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+      "seeded": false
+    },
+    {
+      "seq": 175,
+      "timestampUtc": "2026-12-16T19:01:35.7133992Z",
+      "level": "error",
+      "logType": "Assert",
+      "message": "Assertion failed on expression: 'math::all(math::isfinite(size))'",
+      "stackTrace": "UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+      "seeded": false
+    },
+    {
+      "seq": 176,
+      "timestampUtc": "2026-12-16T19:01:39.5239966Z",
+      "level": "error",
+      "logType": "Assert",
+      "message": "Assertion failed on expression: 'math::all(math::isfinite(position))'",
+      "stackTrace": "UnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+      "seeded": false
+    }
+  ],
+  "cursor": 176,
+  "session": "2c25fd2be16d49a39aa4ad753f8e2a1a",
+  "returned": 5,
+  "dropped": false,
+  "reset": false,
+  "counts": {
+    "error": 5,
+    "warn": 122,
+    "log": 49
+  },
+  "groundTruth": {
+    "sampledUtc": "2026-12-16T19:03:21.6463566Z",
+    "ageMs": 24,
+    "compilationFailed": false,
+    "compiling": false,
+    "consoleErrors": 3,
+    "consoleWarnings": 0,
+    "consoleLogs": 1,
+    "seeded": true
+  }
+}
