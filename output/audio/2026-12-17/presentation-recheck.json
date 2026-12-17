@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "duration": 2.9,
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.AttackHighlightsAndReservationsFollowNeutralTerrain",
+      "Status": "Failed",
+      "Duration": 2.79115,
+      "Message": "  Expected: less than 0.00100000005f\r\n  But was:  0.237697348f\r\n",
+      "StackTrace": "at TurnZero.Tests.BattlePresentationTests+<AttackHighlightsAndReservationsFollowNeutralTerrain>d__12.MoveNext () [0x00735] in C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Tests\\PlayMode\\BattlePresentationTests.cs:291\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+    }
+  ]
+}

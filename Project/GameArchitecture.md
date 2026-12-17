@@ -370,6 +370,10 @@ LocalBattleRenderingAuthoring은 같은 갱신 흐름에서 품질 프로필·�
 
 RelayFoundryAuthoring은 Synty 기반 추가 FieldDefinition·600개 GameObject Brush 타일·전용 팔레트와 한국어/영어 이름을 저작한다. RelayFoundryModels는 기지·아이템·관측기·방향 패드와 공유 재질을 만들고 정적 메시를 재질별로 병합한다. RelayFoundryBackdrop은 연속된 서비스 기반과 외곽 설비 배치를 담당한다. 프로젝트 소유의 생성 메시만 갱신하며 외부 원본과 경기 판정을 수정하지 않는다. LocalFieldMapAuthoring은 해당 필드의 편집 요청을 전용 팔레트로 연결하고, Cyberpunk와 Foundry의 로비 버튼 갱신은 LocalSceneAuthoring.UpdateLobbyFields를 공유한다.
 
+## 전투·UI 오디오
+
+BattleAudioLibrary/BattleSoundDefinition은 클립·볼륨·간격·그룹을 보관한다. LocalSoundPlayer는 씬 소유의 10개 2D AudioSource 풀, 동시 상한과 변형 순환·간격·시스템 안내 중 월드 음량 보정을 담당한다. BattleAudio는 공개 BattleView의 상태 전환과 CueRequested/ImpactRequested를 소리로 연결하며 숨은 MatchState의 엔티티를 읽지 않는다. BattleSession.CurrentMessage는 기존 LocalMessage 객체의 키를 표현 계층에 읽기 전용으로 제공한다. LocalUiSoundButton은 Button.onClick을 같은 씬 플레이어에 전달하고, 의미 있는 UI 소리가 나온 프레임의 일반 클릭은 생략한다. 재시작·빠른 재생·시점 변경에 풀을 비우며 비활성화/씬 종료에서 구독을 해제한다. 라이브러리 생성·프리팹 연결은 LocalBattleAudioAuthoring, 원본에서 짧은 사본 생성과 출처 기록은 Tools/Audio/prepare_sfx.py와 SfxManifest.json이 담당한다. [선택과 관리](Audio.md).
+
 ## Localization
 
 LocalLocalizationView는 씬의 Localization 초기화·테이블 로딩·언어 버튼·선택 저장·화면 재표시를 관리한다. 앱 기본 Locale은 ko이며 저장된 ko/en 선택을 복원한다. 패키지 초기화와 테이블 프리로드가 완료되기 전에는 HUD CanvasGroup의 표시/입력을 잠근다. Locale 이벤트와 코루틴은 씬 종료 시 정리한다.
