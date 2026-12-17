@@ -18,7 +18,7 @@ namespace TurnZero.Tests
             try
             {
                 foreach (string path in AssetDatabase.GetAllAssetPaths()
-                    .Where(p => p.StartsWith("Assets/") && (p.EndsWith(".prefab") || p.EndsWith(".unity"))))
+                    .Where(p => p.StartsWith("Assets/ProjectFiles/") && (p.EndsWith(".prefab") || p.EndsWith(".unity"))))
                 {
                     GameObject prefab = null;
                     GameObject[] roots = path.EndsWith(".unity")

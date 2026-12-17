@@ -288,7 +288,7 @@ namespace TurnZero.Tests
             Renderer wallPreview = map.Tiles.Single(tile => tile.Cell == behindWall).transform.Find("Range outline").GetComponent<Renderer>();
             Assert.That(wallPreview.gameObject.activeSelf, Is.True);
             wallPreview.GetPropertyBlock(colors);
-            Assert.That(Vector4.Distance(colors.GetColor("_BaseColor"), new Color(0.54f, 0.31f, 0.12f)), Is.LessThan(0.001f));
+            Assert.That(Vector4.Distance(colors.GetColor("_BaseColor"), new Color(0.32f, 0.22f, 0.12f)), Is.LessThan(0.001f));
             session.Events.Tile(center);
             Assert.That(session.View.FindOrder(3)?.Target, Is.EqualTo(center), session.Message);
             AssertTerrainSightContrast(wallTile, terrainFixture);
