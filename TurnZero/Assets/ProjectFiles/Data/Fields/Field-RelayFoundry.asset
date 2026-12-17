@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9042f9f9632564cbf7b78e27e4a70c, type: 3}
+  m_Name: Field-RelayFoundry
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.FieldDefinition
+  DisplayName: Relay Foundry
+  LocalizationKey: content.field.relayFoundry
+  Width: 20
+  HomeHeight: 12
+  NeutralHeight: 6
+  TileSpacing: 3
+  Ground: {r: 0.36, g: 0.42, b: 0.47, a: 1}
+  Alternate: {r: 0.39, g: 0.46, b: 0.51, a: 1}
+  HomeTiles: 
+  TerrainMap: {fileID: 7117723017319858086, guid: a78ebbea86df487498e8f56af016948c, type: 3}
+  TerrainRows: []
+  Appearance:
+    Deck: {fileID: 4300000, guid: 5bda565d19489dc43b63ad4c4e3679e7, type: 3}
+    NeutralDeck: {fileID: 0}
+    DeckMaterial: {fileID: 2100000, guid: 88ad9055ea816bc4992235b2e5251864, type: 2}
+    Wall: {fileID: 987381914025960250, guid: 252a2ed9134a9bd4f90dbe412347edae, type: 3}
+    LowObstacle: {fileID: 4967615826678873805, guid: 3f150bd3c3ba7e64ba1af8b50611f0ca, type: 3}
+    Backdrop: {fileID: 5141791896913695472, guid: 45647321de9481847b15954cbf8efd44, type: 3}
+    UsePaintedModels: 1
+    BaseModel: {fileID: 4925059391063556319, guid: 142063ce9baa5a24ea3b324ae52c7c12, type: 3}
+    Item: {fileID: 8221283301662969963, guid: 87d0d9a8fc3ca0148b958f38bae96df0, type: 3}
+    PortalEntrance: {fileID: 5687237247135861758, guid: fce380958503ea94886dc98f4852b68f, type: 3}
+    PortalExit: {fileID: 1735942111779832536, guid: 83ff6b17b36049e4182d4f9da3c3e5b4, type: 3}
+    Beacon: {fileID: 5480018209998656372, guid: c7bce51fee5a16940998b1ee33182874, type: 3}
+    PortalEntranceEffect: {fileID: 7188299905219284146, guid: 0061d68004fa5d34393d76e04d5afd1f, type: 3}
+    PortalExitEffect: {fileID: 361176416246457038, guid: 9e0e38d8e2d851249ab351f41311c75f, type: 3}

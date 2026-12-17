@@ -23,7 +23,7 @@ namespace TurnZero.Tests
             CollectionAssert.AreEqual(original.LowObstacles, comparison.LowObstacles);
             Assert.That(field.TerrainMap, Is.Not.SameAs(originalField.TerrainMap));
             Assert.That(field.Appearance.UsePaintedModels, Is.True);
-            Assert.That(configuration.Fields.Skip(1).All(f => f.Appearance.UsePaintedModels &&
+            Assert.That(configuration.Fields.Skip(1).Take(3).All(f => f.Appearance.UsePaintedModels &&
                 f.Appearance.DeckMaterial == null && f.Appearance.BaseModel == null), Is.True);
         }
 

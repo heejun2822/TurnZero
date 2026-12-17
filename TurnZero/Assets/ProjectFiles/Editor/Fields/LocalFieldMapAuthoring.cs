@@ -24,7 +24,10 @@ namespace TurnZero.Editor
             }
 
             Tilemap terrain = stage.prefabContentsRoot.GetComponentInChildren<Tilemap>();
-            OpenPalette(terrain);
+            GameObjectBrush brush = AssetDatabase.LoadAssetAtPath<GameObjectBrush>(GameDefinitions.FieldBrushPath);
+            string palette = AssetDatabase.GetAssetPath(field) == GameDefinitions.FoundryFieldPath
+                ? GameDefinitions.FoundryPalettePath : GameDefinitions.FieldPalettePath;
+            OpenPalette(terrain, brush, palette);
 
             SceneView scene = SceneView.lastActiveSceneView;
             if (scene != null)
@@ -37,11 +40,11 @@ namespace TurnZero.Editor
             }
         }
 
-        private static void OpenPalette(Tilemap target, GridBrushBase brush)
+        private static void OpenPalette(Tilemap target, GridBrushBase brush, string palette = GameDefinitions.FieldPalettePath)
         {
             EditorApplication.ExecuteMenuItem("Window/2D/Tile Palette");
             GridPaintingState.gridBrush = brush;
-            GridPaintingState.palette = AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.FieldPalettePath);
+            GridPaintingState.palette = AssetDatabase.LoadAssetAtPath<GameObject>(palette);
             Selection.activeGameObject = target.gameObject;
             GridPaintingState.scenePaintTarget = target.gameObject;
         }

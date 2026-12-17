@@ -7,7 +7,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
 
@@ -158,44 +157,7 @@ namespace TurnZero.Editor
             configuration.Fields = new[] { field }.Concat(configuration.Fields.Where(preset => preset != field)).ToArray();
             EditorUtility.SetDirty(configuration);
             AssetDatabase.SaveAssets();
-            UpdateLobby(configuration);
-        }
-
-        private static void UpdateLobby(BattleConfiguration configuration)
-        {
-            string path = GameDefinitions.AssetRoot + "Prefabs/LocalLobby.prefab";
-            GameObject root = PrefabUtility.LoadPrefabContents(path);
-            try
-            {
-                LocalBattleSetupView view = root.GetComponentInChildren<LocalBattleSetupView>(true);
-                SerializedObject serialized = new SerializedObject(view);
-                SerializedProperty buttons = serialized.FindProperty("fieldButtons");
-                List<Button> fields = Enumerable.Range(0, buttons.arraySize)
-                    .Select(i => (Button)buttons.GetArrayElementAtIndex(i).objectReferenceValue).ToList();
-                while (fields.Count < configuration.Fields.Length)
-                {
-                    GameObject copy = Object.Instantiate(fields[0].gameObject, fields[0].transform.parent, false);
-                    copy.name = "Battlefield " + (fields.Count + 1);
-                    fields.Add(copy.GetComponent<Button>());
-                }
-
-                for (int i = 0; i < fields.Count; i++)
-                {
-                    RectTransform rect = fields[i].GetComponent<RectTransform>();
-                    rect.anchorMin = new Vector2(0.23f + i * 0.72f / fields.Count, 0.63f);
-                    rect.anchorMax = new Vector2(0.23f + (i + 1) * 0.72f / fields.Count - 0.01f, 0.71f);
-                    fields[i].GetComponentInChildren<TMP_Text>().text = configuration.Fields[i].DisplayName;
-                }
-
-                LocalPlaytestBuilder.Wire(view, ("fieldButtons", fields.ToArray()),
-                    ("fieldLabels", fields.Select(button => button.GetComponentInChildren<TMP_Text>()).ToArray()));
-                LocalMechUiAuthoring.ApplyLobby(root);
-                PrefabUtility.SaveAsPrefabAsset(root, path);
-            }
-            finally
-            {
-                PrefabUtility.UnloadPrefabContents(root);
-            }
+            LocalSceneAuthoring.UpdateLobbyFields(configuration);
         }
 
         private static GameObject Model(string name)

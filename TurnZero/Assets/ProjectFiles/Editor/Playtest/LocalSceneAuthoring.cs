@@ -7,11 +7,45 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace TurnZero.Editor
 {
     public static class LocalSceneAuthoring
     {
+        internal static void UpdateLobbyFields(BattleConfiguration configuration)
+        {
+            string path = GameDefinitions.AssetRoot + "Prefabs/LocalLobby.prefab";
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                LocalBattleSetupView view = root.GetComponentInChildren<LocalBattleSetupView>(true);
+                SerializedProperty buttons = new SerializedObject(view).FindProperty("fieldButtons");
+                List<Button> fields = Enumerable.Range(0, buttons.arraySize)
+                    .Select(index => (Button)buttons.GetArrayElementAtIndex(index).objectReferenceValue).ToList();
+                while (fields.Count < configuration.Fields.Length)
+                {
+                    GameObject copy = Object.Instantiate(fields[0].gameObject, fields[0].transform.parent, false);
+                    copy.name = "Battlefield " + (fields.Count + 1);
+                    fields.Add(copy.GetComponent<Button>());
+                }
+
+                for (int index = 0; index < configuration.Fields.Length; index++)
+                {
+                    fields[index].GetComponentInChildren<TMP_Text>().text = configuration.Fields[index].DisplayName;
+                }
+
+                LocalPlaytestBuilder.Wire(view, ("fieldButtons", fields.ToArray()),
+                    ("fieldLabels", fields.Select(button => button.GetComponentInChildren<TMP_Text>()).ToArray()));
+                LocalMechUiAuthoring.ApplyLobby(root);
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
         internal static void BuildLobby(BattleConfiguration configuration)
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

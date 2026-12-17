@@ -35,9 +35,10 @@ namespace TurnZero.Tests
                 LocalBattleSetupView view = root.GetComponentInChildren<LocalBattleSetupView>(true);
                 SerializedObject serialized = new SerializedObject(view);
                 Assert.That(serialized.FindProperty("characterLabels").arraySize, Is.EqualTo(GameDefinitions.CharactersPerTeam));
-                Assert.That(serialized.FindProperty("fieldFrames").arraySize, Is.EqualTo(4));
+                BattleConfiguration configuration = AssetDatabase.LoadAssetAtPath<BattleConfiguration>(GameDefinitions.BattleConfigurationPath);
+                Assert.That(serialized.FindProperty("fieldFrames").arraySize, Is.EqualTo(configuration.Fields.Length));
                 Image[] previews = root.GetComponentsInChildren<Image>(true).Where(image => image.name == "Field preview").ToArray();
-                Assert.That(previews.Length, Is.EqualTo(4));
+                Assert.That(previews.Length, Is.EqualTo(configuration.Fields.Length));
                 foreach (Image preview in previews)
                 {
                     Assert.That(preview.sprite, Is.Not.Null);
