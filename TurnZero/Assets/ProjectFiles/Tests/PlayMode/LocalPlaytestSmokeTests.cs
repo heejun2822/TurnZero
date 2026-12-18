@@ -660,9 +660,8 @@ namespace TurnZero.Tests
             Assert.That(world.TryCell(rig.Camera, point, out GridCell hitCell, out int hitId), Is.True);
             Assert.That(hitCell, Is.EqualTo(observedCell));
             Assert.That(hitId, Is.EqualTo(enemyId));
-            LineRenderer traceLine = world.GetComponentsInChildren<LineRenderer>()
-                .Single(line => line.name == "Actual movement" && line.positionCount == 2);
-            float originalWidth = traceLine.widthMultiplier;
+            Assert.That(world.GetComponentsInChildren<LineRenderer>(true)
+                .Any(line => line.name == "Actual movement" && line.gameObject.activeInHierarchy), Is.False);
 
             Mouse mouse = InputSystem.AddDevice<Mouse>();
             Touchscreen touch = InputSystem.AddDevice<Touchscreen>();
@@ -677,9 +676,13 @@ namespace TurnZero.Tests
                 Assert.That(session.Selected.Cell, Is.EqualTo(observedCell));
                 Assert.That(Text("Selected status").text, Is.EqualTo("LAST OBSERVED / READ ONLY"));
                 Assert.That(ghost.transform.Find("Selection").gameObject.activeSelf, Is.True);
-                Assert.That(traceLine.widthMultiplier, Is.GreaterThan(originalWidth));
+                LineRenderer traceLine = world.GetComponentsInChildren<LineRenderer>()
+                    .Single(line => line.name == "Actual movement" && !line.loop);
+                Assert.That(traceLine.positionCount, Is.EqualTo(2));
+                Assert.That(world.GetComponentInChildren<LocalFieldMap>().WorldToCell(traceLine.GetPosition(1)), Is.EqualTo(observedCell));
 
                 session.Events.ClearSelection();
+                Assert.That(traceLine.gameObject.activeInHierarchy, Is.False);
                 InputSystem.QueueStateEvent(touch, new TouchState
                 {
                     touchId = 1,
@@ -1433,10 +1436,10 @@ namespace TurnZero.Tests
             Assert.That(rig.FocusPoint, Is.EqualTo(focus));
             Assert.That(rig.Zoom, Is.EqualTo(zoom));
 
-            LineRenderer[] lines = world.GetComponentsInChildren<LineRenderer>().Where(line => line.name == "Actual movement").ToArray();
-            Assert.That(lines.Count(line => line.positionCount == 2), Is.EqualTo(4));
-            Assert.That(lines.Count(line => line.loop), Is.EqualTo(2));
             session.Events.Select(1);
+            LineRenderer[] lines = world.GetComponentsInChildren<LineRenderer>().Where(line => line.name == "Actual movement").ToArray();
+            Assert.That(lines.Count(line => !line.loop && line.positionCount == 3), Is.EqualTo(1));
+            Assert.That(lines.Count(line => line.loop), Is.EqualTo(1));
             session.Events.SetAction(BattleAction.Move);
             session.Events.Tile(new GridCell(session.Selected.Cell.X, session.Selected.Cell.Y - 1));
             Assert.That(session.View.Orders.Count, Is.EqualTo(1));

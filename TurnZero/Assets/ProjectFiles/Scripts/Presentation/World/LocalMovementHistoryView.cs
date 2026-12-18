@@ -6,15 +6,13 @@ namespace TurnZero
 {
     internal sealed class LocalMovementHistoryView
     {
-        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
-        private static readonly int ColorProperty = Shader.PropertyToID("_Color");
         private readonly Transform parent;
         private readonly LocalFieldMap map;
         private readonly Material material;
         private readonly MaterialPropertyBlock properties = new MaterialPropertyBlock();
         private readonly List<LineRenderer> lines = new List<LineRenderer>();
-        private readonly List<int> owners = new List<int>();
-        private readonly Dictionary<int, BattleMovementTrace> lastMoves = new Dictionary<int, BattleMovementTrace>();
+        private readonly List<GridCell> path = new List<GridCell>();
+        private int used;
         private LocalBattleMatch match;
         private int player = -1;
         private int revision = -1;
@@ -27,101 +25,136 @@ namespace TurnZero
             this.material = material;
         }
 
-        internal void Render(BattleSession session)
+        internal void Render(BattleSession session, BattleView view)
         {
-            if (match != session.Match || player != session.Player || revision != session.MovementRevision)
+            if (session.Running || view.Phase != BattlePhase.Planning || session.SelectedId <= 0)
             {
-                match = session.Match;
-                player = session.Player;
-                revision = session.MovementRevision;
-                Rebuild(session.MovementHistory());
+                foreach (LineRenderer line in lines)
+                {
+                    line.gameObject.SetActive(false);
+                }
+
                 selected = -1;
+                return;
             }
 
-            if (selected == session.SelectedId)
+            if (match == session.Match && player == session.Player &&
+                revision == session.MovementRevision && selected == session.SelectedId)
             {
                 return;
             }
 
+            match = session.Match;
+            player = session.Player;
+            revision = session.MovementRevision;
             selected = session.SelectedId;
-            for (int i = 0; i < owners.Count; i++)
+            Rebuild(session.MovementHistory());
+            Color color = LocalFieldIndicatorStyle.MovementHistory((selected - 1) / GameDefinitions.CharactersPerTeam == player);
+            for (int i = 0; i < used; i++)
             {
-                int id = owners[i];
-                bool highlighted = selected == id;
-                bool ally = (id - 1) / GameDefinitions.CharactersPerTeam == player;
-                Color team = LocalBattleWorld.Team(ally ? 0 : 1);
-                Color color = highlighted ? team : Color.Lerp(team, new Color(0.18f, 0.22f, 0.26f), 0.48f);
-                properties.SetColor(BaseColor, color);
-                properties.SetColor(ColorProperty, color);
-                lines[i].SetPropertyBlock(properties);
-                lines[i].widthMultiplier = highlighted ? 0.085f : 0.05f;
+                LocalFieldIndicatorStyle.Apply(lines[i], properties, color,
+                    lines[i].loop ? FieldIndicatorKind.Stroke : FieldIndicatorKind.Track);
+                lines[i].widthMultiplier = lines[i].loop ? 0.08f : map.Spacing * 0.17f;
             }
         }
 
         private void Rebuild(IReadOnlyList<BattleMovementTrace> history)
         {
-            owners.Clear();
-            lastMoves.Clear();
+            used = 0;
+            path.Clear();
+            BattleMovementTrace? lastMove = null;
             foreach (BattleMovementTrace trace in history)
             {
-                lastMoves[trace.ActorId] = trace;
+                if (trace.ActorId != selected)
+                {
+                    continue;
+                }
+
+                lastMove = trace;
                 if (!trace.IsPortal && trace.Source.HasValue && trace.Target.HasValue)
                 {
-                    LineRenderer segment = Line(trace.ActorId, 2);
-                    segment.SetPosition(0, Point(trace.Source.Value, trace.ActorId));
-                    segment.SetPosition(1, Point(trace.Target.Value, trace.ActorId));
+                    if (path.Count > 0 && path[path.Count - 1] != trace.Source.Value)
+                    {
+                        FlushPath();
+                    }
+
+                    if (path.Count == 0)
+                    {
+                        path.Add(trace.Source.Value);
+                    }
+
+                    path.Add(trace.Target.Value);
                 }
                 else
                 {
-                    float size = trace.IsPortal ? 0.29f : 0.14f;
+                    FlushPath();
+                    float size = trace.IsPortal ? map.Spacing * 0.19f : map.Spacing * 0.11f;
                     if (trace.Source.HasValue)
                     {
-                        Mark(trace.Source.Value, trace.ActorId, size);
+                        Mark(trace.Source.Value, size);
                     }
 
                     if (trace.Target.HasValue)
                     {
-                        Mark(trace.Target.Value, trace.ActorId, size);
+                        Mark(trace.Target.Value, size);
                     }
                 }
             }
 
-            foreach (BattleMovementTrace trace in lastMoves.Values)
+            FlushPath();
+            if (lastMove.HasValue && !lastMove.Value.IsPortal && lastMove.Value.Target.HasValue)
             {
-                if (!trace.IsPortal && trace.Target.HasValue)
-                {
-                    Mark(trace.Target.Value, trace.ActorId, 0.24f);
-                }
+                Mark(lastMove.Value.Target.Value, map.Spacing * 0.17f);
             }
 
-            for (int i = owners.Count; i < lines.Count; i++)
+            for (int i = used; i < lines.Count; i++)
             {
                 lines[i].gameObject.SetActive(false);
             }
         }
 
-        private Vector3 Point(GridCell cell, int actor)
+        private void FlushPath()
         {
-            int slot = (actor - 1) % GameDefinitions.CharactersPerTeam;
-            float offset = (slot - (GameDefinitions.CharactersPerTeam - 1) * 0.5f) * 0.12f;
-            return map.Position(cell) + new Vector3(offset, 0.12f, offset);
+            if (path.Count < 2)
+            {
+                path.Clear();
+                return;
+            }
+
+            LineRenderer route = Line(path.Count);
+            float length = 0;
+            for (int i = 0; i < path.Count; i++)
+            {
+                route.SetPosition(i, Point(path[i]));
+                if (i > 0)
+                {
+                    length += Vector3.Distance(route.GetPosition(i - 1), route.GetPosition(i));
+                }
+            }
+
+            LocalFieldIndicatorStyle.Track(route, length, map.Spacing);
+            path.Clear();
         }
 
-        private void Mark(GridCell cell, int actor, float radius)
+        private Vector3 Point(GridCell cell)
         {
-            LineRenderer marker = Line(actor, 4);
+            return map.Position(cell) + Vector3.up * 0.12f;
+        }
+
+        private void Mark(GridCell cell, float radius)
+        {
+            LineRenderer marker = Line(4);
             marker.loop = true;
-            Vector3 center = Point(cell, actor);
+            Vector3 center = Point(cell);
             marker.SetPosition(0, center + Vector3.forward * radius);
             marker.SetPosition(1, center + Vector3.right * radius);
             marker.SetPosition(2, center + Vector3.back * radius);
             marker.SetPosition(3, center + Vector3.left * radius);
         }
 
-        private LineRenderer Line(int actor, int points)
+        private LineRenderer Line(int points)
         {
-            int index = owners.Count;
-            owners.Add(actor);
+            int index = used++;
             if (index == lines.Count)
             {
                 GameObject child = new GameObject("Actual movement", typeof(LineRenderer));
@@ -133,6 +166,7 @@ namespace TurnZero
                 created.shadowCastingMode = ShadowCastingMode.Off;
                 created.receiveShadows = false;
                 created.sharedMaterial = material;
+                created.widthCurve = AnimationCurve.Constant(0, 1, 1);
                 lines.Add(created);
             }
 

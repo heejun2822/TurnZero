@@ -1,0 +1,125 @@
+{
+  "status": "completed",
+  "duration": 33.71,
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.AttackHighlightsAndReservationsFollowNeutralTerrain",
+      "Status": "Passed",
+      "Duration": 7.9025098,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.CyberpunkFieldChangesWorldModelsAndRestoresTheOriginalField",
+      "Status": "Passed",
+      "Duration": 2.2193762,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.DeathShowsReviveAndWaitAllowsCancellationAndRetainsHiddenEnemyDeathUntilObserved",
+      "Status": "Passed",
+      "Duration": 2.9654006,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep",
+      "Status": "Passed",
+      "Duration": 3.3776034,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.InsufficientApDisablesReviveAndDoesNotEnterTargetSelection",
+      "Status": "Passed",
+      "Duration": 1.4989109,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.InsufficientApStopsAllTargetingRoutesAndRefundsTheSelectedReservation",
+      "Status": "Passed",
+      "Duration": 1.2834657,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether",
+      "Status": "Passed",
+      "Duration": 1.3139976,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.MovementTracksDistinguishDraftAndReservedRoutesAndDoNotConnectAttacks",
+      "Status": "Passed",
+      "Duration": 1.1767861,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.RangeAndEffectPatternsKeepOverlappingSelectionAndReservationMarkers",
+      "Status": "Passed",
+      "Duration": 1.1589804,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.SimultaneousActorsUsePulsingGoldHighlightsAndRestoreSelectionAfterPlayback",
+      "Status": "Passed",
+      "Duration": 1.4260764,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.ValidTargetsFinishTargetingWhileRejectedAndIntermediatePortalTargetsStayArmed",
+      "Status": "Passed",
+      "Duration": 1.2049946,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.WalkingCycleAndBodyTurnContinueAcrossALogicalCorner",
+      "Status": "Passed",
+      "Duration": 3.2516643,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.WorldDevicesSeparateKindsAndOnlyLightWhenOperationalAndObserved",
+      "Status": "Passed",
+      "Duration": 1.2351858,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.WorldHealthTicksFollowMaximumAndEmphasizeEveryFiveHealth",
+      "Status": "Passed",
+      "Duration": 1.1310691,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.WorldHealthTracksHealthPerspectiveVisibilityAndFullSizeStacks",
+      "Status": "Passed",
+      "Duration": 1.1979927,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePresentationTests.WorldStatusesStayAboveHealthAndFollowActiveVisibleUnits",
+      "Status": "Passed",
+      "Duration": 1.2252173,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

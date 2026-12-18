@@ -132,7 +132,7 @@ namespace TurnZero
 
         public static Color Team(int player)
         {
-            return player == 0 ? new Color(0.12f, 0.8f, 0.76f) : new Color(1, 0.42f, 0.32f);
+            return player == 0 ? LocalUiPalette.Ally : LocalUiPalette.Enemy;
         }
 
         private void OnDestroy()

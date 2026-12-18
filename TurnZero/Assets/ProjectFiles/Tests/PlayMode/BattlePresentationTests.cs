@@ -61,6 +61,182 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator InitialPlacementDoesNotDrawTheHoverTargetReticle()
+        {
+            session.Events.Restart();
+            LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
+            GridCell home = new GridCell(session.Rules.Width / 2, session.Rules.HomeHeight / 2);
+            session.Events.Hover(home);
+            Renderer marker = map.Tiles.Single(tile => tile.Cell == home).transform.Find("Range outline").GetComponent<Renderer>();
+            MaterialPropertyBlock properties = new MaterialPropertyBlock();
+            marker.GetPropertyBlock(properties);
+            Assert.That(session.View.Phase, Is.EqualTo(BattlePhase.BasePlacement));
+            Assert.That(marker.gameObject.activeSelf, Is.True);
+            Assert.That(properties.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Placement));
+            Assert.That(properties.GetFloat("_Targeted"), Is.Zero);
+
+            session.Events.Tile(home);
+            GridCell unitCell = new GridCell(home.X, home.Y + 1);
+            session.Events.Hover(unitCell);
+            marker = map.Tiles.Single(tile => tile.Cell == unitCell).transform.Find("Range outline").GetComponent<Renderer>();
+            marker.GetPropertyBlock(properties);
+            Assert.That(session.View.Phase, Is.EqualTo(BattlePhase.UnitPlacement));
+            Assert.That(properties.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Placement));
+            Assert.That(properties.GetFloat("_Targeted"), Is.Zero);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator PreviousRoutesJoinCornersAndOnlyShowTheSelectedActorAfterPlayback()
+        {
+            LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
+            LocalBattleWorld world = session.GetComponentInChildren<LocalBattleWorld>();
+            GridCell firstStart = session.View.FindUnit(1).Cell;
+            GridCell firstTarget = default;
+            GridCell secondStart = session.View.FindUnit(2).Cell;
+            foreach (int id in new[] { 1, 2 })
+            {
+                session.Events.Select(id);
+                GridCell source = session.Selected.Cell;
+                GridCell target = session.Match.Reachable(id, false).First(cell =>
+                    cell.X != source.X && cell.Y != source.Y && session.Match.Path(id, cell).Count == 2);
+                if (id == 1)
+                {
+                    firstTarget = target;
+                }
+
+                session.Events.SetAction(BattleAction.Move);
+                session.Events.Tile(target);
+                Assert.That(session.View.FindOrder(id), Is.Not.Null, session.Message);
+            }
+
+            LineRenderer planned = session.GetComponentInChildren<LocalPathView>(true).GetComponent<LineRenderer>();
+            bool historyDuringPlayback = false;
+            bool planDuringPlayback = false;
+            Action observe = () =>
+            {
+                if (session.Running)
+                {
+                    historyDuringPlayback |= world.GetComponentsInChildren<LineRenderer>(true)
+                        .Any(line => line.name == "Actual movement" && line.gameObject.activeInHierarchy);
+                    planDuringPlayback |= planned.gameObject.activeInHierarchy;
+                }
+            };
+            session.Events.Changed += observe;
+            try
+            {
+                session.Events.Resolve();
+                yield return Planning();
+            }
+            finally
+            {
+                session.Events.Changed -= observe;
+            }
+
+            Assert.That(historyDuringPlayback, Is.False);
+            Assert.That(planDuringPlayback, Is.False);
+            session.Events.Select(1);
+            LineRenderer[] actual = world.GetComponentsInChildren<LineRenderer>(true)
+                .Where(line => line.name == "Actual movement" && line.gameObject.activeInHierarchy).ToArray();
+            Assert.That(actual.Length, Is.EqualTo(2));
+            LineRenderer route = actual.Single(line => !line.loop);
+            Assert.That(route.positionCount, Is.EqualTo(3));
+            Assert.That(route.numCornerVertices, Is.EqualTo(planned.numCornerVertices));
+            Assert.That(route.textureScale.x, Is.EqualTo(2).Within(0.001f));
+            Assert.That(route.GetPosition(0), Is.EqualTo(map.Position(firstStart) + Vector3.up * 0.12f));
+            Assert.That(route.GetPosition(2), Is.EqualTo(map.Position(firstTarget) + Vector3.up * 0.12f));
+
+            session.Events.Select(2);
+            Assert.That(route.GetPosition(0), Is.EqualTo(map.Position(secondStart) + Vector3.up * 0.12f));
+            session.Events.ClearSelection();
+            Assert.That(actual.All(line => !line.gameObject.activeInHierarchy), Is.True);
+            session.Events.Select(1);
+            GridCell next = session.Match.Reachable(1, false).First(cell => cell != session.Selected.Cell);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Hover(next);
+            MaterialPropertyBlock historyStyle = new MaterialPropertyBlock();
+            MaterialPropertyBlock plannedStyle = new MaterialPropertyBlock();
+            route.GetPropertyBlock(historyStyle);
+            planned.GetPropertyBlock(plannedStyle);
+            Assert.That(route.gameObject.activeInHierarchy && planned.gameObject.activeInHierarchy, Is.True);
+            Assert.That(historyStyle.GetColor("_BaseColor").a, Is.LessThan(plannedStyle.GetColor("_BaseColor").a));
+            Assert.That(Vector4.Distance(historyStyle.GetColor("_BaseColor"), plannedStyle.GetColor("_BaseColor")), Is.GreaterThan(0.2f));
+            session.Events.Tile(next);
+            planned.GetPropertyBlock(plannedStyle);
+            Assert.That(route.gameObject.activeInHierarchy && planned.gameObject.activeInHierarchy, Is.True);
+            Assert.That(Vector4.Distance(historyStyle.GetColor("_BaseColor"), plannedStyle.GetColor("_BaseColor")), Is.GreaterThan(0.2f));
+        }
+
+        [UnityTest]
+        public IEnumerator RangeAndEffectPatternsKeepOverlappingSelectionAndReservationMarkers()
+        {
+            LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
+            session.Events.Select(3);
+            GridCell cell = session.Selected.Cell;
+            session.Events.SetAction(BattleAction.Attack);
+            session.Events.Tile(cell);
+            session.Events.SetAction(BattleAction.Skill);
+            session.Events.Hover(cell);
+
+            Renderer centre = map.Tiles.Single(tile => tile.Cell == cell).transform.Find("Range outline").GetComponent<Renderer>();
+            MaterialPropertyBlock properties = new MaterialPropertyBlock();
+            centre.GetPropertyBlock(properties);
+            Assert.That(centre.gameObject.activeSelf, Is.True);
+            Assert.That(properties.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Effect));
+            Assert.That(properties.GetFloat("_Selected"), Is.EqualTo(1));
+            Assert.That(properties.GetFloat("_Reserved"), Is.EqualTo(1));
+            Assert.That(properties.GetFloat("_Targeted"), Is.EqualTo(1));
+
+            int outsideArea = session.Rules.Characters[session.Selected.Slot].Skill.Area + 1;
+            LocalTileView distant = map.Tiles.First(tile => tile.Cell.Distance(cell) == outsideArea);
+            Renderer range = distant.transform.Find("Range outline").GetComponent<Renderer>();
+            range.GetPropertyBlock(properties);
+            Assert.That(range.gameObject.activeSelf, Is.True);
+            Assert.That(properties.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Range));
+            Assert.That(properties.GetFloat("_Selected"), Is.Zero);
+            Assert.That(properties.GetFloat("_Reserved"), Is.Zero);
+            Assert.That(range.sharedMaterial, Is.SameAs(centre.sharedMaterial));
+            Assert.That(range.sharedMaterial.shader.name, Is.EqualTo("TurnZero/Field Indicator"));
+            session.Events.Switch();
+            session.Events.Select(6);
+            LocalActorView own = session.GetComponentInChildren<LocalActorsView>().FindActor(6);
+            own.transform.Find("Selection").GetComponent<Renderer>().GetPropertyBlock(properties);
+            Assert.That(own.gameObject.activeSelf, Is.True);
+            Assert.That(Vector4.Distance(properties.GetColor("_BaseColor"), LocalUiPalette.Ally), Is.LessThan(0.001f));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator MovementTracksDistinguishDraftAndReservedRoutesAndDoNotConnectAttacks()
+        {
+            session.Events.Select(2);
+            GridCell target = session.Match.Reachable(2, false).First(cell => session.Match.Path(2, cell).Count == 2);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Hover(target);
+            LocalPathView path = session.GetComponentInChildren<LocalPathView>(true);
+            LineRenderer line = path.GetComponent<LineRenderer>();
+            MaterialPropertyBlock properties = new MaterialPropertyBlock();
+            line.GetPropertyBlock(properties);
+            Assert.That(line.gameObject.activeSelf, Is.True);
+            Assert.That(line.widthMultiplier, Is.GreaterThanOrEqualTo(0.8f));
+            Assert.That(line.startWidth, Is.GreaterThanOrEqualTo(0.8f));
+            Assert.That(line.endWidth, Is.GreaterThanOrEqualTo(0.8f));
+            Assert.That(line.textureScale.x, Is.EqualTo(2).Within(0.001f));
+            Assert.That(properties.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Track));
+            Assert.That(Vector4.Distance(properties.GetColor("_BaseColor"), LocalFieldIndicatorStyle.Range), Is.LessThan(0.001f));
+
+            session.Events.Tile(target);
+            line.GetPropertyBlock(properties);
+            Assert.That(line.gameObject.activeSelf, Is.True);
+            Assert.That(Vector4.Distance(properties.GetColor("_BaseColor"), LocalFieldIndicatorStyle.Reserved), Is.LessThan(0.001f));
+            session.Events.SetAction(BattleAction.Attack);
+            session.Events.Tile(session.Selected.Cell);
+            Assert.That(session.View.FindOrder(2).Action, Is.EqualTo(BattleAction.Attack));
+            Assert.That(line.gameObject.activeSelf, Is.False);
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator InsufficientApStopsAllTargetingRoutesAndRefundsTheSelectedReservation()
         {
             configuration.TurnIncome = 2;
@@ -169,10 +345,14 @@ namespace TurnZero.Tests
                 {
                     Renderer ring = actor.transform.Find("Selection").GetComponent<Renderer>();
                     Assert.That(ring.gameObject.activeSelf, Is.True);
-                    Assert.That(ring.transform.localScale.x, Is.GreaterThan(normalScale.x * 3));
+                    Assert.That(ring.transform.localScale.x, Is.GreaterThan(normalScale.x));
+                    Assert.That(ring.transform.localScale.x, Is.LessThan(normalScale.x * 1.2f));
                     ring.GetPropertyBlock(color);
-                    Assert.That(color.GetColor("_BaseColor").r, Is.GreaterThan(0.95f));
-                    Assert.That(color.GetColor("_BaseColor").b, Is.LessThan(0.5f));
+                    Assert.That(color.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Selected));
+                    Assert.That(color.GetColor("_BaseColor").r, Is.GreaterThan(0.9f));
+                    Color highlight = color.GetColor("_BaseColor");
+                    Assert.That(highlight.r, Is.GreaterThan(highlight.g));
+                    Assert.That(highlight.g, Is.GreaterThan(highlight.b));
                 }
 
                 moves++;
@@ -286,11 +466,13 @@ namespace TurnZero.Tests
             MaterialPropertyBlock colors = new MaterialPropertyBlock();
             Renderer lowPreview = map.Tiles.Single(tile => tile.Cell == behindLow).transform.Find("Range outline").GetComponent<Renderer>();
             lowPreview.GetPropertyBlock(colors);
-            Assert.That(Vector4.Distance(colors.GetColor("_BaseColor"), new Color(0.95f, 0.47f, 0.19f)), Is.LessThan(0.001f));
+            Assert.That(Vector4.Distance(colors.GetColor("_BaseColor"), LocalFieldIndicatorStyle.Effect), Is.LessThan(0.001f));
+            Assert.That(colors.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Effect));
             Renderer wallPreview = map.Tiles.Single(tile => tile.Cell == behindWall).transform.Find("Range outline").GetComponent<Renderer>();
             Assert.That(wallPreview.gameObject.activeSelf, Is.True);
             wallPreview.GetPropertyBlock(colors);
-            Assert.That(Vector4.Distance(colors.GetColor("_BaseColor"), new Color(0.32f, 0.22f, 0.12f)), Is.LessThan(0.001f));
+            Assert.That(Vector4.Distance(colors.GetColor("_BaseColor"), LocalFieldIndicatorStyle.Range), Is.LessThan(0.001f));
+            Assert.That(colors.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Range));
             session.Events.Tile(center);
             Assert.That(session.View.FindOrder(3)?.Target, Is.EqualTo(center), session.Message);
             AssertTerrainSightContrast(wallTile, terrainFixture);
@@ -888,6 +1070,11 @@ namespace TurnZero.Tests
             int reservedBefore = session.View.ReservedAP;
             revive.onClick.Invoke();
             GridCell home = session.View.OwnBase.Cell;
+            LocalTileView reviveTile = session.GetComponentInChildren<LocalFieldMap>().Tiles
+                .Single(tile => tile.Cell == new GridCell(home.X - 1, home.Y));
+            MaterialPropertyBlock revivePattern = new MaterialPropertyBlock();
+            reviveTile.transform.Find("Range outline").GetComponent<Renderer>().GetPropertyBlock(revivePattern);
+            Assert.That(revivePattern.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Placement));
             session.Events.Tile(new GridCell(home.X - 1, home.Y));
             Assert.That(session.Armed, Is.False, session.Message);
             Assert.That(session.View.FindOrder(1).Action, Is.EqualTo(BattleAction.Revive));

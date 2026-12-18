@@ -251,10 +251,10 @@ namespace TurnZero
             }
 
             selection.gameObject.SetActive(selected || this.acting);
-            selection.transform.localScale = selectionScale * (this.acting ? 3.6f : 1);
-
-            block.SetColor("_BaseColor", this.acting ? new Color(1, 0.75f, 0.12f) : team);
-            selection.SetPropertyBlock(block);
+            selection.transform.localScale = selectionScale * (this.acting ? 1.12f : 1);
+            LocalFieldIndicatorStyle.Apply(selection, block,
+                this.acting ? LocalFieldIndicatorStyle.Reserved : ghost ? LocalUiPalette.Muted : team,
+                FieldIndicatorKind.Selected);
             SetVisibility(1);
         }
 
@@ -476,10 +476,10 @@ namespace TurnZero
             if (acting)
             {
                 float pulse = Mathf.Sin(Time.unscaledTime * 8);
-                selection.transform.localScale = selectionScale * (3.6f + pulse * 0.25f);
-                block.SetColor("_BaseColor", Color.Lerp(new Color(1, 0.58f, 0.05f),
-                    new Color(1, 0.95f, 0.42f), 0.5f + pulse * 0.5f));
-                selection.SetPropertyBlock(block);
+                selection.transform.localScale = selectionScale * (1.12f + pulse * 0.035f);
+                LocalFieldIndicatorStyle.Apply(selection, block,
+                    Color.Lerp(LocalFieldIndicatorStyle.Reserved, Color.white, 0.12f + pulse * 0.08f),
+                    FieldIndicatorKind.Selected);
             }
         }
     }

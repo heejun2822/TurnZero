@@ -30,6 +30,7 @@ namespace TurnZero
         public int RandomSeed = 2471;
         public LocalBattleMode DefaultMode = LocalBattleMode.TwoPlayers;
         [Header("Presentation and camera")]
+        public Material FieldIndicators;
         public TMP_FontAsset DamageNumberFont;
         public float MoveSeconds = 0.45f;
         public float ActionSeconds = 1.6f;

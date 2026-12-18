@@ -266,7 +266,7 @@ LocalBattleSession 프리팹의 CinemachineBrain은 Manual Camera와 Playback Ca
 
 공격/스킬은 실행 시간의 중간에 공개된 큐의 실제 감소 가능한 HP를 집계하고 ApplyCue로 피해를 반영한다. 감소량이 있을 때만 BattleEvents.HitRequested를 발행한다. 활성 카메라의 BattleCameraHitShake가 Cinemachine 파이프라인에서 감쇠하는 위치 오프셋을 적용한다. 수동 카메라는 화면에 들어온 대상에 반응한다. 재생 완료·빠른 재생·새 경기·비활성화 때 반응을 정리한다.
 
-BattlePlayback은 이동 스텝이 끝난 뒤 각 플레이어에게 보인 출발점과 도착점만 BattleMovementTrace로 저장한다. 빠른 재생도 같은 기록을 만든다. LocalPathView는 예약 경로를 그리며 LocalMovementHistoryView가 실제 이동을 그린다. 표시할 플레이어·기록 변경·선택 상태에 따라 선을 갱신한다. 초기화는 다음 재생 시작과 새 경기에서 처리한다.
+BattlePlayback은 이동 스텝이 끝난 뒤 각 플레이어에게 보인 출발점과 도착점만 BattleMovementTrace로 저장한다. 빠른 재생도 같은 기록을 만든다. LocalPathView는 준비 단계의 예약 경로를, LocalMovementHistoryView는 종료 후 준비 단계에서 선택한 캐릭터의 이전 기록만 그린다. 재생 중에는 둘 다 숨긴다. 연속된 공개 끝점을 단일 LineRenderer로 모아 코너를 연결하고 부분 관측·포털·불연속 좌표에서는 끊는다. 초기화는 다음 재생 시작과 새 경기에서 처리한다.
 
 LocalBattleWorld의 포인터 조회는 현재 모델의 충돌을 먼저 확인하고 활성 상태인 마지막 관측 모델의 렌더러 영역을 검사한다. BattleInput은 결과의 ID를 준비 단계 선택에, 타일을 행동 지정에 사용한다. 실루엣의 선택 상세·이동 경로는 같은 관측자 뷰에서 조회한다.
 
@@ -393,3 +393,11 @@ BattlePlayback은 ActionPreviewRequested → 기존 ActionLeadSeconds → CueReq
 BattleMovementSegment는 전투 판정과 분리된 표현 전용 값으로 시작 시각·스텝 시간·경로 시작/연속 여부·공개된 다음 방향을 보관한다. BattlePlayback은 필터를 거친 인접 Move 큐끼리만 연결하고 BattleSession을 통해 현재 스텝 정보를 제공한다. 적의 회전 힌트는 현재 스텝 시작 시야에서도 보이는 다음 타일에 한해 만들며 숨은 경로와 포털/교환을 연결하지 않는다.
 
 LocalActorView는 공통 시계로 위치를 보간하고 스텝 확정 Render에서 연속 걷기를 유지한다. 출발·최종 도착의 최대 0.08초 구간만 속도를 부드럽게 바꾸며 중간 스텝은 등속이다. LocalActorAnimation은 처음/마지막에만 걷기·대기를 약 0.08초 블렌딩하고 다음 스텝에서는 걷기 루프를 다시 시작하지 않는다. 공개된 코너 전반부의 방향 예고와 각속도 보간으로 몸체를 약 0.2초에 걸쳐 회전시킨다. 위치 경로는 타일 중심을 따르며 루트 모션을 사용하지 않는다. 숨겨짐·빠른 재생·경로 종료·재시작/씬 종료는 연속 메타데이터와 코루틴을 정리한다.
+
+## 전장 표시 디자인
+
+R-UI-43 / DEC-176. LocalFieldIndicatorStyle은 의미 색과 문양 속성, FieldIndicator.shader는 UV 기반 점선·사선·괄호·조준 문양·레일/화살표를 담당한다. LocalTileHighlightsView가 기존 규칙에서 표시 정보를 구하고 LocalTileView가 공유 평면/재질에 기본 문양과 선택·예약·대상 플래그를 전달한다. 플래그는 기본 범위 문양을 덮어 지우지 않는다. 전장 색은 LocalUiPalette의 SF HUD 색을 재사용한다.
+
+LocalPathView와 LocalMovementHistoryView는 기존 LineRenderer와 풀/리비전 갱신을 유지하며 단위 폭 곡선과 거리당 반복 UV로 트랙을 그린다. DEC-177에 따라 재생 중에는 경로를 숨기고 기록의 메시도 만들지 않으며, 종료 후 선택한 캐릭터의 연속 관측 스텝만 단일 트랙으로 합친다. 부분 관측·포털·불연속 좌표는 끊고 끝점 마름모를 둔다. 이전 기록은 옅은 회청/회적색·불투명도 0.5, 새 지정/확정은 더 넓은 청록/앰버다. 초기 배치의 HoverCell에는 조준 플래그를 켜지 않는다. LocalActorView의 Selection은 같은 평면/재질의 괄호 프레임이다. LocalActionFeedback은 중심/전체 기하 범위 메시의 UV와 중심 플래그를 만들고 공통 재질 사본으로 예고·착탄·페이드를 재생한다. per-cell 중심 UV는 공격 재질에서만 활성화해 일반 타일/LineRenderer의 미지정 UV 채널과 구분한다. LocalParticleEffect는 마스크를 적용할 때 기존 MaterialPropertyBlock 문양 속성을 보존한다.
+
+BattleConfiguration.FieldIndicators는 재질 참조만 보관하고 경기 상태는 보관하지 않는다. LocalFieldIndicatorAuthoring은 원본 타일을 먼저 갱신하고 상속된 동일 표시 속성의 중복 오버라이드를 제거한다. 맵 배치·충돌체·외부 에셋은 변경하지 않는다. 공격 재질/메시는 기존 OnDestroy, 임시 표시/마스크는 기존 효과 수명, 실제 경로 풀은 세션 씬 수명으로 정리한다. [디자인과 관리 경로](FieldIndicators.md).

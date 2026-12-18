@@ -93,11 +93,12 @@ namespace TurnZero
             mask.SetPixels32(pixels);
             mask.Apply(false, false);
             Vector3 origin = map.Position(new GridCell(0, 0)) - new Vector3(map.Spacing, 0, map.Spacing) * 0.5f;
-            properties.SetTexture("_VisibilityMask", mask);
-            properties.SetFloat("_MaskEnabled", 1);
-            properties.SetVector("_MaskOriginSize", new Vector4(origin.x, origin.z, width * map.Spacing, height * map.Spacing));
             foreach (Renderer renderer in GetComponentsInChildren<Renderer>(true))
             {
+                renderer.GetPropertyBlock(properties);
+                properties.SetTexture("_VisibilityMask", mask);
+                properties.SetFloat("_MaskEnabled", 1);
+                properties.SetVector("_MaskOriginSize", new Vector4(origin.x, origin.z, width * map.Spacing, height * map.Spacing));
                 renderer.SetPropertyBlock(properties);
             }
         }

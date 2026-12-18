@@ -60,7 +60,7 @@ namespace TurnZero
                         home?.Cell ?? default,
                         visible ? map.Position(home.Cell) : Vector3.zero,
                         home == null ? "" : GameText.Get("ui.base", owner + 1, home.Health, rules.BaseHealth),
-                        LocalBattleWorld.Team(owner),
+                        LocalBattleWorld.Team(owner == view.Player ? 0 : 1),
                         false,
                         owner != view.Player && !view.EnemyBaseVisible);
                     continue;
@@ -121,7 +121,7 @@ namespace TurnZero
                     unit?.Cell ?? default,
                     unit == null ? Vector3.zero : map.Position(unit.Cell) + offset,
                     status,
-                    LocalBattleWorld.Team(unit?.Owner ?? 0),
+                    LocalBattleWorld.Team(unit != null && unit.Owner == view.Player ? 0 : 1),
                     unit?.Id == session.SelectedId,
                     false,
                     true,
@@ -134,7 +134,7 @@ namespace TurnZero
                     session.Running && !session.IsFastForwarding &&
                         session.TryGetMovement(actor.EntityId, out BattleMovementSegment segment) && segment.ContinuesPath);
                 actor.RenderHealth(unit?.Health ?? 0, unit == null ? 0 : rules.Characters[unit.Slot].Health,
-                    unit != null && unit.Owner == view.Player ? new Color(0.1f, 0.83f, 0.83f) : new Color(0.95f, 0.32f, 0.33f));
+                    unit != null && unit.Owner == view.Player ? LocalUiPalette.Ally : LocalUiPalette.Enemy);
             }
 
             foreach (LocalActorView ghost in ghosts)
@@ -148,7 +148,7 @@ namespace TurnZero
                     seen == null
                     ? ""
                     : GameText.Get("ui.last_seen", LocalContentText.Character(rules.Characters[seen.Unit.Slot]), view.Turn - seen.Turn, seen.Unit.Health),
-                    seen == null ? Color.gray : LocalBattleWorld.Team(seen.Unit.Owner),
+                    seen == null ? Color.gray : LocalBattleWorld.Team(1),
                     seen?.Unit.Id == session.SelectedId,
                     true);
             }
@@ -226,9 +226,9 @@ namespace TurnZero
                     Vector3 boundary = observed + direction * (entering ? -0.5f : 0.5f);
                     if (entering)
                     {
-                        actor.Render(true, seen, boundary, "", LocalBattleWorld.Team(cue.Owner),
+                        actor.Render(true, seen, boundary, "", LocalBattleWorld.Team(cue.Owner == session.Player ? 0 : 1),
                             actor.EntityId == session.SelectedId, acting: session.IsActorActing(actor.EntityId));
-                        actor.RenderHealth(0, 0, LocalBattleWorld.Team(cue.Owner));
+                        actor.RenderHealth(0, 0, LocalBattleWorld.Team(cue.Owner == session.Player ? 0 : 1));
                         foreach (LocalActorView ghost in ghosts)
                         {
                             if (ghost.EntityId == actor.EntityId)

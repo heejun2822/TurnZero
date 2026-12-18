@@ -31,6 +31,10 @@ namespace TurnZero
         private Color groundColor;
         private Sight tileSight;
         private Color? tileHighlight;
+        private FieldIndicatorKind tileIndicator;
+        private bool tileSelected;
+        private bool tileReserved;
+        private bool tileTargeted;
         private FieldTerrainCell authoredCell;
         private Mesh authoredDeck;
         private Material authoredDeckMaterial;
@@ -60,7 +64,11 @@ namespace TurnZero
             TerrainKind terrainKind,
             Mesh deck,
             GameObject terrainModel,
-            Material deckMaterial = null)
+            Material deckMaterial = null,
+            FieldIndicatorKind indicator = FieldIndicatorKind.Range,
+            bool selected = false,
+            bool reserved = false,
+            bool targeted = false)
         {
             if (block == null)
             {
@@ -84,7 +92,8 @@ namespace TurnZero
             }
 
             if (currentDeck == deck && terrain == terrainKind &&
-                terrainPrefab == terrainModel && groundColor == ground && tileSight == sight && tileHighlight == highlight)
+                terrainPrefab == terrainModel && groundColor == ground && tileSight == sight && tileHighlight == highlight &&
+                tileIndicator == indicator && tileSelected == selected && tileReserved == reserved && tileTargeted == targeted)
             {
                 return;
             }
@@ -92,6 +101,10 @@ namespace TurnZero
             groundColor = ground;
             tileSight = sight;
             tileHighlight = highlight;
+            tileIndicator = indicator;
+            tileSelected = selected;
+            tileReserved = reserved;
+            tileTargeted = targeted;
             SetDeck(deck);
 
             if (currentDeck != null)
@@ -149,7 +162,7 @@ namespace TurnZero
 
             if (highlight.HasValue)
             {
-                Paint(outline, highlight.Value);
+                LocalFieldIndicatorStyle.Apply(outline, block, highlight.Value, indicator, selected, reserved, targeted);
             }
         }
 

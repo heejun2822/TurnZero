@@ -91,7 +91,7 @@ namespace TurnZero.Editor
                 for (int i = 0; i < materials.Length; i++)
                 {
                     Material source = materials[i];
-                    if (source.shader.name == "Universal Render Pipeline/Unlit")
+                    if (source.shader.name == "Universal Render Pipeline/Unlit" || source.shader.name == "TurnZero/Field Indicator")
                     {
                         continue;
                     }

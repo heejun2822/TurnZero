@@ -1,0 +1,88 @@
+{
+  "verified_at_kst": "2026-12-19T07:12:16.929756+09:00",
+  "editmode": {
+    "unique": 174,
+    "passed": 174,
+    "runs": [
+      {
+        "file": "editmode.json",
+        "summary": {
+          "total": 174,
+          "passed": 173,
+          "failed": 1,
+          "skipped": 0,
+          "inconclusive": 0
+        },
+        "duration": 52.34
+      },
+      {
+        "file": "asset-final.json",
+        "summary": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0
+        },
+        "duration": 1.58
+      }
+    ]
+  },
+  "playmode": {
+    "unique": 104,
+    "passed": 104,
+    "runs": [
+      {
+        "file": "playmode.json",
+        "summary": {
+          "total": 104,
+          "passed": 102,
+          "failed": 2,
+          "skipped": 0,
+          "inconclusive": 0
+        },
+        "duration": 208.92
+      },
+      {
+        "file": "presentation-final.json",
+        "summary": {
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0
+        },
+        "duration": 33.71
+      },
+      {
+        "file": "particles-final.json",
+        "summary": {
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0,
+          "inconclusive": 0
+        },
+        "duration": 22.51
+      }
+    ]
+  },
+  "note": "Unique cases combine the full run and scoped follow-ups; this is not a new full-suite rerun.",
+  "native_captures": {
+    "count": 9,
+    "width": 1600,
+    "height": 900
+  },
+  "final_editor": {
+    "scene": "Assets/ProjectFiles/Scenes/LocalLobby.unity",
+    "dirty": false,
+    "playing": false,
+    "compiling": false,
+    "background": false
+  },
+  "final_console": {
+    "errors": 0,
+    "warnings": 0,
+    "compilationFailed": false
+  }
+}

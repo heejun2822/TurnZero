@@ -280,6 +280,8 @@ namespace TurnZero.Tests
             Mesh mesh = footprint.GetComponent<MeshFilter>().sharedMesh;
             Assert.That(mesh.vertexCount, Is.EqualTo(4));
             Assert.That(mesh.vertices.All(point => map.WorldToCell(point) == cell), Is.True);
+            Assert.That(footprint.GetComponent<Renderer>().sharedMaterial.GetFloat("_Pattern"),
+                Is.EqualTo((float)FieldIndicatorKind.Target));
             Assert.That(effects.GetComponentsInChildren<ParticleSystem>().Any(system => system.name.Contains("projectile")), Is.False);
             session.Events.Cue(cue);
             Assert.That(footprint.GetComponent<MeshFilter>().sharedMesh.vertexCount, Is.EqualTo(4));
@@ -288,6 +290,17 @@ namespace TurnZero.Tests
             session.Events.Impact(cue, 0);
             mesh = footprint.GetComponent<MeshFilter>().sharedMesh;
             Assert.That(mesh.vertexCount, Is.EqualTo(20));
+            Assert.That(footprint.GetComponent<Renderer>().sharedMaterial.GetFloat("_Pattern"),
+                Is.EqualTo((float)FieldIndicatorKind.Effect));
+            Assert.That(mesh.uv2.Count(point => point.x == 1), Is.EqualTo(4));
+            foreach (LineRenderer boundary in footprint.GetComponentsInChildren<LineRenderer>())
+            {
+                MaterialPropertyBlock pattern = new MaterialPropertyBlock();
+                boundary.GetPropertyBlock(pattern);
+                Assert.That(pattern.GetFloat("_Pattern"), Is.EqualTo((float)FieldIndicatorKind.Stroke));
+                Assert.That(pattern.GetFloat("_CentreFromMesh"), Is.Zero);
+                Assert.That(pattern.GetFloat("_MaskEnabled"), Is.EqualTo(1));
+            }
             Assert.That(mesh.vertices.Any(point => map.WorldToCell(point) == adjacent), Is.True);
             Assert.That(mesh.vertices.All(point => cell.Distance(map.WorldToCell(point)) <= 1), Is.True);
             Assert.That(footprint.GetComponent<MeshRenderer>().sharedMaterial.GetFloat("_ZTest"),

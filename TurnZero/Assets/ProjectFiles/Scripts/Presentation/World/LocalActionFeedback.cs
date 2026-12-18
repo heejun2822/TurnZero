@@ -25,7 +25,10 @@ namespace TurnZero
             Transform parent, LocalFieldMap map, BattleSession session, BattleCue cue)
         {
             float seconds = float.PositiveInfinity;
-            LocalActionFeedback feedback = Create("Attack footprint", parent, seconds, new Color(1, 0.76f, 0.2f));
+            LocalActionFeedback feedback = Create("Attack footprint", parent, seconds, LocalFieldIndicatorStyle.Effect);
+            feedback.material = new Material(session.Configuration.FieldIndicators);
+            feedback.material.SetFloat("_Pattern", (float)FieldIndicatorKind.Target);
+            feedback.material.SetFloat("_CentreFromMesh", 1);
             feedback.impactAt = float.PositiveInfinity;
             HashSet<GridCell> area = new HashSet<GridCell> { cue.Target };
             feedback.Tiles(map, area, cue.Target);
@@ -46,6 +49,7 @@ namespace TurnZero
             Tiles(map, area, cue.Target);
             GetComponent<LocalParticleEffect>().SetCells(area);
             impactAt = 0;
+            material.SetFloat("_Pattern", (float)FieldIndicatorKind.Effect);
             seconds = Time.unscaledTime - started + duration;
             GetComponent<LocalParticleEffect>().ExpireAfter(duration);
         }
@@ -89,15 +93,10 @@ namespace TurnZero
 
         private void Tiles(LocalFieldMap map, HashSet<GridCell> area, GridCell target)
         {
-            if (material == null)
-            {
-                material = new Material(Shader.Find("TurnZero/Observed Particle"));
-                material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
-                material.SetColor("_BaseColor", color);
-            }
             List<Vector3> vertices = new List<Vector3>();
             List<int> triangles = new List<int>();
-            List<Color> colors = new List<Color>();
+            List<Vector2> uv = new List<Vector2>();
+            List<Vector2> centres = new List<Vector2>();
             float radius = map.Spacing * 0.48f;
             foreach (GridCell cell in area)
             {
@@ -113,8 +112,9 @@ namespace TurnZero
                 vertices.AddRange(corners);
                 for (int i = 0; i < 4; i++)
                 {
-                    colors.Add(new Color(1, 1, 1, cell == target ? 0.3f : 0.16f));
+                    centres.Add(new Vector2(cell == target ? 1 : 0, 0));
                 }
+                uv.AddRange(new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) });
 
                 triangles.AddRange(new[] { index, index + 1, index + 2, index, index + 2, index + 3 });
                 if (cell == target && area.Count > 1)
@@ -140,7 +140,8 @@ namespace TurnZero
             footprint = new Mesh { name = "Published action tiles" };
             footprint.SetVertices(vertices);
             footprint.SetTriangles(triangles, 0);
-            footprint.SetColors(colors);
+            footprint.SetUVs(0, uv);
+            footprint.SetUVs(1, centres);
             footprint.RecalculateBounds();
             MeshFilter filter = GetComponent<MeshFilter>();
             if (filter == null)
@@ -175,6 +176,10 @@ namespace TurnZero
             line.numCapVertices = 2;
             line.shadowCastingMode = ShadowCastingMode.Off;
             line.receiveShadows = false;
+            MaterialPropertyBlock properties = new MaterialPropertyBlock();
+            properties.SetFloat("_Pattern", (float)FieldIndicatorKind.Stroke);
+            properties.SetFloat("_CentreFromMesh", 0);
+            line.SetPropertyBlock(properties);
         }
 
         private void Text(string text, Vector3 position, TMP_FontAsset font)
@@ -202,7 +207,7 @@ namespace TurnZero
         {
             float elapsed = Time.unscaledTime - started;
             float alpha = Mathf.Clamp01((seconds - elapsed) / 0.35f);
-            Color current = impactAt >= 0 && elapsed >= impactAt ? new Color(1, 0.38f, 0.13f) : color;
+            Color current = impactAt >= 0 && elapsed >= impactAt ? LocalFieldIndicatorStyle.Impact : color;
             current.a = alpha * (float.IsPositiveInfinity(impactAt) ? 0.75f + Mathf.Sin(elapsed * 8) * 0.25f : 1);
             if (material != null)
             {

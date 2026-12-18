@@ -13,7 +13,6 @@ namespace TurnZero
         private LocalTileView[] tiles;
         private readonly HashSet<GridCell> reservedTargets = new HashSet<GridCell>();
         private readonly HashSet<GridCell> swapTargets = new HashSet<GridCell>();
-        private readonly HashSet<GridCell> previewCells = new HashSet<GridCell>();
         private readonly HashSet<GridCell> attackPreview = new HashSet<GridCell>();
 
         public void Bind(BattleSession value)
@@ -62,7 +61,6 @@ namespace TurnZero
 
             reservedTargets.Clear();
             swapTargets.Clear();
-            previewCells.Clear();
             attackPreview.Clear();
 
             if (attacking && session.HoverCell.HasValue &&
@@ -74,11 +72,6 @@ namespace TurnZero
             foreach (BattleOrder order in view.Orders)
             {
                 reservedTargets.Add(order.Target);
-            }
-
-            foreach (GridCell cell in session.PathPreview)
-            {
-                previewCells.Add(cell);
             }
 
             if (planning && session.Armed && swapping)
@@ -97,6 +90,8 @@ namespace TurnZero
                 GridCell cell = tile.Cell;
                 TerrainKind terrain = rules.TerrainAt(cell);
                 Color? highlight = null;
+                FieldIndicatorKind indicator = FieldIndicatorKind.Range;
+                bool targeted = false;
 
                 bool deploy = rules.Home(view.Player, cell) &&
                     terrain == TerrainKind.Ground &&
@@ -107,7 +102,8 @@ namespace TurnZero
 
                 if (deploy)
                 {
-                    highlight = new Color(0.08f, 0.48f, 0.45f);
+                    highlight = LocalFieldIndicatorStyle.Placement;
+                    indicator = FieldIndicatorKind.Placement;
                 }
 
                 if (planning && session.Armed)
@@ -150,9 +146,10 @@ namespace TurnZero
 
                     if (range)
                     {
-                        highlight = session.Action == BattleAction.Move || session.Action == BattleAction.Revive
-                            ? new Color(0.06f, 0.45f, 0.45f)
-                            : new Color(0.32f, 0.22f, 0.12f);
+                        bool placing = session.Action == BattleAction.Revive || session.Action == BattleAction.Equipment;
+                        highlight = placing ? LocalFieldIndicatorStyle.Placement : LocalFieldIndicatorStyle.Range;
+                        indicator = placing ? FieldIndicatorKind.Placement : FieldIndicatorKind.Range;
+                        targeted = session.HoverCell == cell;
                     }
 
                     int previewRadius = spec == null ? 0 : spec.Area;
@@ -164,29 +161,30 @@ namespace TurnZero
                         previewRadius = spec.Area;
                     }
 
-                    if (attacking ? attackPreview.Contains(cell) : session.HoverCell.HasValue &&
+                    if (!moving && (attacking ? attackPreview.Contains(cell) : session.HoverCell.HasValue &&
                         spec != null &&
                         session.Action != BattleAction.Move &&
                         cell.Distance(session.HoverCell.Value) <= previewRadius &&
-                        selected.Cell.Distance(session.HoverCell.Value) <= spec.Range)
+                        selected.Cell.Distance(session.HoverCell.Value) <= spec.Range))
                     {
-                        highlight = new Color(0.95f, 0.47f, 0.19f);
+                        highlight = LocalFieldIndicatorStyle.Effect;
+                        indicator = FieldIndicatorKind.Effect;
+                        targeted = session.HoverCell == cell;
                     }
                 }
 
-                if (reservedTargets.Contains(cell))
+                bool reserved = reservedTargets.Contains(cell);
+                bool selectedTile = selected != null && selected.Alive && selected.Cell == cell;
+                if (!highlight.HasValue && reserved)
                 {
-                    highlight = new Color(0.12f, 0.65f, 0.73f);
+                    highlight = LocalFieldIndicatorStyle.Reserved;
+                    indicator = FieldIndicatorKind.Reserved;
                 }
 
-                if (previewCells.Contains(cell))
+                if (!highlight.HasValue && selectedTile)
                 {
-                    highlight = new Color(0.15f, 0.9f, 0.8f);
-                }
-
-                if (selected != null && selected.Alive && selected.Cell == cell)
-                {
-                    highlight = new Color(0.3f, 0.95f, 0.84f);
+                    highlight = selected.Owner == view.Player ? LocalFieldIndicatorStyle.Selected : LocalUiPalette.Enemy;
+                    indicator = FieldIndicatorKind.Selected;
                 }
 
                 int owner = cell.Y < rules.HomeHeight ? 0 : cell.Y >= rules.HomeHeight + rules.NeutralHeight ? 1 : -1;
@@ -198,7 +196,8 @@ namespace TurnZero
                 GameObject terrainModel = terrain == TerrainKind.Wall
                     ? appearance?.Wall
                     : terrain == TerrainKind.LowObstacle ? appearance?.LowObstacle : null;
-                tile.Render(ground, view.Sight(cell), highlight, terrain, deck, terrainModel, appearance?.DeckMaterial);
+                tile.Render(ground, view.Sight(cell), highlight, terrain, deck, terrainModel, appearance?.DeckMaterial,
+                    indicator, selectedTile, reserved, targeted);
             }
 
         }

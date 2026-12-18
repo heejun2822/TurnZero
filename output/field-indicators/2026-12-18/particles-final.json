@@ -1,0 +1,104 @@
+{
+  "status": "completed",
+  "duration": 22.51,
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.AttackFootprintClipsOnlyAtTheFieldBoundary",
+      "Status": "Passed",
+      "Duration": 3.0844741,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.ConfirmedDeathBurstsOnceAndAHiddenEnemyDeathDoesNotPublishItsOldPosition",
+      "Status": "Passed",
+      "Duration": 1.8547803,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.CyberpunkPortalEffectsFollowConstructionVisibilityAndMapRestore",
+      "Status": "Passed",
+      "Duration": 2.1837471,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.FireAndPortalLoopsFollowStateAndRepeatedRefreshDoesNotRepeatCompletion",
+      "Status": "Passed",
+      "Duration": 1.6991646,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.GeometricFootprintIgnoresFogAndWallsAndWaitsForActualImpact",
+      "Status": "Passed",
+      "Duration": 2.695478,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.HiddenSourceHasNoProjectileAndOnlyItsPublishedImpactCellIsRendered",
+      "Status": "Passed",
+      "Duration": 1.4065195,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.HitResultsWaitForTheHitEventAndSurviveAUnitsDisappearanceOnLethalDamage",
+      "Status": "Passed",
+      "Duration": 1.3400859,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.NewlyObservedHitShowsOnlyItsPublishedDamageNumber",
+      "Status": "Passed",
+      "Duration": 1.3952318,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.RootPendingAndActiveAreDifferentAndCloakDoesNotAnimateTheLastSeenGhost",
+      "Status": "Passed",
+      "Duration": 1.3214252,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.ShotTravelsBeforeItsImpactAndMetalHitsOnlyFollowTheHitEvent",
+      "Status": "Passed",
+      "Duration": 1.3736368,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.StackedTargetsHaveSeparateReadableResultLabels",
+      "Status": "Passed",
+      "Duration": 1.2531095,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.SwitchingTheViewingPlayerDoesNotReplayConstructionAndHiddenDevicesHaveNoLiveLoop",
+      "Status": "Passed",
+      "Duration": 1.2303892,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattleParticleEffectsTests.TeleportNeverInterpolatesThroughTheMapAndClearRemovesAllEffectInstances",
+      "Status": "Passed",
+      "Duration": 1.5286711,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

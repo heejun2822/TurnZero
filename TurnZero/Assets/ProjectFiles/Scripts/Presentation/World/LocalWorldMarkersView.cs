@@ -66,7 +66,7 @@ namespace TurnZero
                         GameText.Get(structure.Kind == StructureKind.PortalEntrance ? "ui.structure.in" : "ui.structure.out"),
                         structure.Completed ? GameText.Get("ui.structure.ready") : GameText.Get("ui.turns_short", structure.ReadyTurn - view.Turn),
                         structure.Health),
-                    LocalBattleWorld.Team(structure.Owner),
+                    LocalBattleWorld.Team(structure.Owner == view.Player ? 0 : 1),
                     structure.Kind == StructureKind.Beacon ? structure.Operational : structure.Completed && structure.Operational,
                     structure.Owner == view.Player || view.Visible.Contains(structure.Cell));
             }

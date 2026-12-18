@@ -49,6 +49,8 @@ namespace TurnZero
         public const string ProjectilePrefabPath = AssetRoot + "Prefabs/World/Projectile.prefab";
         public const string BattleEffectsPath = AssetRoot + "Data/BattleEffects.asset";
         public const string BattleAudioPath = AssetRoot + "Data/BattleAudio.asset";
+        public const string FieldIndicatorMaterialPath = AssetRoot + "Art/Materials/Field indicators.mat";
+        public const string FieldIndicatorQuadPath = AssetRoot + "Art/Meshes/Field indicator quad.asset";
         public const string SyntyEffectsPrefabRoot = "Assets/External/Synty/PolygonParticleFX/Prefabs/";
         public const string SyntyCityPrefabRoot = "Assets/External/Synty/PolygonSciFiCity/Prefabs/";
         public const string MechSpiderPrefabRoot = "Assets/External/Mech_Constructor_Spiders/Prefabs/";
@@ -131,6 +133,19 @@ namespace TurnZero
         Ground,
         LowObstacle,
         Wall
+    }
+
+    // Values match the procedural field-indicator shader modes.
+    public enum FieldIndicatorKind
+    {
+        Range = 0,
+        Effect = 1,
+        Placement = 2,
+        Reserved = 3,
+        Selected = 4,
+        Target = 5,
+        Track = 6,
+        Stroke = 7
     }
 
     public enum Sight

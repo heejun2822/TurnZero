@@ -30,6 +30,7 @@ namespace TurnZero.Editor
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             configuration = LocalGameContent.Create();
+            LocalFieldIndicatorAuthoring.CreateAssets(configuration);
             LocalCharacterModelAuthoring.Apply(configuration);
             LocalCharacterPortraitAuthoring.Apply(configuration);
             LocalWorldPropAuthoring.Apply(configuration);
@@ -194,8 +195,10 @@ namespace TurnZero.Editor
 
             LineRenderer lineRenderer = path.GetComponent<LineRenderer>();
 
-            lineRenderer.sharedMaterial = Material(cyan, true);
-            lineRenderer.startWidth = lineRenderer.endWidth = 0.055f;
+            lineRenderer.sharedMaterial = configuration.FieldIndicators;
+            lineRenderer.widthCurve = AnimationCurve.Constant(0, 1, 1);
+            lineRenderer.widthMultiplier = 0.84f;
+            LocalFieldIndicatorStyle.Track(lineRenderer, 3, 3);
             lineRenderer.shadowCastingMode = ShadowCastingMode.Off;
             lineRenderer.receiveShadows = false;
             path.SetActive(false);
@@ -448,6 +451,8 @@ namespace TurnZero.Editor
                 cyan,
                 false);
 
+            LocalFieldIndicatorAuthoring.Configure(selection.transform);
+            selection.transform.localScale = new Vector3(2.1f, 1, 2.1f);
             selection.SetActive(false);
 
             GameObject labelObject = new GameObject("Unit label", typeof(TextMeshPro));
@@ -570,6 +575,7 @@ namespace TurnZero.Editor
                     cyan,
                     false);
 
+                LocalFieldIndicatorAuthoring.Configure(outline.transform);
                 outline.SetActive(false);
                 Wire(
                     template.GetComponent<LocalTileView>(),
