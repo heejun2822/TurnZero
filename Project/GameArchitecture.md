@@ -260,7 +260,7 @@ ActionSpec.Priority와 BattleCommands.Priority의 기존 코드 식별자는 직
 
 ### 3.1. 페이즈 안내와 명중 반응
 
-BattlePlayback은 현재 페이즈·안내 중 여부와 공개 큐의 예고/실행/결과 시간을 관리한다. BattleSession은 그 표시 상태를 제공하고 LocalTurnBannerView와 LocalMatchHeaderView가 안내·현재 페이즈를 표시한다. 빈 페이즈도 타임라인의 종료 스텝으로 안내한다. 표시 제목은 PHASE 번호만 사용한다. 각 페이즈의 첫 공개 이동 스텝은 ActionLeadSeconds 동안 구도를 준비하고, 보이는 연속 이동 스텝은 도착 상태를 반영한 뒤 MoveStepGapSeconds만큼 기다린다.
+BattlePlayback은 현재 페이즈·안내 중 여부와 공개 큐의 예고/실행/결과 시간을 관리한다. BattleSession은 그 표시 상태를 제공하고 LocalTurnBannerView와 LocalMatchHeaderView가 안내·현재 페이즈를 표시한다. 공개할 행동이 없는 페이즈는 안내·대기를 생략하되 상태는 반영한다. 표시 제목은 PHASE 번호만 사용한다. 각 페이즈의 첫 공개 이동 스텝은 ActionLeadSeconds 동안 구도를 준비하고, 보이는 연속 이동 스텝은 공통 절대 시각을 사용해 도착 상태를 반영한 즉시 다음 스텝으로 연결한다. 스텝 끝의 프레임 대기를 누적하지 않는다.
 
 LocalBattleSession 프리팹의 CinemachineBrain은 Manual Camera와 Playback Camera의 우선순위를 따라 블렌드한다. BattlePlayback은 연속 이동마다 시작 시점의 공개 뷰와 프레이밍에 사용할 경로를 한 번 전달한다. MovementCameraFraming은 줌아웃 상한 안에서 구도를 고른다. LocalBattleCamera가 구도를 유지하고 CinemachineFollow가 위치 전환을 감쇠한다. 수동 중에도 최신 자동 구도를 저장해 C 또는 AUTO CAMERA 요청에 사용한다. LocalBattleCameraAuthoring에서 프리팹의 블렌드·감쇠 기본값을 지정한다.
 
@@ -387,3 +387,9 @@ LocalLocalizationAuthoring은 공식 CSV Import/Export와 프리팹 연결을 �
 ResolutionStep.VisibleCues는 경계를 건너는 인접 Move 큐에 BoundaryDirection만 추가한다. 숨은 Source/Target 좌표를 공개 타일로 치환하는 기존 필터와 이동 이력의 공개 끝점 제한은 유지한다. LocalActorsView는 방향으로 공개 타일의 경계를 계산하고 LocalActorView는 같은 스텝 시간 안에서 공개된 반 구간만 걷기/디더 페이드로 재생한다. ReadableObject 셰이더의 Visibility는 모델·깊이·그림자 패스에 적용한다. LocalActorHealthView는 함께 사라지는 UI의 투명도를 담당하며 진입 모델은 스텝 확정 전 숨은 HP를 읽지 않는다.
 
 BattlePlayback은 ActionPreviewRequested → 기존 ActionLeadSeconds → CueRequested → 기존 비행 시간 → ApplyCue/ImpactRequested 순서로 알린다. LocalBattleEffectsView는 예고에서 중심만 생성하고 LocalActionFeedback은 ImpactRequested에서 기존 전체 기하 범위로 확장한다. 이 이벤트는 자동 카메라 추적과 분리되어 수동 카메라에서도 동일하게 동작한다. 기존 LocalParticleEffect 수명과 시야 마스크를 재사용하며 빠른 재생·초기화·시점 전환·씬 종료의 정리 경로를 유지한다.
+
+## 연속 이동 재생
+
+BattleMovementSegment는 전투 판정과 분리된 표현 전용 값으로 시작 시각·스텝 시간·경로 시작/연속 여부·공개된 다음 방향을 보관한다. BattlePlayback은 필터를 거친 인접 Move 큐끼리만 연결하고 BattleSession을 통해 현재 스텝 정보를 제공한다. 적의 회전 힌트는 현재 스텝 시작 시야에서도 보이는 다음 타일에 한해 만들며 숨은 경로와 포털/교환을 연결하지 않는다.
+
+LocalActorView는 공통 시계로 위치를 보간하고 스텝 확정 Render에서 연속 걷기를 유지한다. 출발·최종 도착의 최대 0.08초 구간만 속도를 부드럽게 바꾸며 중간 스텝은 등속이다. LocalActorAnimation은 처음/마지막에만 걷기·대기를 약 0.08초 블렌딩하고 다음 스텝에서는 걷기 루프를 다시 시작하지 않는다. 공개된 코너 전반부의 방향 예고와 각속도 보간으로 몸체를 약 0.2초에 걸쳐 회전시킨다. 위치 경로는 타일 중심을 따르며 루트 모션을 사용하지 않는다. 숨겨짐·빠른 재생·경로 종료·재시작/씬 종료는 연속 메타데이터와 코루틴을 정리한다.

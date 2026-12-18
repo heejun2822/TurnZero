@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Passed" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 05:22:31Z" end-time="2026-12-18 05:22:57Z" duration="26.4564939">
+  <test-suite type="TestSuite" id="1122" name="TurnZero" fullname="TurnZero" runstate="Runnable" testcasecount="102" result="Passed" start-time="2026-12-18 05:22:31Z" end-time="2026-12-18 05:22:57Z" duration="26.456494" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1116" name="TurnZero.Tests.PlayMode.dll" fullname="C:/Users/ASUS/Documents/EvenI/TurnZero/TurnZero/Library/ScriptAssemblies/TurnZero.Tests.PlayMode.dll" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-12-18 05:22:31Z" end-time="2026-12-18 05:22:57Z" duration="26.387279" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="89104" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1117" name="TurnZero" fullname="TurnZero" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-12-18 05:22:31Z" end-time="2026-12-18 05:22:57Z" duration="26.375513" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1118" name="Tests" fullname="TurnZero.Tests" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-12-18 05:22:31Z" end-time="2026-12-18 05:22:57Z" duration="26.365559" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1039" name="BattlePlaybackTests" fullname="TurnZero.Tests.BattlePlaybackTests" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-18 05:22:31Z" end-time="2026-12-18 05:22:47Z" duration="15.979458" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1052" name="MovementSegmentsShareAClockAndNeverAnticipateAHiddenEnemyTurn" fullname="TurnZero.Tests.BattlePlaybackTests.MovementSegmentsShareAClockAndNeverAnticipateAHiddenEnemyTurn" methodname="MovementSegmentsShareAClockAndNeverAnticipateAHiddenEnemyTurn" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="111115765" result="Passed" start-time="2026-12-18 05:22:31Z" end-time="2026-12-18 05:22:47Z" duration="15.943906" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1053" name="BattlePresentationTests" fullname="TurnZero.Tests.BattlePresentationTests" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-18 05:22:47Z" end-time="2026-12-18 05:22:55Z" duration="8.423998" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1062" name="EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep" fullname="TurnZero.Tests.BattlePresentationTests.EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep" methodname="EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="442994582" result="Passed" start-time="2026-12-18 05:22:47Z" end-time="2026-12-18 05:22:50Z" duration="3.227066" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether" fullname="TurnZero.Tests.BattlePresentationTests.MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether" methodname="MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1800329061" result="Passed" start-time="2026-12-18 05:22:50Z" end-time="2026-12-18 05:22:52Z" duration="1.602413" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="WalkingCycleAndBodyTurnContinueAcrossALogicalCorner" fullname="TurnZero.Tests.BattlePresentationTests.WalkingCycleAndBodyTurnContinueAcrossALogicalCorner" methodname="WalkingCycleAndBodyTurnContinueAcrossALogicalCorner" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="897113902" result="Passed" start-time="2026-12-18 05:22:52Z" end-time="2026-12-18 05:22:55Z" duration="3.571261" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Animator is not playing an AnimatorController
+Animator is not playing an AnimatorController
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1110" name="MechPresentationTests" fullname="TurnZero.Tests.MechPresentationTests" classname="TurnZero.Tests.MechPresentationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-18 05:22:55Z" end-time="2026-12-18 05:22:57Z" duration="1.950596" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1111" name="UnscaledWalkingAnimatesWithoutMovingTheRulesOrTheModelRoot" fullname="TurnZero.Tests.MechPresentationTests.UnscaledWalkingAnimatesWithoutMovingTheRulesOrTheModelRoot" methodname="UnscaledWalkingAnimatesWithoutMovingTheRulesOrTheModelRoot" classname="TurnZero.Tests.MechPresentationTests" runstate="Runnable" seed="131216201" result="Passed" start-time="2026-12-18 05:22:55Z" end-time="2026-12-18 05:22:57Z" duration="1.936249" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Animator is not playing an AnimatorController
+Animator is not playing an AnimatorController
+Saving results to: C:\Users\ASUS\Documents\EvenI\TurnZero\Tools\Checks\Results\20261218-continuous-movement-targeted.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

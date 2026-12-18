@@ -34,7 +34,6 @@ namespace TurnZero.Tests
             configuration.ActionLeadSeconds = 0;
             configuration.ResultHoldSeconds = 0;
             configuration.ActionSeconds = 0.08f;
-            configuration.MoveStepGapSeconds = 0;
             configuration.MoveSeconds = 0.05f;
             session.Initialize(configuration);
             session.Events.AutoDeploy();
@@ -547,6 +546,46 @@ namespace TurnZero.Tests
             Assert.That(session.ShowingPhaseIntro, Is.False);
             Assert.That(session.History, Is.Empty);
             LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator MovementSegmentsShareAClockAndNeverAnticipateAHiddenEnemyTurn()
+        {
+            MatchState before = session.Match.DebugSnapshot();
+            GridCell source = new GridCell(0, session.Rules.Height - 2);
+            GridCell corner = new GridCell(1, source.Y);
+            GridCell target = new GridCell(1, source.Y - 1);
+            before.Units.Find(unit => unit.Id == 6).Cell = source;
+            before.Revealed[0].Clear();
+            before.Revealed[0].UnionWith(new[] { source, corner });
+            MatchState middle = before.Copy();
+            middle.Units.Find(unit => unit.Id == 6).Cell = corner;
+            MatchState after = middle.Copy();
+            after.Units.Find(unit => unit.Id == 6).Cell = target;
+            after.Revealed[0].Add(target);
+            BattleTimeline timeline = new BattleTimeline { Final = after };
+            timeline.Steps.Add(MovingStep(before, middle, CueKind.Move, source, corner));
+            timeline.Steps.Add(MovingStep(middle, after, CueKind.Move, corner, target));
+
+            foreach (int viewer in new[] { 0, 1 })
+            {
+                BattleEvents events = new BattleEvents();
+                BattlePlayback replay = new BattlePlayback(configuration, events) { FastForward = true };
+                List<BattleMovementSegment> segments = new List<BattleMovementSegment>();
+                events.CueRequested += cue =>
+                {
+                    Assert.That(replay.TryGetMovement(cue.ActorId, out BattleMovementSegment segment), Is.True);
+                    segments.Add(segment);
+                };
+                yield return replay.Play(timeline, session.Rules, viewer, false, _ => { });
+                Assert.That(segments.Count, Is.EqualTo(2));
+                Assert.That(segments[0].StartsPath && segments[0].ContinuesPath, Is.True);
+                Assert.That(segments[1].StartsPath || segments[1].ContinuesPath, Is.False);
+                Assert.That(segments[1].StartedAt, Is.EqualTo(segments[0].EndsAt));
+                Assert.That(segments[0].NextDirection, Is.EqualTo(viewer == 0 ? default : new GridCell(0, -1)));
+                Assert.That(replay.TryGetMovement(6, out _), Is.False);
+                Assert.That(before.Units.Find(unit => unit.Id == 6).Cell, Is.EqualTo(source));
+            }
         }
 
         private static ResolutionStep MovingStep(MatchState before, MatchState after, CueKind kind, GridCell source, GridCell target)

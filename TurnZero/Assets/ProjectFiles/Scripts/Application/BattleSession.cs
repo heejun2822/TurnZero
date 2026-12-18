@@ -90,6 +90,11 @@ namespace TurnZero
             return Running && replay.IsActorActive(id);
         }
 
+        public bool TryGetMovement(int id, out BattleMovementSegment segment)
+        {
+            return replay.TryGetMovement(id, out segment);
+        }
+
         public bool CanAffordAction(BattleAction action)
         {
             BattleUnit unit = Selected;

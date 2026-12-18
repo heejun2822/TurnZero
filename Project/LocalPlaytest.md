@@ -92,7 +92,7 @@ LocalBattle 씬만 직접 Play하면 기본 모드·필드·덱으로 수동 배
 
 공개할 행동이 있는 페이즈 시작에만 PHASE 0~4처럼 번호를 표시하고, 상단에서 현재 페이즈를 확인할 수 있다. 행동이 없거나 비공개 행동만 있는 페이즈는 안내와 대기 없이 상태만 갱신한다. 턴 마무리도 공개할 AP 보상이 있을 때만 재생한다. 공격/스킬은 대상 추적 → 실행 → 공개 명중·HP 결과 → 다음 행동 순서다. 명중 때만 짧게 카메라가 흔들린다. 이동의 동시 스텝과 기존 공격 순서는 유지한다.
 
-LocalBattleConfiguration의 Move Seconds는 기본 0.45, Move Step Gap Seconds는 도착 뒤 다음 스텝 전 0.2, Action Seconds는 1.2다. Phase Intro Seconds 1.1, Action Lead Seconds 0.4, Result Hold Seconds 0.7로 안내·예고·결과 대기를 조정한다. Hit Shake Seconds 0.25와 Hit Shake Strength 0.18로 흔들림을 조정하며 어느 쪽이든 0이면 반응이 사라진다. 재생 중 SPACE/RESOLVE는 빠른 재생으로 전환한다.
+LocalBattleConfiguration의 Move Seconds는 기본 0.45이며 이동 스텝 사이 대기 설정은 제거했다. 걷기는 연속 경로 끝까지 유지하고, 출발/도착의 최대 0.08초와 몸체 코너 회전 약 0.2초를 부드럽게 연결한다. 한 칸 판정·시야·아이템 획득은 각 도착 시 갱신한다. Action Seconds 1.6, Phase Intro Seconds 1.1, Action Lead Seconds 0.5, Result Hold Seconds 0.9로 안내·예고·결과 대기를 조정한다. Hit Shake Seconds 0.25와 Hit Shake Strength 0.18로 흔들림을 조정하며 어느 쪽이든 0이면 반응이 사라진다. 재생 중 SPACE/RESOLVE는 빠른 재생으로 전환한다.
 
 Movement Camera Maximum Distance Ratio의 초기값은 0.72다. 자동 이동 구도가 전체 필드 기준 거리의 72%를 넘겨야 하면 양 팀의 공개 접점과 아군 이동 수를 기준으로 주요 그룹을 고른다.
 

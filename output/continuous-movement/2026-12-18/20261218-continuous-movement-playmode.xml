@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="55" result="Passed" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-18 05:26:24Z" end-time="2026-12-18 05:28:14Z" duration="109.8495155">
+  <test-suite type="TestSuite" id="1122" name="TurnZero" fullname="TurnZero" runstate="Runnable" testcasecount="102" result="Passed" start-time="2026-12-18 05:26:24Z" end-time="2026-12-18 05:28:14Z" duration="109.849516" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1116" name="TurnZero.Tests.PlayMode.dll" fullname="C:/Users/ASUS/Documents/EvenI/TurnZero/TurnZero/Library/ScriptAssemblies/TurnZero.Tests.PlayMode.dll" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-12-18 05:26:24Z" end-time="2026-12-18 05:28:14Z" duration="109.792248" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="89104" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1117" name="TurnZero" fullname="TurnZero" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-12-18 05:26:24Z" end-time="2026-12-18 05:28:14Z" duration="109.781699" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1118" name="Tests" fullname="TurnZero.Tests" runstate="Runnable" testcasecount="89" result="Passed" start-time="2026-12-18 05:26:24Z" end-time="2026-12-18 05:28:14Z" duration="109.772785" total="55" passed="55" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1018" name="BattleAudioTests" fullname="TurnZero.Tests.BattleAudioTests" classname="TurnZero.Tests.BattleAudioTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-18 05:26:24Z" end-time="2026-12-18 05:26:41Z" duration="16.387182" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="FastForwardAndUnbindingDoNotLeaveWorldVoicesOrSubscriptions" fullname="TurnZero.Tests.BattleAudioTests.FastForwardAndUnbindingDoNotLeaveWorldVoicesOrSubscriptions" methodname="FastForwardAndUnbindingDoNotLeaveWorldVoicesOrSubscriptions" classname="TurnZero.Tests.BattleAudioTests" runstate="Runnable" seed="1915560684" result="Passed" start-time="2026-12-18 05:26:24Z" end-time="2026-12-18 05:26:32Z" duration="8.078145" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="PoolCapsPreventBurstsAndUiRemainsAvailable" fullname="TurnZero.Tests.BattleAudioTests.PoolCapsPreventBurstsAndUiRemainsAvailable" methodname="PoolCapsPreventBurstsAndUiRemainsAvailable" classname="TurnZero.Tests.BattleAudioTests" runstate="Runnable" seed="376184893" result="Passed" start-time="2026-12-18 05:26:32Z" end-time="2026-12-18 05:26:34Z" duration="1.892129" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="SelectionAndOrderFeedbackSuppressDuplicateClickAndRestartStopsTails" fullname="TurnZero.Tests.BattleAudioTests.SelectionAndOrderFeedbackSuppressDuplicateClickAndRestartStopsTails" methodname="SelectionAndOrderFeedbackSuppressDuplicateClickAndRestartStopsTails" classname="TurnZero.Tests.BattleAudioTests" runstate="Runnable" seed="792563149" result="Passed" start-time="2026-12-18 05:26:34Z" end-time="2026-12-18 05:26:36Z" duration="1.718491" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="StealthMovementAddsOneActivationAndUiButtonsRespectDisabledState" fullname="TurnZero.Tests.BattleAudioTests.StealthMovementAddsOneActivationAndUiButtonsRespectDisabledState" methodname="StealthMovementAddsOneActivationAndUiButtonsRespectDisabledState" classname="TurnZero.Tests.BattleAudioTests" runstate="Runnable" seed="168075759" result="Passed" start-time="2026-12-18 05:26:36Z" end-time="2026-12-18 05:26:37Z" duration="1.546949" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="TenSimultaneousMovesUseOneShortVoiceAndNextStepCanPlay" fullname="TurnZero.Tests.BattleAudioTests.TenSimultaneousMovesUseOneShortVoiceAndNextStepCanPlay" methodname="TenSimultaneousMovesUseOneShortVoiceAndNextStepCanPlay" classname="TurnZero.Tests.BattleAudioTests" runstate="Runnable" seed="1142331211" result="Passed" start-time="2026-12-18 05:26:37Z" end-time="2026-12-18 05:26:39Z" duration="1.726722" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="VisibleShotsHaveDistinctClipsAndHiddenSourcesOnlyMakePublishedImpacts" fullname="TurnZero.Tests.BattleAudioTests.VisibleShotsHaveDistinctClipsAndHiddenSourcesOnlyMakePublishedImpacts" methodname="VisibleShotsHaveDistinctClipsAndHiddenSourcesOnlyMakePublishedImpacts" classname="TurnZero.Tests.BattleAudioTests" runstate="Runnable" seed="1345929743" result="Passed" start-time="2026-12-18 05:26:39Z" end-time="2026-12-18 05:26:41Z" duration="1.392923" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1025" name="BattleParticleEffectsTests" fullname="TurnZero.Tests.BattleParticleEffectsTests" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-18 05:26:41Z" end-time="2026-12-18 05:27:01Z" duration="20.876079" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1036" name="AttackFootprintClipsOnlyAtTheFieldBoundary" fullname="TurnZero.Tests.BattleParticleEffectsTests.AttackFootprintClipsOnlyAtTheFieldBoundary" methodname="AttackFootprintClipsOnlyAtTheFieldBoundary" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="820605577" result="Passed" start-time="2026-12-18 05:26:41Z" end-time="2026-12-18 05:26:42Z" duration="1.352662" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="ConfirmedDeathBurstsOnceAndAHiddenEnemyDeathDoesNotPublishItsOldPosition" fullname="TurnZero.Tests.BattleParticleEffectsTests.ConfirmedDeathBurstsOnceAndAHiddenEnemyDeathDoesNotPublishItsOldPosition" methodname="ConfirmedDeathBurstsOnceAndAHiddenEnemyDeathDoesNotPublishItsOldPosition" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="1298378006" result="Passed" start-time="2026-12-18 05:26:42Z" end-time="2026-12-18 05:26:43Z" duration="1.315859" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="CyberpunkPortalEffectsFollowConstructionVisibilityAndMapRestore" fullname="TurnZero.Tests.BattleParticleEffectsTests.CyberpunkPortalEffectsFollowConstructionVisibilityAndMapRestore" methodname="CyberpunkPortalEffectsFollowConstructionVisibilityAndMapRestore" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="540791974" result="Passed" start-time="2026-12-18 05:26:43Z" end-time="2026-12-18 05:26:45Z" duration="1.662096" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="FireAndPortalLoopsFollowStateAndRepeatedRefreshDoesNotRepeatCompletion" fullname="TurnZero.Tests.BattleParticleEffectsTests.FireAndPortalLoopsFollowStateAndRepeatedRefreshDoesNotRepeatCompletion" methodname="FireAndPortalLoopsFollowStateAndRepeatedRefreshDoesNotRepeatCompletion" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="1759070104" result="Passed" start-time="2026-12-18 05:26:45Z" end-time="2026-12-18 05:26:46Z" duration="1.348483" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="GeometricFootprintIgnoresFogAndWallsAndWaitsForActualImpact" fullname="TurnZero.Tests.BattleParticleEffectsTests.GeometricFootprintIgnoresFogAndWallsAndWaitsForActualImpact" methodname="GeometricFootprintIgnoresFogAndWallsAndWaitsForActualImpact" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="824002239" result="Passed" start-time="2026-12-18 05:26:46Z" end-time="2026-12-18 05:26:49Z" duration="2.625276" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="HiddenSourceHasNoProjectileAndOnlyItsPublishedImpactCellIsRendered" fullname="TurnZero.Tests.BattleParticleEffectsTests.HiddenSourceHasNoProjectileAndOnlyItsPublishedImpactCellIsRendered" methodname="HiddenSourceHasNoProjectileAndOnlyItsPublishedImpactCellIsRendered" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="730113182" result="Passed" start-time="2026-12-18 05:26:49Z" end-time="2026-12-18 05:26:50Z" duration="1.540621" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="HitResultsWaitForTheHitEventAndSurviveAUnitsDisappearanceOnLethalDamage" fullname="TurnZero.Tests.BattleParticleEffectsTests.HitResultsWaitForTheHitEventAndSurviveAUnitsDisappearanceOnLethalDamage" methodname="HitResultsWaitForTheHitEventAndSurviveAUnitsDisappearanceOnLethalDamage" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="1207146015" result="Passed" start-time="2026-12-18 05:26:50Z" end-time="2026-12-18 05:26:52Z" duration="1.558346" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="NewlyObservedHitShowsOnlyItsPublishedDamageNumber" fullname="TurnZero.Tests.BattleParticleEffectsTests.NewlyObservedHitShowsOnlyItsPublishedDamageNumber" methodname="NewlyObservedHitShowsOnlyItsPublishedDamageNumber" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="1698652423" result="Passed" start-time="2026-12-18 05:26:52Z" end-time="2026-12-18 05:26:53Z" duration="1.537983" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="RootPendingAndActiveAreDifferentAndCloakDoesNotAnimateTheLastSeenGhost" fullname="TurnZero.Tests.BattleParticleEffectsTests.RootPendingAndActiveAreDifferentAndCloakDoesNotAnimateTheLastSeenGhost" methodname="RootPendingAndActiveAreDifferentAndCloakDoesNotAnimateTheLastSeenGhost" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="274252019" result="Passed" start-time="2026-12-18 05:26:53Z" end-time="2026-12-18 05:26:55Z" duration="1.534914" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="ShotTravelsBeforeItsImpactAndMetalHitsOnlyFollowTheHitEvent" fullname="TurnZero.Tests.BattleParticleEffectsTests.ShotTravelsBeforeItsImpactAndMetalHitsOnlyFollowTheHitEvent" methodname="ShotTravelsBeforeItsImpactAndMetalHitsOnlyFollowTheHitEvent" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="1694377317" result="Passed" start-time="2026-12-18 05:26:55Z" end-time="2026-12-18 05:26:57Z" duration="1.586967" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="StackedTargetsHaveSeparateReadableResultLabels" fullname="TurnZero.Tests.BattleParticleEffectsTests.StackedTargetsHaveSeparateReadableResultLabels" methodname="StackedTargetsHaveSeparateReadableResultLabels" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="1180768214" result="Passed" start-time="2026-12-18 05:26:57Z" end-time="2026-12-18 05:26:58Z" duration="1.580803" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="SwitchingTheViewingPlayerDoesNotReplayConstructionAndHiddenDevicesHaveNoLiveLoop" fullname="TurnZero.Tests.BattleParticleEffectsTests.SwitchingTheViewingPlayerDoesNotReplayConstructionAndHiddenDevicesHaveNoLiveLoop" methodname="SwitchingTheViewingPlayerDoesNotReplayConstructionAndHiddenDevicesHaveNoLiveLoop" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="1465483116" result="Passed" start-time="2026-12-18 05:26:58Z" end-time="2026-12-18 05:27:00Z" duration="1.469438" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="TeleportNeverInterpolatesThroughTheMapAndClearRemovesAllEffectInstances" fullname="TurnZero.Tests.BattleParticleEffectsTests.TeleportNeverInterpolatesThroughTheMapAndClearRemovesAllEffectInstances" methodname="TeleportNeverInterpolatesThroughTheMapAndClearRemovesAllEffectInstances" classname="TurnZero.Tests.BattleParticleEffectsTests" runstate="Runnable" seed="2093785829" result="Passed" start-time="2026-12-18 05:27:00Z" end-time="2026-12-18 05:27:01Z" duration="1.746875" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1039" name="BattlePlaybackTests" fullname="TurnZero.Tests.BattlePlaybackTests" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-18 05:27:01Z" end-time="2026-12-18 05:27:27Z" duration="25.753677" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1040" name="ActingActorsExcludePersistentAndHiddenSourcesAndClearOnFastForwardAndCompletion" fullname="TurnZero.Tests.BattlePlaybackTests.ActingActorsExcludePersistentAndHiddenSourcesAndClearOnFastForwardAndCompletion" methodname="ActingActorsExcludePersistentAndHiddenSourcesAndClearOnFastForwardAndCompletion" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1110437630" result="Passed" start-time="2026-12-18 05:27:01Z" end-time="2026-12-18 05:27:04Z" duration="2.299979" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="EmptyAndHiddenPhasesSkipWaitsButKeepStateAndRevealAllPlayback" fullname="TurnZero.Tests.BattlePlaybackTests.EmptyAndHiddenPhasesSkipWaitsButKeepStateAndRevealAllPlayback" methodname="EmptyAndHiddenPhasesSkipWaitsButKeepStateAndRevealAllPlayback" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="505123783" result="Passed" start-time="2026-12-18 05:27:04Z" end-time="2026-12-18 05:27:05Z" duration="1.608554" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="FastForwardKeepsOnlyEachPlayersObservedMovementEndpoints" fullname="TurnZero.Tests.BattlePlaybackTests.FastForwardKeepsOnlyEachPlayersObservedMovementEndpoints" methodname="FastForwardKeepsOnlyEachPlayersObservedMovementEndpoints" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="718774678" result="Passed" start-time="2026-12-18 05:27:05Z" end-time="2026-12-18 05:27:07Z" duration="1.678234" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="FastForwardSkipsNewWaitsAndKeepsTheSameOrderedDamage" fullname="TurnZero.Tests.BattlePlaybackTests.FastForwardSkipsNewWaitsAndKeepsTheSameOrderedDamage" methodname="FastForwardSkipsNewWaitsAndKeepsTheSameOrderedDamage" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1180247964" result="Passed" start-time="2026-12-18 05:27:07Z" end-time="2026-12-18 05:27:09Z" duration="1.641364" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="HitsUpdateHealthAtImpactAndHoldEachResultBeforeTheNextAttack" fullname="TurnZero.Tests.BattlePlaybackTests.HitsUpdateHealthAtImpactAndHoldEachResultBeforeTheNextAttack" methodname="HitsUpdateHealthAtImpactAndHoldEachResultBeforeTheNextAttack" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1351019594" result="Passed" start-time="2026-12-18 05:27:09Z" end-time="2026-12-18 05:27:11Z" duration="2.417802" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1045" name="MissesHiddenTargetsAndAlreadyDepletedTargetsDoNotEmitHits" fullname="TurnZero.Tests.BattlePlaybackTests.MissesHiddenTargetsAndAlreadyDepletedTargetsDoNotEmitHits" methodname="MissesHiddenTargetsAndAlreadyDepletedTargetsDoNotEmitHits" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="318796278" result="Passed" start-time="2026-12-18 05:27:11Z" end-time="2026-12-18 05:27:13Z" duration="2.107412" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="MovementOverviewPrefersAnObservedContactOverMoreAllies" fullname="TurnZero.Tests.BattlePlaybackTests.MovementOverviewPrefersAnObservedContactOverMoreAllies" methodname="MovementOverviewPrefersAnObservedContactOverMoreAllies" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1007271822" result="Passed" start-time="2026-12-18 05:27:13Z" end-time="2026-12-18 05:27:15Z" duration="1.357636" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="MovementSegmentsShareAClockAndNeverAnticipateAHiddenEnemyTurn" fullname="TurnZero.Tests.BattlePlaybackTests.MovementSegmentsShareAClockAndNeverAnticipateAHiddenEnemyTurn" methodname="MovementSegmentsShareAClockAndNeverAnticipateAHiddenEnemyTurn" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1693221826" result="Passed" start-time="2026-12-18 05:27:15Z" end-time="2026-12-18 05:27:16Z" duration="1.537330" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="OnlyVisiblePhasesAreIntroducedOnceBeforeTheirActions" fullname="TurnZero.Tests.BattlePlaybackTests.OnlyVisiblePhasesAreIntroducedOnceBeforeTheirActions" methodname="OnlyVisiblePhasesAreIntroducedOnceBeforeTheirActions" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1047597189" result="Passed" start-time="2026-12-18 05:27:16Z" end-time="2026-12-18 05:27:18Z" duration="1.786601" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="PlaybackBlendsIntoThePublicShotAndBackToTheManualPose" fullname="TurnZero.Tests.BattlePlaybackTests.PlaybackBlendsIntoThePublicShotAndBackToTheManualPose" methodname="PlaybackBlendsIntoThePublicShotAndBackToTheManualPose" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1157335074" result="Passed" start-time="2026-12-18 05:27:18Z" end-time="2026-12-18 05:27:22Z" duration="3.752358" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="SessionShowsPhaseBannerAndHeaderThenClearsThemAfterResolution" fullname="TurnZero.Tests.BattlePlaybackTests.SessionShowsPhaseBannerAndHeaderThenClearsThemAfterResolution" methodname="SessionShowsPhaseBannerAndHeaderThenClearsThemAfterResolution" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1480465266" result="Passed" start-time="2026-12-18 05:27:22Z" end-time="2026-12-18 05:27:24Z" duration="1.920005" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="TurnWrapRewardStillShowsItsPhaseAndAppliesAP" fullname="TurnZero.Tests.BattlePlaybackTests.TurnWrapRewardStillShowsItsPhaseAndAppliesAP" methodname="TurnWrapRewardStillShowsItsPhaseAndAppliesAP" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="400779471" result="Passed" start-time="2026-12-18 05:27:24Z" end-time="2026-12-18 05:27:25Z" duration="1.459990" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="VisibleHitShakesTheCameraAndRestartClearsPlaybackAndShake" fullname="TurnZero.Tests.BattlePlaybackTests.VisibleHitShakesTheCameraAndRestartClearsPlaybackAndShake" methodname="VisibleHitShakesTheCameraAndRestartClearsPlaybackAndShake" classname="TurnZero.Tests.BattlePlaybackTests" runstate="Runnable" seed="1701866429" result="Passed" start-time="2026-12-18 05:27:25Z" end-time="2026-12-18 05:27:27Z" duration="2.167440" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1053" name="BattlePresentationTests" fullname="TurnZero.Tests.BattlePresentationTests" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" testcasecount="14" result="Passed" start-time="2026-12-18 05:27:27Z" end-time="2026-12-18 05:27:54Z" duration="27.036324" total="14" passed="14" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1058" name="AttackHighlightsAndReservationsFollowNeutralTerrain" fullname="TurnZero.Tests.BattlePresentationTests.AttackHighlightsAndReservationsFollowNeutralTerrain" methodname="AttackHighlightsAndReservationsFollowNeutralTerrain" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="315226499" result="Passed" start-time="2026-12-18 05:27:27Z" end-time="2026-12-18 05:27:29Z" duration="1.952330" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1065" name="CyberpunkFieldChangesWorldModelsAndRestoresTheOriginalField" fullname="TurnZero.Tests.BattlePresentationTests.CyberpunkFieldChangesWorldModelsAndRestoresTheOriginalField" methodname="CyberpunkFieldChangesWorldModelsAndRestoresTheOriginalField" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1556250391" result="Passed" start-time="2026-12-18 05:27:29Z" end-time="2026-12-18 05:27:31Z" duration="1.598599" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="DeathShowsReviveAndWaitAllowsCancellationAndRetainsHiddenEnemyDeathUntilObserved" fullname="TurnZero.Tests.BattlePresentationTests.DeathShowsReviveAndWaitAllowsCancellationAndRetainsHiddenEnemyDeathUntilObserved" methodname="DeathShowsReviveAndWaitAllowsCancellationAndRetainsHiddenEnemyDeathUntilObserved" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="934449040" result="Passed" start-time="2026-12-18 05:27:31Z" end-time="2026-12-18 05:27:33Z" duration="2.546323" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1062" name="EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep" fullname="TurnZero.Tests.BattlePresentationTests.EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep" methodname="EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1082821686" result="Passed" start-time="2026-12-18 05:27:33Z" end-time="2026-12-18 05:27:36Z" duration="3.175748" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1055" name="InsufficientApDisablesReviveAndDoesNotEnterTargetSelection" fullname="TurnZero.Tests.BattlePresentationTests.InsufficientApDisablesReviveAndDoesNotEnterTargetSelection" methodname="InsufficientApDisablesReviveAndDoesNotEnterTargetSelection" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1452996258" result="Passed" start-time="2026-12-18 05:27:36Z" end-time="2026-12-18 05:27:38Z" duration="1.421690" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1054" name="InsufficientApStopsAllTargetingRoutesAndRefundsTheSelectedReservation" fullname="TurnZero.Tests.BattlePresentationTests.InsufficientApStopsAllTargetingRoutesAndRefundsTheSelectedReservation" methodname="InsufficientApStopsAllTargetingRoutesAndRefundsTheSelectedReservation" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="584113033" result="Passed" start-time="2026-12-18 05:27:38Z" end-time="2026-12-18 05:27:39Z" duration="1.465974" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether" fullname="TurnZero.Tests.BattlePresentationTests.MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether" methodname="MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="996347870" result="Passed" start-time="2026-12-18 05:27:39Z" end-time="2026-12-18 05:27:41Z" duration="1.606636" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1056" name="SimultaneousActorsUsePulsingGoldHighlightsAndRestoreSelectionAfterPlayback" fullname="TurnZero.Tests.BattlePresentationTests.SimultaneousActorsUsePulsingGoldHighlightsAndRestoreSelectionAfterPlayback" methodname="SimultaneousActorsUsePulsingGoldHighlightsAndRestoreSelectionAfterPlayback" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1070722654" result="Passed" start-time="2026-12-18 05:27:41Z" end-time="2026-12-18 05:27:43Z" duration="1.661321" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="ValidTargetsFinishTargetingWhileRejectedAndIntermediatePortalTargetsStayArmed" fullname="TurnZero.Tests.BattlePresentationTests.ValidTargetsFinishTargetingWhileRejectedAndIntermediatePortalTargetsStayArmed" methodname="ValidTargetsFinishTargetingWhileRejectedAndIntermediatePortalTargetsStayArmed" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1553568009" result="Passed" start-time="2026-12-18 05:27:43Z" end-time="2026-12-18 05:27:44Z" duration="1.464232" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="WalkingCycleAndBodyTurnContinueAcrossALogicalCorner" fullname="TurnZero.Tests.BattlePresentationTests.WalkingCycleAndBodyTurnContinueAcrossALogicalCorner" methodname="WalkingCycleAndBodyTurnContinueAcrossALogicalCorner" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="60636460" result="Passed" start-time="2026-12-18 05:27:44Z" end-time="2026-12-18 05:27:48Z" duration="3.565610" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Animator is not playing an AnimatorController
+Animator is not playing an AnimatorController
+]]></output>
+            </test-case>
+            <test-case id="1057" name="WorldDevicesSeparateKindsAndOnlyLightWhenOperationalAndObserved" fullname="TurnZero.Tests.BattlePresentationTests.WorldDevicesSeparateKindsAndOnlyLightWhenOperationalAndObserved" methodname="WorldDevicesSeparateKindsAndOnlyLightWhenOperationalAndObserved" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="414849257" result="Passed" start-time="2026-12-18 05:27:48Z" end-time="2026-12-18 05:27:49Z" duration="1.685068" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="WorldHealthTicksFollowMaximumAndEmphasizeEveryFiveHealth" fullname="TurnZero.Tests.BattlePresentationTests.WorldHealthTicksFollowMaximumAndEmphasizeEveryFiveHealth" methodname="WorldHealthTicksFollowMaximumAndEmphasizeEveryFiveHealth" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1363586405" result="Passed" start-time="2026-12-18 05:27:49Z" end-time="2026-12-18 05:27:51Z" duration="1.501501" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="WorldHealthTracksHealthPerspectiveVisibilityAndFullSizeStacks" fullname="TurnZero.Tests.BattlePresentationTests.WorldHealthTracksHealthPerspectiveVisibilityAndFullSizeStacks" methodname="WorldHealthTracksHealthPerspectiveVisibilityAndFullSizeStacks" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1644238843" result="Passed" start-time="2026-12-18 05:27:51Z" end-time="2026-12-18 05:27:52Z" duration="1.680996" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1064" name="WorldStatusesStayAboveHealthAndFollowActiveVisibleUnits" fullname="TurnZero.Tests.BattlePresentationTests.WorldStatusesStayAboveHealthAndFollowActiveVisibleUnits" methodname="WorldStatusesStayAboveHealthAndFollowActiveVisibleUnits" classname="TurnZero.Tests.BattlePresentationTests" runstate="Runnable" seed="1351658269" result="Passed" start-time="2026-12-18 05:27:52Z" end-time="2026-12-18 05:27:54Z" duration="1.692078" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1074" name="LocalPlaytestSmokeTests" fullname="TurnZero.Tests.LocalPlaytestSmokeTests" classname="TurnZero.Tests.LocalPlaytestSmokeTests" runstate="Runnable" testcasecount="29" result="Passed" start-time="2026-12-18 05:27:54Z" end-time="2026-12-18 05:28:04Z" duration="10.294681" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1094" name="CompletelyHiddenMovementDoesNotStartACameraTransition" fullname="TurnZero.Tests.LocalPlaytestSmokeTests.CompletelyHiddenMovementDoesNotStartACameraTransition" methodname="CompletelyHiddenMovementDoesNotStartACameraTransition" classname="TurnZero.Tests.LocalPlaytestSmokeTests" runstate="Runnable" seed="777450084" result="Passed" start-time="2026-12-18 05:27:54Z" end-time="2026-12-18 05:27:56Z" duration="1.772535" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="DragPathsStopAtMovementRangeAllowBacktrackingAndUseStealthSkillRange" fullname="TurnZero.Tests.LocalPlaytestSmokeTests.DragPathsStopAtMovementRangeAllowBacktrackingAndUseStealthSkillRange" methodname="DragPathsStopAtMovementRangeAllowBacktrackingAndUseStealthSkillRange" classname="TurnZero.Tests.LocalPlaytestSmokeTests" runstate="Runnable" seed="844026879" result="Passed" start-time="2026-12-18 05:27:56Z" end-time="2026-12-18 05:27:58Z" duration="2.291345" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="PlaybackCameraAcceptsDragAndZoomAndKeepsTheLastManualPose" fullname="TurnZero.Tests.LocalPlaytestSmokeTests.PlaybackCameraAcceptsDragAndZoomAndKeepsTheLastManualPose" methodname="PlaybackCameraAcceptsDragAndZoomAndKeepsTheLastManualPose" classname="TurnZero.Tests.LocalPlaytestSmokeTests" runstate="Runnable" seed="373665609" result="Passed" start-time="2026-12-18 05:27:58Z" end-time="2026-12-18 05:28:02Z" duration="3.623840" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="SimultaneousMovesStartOnTheSameFrameAndRestoreTheManualCamera" fullname="TurnZero.Tests.LocalPlaytestSmokeTests.SimultaneousMovesStartOnTheSameFrameAndRestoreTheManualCamera" methodname="SimultaneousMovesStartOnTheSameFrameAndRestoreTheManualCamera" classname="TurnZero.Tests.LocalPlaytestSmokeTests" runstate="Runnable" seed="1373674117" result="Passed" start-time="2026-12-18 05:28:02Z" end-time="2026-12-18 05:28:04Z" duration="2.591809" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1110" name="MechPresentationTests" fullname="TurnZero.Tests.MechPresentationTests" classname="TurnZero.Tests.MechPresentationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-18 05:28:04Z" end-time="2026-12-18 05:28:14Z" duration="9.412641" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1115" name="AConfirmedDeathLeavesOnlyATemporaryNonInteractiveFall" fullname="TurnZero.Tests.MechPresentationTests.AConfirmedDeathLeavesOnlyATemporaryNonInteractiveFall" methodname="AConfirmedDeathLeavesOnlyATemporaryNonInteractiveFall" classname="TurnZero.Tests.MechPresentationTests" runstate="Runnable" seed="350956344" result="Passed" start-time="2026-12-18 05:28:04Z" end-time="2026-12-18 05:28:07Z" duration="2.383401" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1112" name="OnlyAnObservedNewShotStartsTheWeaponAnimation" fullname="TurnZero.Tests.MechPresentationTests.OnlyAnObservedNewShotStartsTheWeaponAnimation" methodname="OnlyAnObservedNewShotStartsTheWeaponAnimation" classname="TurnZero.Tests.MechPresentationTests" runstate="Runnable" seed="87186004" result="Passed" start-time="2026-12-18 05:28:07Z" end-time="2026-12-18 05:28:08Z" duration="1.516099" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Animator is not playing an AnimatorController
+Animator is not playing an AnimatorController
+]]></output>
+            </test-case>
+            <test-case id="1114" name="ReadabilityEffectsTurnOffForLastSeenModelsAndRestoreWhenObserved" fullname="TurnZero.Tests.MechPresentationTests.ReadabilityEffectsTurnOffForLastSeenModelsAndRestoreWhenObserved" methodname="ReadabilityEffectsTurnOffForLastSeenModelsAndRestoreWhenObserved" classname="TurnZero.Tests.MechPresentationTests" runstate="Runnable" seed="1722592870" result="Passed" start-time="2026-12-18 05:28:08Z" end-time="2026-12-18 05:28:10Z" duration="1.334628" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1113" name="ReviveClearsWeaponPlaybackAndReturnsToNormalIdleSpeed" fullname="TurnZero.Tests.MechPresentationTests.ReviveClearsWeaponPlaybackAndReturnsToNormalIdleSpeed" methodname="ReviveClearsWeaponPlaybackAndReturnsToNormalIdleSpeed" classname="TurnZero.Tests.MechPresentationTests" runstate="Runnable" seed="1204120765" result="Passed" start-time="2026-12-18 05:28:10Z" end-time="2026-12-18 05:28:12Z" duration="2.310453" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Animator is not playing an AnimatorController
+Animator is not playing an AnimatorController
+Animator is not playing an AnimatorController
+Animator is not playing an AnimatorController
+]]></output>
+            </test-case>
+            <test-case id="1111" name="UnscaledWalkingAnimatesWithoutMovingTheRulesOrTheModelRoot" fullname="TurnZero.Tests.MechPresentationTests.UnscaledWalkingAnimatesWithoutMovingTheRulesOrTheModelRoot" methodname="UnscaledWalkingAnimatesWithoutMovingTheRulesOrTheModelRoot" classname="TurnZero.Tests.MechPresentationTests" runstate="Runnable" seed="1000126108" result="Passed" start-time="2026-12-18 05:28:12Z" end-time="2026-12-18 05:28:14Z" duration="1.858015" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Animator is not playing an AnimatorController
+Animator is not playing an AnimatorController
+Saving results to: C:\Users\ASUS\Documents\EvenI\TurnZero\Tools\Checks\Results\20261218-continuous-movement-playmode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

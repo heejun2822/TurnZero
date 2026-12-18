@@ -64,7 +64,6 @@ namespace TurnZero.Tests
             configuration = Object.Instantiate(session.Configuration);
             configuration.TurnStartSeconds = 0;
             configuration.PlanningSeconds = 30;
-            configuration.MoveStepGapSeconds = 0;
             configuration.MoveSeconds = 0.01f;
             configuration.ActionSeconds = 0.01f;
             configuration.PhaseIntroSeconds = 0;

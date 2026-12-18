@@ -11,6 +11,7 @@ namespace TurnZero
         private readonly BattleConfiguration configuration;
         private readonly BattleEvents events;
         private readonly HashSet<int> activeActors = new HashSet<int>();
+        private readonly Dictionary<int, BattleMovementSegment> movements = new Dictionary<int, BattleMovementSegment>();
         private readonly List<BattleMovementTrace>[] movementHistory = { new List<BattleMovementTrace>(), new List<BattleMovementTrace>() };
 
         public MatchState Display { get; private set; }
@@ -33,6 +34,7 @@ namespace TurnZero
             Phase = -1;
             PhaseStarting = false;
             activeActors.Clear();
+            movements.Clear();
             ClearMovementHistory();
             Revision++;
         }
@@ -45,6 +47,11 @@ namespace TurnZero
         public bool IsActorActive(int id)
         {
             return !FastForward && activeActors.Contains(id);
+        }
+
+        public bool TryGetMovement(int id, out BattleMovementSegment segment)
+        {
+            return movements.TryGetValue(id, out segment);
         }
 
         public static string PhaseTitle(int phase)
@@ -66,6 +73,8 @@ namespace TurnZero
         {
             int movementStep = 0;
             bool movementFramed = false;
+            float movementEndsAt = 0;
+            bool movementClockRunning = false;
             ClearMovementHistory();
 
             for (int index = 0; index < timeline.Steps.Count; index++)
@@ -110,17 +119,28 @@ namespace TurnZero
                             }
                         }
 
+                        float startedAt = movementClockRunning ? movementEndsAt : Time.unscaledTime;
+                        PrepareMovement(timeline, index, rules, player, revealAll, cues, startedAt);
+                        movementEndsAt = startedAt + configuration.MoveSeconds;
+                        movementClockRunning = true;
                         foreach (BattleCue cue in cues)
                         {
                             events.Cue(cue);
                         }
 
-                        yield return Delay(configuration.MoveSeconds);
+                        yield return DelayUntil(movementEndsAt);
+                    }
+                    else
+                    {
+                        movements.Clear();
+                        movementClockRunning = false;
                     }
                 }
                 else
                 {
                     movementFramed = false;
+                    movements.Clear();
+                    movementClockRunning = false;
                     foreach (BattleCue cue in cues)
                     {
                         activeActors.Clear();
@@ -197,23 +217,19 @@ namespace TurnZero
                 }
                 Refresh();
 
-                if (step.SimultaneousMovement && cues.Length > 0 && index + 1 < timeline.Steps.Count &&
-                    timeline.Steps[index + 1].Phase == Phase && timeline.Steps[index + 1].SimultaneousMovement &&
-                    timeline.Steps[index + 1].VisibleCues(rules, player, revealAll).Any())
-                {
-                    yield return Delay(configuration.MoveStepGapSeconds);
-                }
-
                 if (Phase == step.Phase &&
                     (index == timeline.Steps.Count - 1 || timeline.Steps[index + 1].Phase != Phase))
                 {
                     announce(new LocalMessage("message.phase_complete", PhaseMessage(Phase)));
                     Refresh();
                     yield return Delay(configuration.ResultHoldSeconds);
+                    movementClockRunning = false;
+                    movements.Clear();
                 }
             }
 
             activeActors.Clear();
+            movements.Clear();
             Display = null;
             Phase = -1;
             PhaseStarting = false;
@@ -229,6 +245,47 @@ namespace TurnZero
             {
                 activeActors.Add(cue.ActorId);
             }
+        }
+
+        private void PrepareMovement(
+            BattleTimeline timeline, int index, GameRules rules, int player, bool revealAll,
+            BattleCue[] cues, float startedAt)
+        {
+            ResolutionStep step = timeline.Steps[index];
+            BattleCue[] previous = index > 0 && timeline.Steps[index - 1].Phase == step.Phase &&
+                timeline.Steps[index - 1].SimultaneousMovement
+                ? timeline.Steps[index - 1].VisibleCues(rules, player, revealAll).ToArray() : Array.Empty<BattleCue>();
+            BattleCue[] next = index + 1 < timeline.Steps.Count && timeline.Steps[index + 1].Phase == step.Phase &&
+                timeline.Steps[index + 1].SimultaneousMovement
+                ? timeline.Steps[index + 1].VisibleCues(rules, player, revealAll).ToArray() : Array.Empty<BattleCue>();
+            HashSet<GridCell> visible = BattleVisibility.Vision(step.Before, rules, player);
+            movements.Clear();
+            foreach (BattleCue cue in cues)
+            {
+                if (cue.Kind != CueKind.Move)
+                {
+                    continue;
+                }
+
+                BattleCue before = Array.Find(previous, candidate => Connects(candidate, cue));
+                BattleCue after = Array.Find(next, candidate => Connects(cue, candidate));
+                GridCell direction = default;
+                if (after != null && after.TargetVisible &&
+                    (cue.Owner == player || revealAll || visible.Contains(after.Target)))
+                {
+                    direction = new GridCell(after.Target.X - after.Source.X, after.Target.Y - after.Source.Y);
+                }
+
+                movements[cue.ActorId] = new BattleMovementSegment(startedAt, configuration.MoveSeconds,
+                    before == null, after != null, direction);
+            }
+        }
+
+        private static bool Connects(BattleCue before, BattleCue after)
+        {
+            return before.Kind == CueKind.Move && after.Kind == CueKind.Move &&
+                before.ActorId == after.ActorId && before.TargetVisible && after.SourceVisible &&
+                before.Target == after.Source;
         }
 
         private bool FrameMovement(BattleTimeline timeline, int index, GameRules rules, int player, bool revealAll, BattleCue[] first)
@@ -330,6 +387,14 @@ namespace TurnZero
             }
 
             yield return null;
+        }
+
+        private IEnumerator DelayUntil(float until)
+        {
+            while (!FastForward && Time.unscaledTime < until)
+            {
+                yield return null;
+            }
         }
     }
 }

@@ -7,9 +7,14 @@ namespace TurnZero
     {
         [SerializeField]
         private float deathSeconds = 0.65f;
+        [SerializeField]
+        private float movementBlendSeconds = 0.08f;
+        [SerializeField]
+        private float turnSeconds = 0.2f;
         private Animator[] animators;
         private Quaternion facing;
         private bool frozen;
+        private float turnVelocity;
 
         public bool IsMoving { get; private set; }
         public bool IsDying { get; private set; }
@@ -51,16 +56,33 @@ namespace TurnZero
 
         public void Idle()
         {
+            bool moving = IsMoving;
             IsMoving = false;
             IsDying = false;
-            Play(GameDefinitions.ActorIdleState, 0);
+            Play(GameDefinitions.ActorIdleState, 0, moving ? movementBlendSeconds : 0);
         }
 
         public void Move(Vector3 direction, float seconds)
         {
             Face(direction);
+            if (IsMoving)
+            {
+                return;
+            }
+
             IsMoving = true;
-            Play(GameDefinitions.ActorMoveState, seconds);
+            Play(GameDefinitions.ActorMoveState, seconds, movementBlendSeconds);
+        }
+
+        public void MovementFacing(Vector3 direction, Vector3 nextDirection, float remaining)
+        {
+            Face(direction);
+            float lead = turnSeconds * 0.5f;
+            if (nextDirection.sqrMagnitude > 0.001f && remaining < lead && lead > 0)
+            {
+                float blend = Mathf.SmoothStep(0, 0.5f, 1 - remaining / lead);
+                facing = Quaternion.Slerp(facing, Quaternion.LookRotation(nextDirection), blend);
+            }
         }
 
         public void Attack(Vector3 direction, float seconds)
@@ -92,7 +114,7 @@ namespace TurnZero
             }
         }
 
-        private void Play(string state, float seconds)
+        private void Play(string state, float seconds, float blendSeconds = 0)
         {
             Initialize();
             if (frozen || !Application.isPlaying)
@@ -108,10 +130,25 @@ namespace TurnZero
                     continue;
                 }
 
-                animator.Play(hash, 0, 0);
+                if (blendSeconds > 0)
+                {
+                    animator.CrossFadeInFixedTime(hash, blendSeconds, 0, 0);
+                }
+                else
+                {
+                    animator.Play(hash, 0, 0);
+                }
+
                 animator.Update(0);
-                float length = animator.GetCurrentAnimatorStateInfo(0).length;
+                float length = blendSeconds > 0 ? animator.GetNextAnimatorStateInfo(0).length
+                    : animator.GetCurrentAnimatorStateInfo(0).length;
                 animator.speed = seconds > 0 && length > 0 ? length / Mathf.Max(0.05f, seconds) : 1;
+                if (blendSeconds > 0)
+                {
+                    // Keep blend duration in real seconds even when the walking clip runs faster.
+                    animator.CrossFadeInFixedTime(hash, blendSeconds * animator.speed, 0, 0);
+                    animator.Update(0);
+                }
             }
         }
 
@@ -131,7 +168,8 @@ namespace TurnZero
         {
             foreach (Animator animator in animators)
             {
-                if (animator.enabled && animator.runtimeAnimatorController != null && animator.speed != 1 &&
+                if (animator.enabled && animator.runtimeAnimatorController != null &&
+                    animator.speed != 1 && !animator.IsInTransition(0) &&
                     animator.GetCurrentAnimatorStateInfo(0).IsName(GameDefinitions.ActorIdleState))
                 {
                     animator.speed = 1;
@@ -140,7 +178,9 @@ namespace TurnZero
 
             if (!frozen && !IsDying)
             {
-                transform.rotation = Quaternion.RotateTowards(transform.rotation, facing, 540 * Time.unscaledDeltaTime);
+                float yaw = Mathf.SmoothDampAngle(transform.eulerAngles.y, facing.eulerAngles.y, ref turnVelocity,
+                    Mathf.Max(0.01f, turnSeconds * 0.5f), Mathf.Infinity, Time.unscaledDeltaTime);
+                transform.rotation = Quaternion.Euler(facing.eulerAngles.x, yaw, facing.eulerAngles.z);
             }
         }
     }

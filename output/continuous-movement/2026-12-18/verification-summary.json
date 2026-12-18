@@ -1,0 +1,54 @@
+{
+  "movement_seconds": 0.45,
+  "scheduled_step_interval": 0.4499969999999962,
+  "observed_cue_interval": 0.4567869999999914,
+  "second_step_first_sample": {
+    "step": "2",
+    "elapsed": "0.006790161",
+    "logical_x": "8",
+    "logical_y": "10",
+    "visual_x": "-4.5",
+    "visual_z": "-13.4547319",
+    "body_yaw": "292.533569",
+    "walking": "True",
+    "normalized_time": "1.06153321"
+  },
+  "final_sample": {
+    "step": "2",
+    "elapsed": "1.38056946",
+    "logical_x": "8",
+    "logical_y": "11",
+    "visual_x": "-4.5",
+    "visual_z": "-10.5",
+    "body_yaw": "-1.39268985E-09",
+    "walking": "False",
+    "normalized_time": "0.315254122"
+  },
+  "runs": [
+    {
+      "file": "20261218-continuous-movement-targeted.xml",
+      "result": "Passed",
+      "total": "5",
+      "passed": "5",
+      "failed": "0",
+      "duration": "26.4564939"
+    },
+    {
+      "file": "20261218-continuous-movement-editmode.xml",
+      "result": "Passed",
+      "total": "173",
+      "passed": "173",
+      "failed": "0",
+      "duration": "40.200165"
+    },
+    {
+      "file": "20261218-continuous-movement-playmode.xml",
+      "result": "Passed",
+      "total": "55",
+      "passed": "55",
+      "failed": "0",
+      "duration": "109.8495155"
+    }
+  ],
+  "captures": 4
+}

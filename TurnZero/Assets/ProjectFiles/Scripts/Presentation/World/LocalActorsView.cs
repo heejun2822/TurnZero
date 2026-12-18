@@ -130,7 +130,9 @@ namespace TurnZero
                     !session.IsFastForwarding &&
                         ((actor.EntityId - 1) / GameDefinitions.CharactersPerTeam == view.Player || view.Visible.Contains(actor.Cell)),
                     session.IsActorActing(actor.EntityId),
-                    stealth);
+                    stealth,
+                    session.Running && !session.IsFastForwarding &&
+                        session.TryGetMovement(actor.EntityId, out BattleMovementSegment segment) && segment.ContinuesPath);
                 actor.RenderHealth(unit?.Health ?? 0, unit == null ? 0 : rules.Characters[unit.Slot].Health,
                     unit != null && unit.Owner == view.Player ? new Color(0.1f, 0.83f, 0.83f) : new Color(0.95f, 0.32f, 0.33f));
             }
@@ -203,6 +205,16 @@ namespace TurnZero
             if (cue.Kind == CueKind.Move || cue.Kind == CueKind.Portal)
             {
                 LocalActorView actor = FindActor(cue.ActorId);
+                if (cue.Kind == CueKind.Move && session.IsFastForwarding)
+                {
+                    return true;
+                }
+
+                BattleMovementSegment movement = session.TryGetMovement(cue.ActorId, out BattleMovementSegment current)
+                    ? current : new BattleMovementSegment(Time.unscaledTime, session.Configuration.MoveSeconds, true, false, default);
+                GridCell observedCell = cue.SourceVisible ? cue.Source : cue.Target;
+                Vector3 nextDirection = map.Position(new GridCell(observedCell.X + movement.NextDirection.X,
+                    observedCell.Y + movement.NextDirection.Y)) - map.Position(observedCell);
 
                 if (actor != null && cue.Kind == CueKind.Move && cue.SourceVisible != cue.TargetVisible &&
                     cue.BoundaryDirection.Distance(default) == 1)
@@ -228,7 +240,7 @@ namespace TurnZero
 
                     if (actor.gameObject.activeSelf)
                     {
-                        actor.MoveAcrossVisibilityBoundary(boundary, observed, entering, session.Configuration.MoveSeconds);
+                        actor.MoveAcrossVisibilityBoundary(boundary, observed, entering, movement, nextDirection);
                     }
 
                     return true;
@@ -242,7 +254,7 @@ namespace TurnZero
                     }
                     else
                     {
-                        actor.MoveTo(map.Position(cue.Target), session.Configuration.MoveSeconds);
+                        actor.MoveTo(map.Position(cue.Target), movement, nextDirection);
                     }
                 }
 

@@ -15,6 +15,7 @@ namespace TurnZero.Tests
     public sealed class BattlePresentationTests
     {
         private LocalTestLocale localeScope;
+        private float timeScale;
         private BattleSession session;
         private BattleConfiguration configuration;
         private CharacterDefinition fragile;
@@ -25,6 +26,7 @@ namespace TurnZero.Tests
         public IEnumerator SetUp()
         {
             localeScope = new LocalTestLocale();
+            timeScale = Time.timeScale;
             yield return localeScope.Initialize("en");
             yield return SceneManager.LoadSceneAsync(GameDefinitions.LocalBattleScenePath);
             session = Object.FindAnyObjectByType<BattleSession>();
@@ -36,7 +38,6 @@ namespace TurnZero.Tests
             configuration.ResultHoldSeconds = 0;
             configuration.ActionSeconds = 0.01f;
             configuration.MoveSeconds = 0.03f;
-            configuration.MoveStepGapSeconds = 0;
             session.Initialize(configuration, new LocalMatchSetup
             {
                 MapIndex = Array.FindIndex(configuration.Fields, field => field.DisplayName == "Courtyard")
@@ -50,6 +51,7 @@ namespace TurnZero.Tests
         public IEnumerator TearDown()
         {
             localeScope.Dispose();
+            Time.timeScale = timeScale;
             Object.Destroy(session.gameObject);
             Object.Destroy(configuration);
             Object.Destroy(fragile);
@@ -402,9 +404,8 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator MovementCommitsEachStepBeforeItsGapAndKeepsSameStepCuesTogether()
+        public IEnumerator MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether()
         {
-            configuration.MoveStepGapSeconds = 0.16f;
             List<float> first = new List<float>();
             List<int> frames = new List<int>();
             GridCell previous = default;
@@ -444,7 +445,7 @@ namespace TurnZero.Tests
             session.Events.Resolve();
             yield return Planning();
             Assert.That(first.Count, Is.EqualTo(2));
-            Assert.That(first[1] - first[0], Is.GreaterThanOrEqualTo(0.17f));
+            Assert.That(first[1] - first[0], Is.InRange(configuration.MoveSeconds, configuration.MoveSeconds + 0.09f));
             Assert.That(frames[0], Is.EqualTo(frames[1]));
             Assert.That(frames[2], Is.EqualTo(frames[3]));
 
@@ -452,6 +453,107 @@ namespace TurnZero.Tests
             {
                 Assert.That(BattlePlayback.PhaseTitle(phase), Is.EqualTo($"PHASE {phase}"));
             }
+        }
+
+        [UnityTest]
+        public IEnumerator WalkingCycleAndBodyTurnContinueAcrossALogicalCorner()
+        {
+            configuration.MoveSeconds = 0.8f;
+            configuration.ResultHoldSeconds = 0.25f;
+            session.Events.Select(1);
+            GridCell source = session.Selected.Cell;
+            GridCell[] directions = { new GridCell(1, 0), new GridCell(0, 1), new GridCell(-1, 0), new GridCell(0, -1) };
+            List<GridCell> path = null;
+            foreach (GridCell first in directions)
+            {
+                foreach (GridCell second in directions)
+                {
+                    if (first.X * second.X + first.Y * second.Y != 0)
+                    {
+                        continue;
+                    }
+
+                    GridCell corner = new GridCell(source.X + first.X, source.Y + first.Y);
+                    GridCell target = new GridCell(corner.X + second.X, corner.Y + second.Y);
+                    List<GridCell> candidate = new List<GridCell> { corner, target };
+                    if (candidate.Any(cell => session.View.Units.Any(unit => unit.Cell == cell)))
+                    {
+                        continue;
+                    }
+
+                    BattleOrder order = new BattleOrder { UnitId = 1, Action = BattleAction.Move, Target = target, Path = candidate };
+                    if (BattleCommands.Validate(session.Match.DebugSnapshot(), session.Rules, 0, order) == null)
+                    {
+                        path = candidate;
+                        break;
+                    }
+                }
+
+                if (path != null)
+                {
+                    break;
+                }
+            }
+
+            Assert.That(path, Is.Not.Null);
+            LocalActorView actor = session.GetComponentInChildren<LocalActorsView>().FindActor(1);
+            LocalActorAnimation animation = actor.GetComponentInChildren<LocalActorAnimation>();
+            Animator body = animation.GetComponentsInChildren<Animator>().Single(item => item.HasState(0, Animator.StringToHash(GameDefinitions.ActorMoveState)));
+            LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
+            Vector3 initialDirection = map.Position(path[0]) - map.Position(source);
+            Vector3 finalDirection = map.Position(path[1]) - map.Position(path[0]);
+            Quaternion initialFacing = Quaternion.LookRotation(initialDirection);
+            animation.transform.rotation = initialFacing;
+            int steps = 0;
+            float began = 0;
+            bool anticipated = false;
+            bool committedWhileWalking = false;
+            session.Events.CueRequested += cue =>
+            {
+                if (cue.Kind != CueKind.Move || cue.ActorId != 1)
+                {
+                    return;
+                }
+
+                steps++;
+                if (steps == 1)
+                {
+                    began = Time.unscaledTime;
+                }
+                else
+                {
+                    Assert.That(animation.IsMoving, Is.True);
+                    Assert.That(body.GetCurrentAnimatorStateInfo(0).IsName(GameDefinitions.ActorMoveState), Is.True);
+                    Assert.That(body.GetCurrentAnimatorStateInfo(0).normalizedTime, Is.GreaterThan(0.5f));
+                    Assert.That(session.View.FindUnit(1).Cell, Is.EqualTo(path[0]));
+                    committedWhileWalking = true;
+                }
+            };
+            session.Events.Path(path);
+            Assert.That(session.View.FindOrder(1).Action, Is.EqualTo(BattleAction.Move));
+            Time.timeScale = 0;
+            session.Events.Resolve();
+            float deadline = Time.unscaledTime + 10;
+            while (session.Running && Time.unscaledTime < deadline)
+            {
+                if (steps == 1 && Time.unscaledTime - began < configuration.MoveSeconds)
+                {
+                    Assert.That(animation.IsMoving, Is.True);
+                    anticipated |= Quaternion.Angle(initialFacing, animation.transform.rotation) > 0.5f;
+                    Vector3 lateral = Vector3.Cross(initialDirection.normalized, Vector3.up);
+                    Assert.That(Mathf.Abs(Vector3.Dot(actor.transform.position - map.Position(source), lateral)), Is.LessThan(0.01f));
+                }
+
+                yield return null;
+            }
+
+            Assert.That(steps, Is.EqualTo(2));
+            Assert.That(committedWhileWalking && anticipated, Is.True);
+            Assert.That(session.View.FindUnit(1).Cell, Is.EqualTo(path[1]));
+            Assert.That(animation.IsMoving, Is.False);
+            Assert.That(Quaternion.Angle(animation.transform.rotation, Quaternion.LookRotation(finalDirection)), Is.LessThan(5));
+            session.Events.Restart();
+            Assert.That(animation.IsMoving, Is.False);
         }
 
         [UnityTest]

@@ -973,3 +973,18 @@ DEC-174 / R-UI-41. Sci-Fi Game Sound Effects 600 WAV와 Imphenzia Blasters 4,368
 사본 52개의 원본 WAV 합계는 2,688,380 bytes로 실행 PCM float 메모리·전체 빌드 크기와 구분한다. BGM·앰비언스·설정 UI·모바일 실기기·플레이어 빌드·출력 장치별 청감 밸런스는 이번 범위에서 확인하지 않았다. 기존 맵 작업은 유지하고 커밋은 만들지 않았다.
 
 최초 출력 진단의 첫 클릭은 Editor DSP 재개 전(DspSeconds 0)에 측정됐다. 진단에 장치 준비 대기를 추가한 후 35개 모두 출력됐으며 제품에 지연을 추가하거나 음소거를 변경하지 않았다. 종료 시 LocalLobby 비변경·Play 정지·RunInBackground false·현재 컴파일/콘솔 오류 0을 확인했고 그래프는 3872 nodes / 8350 edges로 갱신했다. [최종 상태](../output/audio/2026-12-17/final-state.json), [콘솔](../output/audio/2026-12-17/final-console.json).
+
+## 54. 2026-12-18 연속 이동과 걷기·코너 회전
+
+DEC-175 / R-MOVE-01·03 / R-UI-20·38·42. 한 칸마다 논리 상태를 확정하되 스텝 사이 대기를 제거했다. 공유 절대 시각으로 이동 구간을 연결하고 걷기 루프를 유지하며 출발/정지 블렌드와 공개 경로의 코너 회전을 적용한다. 숨은 적의 다음 경로, 포털/교환, 전투 판정은 변경하지 않는다. [실제 화면·추적 자료·한계](../output/continuous-movement/2026-12-18/README.md).
+
+| 검사 | 결과와 증거 |
+|---|---|
+| 핵심 이동 PlayMode | **5/5** 통과. 같은 스텝 동시 시작·중간 대기 제거·논리 스텝 갱신·걷기 시간 유지·코너 회전·시야 경계·숨은 다음 방향 차단. [결과](../output/continuous-movement/2026-12-18/20261218-continuous-movement-targeted.xml) |
+| 전체 EditMode | **173/173** 통과. [결과](../output/continuous-movement/2026-12-18/20261218-continuous-movement-editmode.xml) |
+| 관련 PlayMode | **55/55** 통과. 전투 재생·표현·메카·입자·오디오와 카메라/입력 관련 회귀. 핵심 5개와 일부 중복된다. [결과](../output/continuous-movement/2026-12-18/20261218-continuous-movement-playmode.xml) |
+| 실제 기본 속도 재생 | 0.45초 설정의 L자 두 칸 이동. 예정 시작 간격 약 0.4500초·관측 Cue 간격 약 0.4568초. 두 번째 스텝의 걷기 normalizedTime 약 1.0615로 루프 재시작 없이 연결됐고 최종 타일에서 정지했다. [추적 요약](../output/continuous-movement/2026-12-18/verification-summary.json) |
+
+전체 PlayMode 묶음·모바일 실기기·플레이어 빌드는 이번 범위에서 확인하지 않았다. 실제 화면은 Unity GameView 캡처이며 이미지 인코딩은 이동 종료 후 수행해 측정 중 프레임 지연을 줄였다. 종료 시 원래 LocalLobby 편집 상태와 작업 전 폰트 에셋을 복원했다.
+
+최종 컴파일/콘솔 오류는 0이며, 폰트 캐시 초기화 중 발생한 TMP Ellipsis 경고 3건은 이동 기능과 무관하다. `graphify update .`로 3899 nodes / 8423 edges를 갱신했다. [최종 씬 상태](../output/continuous-movement/2026-12-18/final-state.json), [콘솔 상태](../output/continuous-movement/2026-12-18/final-console.json). 검증 시점에는 커밋을 만들지 않았다.

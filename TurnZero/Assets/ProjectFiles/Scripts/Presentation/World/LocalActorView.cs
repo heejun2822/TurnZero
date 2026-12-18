@@ -143,7 +143,8 @@ namespace TurnZero
             bool defeated = false,
             bool animateDeath = true,
             bool acting = false,
-            bool stealth = false)
+            bool stealth = false,
+            bool continueMovement = false)
         {
             this.acting = visible && acting && !ghost;
             if (modelRoot != null)
@@ -155,7 +156,14 @@ namespace TurnZero
             {
                 StopCoroutine(movement);
                 movement = null;
-                modelAnimation?.Idle();
+            }
+
+            if (!continueMovement || !visible || defeated || ghost)
+            {
+                if (modelAnimation != null && modelAnimation.IsMoving)
+                {
+                    modelAnimation.Idle();
+                }
             }
 
             bool wasVisible = gameObject.activeSelf;
@@ -257,26 +265,38 @@ namespace TurnZero
 
         public void MoveTo(Vector3 target, float seconds)
         {
-            if (movement != null)
-            {
-                StopCoroutine(movement);
-            }
-
-            modelAnimation?.Move(target - transform.position, seconds);
-            movement = StartCoroutine(Move(target, seconds));
+            MoveTo(target, new BattleMovementSegment(Time.unscaledTime, seconds, true, false, default), Vector3.zero);
         }
 
-        public void MoveAcrossVisibilityBoundary(Vector3 boundary, Vector3 observed, bool entering, float seconds)
+        public void MoveTo(Vector3 target, BattleMovementSegment segment, Vector3 nextDirection)
         {
             if (movement != null)
             {
                 StopCoroutine(movement);
             }
 
-            movement = StartCoroutine(MoveBoundary(boundary, observed, entering, seconds));
+            modelAnimation?.Move(target - transform.position, segment.Seconds);
+            movement = StartCoroutine(Move(target, segment, nextDirection));
         }
 
-        private IEnumerator MoveBoundary(Vector3 boundary, Vector3 observed, bool entering, float seconds)
+        public void MoveAcrossVisibilityBoundary(Vector3 boundary, Vector3 observed, bool entering, float seconds)
+        {
+            MoveAcrossVisibilityBoundary(boundary, observed, entering,
+                new BattleMovementSegment(Time.unscaledTime, seconds, true, false, default), Vector3.zero);
+        }
+
+        public void MoveAcrossVisibilityBoundary(
+            Vector3 boundary, Vector3 observed, bool entering, BattleMovementSegment segment, Vector3 nextDirection)
+        {
+            if (movement != null)
+            {
+                StopCoroutine(movement);
+            }
+
+            movement = StartCoroutine(MoveBoundary(boundary, observed, entering, segment, nextDirection));
+        }
+
+        private IEnumerator MoveBoundary(Vector3 boundary, Vector3 observed, bool entering, BattleMovementSegment segment, Vector3 nextDirection)
         {
             Vector3 start = entering ? boundary : transform.position;
             Vector3 target = entering ? observed : boundary;
@@ -284,27 +304,32 @@ namespace TurnZero
             if (entering)
             {
                 SetVisibility(0);
-                float hiddenUntil = Time.unscaledTime + seconds * 0.5f;
+                float hiddenUntil = segment.StartedAt + segment.Seconds * 0.5f;
                 while (Time.unscaledTime < hiddenUntil)
                 {
                     yield return null;
                 }
             }
 
-            float duration = seconds * 0.5f;
-            float started = Time.unscaledTime;
-            modelAnimation?.Move(target - start, duration);
-            while (Time.unscaledTime - started < duration)
+            float duration = segment.Seconds * 0.5f;
+            float started = entering ? segment.StartedAt + duration : segment.StartedAt;
+            float endsAt = started + duration;
+            modelAnimation?.Move(target - start, segment.Seconds);
+            while (Time.unscaledTime < endsAt)
             {
                 float progress = Mathf.Clamp01((Time.unscaledTime - started) / Mathf.Max(0.001f, duration));
                 transform.position = Vector3.Lerp(start, target, progress);
+                modelAnimation?.MovementFacing(target - start, nextDirection, endsAt - Time.unscaledTime);
                 SetVisibility(Mathf.Clamp01((entering ? progress : 1 - progress) * 3));
                 yield return null;
             }
 
             transform.position = target;
             SetVisibility(entering ? 1 : 0);
-            modelAnimation?.Idle();
+            if (!entering || !segment.ContinuesPath)
+            {
+                modelAnimation?.Idle();
+            }
             movement = null;
             if (!entering)
             {
@@ -376,21 +401,42 @@ namespace TurnZero
             movement = null;
         }
 
-        private IEnumerator Move(Vector3 target, float seconds)
+        private IEnumerator Move(Vector3 target, BattleMovementSegment segment, Vector3 nextDirection)
         {
             Vector3 start = transform.position;
-            float started = Time.unscaledTime;
 
-            while (Time.unscaledTime - started < seconds)
+            while (Time.unscaledTime < segment.EndsAt)
             {
-                float elapsed = Time.unscaledTime - started;
-                transform.position = Vector3.Lerp(start, target, Mathf.Clamp01(elapsed / Mathf.Max(0.001f, seconds)));
+                float progress = Mathf.Clamp01((Time.unscaledTime - segment.StartedAt) / Mathf.Max(0.001f, segment.Seconds));
+                transform.position = Vector3.Lerp(start, target, MovementProgress(progress, segment));
+                modelAnimation?.MovementFacing(target - start, nextDirection, segment.EndsAt - Time.unscaledTime);
                 yield return null;
             }
 
             transform.position = target;
             movement = null;
-            modelAnimation?.Idle();
+            if (!segment.ContinuesPath)
+            {
+                modelAnimation?.Idle();
+            }
+        }
+
+        private static float MovementProgress(float progress, BattleMovementSegment segment)
+        {
+            float window = Mathf.Min(0.25f, 0.08f / Mathf.Max(0.001f, segment.Seconds));
+            if (segment.StartsPath && progress < window)
+            {
+                float local = progress / window;
+                return window * local * local * (2 - local);
+            }
+
+            if (!segment.ContinuesPath && progress > 1 - window)
+            {
+                float local = (1 - progress) / window;
+                return 1 - window * local * local * (2 - local);
+            }
+
+            return progress;
         }
 
         private void ClearDeathModel()

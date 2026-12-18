@@ -32,7 +32,6 @@ namespace TurnZero
         [Header("Presentation and camera")]
         public TMP_FontAsset DamageNumberFont;
         public float MoveSeconds = 0.45f;
-        public float MoveStepGapSeconds = 0.2f;
         public float ActionSeconds = 1.6f;
         public float PhaseIntroSeconds = 1.1f;
         public float ActionLeadSeconds = 0.5f;
@@ -93,7 +92,6 @@ namespace TurnZero
             }
 
             if (MoveSeconds < 0 ||
-                MoveStepGapSeconds < 0 ||
                 ActionSeconds < 0 ||
                 PhaseIntroSeconds < 0 ||
                 ActionLeadSeconds < 0 ||
