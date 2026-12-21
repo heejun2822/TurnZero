@@ -4,12 +4,48 @@
 
 ## 작업 환경 준비
 
-Git LFS를 설치한 뒤 `git lfs install`을 한 번 실행한다. 보통 clone/pull 때 실제 에셋을 자동으로 받는다. 포인터만 받은 환경에서는 Unity를 열기 전에 다음을 실행한다.
+다른 PC에서는 [Git LFS](https://git-lfs.com/)를 설치하고 새 터미널을 연 뒤 다음을 실행한다. `git lfs version`이 정상적으로 버전을 출력하면 이미 설치된 상태이므로 재설치할 필요는 없다. `git lfs install`은 해당 PC의 사용자 계정에서 처음 사용할 때 한 번 실행한다. [공식 설치 안내](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage).
+
+```sh
+git lfs version
+git lfs install
+```
+
+루트 `.gitattributes`는 저장소에 포함되어 모든 PC에서 같은 LFS 규칙을 사용한다. 다른 PC에서 확장자를 다시 등록하거나 이력을 LFS로 다시 변환할 필요는 없다. 기본 설정에서는 clone/pull할 때 실제 에셋도 자동으로 내려받는다.
+
+### 처음 clone하는 PC
+
+Git LFS 초기화를 마친 뒤 프로젝트를 clone한다. clone이 완료되면 저장소 루트에서 `git lfs pull`을 실행해 현재 버전에 필요한 에셋 원본을 모두 받은 뒤 Unity를 연다.
+
+```sh
+git clone https://github.com/heejun2822/TurnZero.git
+cd TurnZero
+git lfs pull
+```
+
+### 이미 clone한 저장소를 pull하는 PC
+
+기존 저장소 루트에서 다음을 실행한다. 이 위치에서 `git lfs install`을 실행하면 해당 저장소의 pre-push hook도 설정된다. 이미 초기화한 저장소에서는 이후 일반적인 `git pull`과 `git push`를 사용하면 된다.
+
+```sh
+git lfs install
+git pull --ff-only
+git lfs pull
+```
+
+`git pull --ff-only`가 이력 분기로 실패하면 로컬 변경과 커밋을 보존한 채 이력 차이를 먼저 확인한다. 강제 reset으로 해결하지 않는다.
+
+### 에셋 원본 확인과 누락 복구
+
+`git lfs pull`은 현재 체크아웃한 버전에 필요한 LFS 객체를 내려받아 작업 폴더에 적용한다. clone/pull 시 다운로드를 건너뛰었거나 에셋 파일에 `version https://git-lfs.github.com/spec/v1`로 시작하는 짧은 텍스트만 들어 있다면, Unity를 열기 전에 저장소 루트에서 다시 실행한다. `git lfs checkout`만으로는 누락된 원본을 다운로드하지 않는다. [명령 설명](https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-pull.adoc).
 
 ```sh
 git lfs pull
-git lfs checkout
+git lfs ls-files
+git lfs fsck --objects --pointers HEAD
 ```
+
+`git lfs ls-files`로 추적 목록을 확인하고 `git lfs fsck`로 현재 커밋의 포인터와 로컬 LFS 객체 무결성을 검사한다. 다운로드가 실패하면 GitHub 접근 권한과 오류 메시지를 확인하고 원본을 받은 뒤 Unity를 연다.
 
 실제 에셋이 필요한 작업 폴더와 LFS 객체 캐시에 각각 공간이 필요하다. LFS 전환이 로컬 저장 공간을 즉시 줄이는 것은 아니다. `ProjectPlan.md`와 `PlanTemplate.md`는 계속 로컬 전용이며 `.gitignore`에서 제외한다.
 
