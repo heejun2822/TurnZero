@@ -7,6 +7,13 @@
 - 타입과 범위는 영문 소문자, 변경 내용은 한국어로 작성한다.
 - 기본 형식은 `타입(범위): 변경 내용`이며, 범위 생략 조건은 `CommitConvention.md`를 따른다.
 
+## 에셋과 Git LFS
+
+- 새 에셋을 추가하거나 교체할 때 `Project/VersionControl.md`와 루트 `.gitattributes`를 확인하고, 추가할 바이너리 파일의 실제 경로에 `git check-attr filter -- <경로>`를 실행해 LFS 적용 여부를 확인한다.
+- 모델, 텍스처, 오디오, 영상, 폰트, 압축 파일 등 LFS 관리 대상 바이너리에 `filter: lfs`가 적용되지 않으면 누락된 확장자를 `git lfs track "*.확장자"`로 등록한다. 확장자 대소문자를 포함해 실제 파일명이 규칙에 일치하는지도 확인한다.
+- `.gitattributes` 변경은 해당 에셋과 같은 커밋에 포함한다. 규칙 추가 전에 이미 스테이징한 파일은 `git add --renormalize -- <에셋 경로>`로 다시 스테이징하고, 커밋 전 `git lfs status`와 스테이징된 파일 내용을 확인해 원본 바이너리 대신 LFS 포인터가 저장되는지 검증한다.
+- 코드와 Unity 텍스트 에셋(`.meta`, `.prefab`, `.unity`, `.mat`, 텍스트 형식의 `.asset` 등)은 일반 Git으로 유지한다. 에셋 폴더 전체에 LFS를 일괄 적용하지 않는다.
+
 ## 코드 작업
 
 - 현재 게임의 기본 네임스페이스는 TurnZero, 에디터는 TurnZero.Editor, 테스트는 TurnZero.Tests를 사용한다.
