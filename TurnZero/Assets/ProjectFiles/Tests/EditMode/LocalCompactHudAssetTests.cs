@@ -12,6 +12,38 @@ namespace TurnZero.Tests
     public sealed class LocalCompactHudAssetTests
     {
         [Test]
+        public void ApGaugeCropKeepsEveryVisiblePixelFromTheCanonicalIcon()
+        {
+            LocalHudIcons icons = AssetDatabase.LoadAssetAtPath<LocalHudIcons>(GameDefinitions.AssetRoot + "Data/LocalHudIcons.asset");
+            Sprite source = icons.Get(HudIcon.AP);
+            Sprite cropped = AssetDatabase.LoadAssetAtPath<Sprite>(GameDefinitions.AssetRoot + "Art/UI/Icons/ApGauge.asset");
+            Assert.That(cropped.texture, Is.SameAs(source.texture));
+            Assert.That(source.rect.size, Is.EqualTo(new Vector2(256, 256)));
+            Assert.That(cropped.rect.width, Is.LessThan(source.rect.width));
+            Assert.That(cropped.rect.height, Is.LessThan(source.rect.height));
+            Texture2D image = new Texture2D(2, 2);
+            try
+            {
+                ImageConversion.LoadImage(image, File.ReadAllBytes(AssetDatabase.GetAssetPath(source)));
+                Color32[] pixels = image.GetPixels32();
+                for (int y = 0; y < image.height; y++)
+                {
+                    for (int x = 0; x < image.width; x++)
+                    {
+                        if (pixels[y * image.width + x].a > 0 && !cropped.rect.Contains(new Vector2(x + 0.5f, y + 0.5f)))
+                        {
+                            Assert.Fail("The gauge crop clips a visible AP pixel.");
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(image);
+            }
+        }
+
+        [Test]
         public void InlineAtlasContainsTheExactCanonicalHudIconPixels()
         {
             LocalHudIcons icons = AssetDatabase.LoadAssetAtPath<LocalHudIcons>(GameDefinitions.AssetRoot + "Data/LocalHudIcons.asset");
@@ -77,6 +109,34 @@ namespace TurnZero.Tests
                 Assert.That(details.transform.Find("Stat Range"), Is.Null);
                 Assert.That(details.transform.Find("Stat Area"), Is.Null);
                 Assert.That(root.GetComponentsInChildren<Image>(true).Count(image => image.name == "World order icon"), Is.EqualTo(5));
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [Test]
+        public void AllPortraitsUseContinuousTwoPixelBordersOutsideTheSameImageBounds()
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab");
+            try
+            {
+                foreach (Image border in root.GetComponentsInChildren<Image>(true)
+                    .Where(image => image.name == "Team accent" || image.name == "Selected portrait frame"))
+                {
+                    string portraitName = border.name == "Team accent" ? "Portrait" : "Selected portrait";
+                    RectTransform portrait = (RectTransform)border.transform.parent.Find(portraitName);
+                    Assert.That(border.sprite.name, Is.EqualTo("PortraitBorder"));
+                    Assert.That(border.sprite.border, Is.EqualTo(new Vector4(2, 2, 2, 2)));
+                    Assert.That(border.fillCenter, Is.False);
+                    Assert.That(border.pixelsPerUnitMultiplier, Is.EqualTo(1));
+                    Assert.That(border.rectTransform.anchorMin, Is.EqualTo(portrait.anchorMin));
+                    Assert.That(border.rectTransform.anchorMax, Is.EqualTo(portrait.anchorMax));
+                    Assert.That(border.rectTransform.offsetMin, Is.EqualTo(portrait.offsetMin - Vector2.one * 2));
+                    Assert.That(border.rectTransform.offsetMax, Is.EqualTo(portrait.offsetMax + Vector2.one * 2));
+                }
+                Assert.That(root.GetComponentsInChildren<Transform>(true).Single(child => child.name == "Command accent").gameObject.activeSelf, Is.False);
             }
             finally
             {

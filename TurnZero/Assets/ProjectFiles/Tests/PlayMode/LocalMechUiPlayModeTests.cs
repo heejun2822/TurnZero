@@ -90,6 +90,17 @@ namespace TurnZero.Tests
             session.Events.SetAction(BattleAction.Skill);
             yield return null;
             Assert.That(hud.GetComponentInChildren<LocalActionDetailsView>(true).gameObject.activeInHierarchy, Is.True);
+            Assert.That(Button("Ready").targetGraphic.color, Is.EqualTo(LocalUiPalette.Primary));
+            Assert.That(Button("Action Skill").GetComponent<Image>().color, Is.EqualTo(LocalUiPalette.Focus));
+            Assert.That(hud.GetComponentsInChildren<TMP_Text>(true).Single(text => text.name == "AP available").color,
+                Is.EqualTo(LocalUiPalette.Ally));
+            Assert.That(hud.GetComponentsInChildren<TMP_Text>(true).Single(text => text.name == "AP reserved").color,
+                Is.EqualTo(LocalUiPalette.Reserved));
+            Assert.That(hud.GetComponentsInChildren<Image>(true).Single(image => image.name == "Selected portrait frame").color,
+                Is.EqualTo(LocalUiPalette.Ally));
+            session.Events.Tile(session.Selected.Cell);
+            Assert.That(session.View.FindOrder(3).Action, Is.EqualTo(BattleAction.Skill));
+            Assert.That(Button("Action Skill").GetComponent<Image>().color, Is.EqualTo(LocalUiPalette.Reserved));
             session.Events.ClearSelection();
             yield return null;
             Assert.That(hud.GetComponentInChildren<LocalActionDetailsView>(true).gameObject.activeInHierarchy, Is.False);

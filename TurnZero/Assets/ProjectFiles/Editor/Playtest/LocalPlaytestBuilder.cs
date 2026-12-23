@@ -271,8 +271,8 @@ namespace TurnZero.Editor
             Image fill = fillObject.GetComponent<Image>();
             fill.rectTransform.anchorMin = Vector2.zero;
             fill.rectTransform.anchorMax = Vector2.one;
-            fill.rectTransform.offsetMin = new Vector2(2, 2);
-            fill.rectTransform.offsetMax = new Vector2(-2, -2);
+            fill.rectTransform.offsetMin = new Vector2(0, 2);
+            fill.rectTransform.offsetMax = new Vector2(0, -2);
             fill.raycastTarget = false;
             fill.color = new Color(0.1f, 0.83f, 0.83f);
 

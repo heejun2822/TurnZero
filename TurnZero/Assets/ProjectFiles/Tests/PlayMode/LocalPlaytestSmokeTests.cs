@@ -40,6 +40,46 @@ namespace TurnZero.Tests
             return GameObject.Find(name).GetComponent<TMP_Text>();
         }
 
+        private static void AssertGroupedApRow(GridLayoutGroup gauge)
+        {
+            RectTransform parent = (RectTransform)gauge.transform;
+            Image[] slots = gauge.GetComponentsInChildren<Image>();
+            Vector3[] corners = new Vector3[4];
+            float previousRight = parent.rect.xMin;
+            float normalGap = 0;
+            float groupGap = 0;
+            float center = slots[0].rectTransform.anchoredPosition.y;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                RectTransform slot = slots[i].rectTransform;
+                slot.GetWorldCorners(corners);
+                float left = parent.InverseTransformPoint(corners[0]).x;
+                float right = parent.InverseTransformPoint(corners[2]).x;
+                Assert.That(slot.anchoredPosition.y, Is.EqualTo(center).Within(0.01f));
+                if (i == 0)
+                {
+                    Assert.That(left, Is.EqualTo(parent.rect.xMin).Within(0.01f));
+                }
+                else
+                {
+                    float gap = left - previousRight;
+                    Assert.That(gap, Is.GreaterThan(0));
+                    if (i == 1)
+                    {
+                        normalGap = gap;
+                    }
+                    if (i == 5)
+                    {
+                        groupGap = gap;
+                        Assert.That(groupGap, Is.GreaterThan(normalGap * 2));
+                    }
+                    Assert.That(gap, Is.EqualTo(i % 5 == 0 ? groupGap : normalGap).Within(0.01f));
+                }
+                previousRight = right;
+            }
+            Assert.That(previousRight, Is.EqualTo(parent.rect.xMax).Within(0.01f));
+        }
+
         [UnitySetUp]
         public IEnumerator SetUp()
         {
@@ -121,7 +161,7 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator SlicedHealthBarsResizeForFullPartialEmptyAndUnknownHealth()
+        public IEnumerator HealthBarsResizeForFullPartialEmptyAndUnknownHealth()
         {
             session.Events.AutoDeploy();
             yield return Planning();
@@ -135,7 +175,7 @@ namespace TurnZero.Tests
 
             int maximum = session.Rules.Characters[0].Health;
 
-            Assert.That(fill.type, Is.EqualTo(Image.Type.Sliced));
+            Assert.That(fill.type, Is.EqualTo(Image.Type.Simple));
 
             foreach (int health in new[] { maximum, maximum / 2, 1, 0 })
             {
@@ -145,6 +185,8 @@ namespace TurnZero.Tests
 
                 Assert.That(fill.rectTransform.rect.width / track.rect.width, Is.EqualTo((float)health / maximum).Within(0.001f));
                 Assert.That(fill.enabled, Is.EqualTo(health > 0));
+                Mesh mesh = track.GetComponentInChildren<LocalHealthBarTicks>(true).canvasRenderer.GetMesh();
+                Assert.That(mesh == null ? 0 : mesh.vertexCount, Is.Zero);
             }
 
             LocalRosterCard enemy = GameObject.Find("Enemy card 1").GetComponent<LocalRosterCard>();
@@ -153,9 +195,32 @@ namespace TurnZero.Tests
 
             Image unknown = enemy.GetComponentsInChildren<Image>(true).Single(i => i.name == "Health fill");
 
-            Assert.That(unknown.type, Is.EqualTo(Image.Type.Sliced));
+            Assert.That(unknown.type, Is.EqualTo(Image.Type.Simple));
             Assert.That(unknown.enabled, Is.True);
             Assert.That(enemy.transform.Find("Health").GetComponent<TMP_Text>().text, Is.EqualTo("14/14"));
+
+            LocalHealthBarTicks enemyOverlay = enemy.GetComponentInChildren<LocalHealthBarTicks>(true);
+            Mesh enemyMesh = enemyOverlay.canvasRenderer.GetMesh();
+            Assert.That(enemyMesh == null ? 0 : enemyMesh.vertexCount, Is.Zero);
+            foreach (LocalBaseStatusView home in root.GetComponentsInChildren<LocalBaseStatusView>(true))
+            {
+                Mesh mesh = home.GetComponentInChildren<LocalHealthBarTicks>(true).canvasRenderer.GetMesh();
+                Assert.That(mesh == null ? 0 : mesh.vertexCount, Is.Zero);
+            }
+
+            LocalHealthBarTicks overlay = track.GetComponentInChildren<LocalHealthBarTicks>(true);
+            overlay.Render(maximum - 3, maximum, 3, false);
+            Canvas.ForceUpdateCanvases();
+            Mesh damage = overlay.canvasRenderer.GetMesh();
+            Assert.That(damage.vertexCount, Is.EqualTo(4));
+            Assert.That(damage.vertices[2].x - damage.vertices[0].x,
+                Is.EqualTo(track.rect.width * 3 / maximum).Within(0.001f));
+            overlay.Render(maximum - 3, maximum, 3);
+            Canvas.ForceUpdateCanvases();
+            Assert.That(overlay.canvasRenderer.GetMesh().vertexCount, Is.GreaterThan(4));
+            overlay.Render(maximum - 3, maximum, 0, false);
+            Canvas.ForceUpdateCanvases();
+            Assert.That(overlay.canvasRenderer.GetMesh().vertexCount, Is.Zero);
 
             LogAssert.NoUnexpectedReceived();
         }
@@ -202,11 +267,11 @@ namespace TurnZero.Tests
 
             Assert.That(session.View.ReservedAP, Is.EqualTo(3));
             Text("AP available").ForceMeshUpdate();
-            Assert.That(Text("AP available").GetParsedText(), Is.EqualTo("7 AP"));
+            Assert.That(Text("AP available").GetParsedText(), Is.EqualTo("7"));
 
             Button("Action Wait").onClick.Invoke();
             Text("AP available").ForceMeshUpdate();
-            Assert.That(Text("AP available").GetParsedText(), Is.EqualTo("10 AP"));
+            Assert.That(Text("AP available").GetParsedText(), Is.EqualTo("10"));
 
             Button("Action Equipment").onClick.Invoke();
             Assert.That(Button("Craft 2").gameObject.activeInHierarchy, Is.True);
@@ -462,6 +527,79 @@ namespace TurnZero.Tests
                 InputSystem.RemoveDevice(mouse);
                 InputSystem.RemoveDevice(keyboard);
             }
+        }
+
+        [UnityTest]
+        public IEnumerator TopStatusAndApBudgetRemainClearAcrossSelectionAndScreenOrientation()
+        {
+            session.Events.AutoDeploy();
+            yield return Planning();
+            session.Events.Pause();
+            session.Events.Select(1);
+            session.Events.SetAction(BattleAction.Attack);
+            session.Events.Tile(session.Selected.Cell);
+            Canvas.ForceUpdateCanvases();
+
+            RectTransform main = GameObject.Find("AP and inventory").GetComponent<RectTransform>();
+            RectTransform header = GameObject.Find("Match header").GetComponent<RectTransform>();
+            RectTransform phase = Text("Phase").rectTransform;
+            RectTransform timer = Text("Timer").rectTransform;
+            GridLayoutGroup gauge = GameObject.Find("25 AP slots").GetComponent<GridLayoutGroup>();
+            Image[] slots = gauge.GetComponentsInChildren<Image>();
+            Assert.That(phase.parent, Is.SameAs(header));
+            Assert.That(Text("Turn number").text, Is.EqualTo("1"));
+            Assert.That(Text("Turn number").transform.parent.name, Is.EqualTo("Turn counter frame"));
+            Assert.That(Text("Phase").text, Is.EqualTo("PLANNING"));
+            BattleView laterTurn = session.Match.View(session.Player, 0);
+            laterTurn.Turn = 12;
+            LocalMatchHeaderView headerView = header.GetComponent<LocalMatchHeaderView>();
+            headerView.Render(laterTurn);
+            Assert.That(Text("Turn number").text, Is.EqualTo("12"));
+            Assert.That(Text("Phase").text, Is.EqualTo("PLANNING"));
+            headerView.Render(session.View);
+            RectTransform turnFrame = (RectTransform)Text("Turn number").transform.parent;
+            Assert.That(turnFrame.anchorMax.x, Is.LessThan(phase.anchorMin.x));
+            Assert.That(timer.parent, Is.SameAs(header));
+            Assert.That(header.IsChildOf(main), Is.False);
+            Assert.That(header.anchorMin.y, Is.GreaterThanOrEqualTo(0.9f));
+            Assert.That(phase.anchorMax.x, Is.LessThan(timer.anchorMin.x));
+            Assert.That(Text("AP available").text, Is.EqualTo("8"));
+            Assert.That(Text("AP reserved").text, Is.EqualTo("2"));
+            Assert.That(Text("AP maximum").text, Is.EqualTo("CAPACITY 25"));
+            Assert.That(gauge.constraintCount, Is.EqualTo(25));
+            Assert.That(gauge.enabled, Is.False);
+            Assert.That(slots.Count(slot => slot.color == LocalUiPalette.Ally), Is.EqualTo(8));
+            Assert.That(slots.Count(slot => slot.color == LocalUiPalette.Reserved), Is.EqualTo(2));
+            Assert.That(slots.Count(slot => slot.color == LocalUiPalette.Empty), Is.EqualTo(15));
+            Sprite apIcon = root.GetComponentsInChildren<Image>(true).Single(image => image.name == "Reserved AP icon").sprite;
+            Assert.That(slots.All(slot => slot.sprite.texture == apIcon.texture && slot.preserveAspect && slot.type == Image.Type.Simple), Is.True);
+            Assert.That(slots[0].sprite.rect.width, Is.LessThan(apIcon.rect.width));
+            Assert.That(slots[0].sprite.rect.height, Is.LessThan(apIcon.rect.height));
+            AssertGroupedApRow(gauge);
+            Vector2 mainMin = main.anchorMin;
+            Vector2 mainMax = main.anchorMax;
+            Button("Clear selection").onClick.Invoke();
+            Assert.That(main.anchorMin, Is.EqualTo(mainMin));
+            Assert.That(main.anchorMax, Is.EqualTo(mainMax));
+            Assert.That(Text("AP available").text, Is.EqualTo("8"));
+            Assert.That(header.gameObject.activeInHierarchy, Is.True);
+
+#if UNITY_EDITOR
+            UnityEditor.PlayModeWindow.SetCustomRenderingResolution(900, 1600, "TurnZero QA");
+#endif
+            yield return null;
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            RectTransform enemy = GameObject.Find("Enemy intel").GetComponent<RectTransform>();
+            Assert.That(header.anchorMin.y, Is.GreaterThan(enemy.anchorMax.y));
+            session.Events.Select(1);
+            RectTransform commands = GameObject.Find("Command panel").GetComponent<RectTransform>();
+            Assert.That(commands.anchorMax.y, Is.LessThan(enemy.anchorMin.y));
+            AssertGroupedApRow(gauge);
+            Assert.That(Text("AP reserved").text, Is.EqualTo("2"));
+            Button("Action Wait").onClick.Invoke();
+            Assert.That(Text("AP available").text, Is.EqualTo("10"));
+            Assert.That(Text("AP reserved").text, Is.EqualTo("0"));
         }
 
         [UnityTest]

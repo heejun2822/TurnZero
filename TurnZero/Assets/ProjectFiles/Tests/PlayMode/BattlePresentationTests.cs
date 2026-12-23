@@ -846,7 +846,7 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator WorldHealthTicksFollowMaximumAndEmphasizeEveryFiveHealth()
+        public IEnumerator WorldHealthTicksHaveEqualCellWidthsAndGapsAndShowExactPhaseDamage()
         {
             LocalActorHealthView bar = session.GetComponentInChildren<LocalActorsView>().FindActor(1)
                 .GetComponentInChildren<LocalActorHealthView>(true);
@@ -863,17 +863,27 @@ namespace TurnZero.Tests
                 bar.Render(maximum / 2, maximum, Color.cyan);
                 Canvas.ForceUpdateCanvases();
                 Mesh mesh = ticks.canvasRenderer.GetMesh();
-                Assert.That(mesh == null ? 0 : mesh.vertexCount, Is.EqualTo((maximum - 1) * 4));
+                Assert.That(mesh == null ? 0 : mesh.vertexCount, Is.EqualTo((maximum + 1) * 4));
                 if (maximum > 5)
                 {
                     Vector3[] vertices = mesh.vertices;
-                    float minorWidth = vertices[2].x - vertices[0].x;
-                    float majorWidth = vertices[18].x - vertices[16].x;
-                    Assert.That(majorWidth, Is.GreaterThan(minorWidth));
-                    float spacing = vertices[4].x - vertices[0].x;
+                    float minorWidth = vertices[6].x - vertices[4].x;
+                    float majorWidth = vertices[22].x - vertices[20].x;
+                    Assert.That(majorWidth, Is.EqualTo(minorWidth).Within(0.001f));
+                    Assert.That(minorWidth, Is.EqualTo(4).Within(0.001f));
+                    float spacing = vertices[8].x - vertices[4].x;
                     Assert.That(spacing, Is.EqualTo(ticks.rectTransform.rect.width / maximum).Within(0.001f));
                 }
             }
+
+            bar.Render(5, 14, Color.cyan, 9);
+            Canvas.ForceUpdateCanvases();
+            Mesh damaged = ticks.canvasRenderer.GetMesh();
+            Color32 amber = LocalUiPalette.Reserved;
+            Assert.That(damaged.colors32.Count(tint => tint.Equals(amber)), Is.EqualTo(9 * 4));
+            bar.Render(5, 14, Color.cyan);
+            Canvas.ForceUpdateCanvases();
+            Assert.That(ticks.canvasRenderer.GetMesh().colors32.Count(tint => tint.Equals(amber)), Is.Zero);
 
             bar.Render(0, 0, Color.cyan);
             Assert.That(bar.gameObject.activeSelf, Is.False);
@@ -1103,6 +1113,13 @@ namespace TurnZero.Tests
             Assert.That(reviveRect.anchorMax.x, Is.LessThan(waitRect.anchorMin.x));
             Assert.That(waitRect.anchorMin.x, Is.EqualTo(0.805f).Within(0.001f));
             Assert.That(waitRect.anchorMax.x, Is.EqualTo(0.995f).Within(0.001f));
+            RectTransform inner = (RectTransform)revive.transform.Find("Button surface");
+            RectTransform hotkey = (RectTransform)revive.transform.Find("Hotkey");
+            Assert.That(inner.offsetMin, Is.EqualTo(new Vector2(2, 2)));
+            Assert.That(inner.offsetMax, Is.EqualTo(new Vector2(-2, -2)));
+            Assert.That(hotkey.anchorMin, Is.EqualTo(new Vector2(0, 1)));
+            Assert.That(hotkey.anchorMax, Is.EqualTo(new Vector2(0, 1)));
+            Assert.That(hotkey.anchoredPosition, Is.EqualTo(new Vector2(7, -5)));
             int reservedBefore = session.View.ReservedAP;
             revive.onClick.Invoke();
             GridCell home = session.View.OwnBase.Cell;

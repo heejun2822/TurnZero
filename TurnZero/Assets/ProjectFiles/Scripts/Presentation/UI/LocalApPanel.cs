@@ -74,22 +74,15 @@ namespace TurnZero
                 }
             }
 
-            RectTransform rect = (RectTransform)grid.transform;
-            int columns = Mathf.Min(5, Mathf.Max(1, maximum));
-            int rows = Mathf.Max(1, Mathf.CeilToInt((float)maximum / columns));
-            float side = Mathf.Max(2, Mathf.Min(
-                (rect.rect.width - grid.spacing.x * (columns - 1)) / columns,
-                (rect.rect.height - grid.spacing.y * (rows - 1)) / rows));
-            grid.constraintCount = columns;
-            grid.cellSize = new Vector2(side, side);
+            RefreshPipLayout();
             RectTransform inventoryRect = (RectTransform)inventoryGrid.transform;
             float inventorySide = Mathf.Max(2, Mathf.Min((inventoryRect.rect.width - inventoryGrid.spacing.x * 3) / 4,
                 (inventoryRect.rect.height - inventoryGrid.spacing.y) / 2));
             inventoryGrid.cellSize = new Vector2(inventorySide, inventorySide);
             int available = view.AP - view.ReservedAP;
-            availableText.text = $"{available}<size=55%> AP</size>";
+            availableText.text = available.ToString();
             reservedText.text = view.ReservedAP.ToString();
-            maximumText.text = $"{view.AP}/{maximum}";
+            maximumText.text = GameText.Get("ui.ap_capacity", maximum);
             inventoryText.text = view.Materials > 0 ? view.Materials.ToString() : "";
             materialIcon.enabled = view.Materials > 0;
             materialButton.interactable = session.Selected != null && session.Selected.Owner == view.Player &&
@@ -103,6 +96,34 @@ namespace TurnZero
             if (rewardFlash == null)
             {
                 headingText.text = "";
+            }
+        }
+
+        public void RefreshPipLayout()
+        {
+            const int groupSize = 5;
+            const float extraGroupGap = 3;
+            IReadOnlyList<Image> slots = pips;
+            if (slots == null)
+            {
+                slots = authoredPips;
+            }
+
+            RectTransform rect = (RectTransform)grid.transform;
+            int columns = Mathf.Max(1, slots.Count);
+            int groups = (columns - 1) / groupSize;
+            float width = Mathf.Max(2, (rect.rect.width - grid.spacing.x * (columns - 1) - extraGroupGap * groups) / columns);
+            grid.enabled = false;
+            grid.constraintCount = columns;
+            grid.cellSize = new Vector2(width, rect.rect.height);
+            for (int i = 0; i < slots.Count; i++)
+            {
+                RectTransform pip = slots[i].rectTransform;
+                pip.anchorMin = new Vector2(0, 0.5f);
+                pip.anchorMax = pip.anchorMin;
+                pip.pivot = new Vector2(0, 0.5f);
+                pip.sizeDelta = grid.cellSize;
+                pip.anchoredPosition = new Vector2(i * (width + grid.spacing.x) + i / groupSize * extraGroupGap, 0);
             }
         }
 

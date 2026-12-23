@@ -53,13 +53,14 @@ namespace TurnZero.Editor
             {
                 Find<Transform>(hud, name).gameObject.SetActive(false);
             }
-            Find<Image>(hud, "Match header").color = Color.clear;
+            RectTransform header = Find<RectTransform>(hud, "Match header");
+            Surface(header, Panel);
             Find<Transform>(hud, "Accent").gameObject.SetActive(false);
-            Place(Find<RectTransform>(hud, "Brand"), 0, 0.35f, 1, 1);
-            Place(Find<RectTransform>(hud, "Perspective"), 0, 0, 1, 0.34f);
+            Find<Transform>(hud, "Brand").gameObject.SetActive(false);
+            Place(Find<RectTransform>(hud, "Perspective"), 0.22f, 0.08f, 0.66f, 0.34f);
             Find<Transform>(hud, "Perspective").gameObject.SetActive(true);
-            Find<TMP_Text>(hud, "Brand").alignment = TextAlignmentOptions.Right;
-            Find<TMP_Text>(hud, "Brand").fontSize = 25;
+            Find<TMP_Text>(hud, "Perspective").alignment = TextAlignmentOptions.MidlineLeft;
+            Find<TMP_Text>(hud, "Perspective").fontSize = 12;
 
             LocalBaseStatusView[] homes = { Base(own, false, icons), Base(enemy, true, icons) };
             foreach (LocalRosterCard card in hud.GetComponentsInChildren<LocalRosterCard>(true))
@@ -68,17 +69,28 @@ namespace TurnZero.Editor
             }
 
             TMP_Text phase = Find<TMP_Text>(hud, "Phase");
-            phase.transform.SetParent(main, false);
-            Place(phase.rectTransform, 0.04f, 0.91f, 0.51f, 0.99f);
-            phase.fontSize = 16;
-            phase.alignment = TextAlignmentOptions.Left;
+            phase.transform.SetParent(header, false);
+            RectTransform turnFrame = Box(header, "Turn counter frame", LocalUiPalette.Inset, 0.025f, 0.14f, 0.18f, 0.90f);
+            TMP_Text turn = Label(turnFrame, "Turn number", "1", 42, 0.035f, 0.025f, 0.965f, 0.975f);
+            turn.fontStyle = FontStyles.Bold;
+            turn.enableAutoSizing = true;
+            turn.alignment = TextAlignmentOptions.Center;
+            LocalPlaytestBuilder.Wire(hud.GetComponentInChildren<LocalMatchHeaderView>(true), ("turnText", turn));
+            Place(phase.rectTransform, 0.22f, 0.36f, 0.66f, 0.91f);
+            phase.fontSize = 25;
+            phase.fontStyle = FontStyles.Bold;
+            phase.enableAutoSizing = true;
+            phase.alignment = TextAlignmentOptions.MidlineLeft;
             TMP_Text timer = Find<TMP_Text>(hud, "Timer");
-            timer.transform.SetParent(main, false);
-            Place(timer.rectTransform, 0.53f, 0.89f, 0.79f, 0.99f);
-            timer.fontSize = 31;
+            timer.transform.SetParent(header, false);
+            Place(timer.rectTransform, 0.69f, 0.12f, 0.96f, 0.90f);
+            timer.fontSize = 40;
+            timer.fontStyle = FontStyles.Bold;
+            timer.enableAutoSizing = true;
+            timer.alignment = TextAlignmentOptions.Center;
             RectTransform ready = Find<RectTransform>(hud, "Ready");
             ready.SetParent(main, false);
-            Place(ready, 0.035f, 0.025f, 0.965f, 0.16f);
+            Place(ready, 0.035f, 0.025f, 0.835f, 0.16f);
             TMP_Text readyLabel = ready.GetComponentInChildren<TMP_Text>(true);
             readyLabel.fontSize = 24;
             readyLabel.fontStyle = FontStyles.Bold;
@@ -93,7 +105,7 @@ namespace TurnZero.Editor
             Place(Find<RectTransform>(hud, "Controls copy"), 0.07f, 0.22f, 0.93f, 0.80f);
             Button guide = Find<Button>(hud, "Controls");
             guide.transform.SetParent(main, false);
-            Place((RectTransform)guide.transform, 0.82f, 0.915f, 0.91f, 0.985f);
+            Place((RectTransform)guide.transform, 0.855f, 0.025f, 0.965f, 0.16f);
             guide.GetComponentInChildren<TMP_Text>(true).text = "";
             Picture(guide.transform, "Settings icon", icons.Get(HudIcon.Equipment), 0.17f, 0.17f, 0.83f, 0.83f);
             for (int i = 0; i < tools.childCount; i++)
@@ -216,7 +228,8 @@ namespace TurnZero.Editor
             cost.fontSize = 13;
             cost.alignment = TextAlignmentOptions.Center;
             Image orderIcon = Picture(order, "Order icon", icons.Get(HudIcon.Wait), 0.3f, 0.1f, 0.7f, 0.9f);
-            LocalPlaytestBuilder.Wire(card, ("icons", icons), ("healthIcon", heart), ("healthTrack", track.GetComponent<Image>()), ("orderIcon", orderIcon), ("observationBadge", badge.gameObject));
+            LocalPlaytestBuilder.Wire(card, ("icons", icons), ("healthIcon", heart), ("healthTrack", track.GetComponent<Image>()),
+                ("healthTicks", HealthTicks(track)), ("orderIcon", orderIcon), ("observationBadge", badge.gameObject));
         }
 
         private static LocalBaseStatusView Base(Transform parent, bool enemy, LocalHudIcons icons)
@@ -233,7 +246,8 @@ namespace TurnZero.Editor
             {
                 result = root.gameObject.AddComponent<LocalBaseStatusView>();
             }
-            LocalPlaytestBuilder.Wire(result, ("enemy", enemy), ("icon", icon), ("health", health), ("healthFill", fill));
+            LocalPlaytestBuilder.Wire(result, ("enemy", enemy), ("icon", icon), ("health", health), ("healthFill", fill),
+                ("healthTicks", HealthTicks(track)));
             return result;
         }
 
@@ -261,7 +275,8 @@ namespace TurnZero.Editor
             Find<TMP_Text>(view, "Reserved order").gameObject.SetActive(false);
             Button close = Button(root, "Clear selection", 0.94f, 0.68f, 1, 0.99f);
             Picture(close.transform, "Close icon", icons.Get(HudIcon.Close), 0.1f, 0.1f, 0.9f, 0.9f);
-            LocalPlaytestBuilder.Wire(view, ("healthFill", fill), ("portraitFrame", frame.GetComponent<Image>()), ("closeButton", close));
+            LocalPlaytestBuilder.Wire(view, ("healthFill", fill), ("healthTicks", HealthTicks(track)),
+                ("portraitFrame", frame.GetComponent<Image>()), ("closeButton", close));
         }
 
         private static void Actions(LocalBattleHud hud, LocalHudIcons icons)
@@ -276,13 +291,19 @@ namespace TurnZero.Editor
                 Button button = Find<Button>(view, "Action " + (BattleAction)i);
                 Place((RectTransform)button.transform, i / 5f + 0.005f, 0.02f, (i + 1) / 5f - 0.005f, 0.98f);
                 borders[i] = button.GetComponent<Image>();
-                RectTransform inner = Box(button.transform, "Button surface", Panel, 0.025f, 0.02f, 0.975f, 0.98f);
+                RectTransform inner = Box(button.transform, "Button surface", Panel, 0, 0, 1, 1);
+                inner.offsetMin = new Vector2(2, 2);
+                inner.offsetMax = new Vector2(-2, -2);
                 inner.SetAsFirstSibling();
                 button.targetGraphic = inner.GetComponent<Image>();
                 TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
                 Place(label.rectTransform, 0.02f, 0.25f, 0.98f, 0.47f);
                 label.fontSize = 13;
-                Label(button.transform, "Hotkey", keys[i], 14, 0.08f, 0.78f, 0.35f, 0.98f);
+                TMP_Text hotkey = Label(button.transform, "Hotkey", keys[i], 14, 0, 1, 0, 1);
+                hotkey.rectTransform.pivot = new Vector2(0, 1);
+                hotkey.rectTransform.sizeDelta = new Vector2(20, 20);
+                hotkey.rectTransform.anchoredPosition = new Vector2(7, -5);
+                hotkey.alignment = TextAlignmentOptions.TopLeft;
                 pictures[i] = Picture(button.transform, "Action icon", icons.ForAction((BattleAction)i), 0.27f, 0.47f, 0.73f, 0.80f);
                 costs[i] = Label(button.transform, "Action cost", "", 14, 0.03f, 0.035f, 0.97f, 0.25f);
                 costs[i].alignment = TextAlignmentOptions.Center;
@@ -408,31 +429,50 @@ namespace TurnZero.Editor
             LocalApPanel view = hud.GetComponentInChildren<LocalApPanel>(true);
             Transform root = view.transform;
             TMP_Text available = Find<TMP_Text>(view, "AP available");
-            Place(available.rectTransform, 0.05f, 0.65f, 0.57f, 0.89f);
-            available.fontSize = 65;
+            Place(available.rectTransform, 0.065f, 0.715f, 0.46f, 0.88f);
+            available.fontSize = 44;
+            available.fontStyle = FontStyles.Bold;
+            available.alignment = TextAlignmentOptions.MidlineLeft;
+            available.enableAutoSizing = true;
             TMP_Text reserved = Find<TMP_Text>(view, "AP reserved");
-            Place(reserved.rectTransform, 0.12f, 0.535f, 0.25f, 0.64f);
-            reserved.fontSize = 23;
-            Image gem = Picture(root, "Reserved AP icon", icons.Get(HudIcon.AP), 0.035f, 0.54f, 0.105f, 0.63f);
-            gem.color = new Color(0.96f, 0.69f, 0.21f);
+            Place(reserved.rectTransform, 0.55f, 0.715f, 0.935f, 0.88f);
+            reserved.fontSize = 44;
+            reserved.fontStyle = FontStyles.Bold;
+            reserved.alignment = TextAlignmentOptions.MidlineLeft;
+            reserved.enableAutoSizing = true;
+            Image gem = Picture(root, "Reserved AP icon", icons.Get(HudIcon.AP), 0.065f, 0.89f, 0.12f, 0.96f);
+            gem.color = LocalUiPalette.Text;
+            Label(root, "AP title", "AP", 18, 0.145f, 0.89f, 0.38f, 0.96f);
+            Label(root, "AP available label", "AVAILABLE", 14, 0.065f, 0.65f, 0.46f, 0.73f).color = LocalUiPalette.Ally;
+            Label(root, "AP reserved label", "RESERVED", 14, 0.55f, 0.65f, 0.935f, 0.73f).color = LocalUiPalette.Reserved;
             TMP_Text maximum = Find<TMP_Text>(view, "AP maximum");
-            Place(maximum.rectTransform, 0.29f, 0.535f, 0.55f, 0.64f);
-            maximum.fontSize = 22;
-            Place(Find<TMP_Text>(view, "AP heading").rectTransform, 0.06f, 0.49f, 0.50f, 0.535f);
+            Place(maximum.rectTransform, 0.55f, 0.89f, 0.935f, 0.96f);
+            maximum.fontSize = 15;
+            maximum.alignment = TextAlignmentOptions.MidlineRight;
+            Place(Find<TMP_Text>(view, "AP heading").rectTransform, 0.065f, 0.525f, 0.935f, 0.58f);
             RectTransform grid = Find<RectTransform>(view, "25 AP slots");
-            Place(grid, 0.60f, 0.55f, 0.91f, 0.88f);
+            Place(grid, 0.065f, 0.575f, 0.935f, 0.645f);
+            GridLayoutGroup gauge = grid.GetComponent<GridLayoutGroup>();
+            gauge.spacing = new Vector2(1.5f, 0);
+            gauge.enabled = false;
+            gauge.constraintCount = Mathf.Max(1, grid.childCount);
+            gauge.childAlignment = TextAnchor.MiddleLeft;
+            Sprite pipSprite = ApGaugeSprite(icons.Get(HudIcon.AP));
             foreach (Image pip in grid.GetComponentsInChildren<Image>(true))
             {
-                pip.sprite = icons.Get(HudIcon.AP);
+                pip.sprite = pipSprite;
+                pip.type = Image.Type.Simple;
                 pip.preserveAspect = true;
             }
             string pipPath = GameDefinitions.AssetRoot + "Prefabs/UI/ApPip.prefab";
             GameObject pipRoot = PrefabUtility.LoadPrefabContents(pipPath);
-            pipRoot.GetComponent<Image>().sprite = icons.Get(HudIcon.AP);
+            pipRoot.GetComponent<Image>().sprite = pipSprite;
+            pipRoot.GetComponent<Image>().type = Image.Type.Simple;
             pipRoot.GetComponent<Image>().preserveAspect = true;
             PrefabUtility.SaveAsPrefabAsset(pipRoot, pipPath);
             PrefabUtility.UnloadPrefabContents(pipRoot);
-            RectTransform inventory = Rect(root, "Inventory slots", 0.065f, 0.19f, 0.935f, 0.52f);
+            view.RefreshPipLayout();
+            RectTransform inventory = Rect(root, "Inventory slots", 0.065f, 0.19f, 0.935f, 0.505f);
             GridLayoutGroup layout = inventory.GetComponent<GridLayoutGroup>();
             if (layout == null)
             {
@@ -557,6 +597,68 @@ namespace TurnZero.Editor
             LocalPlaytestBuilder.Wire(view, ("targets", targets), ("targetPictures", targetPictures),
                 ("targetNumbers", targetNumbers), ("targetFrames", targetFrames));
             LocalPlaytestBuilder.Wire(hud, ("orderMarkers", view));
+        }
+
+        private static Sprite ApGaugeSprite(Sprite source)
+        {
+            Texture2D image = new Texture2D(2, 2);
+            ImageConversion.LoadImage(image, File.ReadAllBytes(AssetDatabase.GetAssetPath(source)));
+            Color32[] pixels = image.GetPixels32();
+            int left = image.width;
+            int bottom = image.height;
+            int right = 0;
+            int top = 0;
+            for (int y = 0; y < image.height; y++)
+            {
+                for (int x = 0; x < image.width; x++)
+                {
+                    if (pixels[y * image.width + x].a > 0)
+                    {
+                        left = Mathf.Min(left, x);
+                        bottom = Mathf.Min(bottom, y);
+                        right = Mathf.Max(right, x + 1);
+                        top = Mathf.Max(top, y + 1);
+                    }
+                }
+            }
+            Rect bounds = UnityEngine.Rect.MinMaxRect(Mathf.Max(0, left - 2), Mathf.Max(0, bottom - 2),
+                Mathf.Min(image.width, right + 2), Mathf.Min(image.height, top + 2));
+            UnityEngine.Object.DestroyImmediate(image);
+
+            string path = GameDefinitions.AssetRoot + "Art/UI/Icons/ApGauge.asset";
+            Sprite saved = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (saved != null && saved.texture == source.texture && saved.rect == bounds && saved.pixelsPerUnit == source.pixelsPerUnit)
+            {
+                return saved;
+            }
+            Sprite cropped = Sprite.Create(source.texture, bounds, new Vector2(0.5f, 0.5f), source.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            cropped.name = "AP gauge";
+            if (saved == null)
+            {
+                AssetDatabase.CreateAsset(cropped, path);
+                return cropped;
+            }
+            EditorUtility.CopySerialized(cropped, saved);
+            UnityEngine.Object.DestroyImmediate(cropped);
+            EditorUtility.SetDirty(saved);
+            return saved;
+        }
+
+        private static LocalHealthBarTicks HealthTicks(RectTransform track)
+        {
+            Image fill = track.GetComponentsInChildren<Image>(true).First(image => image.transform != track);
+            fill.sprite = null;
+            fill.type = Image.Type.Simple;
+            RectTransform root = Rect(track, "HP ticks", 0, 0, 1, 1);
+            LocalHealthBarTicks ticks = root.GetComponent<LocalHealthBarTicks>();
+            if (ticks == null)
+            {
+                ticks = root.gameObject.AddComponent<LocalHealthBarTicks>();
+            }
+            ticks.raycastTarget = false;
+            ticks.color = LocalUiPalette.Inset;
+            root.SetAsLastSibling();
+            return ticks;
         }
 
         private static T Find<T>(Component root, string name) where T : Component

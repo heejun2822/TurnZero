@@ -14,6 +14,7 @@ namespace TurnZero.Editor
         private const string SkinRoot = GameDefinitions.AssetRoot + "Art/UI/MechSkin/";
         private static Sprite surface;
         private static Sprite frame;
+        private static Sprite portraitBorder;
 
         [MenuItem("TurnZero/Local Playtest/Apply mech UI skin")]
         public static void UpgradePrefabs()
@@ -48,10 +49,11 @@ namespace TurnZero.Editor
         public static void ApplyBattle(LocalBattleHud hud)
         {
             EnsureSprites();
-            foreach (string name in new[] { "Your roster", "Enemy intel", "AP and inventory", "Command panel" })
+            foreach (string name in new[] { "Match header", "Your roster", "Enemy intel", "AP and inventory", "Command panel" })
             {
                 Surface(Find<RectTransform>(hud, name), LocalUiPalette.Panel, true);
             }
+            Surface(Find<RectTransform>(hud, "Turn counter frame"), LocalUiPalette.Inset, true);
 
             foreach (Button button in hud.GetComponentsInChildren<Button>(true))
             {
@@ -63,16 +65,26 @@ namespace TurnZero.Editor
 
             foreach (LocalRosterCard card in hud.GetComponentsInChildren<LocalRosterCard>(true))
             {
-                Frame(Find<Image>(card, "Team accent"));
+                PortraitFrame(Find<Image>(card, "Team accent"), Find<Image>(card, "Portrait"));
                 Image badge = Find<Image>(card, "Reserved action badge");
                 badge.color = LocalUiPalette.Raised;
                 DisableOutline(badge);
                 Surface(Find<RectTransform>(card, "Observation age"), LocalUiPalette.Inset, false);
             }
 
-            Frame(Find<Image>(hud.GetComponentInChildren<LocalSelectionView>(true), "Selected portrait frame"));
+            LocalSelectionView selected = hud.GetComponentInChildren<LocalSelectionView>(true);
+            PortraitFrame(Find<Image>(selected, "Selected portrait frame"), Find<Image>(selected, "Selected portrait"));
+            Find<Image>(hud, "Command accent").gameObject.SetActive(false);
             foreach (Image image in hud.GetComponentsInChildren<Image>(true))
             {
+                if (image.name == "Accent" || image.name == "Command accent" || image.name == "Modal accent")
+                {
+                    image.color = LocalUiPalette.Edge;
+                    if (image.name == "Modal accent")
+                    {
+                        image.gameObject.SetActive(false);
+                    }
+                }
                 if (image.name.StartsWith("Action ", StringComparison.Ordinal) && image.GetComponent<Button>() != null)
                 {
                     Frame(image);
@@ -103,6 +115,10 @@ namespace TurnZero.Editor
             {
                 RectTransform panel = Find<RectTransform>(hud, name);
                 Surface(panel, LocalUiPalette.Panel, true);
+                if (name != "Keyword tooltip")
+                {
+                    Accent(panel);
+                }
             }
 
             TMP_Text brand = Find<TMP_Text>(hud, "Brand");
@@ -112,13 +128,21 @@ namespace TurnZero.Editor
             available.color = LocalUiPalette.Ally;
             Find<TMP_Text>(hud, "AP reserved").color = LocalUiPalette.Reserved;
             Find<TMP_Text>(hud, "AP maximum").color = LocalUiPalette.Muted;
-            Find<TMP_Text>(hud, "Timer").color = LocalUiPalette.Reserved;
+            Find<TMP_Text>(hud, "Perspective").color = LocalUiPalette.Muted;
+            Find<TMP_Text>(hud, "Turn number").color = LocalUiPalette.Timing;
+            Find<TMP_Text>(hud, "Phase").color = LocalUiPalette.Timing;
+            foreach (string name in new[] { "Stat Phase", "Stat Cooldown" })
+            {
+                RectTransform stat = Find<RectTransform>(hud, name);
+                Find<TMP_Text>(stat, "Stat value").color = LocalUiPalette.Timing;
+                Find<Image>(stat, "Stat icon").color = LocalUiPalette.Timing;
+            }
+            Find<TMP_Text>(hud, "Timer").color = LocalUiPalette.Text;
             RectTransform main = Find<RectTransform>(hud, "AP and inventory");
             Rule(main, "Resource divider", 0.05f, 0.535f, 0.95f, LocalUiPalette.Edge);
             Accent(main);
             Accent(Find<RectTransform>(hud, "Command panel"));
             CornerButton(Find<Button>(hud, "Clear selection"), 4, 4);
-            CornerButton(Find<Button>(hud, "Controls"), 16, 12);
         }
 
         public static void ApplyLobby(GameObject root)
@@ -233,7 +257,7 @@ namespace TurnZero.Editor
 
         private static void EnsureSprites()
         {
-            if (surface != null && frame != null)
+            if (surface != null && frame != null && portraitBorder != null)
             {
                 return;
             }
@@ -244,9 +268,10 @@ namespace TurnZero.Editor
             }
             surface = SkinSprite("Surface", false);
             frame = SkinSprite("Frame", true);
+            portraitBorder = SkinSprite("PortraitBorder", true, true);
         }
 
-        private static Sprite SkinSprite(string name, bool border)
+        private static Sprite SkinSprite(string name, bool border, bool square = false)
         {
             string path = SkinRoot + name + ".png";
             if (!File.Exists(path))
@@ -265,6 +290,10 @@ namespace TurnZero.Editor
                         {
                             alpha *= 1 - Mathf.Clamp01(edge - 1.1f);
                         }
+                        if (square)
+                        {
+                            alpha = x < 2 || y < 2 || x >= size - 2 || y >= size - 2 ? 1 : 0;
+                        }
                         pixels[y * size + x] = new Color(1, 1, 1, alpha);
                     }
                 }
@@ -277,7 +306,8 @@ namespace TurnZero.Editor
             TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spriteBorder = new Vector4(12, 12, 12, 12);
+            importer.spriteBorder = square ? new Vector4(2, 2, 2, 2) : new Vector4(12, 12, 12, 12);
+            importer.filterMode = square ? FilterMode.Point : FilterMode.Bilinear;
             TextureImporterSettings settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
             settings.spriteMeshType = SpriteMeshType.FullRect;
@@ -420,6 +450,20 @@ namespace TurnZero.Editor
             image.type = Image.Type.Sliced;
             image.pixelsPerUnitMultiplier = 1;
             DisableOutline(image);
+        }
+
+        private static void PortraitFrame(Image image, Image portrait)
+        {
+            Frame(image);
+            image.sprite = portraitBorder;
+            image.fillCenter = false;
+            image.preserveAspect = false;
+            image.raycastTarget = false;
+            image.rectTransform.anchorMin = portrait.rectTransform.anchorMin;
+            image.rectTransform.anchorMax = portrait.rectTransform.anchorMax;
+            image.rectTransform.offsetMin = portrait.rectTransform.offsetMin - Vector2.one * 2;
+            image.rectTransform.offsetMax = portrait.rectTransform.offsetMax + Vector2.one * 2;
+            image.transform.SetAsLastSibling();
         }
 
         private static void DisableOutline(Image image)

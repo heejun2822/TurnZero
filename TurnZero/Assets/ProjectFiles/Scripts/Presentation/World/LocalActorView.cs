@@ -258,9 +258,9 @@ namespace TurnZero
             SetVisibility(1);
         }
 
-        public void RenderHealth(int health, int maximum, Color color)
+        public void RenderHealth(int health, int maximum, Color color, int lostHealth = 0)
         {
-            healthBar.Render(health, maximum, color);
+            healthBar.Render(health, maximum, color, lostHealth);
         }
 
         public void MoveTo(Vector3 target, float seconds)

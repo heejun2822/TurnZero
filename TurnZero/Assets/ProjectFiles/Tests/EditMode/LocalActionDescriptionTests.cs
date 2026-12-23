@@ -44,6 +44,9 @@ namespace TurnZero.Tests
             StringAssert.Contains("11 damage", text);
             StringAssert.Contains("one tile", text);
             StringAssert.DoesNotContain("radius 0", text);
+            StringAssert.Contains("<color=#66E0E8>", text);
+            StringAssert.Contains("<color=#E8B863>", text);
+            StringAssert.Contains("<color=#ED6161>", text);
 
             rules.Characters[4].Attack.Area = 2;
             StringAssert.Contains("radius 2", LocalActionDescription.Body(rules, unit, BattleAction.Attack));
@@ -61,6 +64,8 @@ namespace TurnZero.Tests
             StringAssert.Contains("before moving", stealth);
             StringAssert.Contains(GameDefinitions.Stealth.Duration + " turns", stealth);
             StringAssert.Contains("including this turn", stealth);
+            StringAssert.Contains("<color=#AD8FE6>", stealth);
+            StringAssert.Contains("<color=#8FB6FF>", stealth);
 
             unit.Slot = 3;
             string root = LocalActionDescription.Body(rules, unit, BattleAction.Skill);

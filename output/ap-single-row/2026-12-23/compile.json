@@ -1,0 +1,110 @@
+{
+  "success": true,
+  "command": "recompile",
+  "data": {
+    "status": "completed",
+    "compiling": false,
+    "failed": false,
+    "compilationFailed": false,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(31,33): warning CS0618: 'ShaderUtil.GetPropertyCount(Shader)' is obsolete: 'Use Shader.GetPropertyCount instead.'",
+        "file": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs",
+        "line": 31,
+        "column": 33,
+        "code": "CS0618",
+        "message": "'ShaderUtil.GetPropertyCount(Shader)' is obsolete: 'Use Shader.GetPropertyCount instead.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(33,21): warning CS0618: 'ShaderUtil.GetPropertyType(Shader, int)' is obsolete: 'Use Shader.GetPropertyType instead.'",
+        "file": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs",
+        "line": 33,
+        "column": 21,
+        "code": "CS0618",
+        "message": "'ShaderUtil.GetPropertyType(Shader, int)' is obsolete: 'Use Shader.GetPropertyType instead.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(33,69): warning CS0618: 'ShaderUtil.ShaderPropertyType' is obsolete: 'Use UnityEngine.Rendering.ShaderPropertyType instead.'",
+        "file": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs",
+        "line": 33,
+        "column": 69,
+        "code": "CS0618",
+        "message": "'ShaderUtil.ShaderPropertyType' is obsolete: 'Use UnityEngine.Rendering.ShaderPropertyType instead.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(33,69): warning CS0618: 'ShaderUtil.ShaderPropertyType.TexEnv' is obsolete: 'Use UnityEngine.Rendering.ShaderPropertyType.Texture instead.'",
+        "file": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs",
+        "line": 33,
+        "column": 69,
+        "code": "CS0618",
+        "message": "'ShaderUtil.ShaderPropertyType.TexEnv' is obsolete: 'Use UnityEngine.Rendering.ShaderPropertyType.Texture instead.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(35,39): warning CS0618: 'ShaderUtil.GetPropertyName(Shader, int)' is obsolete: 'Use Shader.GetPropertyName instead.'",
+        "file": "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs",
+        "line": 35,
+        "column": 39,
+        "code": "CS0618",
+        "message": "'ShaderUtil.GetPropertyName(Shader, int)' is obsolete: 'Use Shader.GetPropertyName instead.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_DemoRoundRobin.cs(28,19): warning CS0618: 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+        "file": "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_DemoRoundRobin.cs",
+        "line": 28,
+        "column": 19,
+        "code": "CS0618",
+        "message": "'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_Demo.cs(56,20): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+        "file": "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_Demo.cs",
+        "line": 56,
+        "column": 20,
+        "code": "CS0618",
+        "message": "'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_DemoSceneSwitcher.cs(47,34): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+        "file": "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_DemoSceneSwitcher.cs",
+        "line": 47,
+        "column": 34,
+        "code": "CS0618",
+        "message": "'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'"
+      },
+      {
+        "type": "compile-warning",
+        "raw": "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_PlayerDemo.cs(26,39): warning CS0618: 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+        "file": "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_PlayerDemo.cs",
+        "line": 26,
+        "column": 39,
+        "code": "CS0618",
+        "message": "'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'"
+      }
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 9
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(31,33): 'ShaderUtil.GetPropertyCount(Shader)' is obsolete: 'Use Shader.GetPropertyCount instead.'",
+    "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(33,21): 'ShaderUtil.GetPropertyType(Shader, int)' is obsolete: 'Use Shader.GetPropertyType instead.'",
+    "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(33,69): 'ShaderUtil.ShaderPropertyType' is obsolete: 'Use UnityEngine.Rendering.ShaderPropertyType instead.'",
+    "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(33,69): 'ShaderUtil.ShaderPropertyType.TexEnv' is obsolete: 'Use UnityEngine.Rendering.ShaderPropertyType.Texture instead.'",
+    "Assets\\ProjectFiles\\Editor\\Playtest\\BattleParticleMaterialAuthoring.cs(35,39): 'ShaderUtil.GetPropertyName(Shader, int)' is obsolete: 'Use Shader.GetPropertyName instead.'",
+    "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_DemoRoundRobin.cs(28,19): 'Object.FindObjectOfType<T>()' is obsolete: 'Object.FindObjectOfType has been deprecated. Use Object.FindFirstObjectByType instead or if finding any instance is acceptable the faster Object.FindAnyObjectByType'",
+    "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_Demo.cs(56,20): 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+    "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_DemoSceneSwitcher.cs(47,34): 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'",
+    "Assets\\External\\Imphenzia\\Blasters\\Demo\\Scripts\\BL_PlayerDemo.cs(26,39): 'Object.FindObjectsOfType<T>()' is obsolete: 'Object.FindObjectsOfType has been deprecated. Use Object.FindObjectsByType instead which lets you decide whether you need the results sorted or not.  FindObjectsOfType sorts the results by InstanceID but if you do not need this using FindObjectSortMode.None is considerably faster.'"
+  ]
+}

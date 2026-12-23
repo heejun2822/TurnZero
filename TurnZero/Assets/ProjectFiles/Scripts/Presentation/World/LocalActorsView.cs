@@ -134,7 +134,8 @@ namespace TurnZero
                     session.Running && !session.IsFastForwarding &&
                         session.TryGetMovement(actor.EntityId, out BattleMovementSegment segment) && segment.ContinuesPath);
                 actor.RenderHealth(unit?.Health ?? 0, unit == null ? 0 : rules.Characters[unit.Slot].Health,
-                    unit != null && unit.Owner == view.Player ? LocalUiPalette.Ally : LocalUiPalette.Enemy);
+                    unit != null && unit.Owner == view.Player ? LocalUiPalette.Ally : LocalUiPalette.Enemy,
+                    unit == null ? 0 : session.PhaseHealthLost(unit.Id));
             }
 
             foreach (LocalActorView ghost in ghosts)

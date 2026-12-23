@@ -85,6 +85,35 @@ namespace TurnZero.Tests
         }
 
         [Test]
+        public void PanelTrimsStayInsideTheirFrameAndLegacyFullWidthLinesAreHidden()
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab");
+            try
+            {
+                foreach (Transform old in root.GetComponentsInChildren<Transform>(true)
+                    .Where(child => child.name == "Command accent" || child.name == "Modal accent"))
+                {
+                    Assert.That(old.gameObject.activeSelf, Is.False);
+                }
+                foreach (string name in new[] { "AP and inventory", "Command panel", "Controls guide body" })
+                {
+                    RectTransform panel = root.GetComponentsInChildren<RectTransform>(true).Single(rect => rect.name == name);
+                    RectTransform trim = (RectTransform)panel.Find("Tech accent");
+                    Assert.That(trim.gameObject.activeSelf, Is.True);
+                    Assert.That(trim.anchorMin, Is.EqualTo(new Vector2(0.035f, 1)));
+                    Assert.That(trim.anchorMax, Is.EqualTo(new Vector2(0.19f, 1)));
+                    Assert.That(trim.pivot.y, Is.EqualTo(1));
+                    Assert.That(trim.anchoredPosition.y, Is.EqualTo(-3));
+                    Assert.That(trim.GetComponent<Image>().raycastTarget, Is.False);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [Test]
         public void BattleSkinKeepsResourceControlsOutsideConditionalDetails()
         {
             GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab");
@@ -95,6 +124,12 @@ namespace TurnZero.Tests
                 Assert.That(main.IsChildOf(command), Is.False);
                 Assert.That(main.GetComponent<Image>().color.a, Is.EqualTo(1));
                 Assert.That(command.GetComponent<Image>().color.a, Is.EqualTo(1));
+                foreach (Image accent in root.GetComponentsInChildren<Image>(true).Where(image =>
+                    image.name == "Command accent" || image.name == "Modal accent" || image.name == "Tech accent"))
+                {
+                    Color.RGBToHSV(accent.color, out float hue, out float saturation, out float value);
+                    Assert.That(saturation, Is.LessThan(0.2f), accent.name);
+                }
                 Assert.That(main.GetComponentsInChildren<Transform>(true).Count(child => child.name.StartsWith("Inventory slot ")), Is.EqualTo(8));
                 LocalActionButtonsView actions = root.GetComponentInChildren<LocalActionButtonsView>(true);
                 foreach (Button button in actions.GetComponentsInChildren<Button>(true))

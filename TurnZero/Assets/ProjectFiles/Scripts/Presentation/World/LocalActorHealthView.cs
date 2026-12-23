@@ -30,7 +30,7 @@ namespace TurnZero
             slotLabel.text = number > 0 ? number.ToString() : "";
         }
 
-        public void Render(int health, int maximum, Color color)
+        public void Render(int health, int maximum, Color color, int lostHealth = 0)
         {
             gameObject.SetActive(maximum > 0);
             SetOpacity(1);
@@ -38,7 +38,7 @@ namespace TurnZero
             fill.color = color;
             fill.enabled = health > 0;
             slotFrame.color = Color.Lerp(color, new Color(0.2f, 0.24f, 0.28f), 0.25f);
-            ticks.Render(maximum);
+            ticks.Render(health, maximum, lostHealth);
         }
 
         private void LateUpdate()
