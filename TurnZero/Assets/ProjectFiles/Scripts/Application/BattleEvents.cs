@@ -10,7 +10,7 @@ namespace TurnZero
         public event Action Changed;
         public event Action<int, bool> CharacterRequested;
         public event Action<BattleAction> ActionRequested;
-        public event Action<GridCell, bool> TileRequested;
+        public event Action<GridCell> TileRequested;
         public event Action<List<GridCell>> PathRequested;
         public event Action<List<GridCell>> PathPreviewRequested;
         public event Action<GridCell> HoverRequested;
@@ -67,9 +67,9 @@ namespace TurnZero
             ActionRequested?.Invoke(action);
         }
 
-        public void Tile(GridCell cell, bool quickMove = false)
+        public void Tile(GridCell cell)
         {
-            TileRequested?.Invoke(cell, quickMove);
+            TileRequested?.Invoke(cell);
         }
 
         public void Path(List<GridCell> path)

@@ -1,0 +1,46 @@
+{
+  "verified_at_kst": "2026-12-23T03:10:51.363590+09:00",
+  "runs": [
+    {
+      "file": "smoke-final.json",
+      "summary": {
+        "total": 32,
+        "passed": 32,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "duration": 61.06
+    },
+    {
+      "file": "presentation.json",
+      "summary": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "duration": 31.47
+    }
+  ],
+  "passed": 51,
+  "help_validation": {
+    "englishMatches": true,
+    "koreanMatches": true,
+    "defaultKorean": true
+  },
+  "graph": {
+    "nodes": 4062,
+    "edges": 8775
+  },
+  "limits": [
+    "Scoped PlayMode fixtures; no new full EditMode/full PlayMode run.",
+    "No player build or physical-device input validation."
+  ],
+  "console": {
+    "errors": 0,
+    "warnings": 2,
+    "note": "Warnings originate in the existing walking-animation test calling Animator.HasState without a controller."
+  }
+}

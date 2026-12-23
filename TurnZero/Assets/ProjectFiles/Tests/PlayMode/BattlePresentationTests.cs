@@ -268,7 +268,7 @@ namespace TurnZero.Tests
             Assert.That(session.Message, Does.Contain("AP"));
             source = session.Selected.Cell;
             target = new GridCell(source.X, source.Y + 1);
-            session.Events.Tile(target, true);
+            session.Events.SetAction(BattleAction.Move);
             Assert.That(session.Armed, Is.False);
             session.Events.PreviewPath(new List<GridCell> { target });
             Assert.That(session.PathPreview, Is.Empty);

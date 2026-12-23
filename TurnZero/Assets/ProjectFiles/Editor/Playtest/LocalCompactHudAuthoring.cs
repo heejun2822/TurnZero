@@ -113,7 +113,8 @@ namespace TurnZero.Editor
                 Place((RectTransform)tools.GetChild(i), i / 5f + 0.005f, 0, (i + 1) / 5f - 0.005f, 1);
             }
             TMP_Text helpCopy = Find<TMP_Text>(hud, "Controls copy");
-            helpCopy.text = helpCopy.text.Replace("T wait-cancel", "T wait. ESC cancels targeting and keeps your reserved command")
+            helpCopy.text = helpCopy.text.Replace("T wait-cancel", "T wait. ESC or right-click cancels target/path selection; otherwise it deselects the character. Reserved commands and AP are kept")
+                .Replace("Right-click moves immediately. ", "")
                 .Replace("Enemy * values are last observed.", "Dim enemy values are last observed. A dash means never observed.");
 
             Selection(hud, icons);

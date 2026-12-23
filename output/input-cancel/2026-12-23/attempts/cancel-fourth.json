@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 4.98,
+      "summary": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TurnZero.Tests.LocalPlaytestSmokeTests.TargetCancelAndSelectionClearKeepReservedCommandsAndMainPanel",
+          "Status": "Failed",
+          "Duration": 4.7384436,
+          "Message": "  Cancel portal with right-click\r\n  Expected: False\r\n  But was:  True\r\n",
+          "StackTrace": "at TurnZero.Tests.LocalPlaytestSmokeTests+<TargetCancelAndSelectionClearKeepReservedCommandsAndMainPanel>d__26.MoveNext () [0x0044f] in C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Tests\\PlayMode\\LocalPlaytestSmokeTests.cs:1173\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

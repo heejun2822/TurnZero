@@ -207,12 +207,7 @@ namespace TurnZero
 
             if (keyboard.escapeKey.wasPressedThisFrame)
             {
-                path.Clear();
-                session.Events.PreviewPath(path);
-                pressed = false;
-                dragging = false;
-                unitDrag = false;
-                session.Events.CancelTarget();
+                CancelInput();
             }
 
             if (keyboard.f1Key.wasPressedThisFrame)
@@ -256,9 +251,9 @@ namespace TurnZero
                 session.Events.Hover(hover);
             }
 
-            if (!session.Running && right && onBoard && world.TryCell(cameraRig.Camera, point, out GridCell quick))
+            if (!session.Running && right && onBoard)
             {
-                session.Events.Tile(quick, true);
+                CancelInput();
 
                 return;
             }
@@ -334,6 +329,25 @@ namespace TurnZero
                 path.Clear();
                 session.Events.PreviewPath(path);
                 pressed = false;
+            }
+        }
+
+        private void CancelInput()
+        {
+            bool targeting = session.Armed || dragging && unitDrag;
+            pressed = false;
+            dragging = false;
+            unitDrag = false;
+            path.Clear();
+            session.Events.PreviewPath(path);
+
+            if (targeting)
+            {
+                session.Events.CancelTarget();
+            }
+            else
+            {
+                session.Events.ClearSelection();
             }
         }
 

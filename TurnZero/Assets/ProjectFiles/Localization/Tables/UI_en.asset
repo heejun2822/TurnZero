@@ -726,33 +726,34 @@ MonoBehaviour:
       ONE ACTION</color>
 
       Q move / W attack / E skill / R equipment / T wait.
-      ESC cancels targeting and keeps your reserved command. Choose an action, then
-      click a tile. Right-click moves immediately. Drag the selected character to
-      draw a manual path. REVIVE appears on defeated ally cards.
+      ESC or right-click cancels target/path selection; otherwise it deselects the
+      character. Reserved commands and AP are kept. Choose an action, then click
+      a tile. Drag the selected character to draw a manual path. REVIVE appears on
+      defeated ally cards.
 
 
-      <color=#39D1BE>CAMERA
-      & TOUCH</color>
+      <color=#39D1BE>CAMERA & TOUCH</color>
 
-      Drag empty battlefield space to pan. Scroll to zoom.
-      On mobile: drag to pan, pinch to zoom, drag a selected character to draw a
-      path, double-tap a card to focus. Drag or zoom during playback to take control.
-      Press C or AUTO CAMERA to resume.
-
-
-      <color=#E7B768>SOLO TESTING</color>
-
-      HUMAN
-      VS BOT provides an automatic opponent. TAB switches teams in LOCAL TWO PLAYER;
-      each sees their own field below. ENTER locks your team; both ready resolves
-      immediately. P pauses the planning clock. SPACE resolves or fast-forwards.
-      VISION toggles clearly marked debug sight. LOBBY returns to deck and field
-      setup.
+      Drag
+      empty battlefield space to pan. Scroll to zoom. On mobile: drag to pan, pinch
+      to zoom, drag a selected character to draw a path, double-tap a card to focus.
+      Drag or zoom during playback to take control. Press C or AUTO CAMERA to resume.
 
 
-      Amber AP is reserved; teal is available. Dark slots are empty.
-      Dim enemy values are last observed. A dash means never observed. Local rule
-      assumptions are recorded in DevelopmentPlan.md and the configuration asset.'
+      <color=#E7B768>SOLO
+      TESTING</color>
+
+      HUMAN VS BOT provides an automatic opponent. TAB switches
+      teams in LOCAL TWO PLAYER; each sees their own field below. ENTER locks your
+      team; both ready resolves immediately. P pauses the planning clock. SPACE resolves
+      or fast-forwards. VISION toggles clearly marked debug sight. LOBBY returns
+      to deck and field setup.
+
+
+      Amber AP is reserved; teal is available. Dark
+      slots are empty. Dim enemy values are last observed. A dash means never observed.
+      Local rule assumptions are recorded in DevelopmentPlan.md and the configuration
+      asset.'
     m_Metadata:
       m_Items: []
   - m_Id: 2859386433537

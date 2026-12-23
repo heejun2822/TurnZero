@@ -25,6 +25,7 @@ namespace TurnZero.Tests
         private GameObject root;
         private BattleConfiguration configuration;
         private InputSettings.BackgroundBehavior background;
+        private string cancelInputSnapshot;
 #if UNITY_EDITOR
         private InputSettings.EditorInputBehaviorInPlayMode editorInput;
         private bool applicationFocused;
@@ -425,10 +426,15 @@ namespace TurnZero.Tests
                 GridCell target = new GridCell(session.Selected.Cell.X + 1, session.Selected.Cell.Y);
                 Vector2 screen = rig.Camera.WorldToScreenPoint(world.Position(target) + Vector3.up * 0.05f);
 
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Q));
+                yield return null;
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+                yield return null;
+
                 InputSystem.QueueStateEvent(mouse, new MouseState
                 {
                     position = screen
-                }.WithButton(MouseButton.Right));
+                }.WithButton(MouseButton.Left));
                 yield return null;
 
                 InputSystem.QueueStateEvent(mouse, new MouseState
@@ -1124,25 +1130,62 @@ namespace TurnZero.Tests
             yield return Planning();
             session.Events.Select(1);
             GridCell cell = session.Selected.Cell;
-            session.Events.Tile(new GridCell(cell.X + 1, cell.Y), true);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Tile(new GridCell(cell.X + 1, cell.Y));
             string reservation = JsonUtility.ToJson(session.View.FindOrder(1));
             int reserved = session.View.ReservedAP;
             Assert.That(reserved, Is.EqualTo(2));
-            session.Events.SetAction(BattleAction.Attack);
             Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            Mouse mouse = InputSystem.AddDevice<Mouse>();
             try
             {
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Escape));
-                yield return null;
-                InputSystem.QueueStateEvent(keyboard, new KeyboardState());
-                yield return null;
-                Assert.That(session.Armed, Is.False);
-                Assert.That(JsonUtility.ToJson(session.View.FindOrder(1)), Is.EqualTo(reservation));
-                Assert.That(session.View.ReservedAP, Is.EqualTo(reserved));
+                foreach (bool escape in new[] { true, false })
+                {
+                    session.Events.Select(1, true);
+                    yield return null;
+                    LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
+                    Vector2 point = rig.Camera.ViewportToScreenPoint(new Vector3(0.5f, 0.82f));
+                    int ap = session.View.AP;
+                    session.Events.SetAction(BattleAction.Attack);
+                    session.Events.Hover(cell);
+                    Assert.That(session.Armed, Is.True);
+
+                    yield return PressCancel(mouse, keyboard, point, escape);
+                    Assert.That(session.Armed, Is.False, cancelInputSnapshot);
+                    Assert.That(session.SelectedId, Is.EqualTo(1));
+                    Assert.That(session.PathPreview, Is.Empty);
+                    Assert.That(JsonUtility.ToJson(session.View.FindOrder(1)), Is.EqualTo(reservation));
+                    Assert.That(session.View.ReservedAP, Is.EqualTo(reserved));
+                    Assert.That(session.View.AP, Is.EqualTo(ap));
+
+                    if (session.Selected.Equipment < 0)
+                    {
+                        session.Events.Craft(0, false);
+                    }
+
+                    session.Events.SetAction(BattleAction.Equipment);
+                    session.Events.Tile(cell);
+                    Assert.That(session.PortalEntrance, Is.EqualTo(cell));
+                    List<RaycastResult> uiHits = new List<RaycastResult>();
+                    EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, uiHits);
+                    Assert.That(uiHits.Any(hit => hit.gameObject.GetComponentInParent<Canvas>() != null), Is.False,
+                        "Cancellation point must be outside UI: " + string.Join(", ", uiHits.Select(hit => hit.gameObject.name)));
+                    yield return PressCancel(mouse, keyboard, point, escape);
+                    Assert.That(session.Armed, Is.False, "Cancel portal: " + cancelInputSnapshot);
+                    Assert.That(session.PortalEntrance, Is.Null);
+                    Assert.That(session.SelectedId, Is.EqualTo(1));
+
+                    yield return PressCancel(mouse, keyboard, point, escape);
+                    Assert.That(session.SelectedId, Is.Zero);
+                    Assert.That(JsonUtility.ToJson(session.View.FindOrder(1)), Is.EqualTo(reservation));
+                    Assert.That(session.View.ReservedAP, Is.EqualTo(reserved));
+                    Assert.That(session.View.AP, Is.EqualTo(ap));
+                }
             }
             finally
             {
                 InputSystem.RemoveDevice(keyboard);
+                InputSystem.RemoveDevice(mouse);
             }
 
             RectTransform main = GameObject.Find("AP and inventory").GetComponent<RectTransform>();
@@ -1171,6 +1214,133 @@ namespace TurnZero.Tests
             Assert.That(inventory.transform.childCount, Is.EqualTo(8));
             Assert.That(inventory.cellSize.x, Is.EqualTo(inventory.cellSize.y).Within(0.01f));
             LogAssert.NoUnexpectedReceived();
+        }
+
+        private IEnumerator PressCancel(Mouse mouse, Keyboard keyboard, Vector2 point, bool escape, bool holdingLeft = false)
+        {
+#if UNITY_EDITOR
+            SetGameViewFocus(true);
+#endif
+            bool previouslyPressed = mouse.rightButton.isPressed;
+            MouseState released = new MouseState { position = point };
+            if (holdingLeft)
+            {
+                released = released.WithButton(MouseButton.Left);
+            }
+
+            if (escape)
+            {
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Escape));
+                InputSystem.QueueStateEvent(mouse, released);
+            }
+            else
+            {
+                MouseState pressed = released;
+                InputSystem.QueueStateEvent(mouse, pressed.WithButton(MouseButton.Right));
+            }
+
+            yield return null;
+            List<RaycastResult> hits = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = mouse.position.ReadValue() }, hits);
+            cancelInputSnapshot = "escape=" + escape + ", focus=" + Application.isFocused + ", before=" + previouslyPressed +
+                ", pressed=" + mouse.rightButton.wasPressedThisFrame + ", current=" + Mouse.current?.deviceId +
+                ", expected=" + mouse.deviceId + ", position=" + mouse.position.ReadValue() +
+                ", UI=" + string.Join(", ", hits.Where(hit => hit.gameObject.GetComponentInParent<Canvas>() != null).Select(hit => hit.gameObject.name));
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState());
+            InputSystem.QueueStateEvent(mouse, released);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator CancelInputsAbortManualPathsAndIgnoreTheFollowingRelease()
+        {
+            session.Events.AutoDeploy();
+            yield return Planning();
+            Mouse mouse = InputSystem.AddDevice<Mouse>();
+            Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                foreach (bool escape in new[] { true, false })
+                {
+                    session.Events.Select(1, true);
+                    GridCell source = session.Selected.Cell;
+                    GridCell target = session.Match.Reachable(1).First(cell => cell != source);
+                    session.Events.SetAction(BattleAction.Move);
+                    session.Events.Tile(target);
+                    string reservation = JsonUtility.ToJson(session.View.FindOrder(1));
+                    int reserved = session.View.ReservedAP;
+                    yield return null;
+                    yield return null;
+                    Physics.SyncTransforms();
+                    LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
+                    LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
+                    Vector2 start = rig.Camera.WorldToScreenPoint(world.Position(source) + Vector3.up * 0.75f);
+                    Vector2 end = rig.Camera.WorldToScreenPoint(world.Position(target) + Vector3.up * 0.05f);
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = start }.WithButton(MouseButton.Left));
+                    yield return null;
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = end }.WithButton(MouseButton.Left));
+                    yield return null;
+                    Assert.That(session.Armed, Is.False);
+                    Assert.That(session.PathPreview, Is.Not.Empty);
+
+                    yield return PressCancel(mouse, keyboard, end, escape, true);
+                    Assert.That(session.SelectedId, Is.EqualTo(1));
+                    Assert.That(session.PathPreview, Is.Empty);
+                    InputSystem.QueueStateEvent(mouse, new MouseState { position = end });
+                    yield return null;
+                    Assert.That(session.Armed, Is.False);
+                    Assert.That(session.SelectedId, Is.EqualTo(1));
+                    Assert.That(JsonUtility.ToJson(session.View.FindOrder(1)), Is.EqualTo(reservation));
+                    Assert.That(session.View.ReservedAP, Is.EqualTo(reserved));
+
+                    yield return PressCancel(mouse, keyboard, end, escape);
+                    Assert.That(session.SelectedId, Is.Zero);
+                }
+
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+                InputSystem.RemoveDevice(keyboard);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator RightClickDoesNotDeployOrCancelThroughUi()
+        {
+            Mouse mouse = InputSystem.AddDevice<Mouse>();
+            Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
+            try
+            {
+                GridCell home = new GridCell(session.Rules.Width / 2, session.Rules.HomeHeight / 2);
+                session.Events.Focus(home);
+                yield return null;
+                LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
+                LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
+                Vector2 point = rig.Camera.WorldToScreenPoint(world.Position(home));
+                Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
+                yield return PressCancel(mouse, keyboard, point, false);
+                Assert.That(session.Match.Phase, Is.EqualTo(BattlePhase.BasePlacement));
+                Assert.That(session.View.OwnBase.Placed, Is.False);
+
+                session.Events.AutoDeploy();
+                yield return Planning();
+                session.Events.Select(1);
+                session.Events.SetAction(BattleAction.Attack);
+                Assert.That(session.Armed, Is.True);
+                point = RectTransformUtility.WorldToScreenPoint(null, Button("Ready").transform.position);
+                yield return PressCancel(mouse, keyboard, point, false);
+                Assert.That(session.Armed, Is.True);
+                Assert.That(session.SelectedId, Is.EqualTo(1));
+                Assert.That(session.View.Orders, Is.Empty);
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(mouse);
+                InputSystem.RemoveDevice(keyboard);
+            }
         }
 
         [UnityTest]
@@ -2043,7 +2213,8 @@ namespace TurnZero.Tests
             string before = JsonUtility.ToJson(plan);
             GridCell source = session.View.FindUnit(1).Cell;
             session.Events.Select(1);
-            session.Events.Tile(new GridCell(source.X, source.Y + 1), true);
+            session.Events.SetAction(BattleAction.Move);
+            session.Events.Tile(new GridCell(source.X, source.Y + 1));
             session.Events.Switch();
             session.Events.Reveal();
             session.Events.Refresh();

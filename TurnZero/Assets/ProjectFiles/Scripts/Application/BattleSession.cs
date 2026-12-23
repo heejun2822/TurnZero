@@ -479,7 +479,7 @@ namespace TurnZero
             Events.Refresh();
         }
 
-        private void Tile(GridCell cell, bool quickMove)
+        private void Tile(GridCell cell)
         {
             if (Running || !Rules.Contains(cell))
             {
@@ -535,23 +535,6 @@ namespace TurnZero
             if (Match.Phase != BattlePhase.Planning)
             {
                 return;
-            }
-
-            if (quickMove)
-            {
-                if (Selected == null || Selected.Owner != Player || !Selected.Alive)
-                {
-                    currentMessage = new LocalMessage("message.select_living");
-                    Events.Refresh();
-
-                    return;
-                }
-
-                SelectAction(BattleAction.Move);
-                if (!Armed || Action != BattleAction.Move)
-                {
-                    return;
-                }
             }
 
             if (!Armed)
