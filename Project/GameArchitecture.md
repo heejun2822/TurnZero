@@ -143,7 +143,7 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | 오브젝트 | 컴포넌트 | 책임 |
 |---|---|---|
 | Game HUD | LocalBattleHud | HUD 컴포넌트 연결과 공통 상태·공개 큐 전달 |
-| Match header / 메인 창 상단 | LocalMatchHeaderView | 턴 단계·관점/디버그 표시. 기지 HP는 별도 로스터 컴포넌트 |
+| Match header / 화면 상단 중앙 | LocalMatchHeaderView | 독립 숫자 프레임의 턴 번호·별도 페이즈·관점/디버그 표시. 기지 HP는 별도 로스터 컴포넌트 |
 | Timer | LocalTurnTimerView | 남은 시간을 읽어 표시 숫자가 바뀔 때 갱신 |
 | Message and log | LocalBattleMessageView | 안내 메시지와 최근 전투 로그 표시 |
 | Selection header | LocalSelectionView | 선택 캐릭터의 공개 초상·HP·상태·선택 해제. 중복 예약 문구 없음 |
@@ -165,7 +165,7 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | World device model | LocalWorldMarkerView | 표면 재질을 보존하고 가동등·관측 상태·라벨 표시 |
 | Items, structures and effects / Battle effects | LocalBattleEffectsView | 공개 투사체·피격 범위 재생과 재시작 시 정리 |
 
-LocalRosterCard는 번호·선택 테두리·관측 경과·공개 HP·중앙 예약 배지를, LocalApPanel은 수정 AP와 2×4 정사각 인벤토리를 담당한다. LocalHudLayout은 실행 중 화면/안전 영역 변화에 배치를 갱신한다. 편집 모드에서 매 프레임 씬을 수정하지 않으며 저작 도구가 RefreshLayout을 명시 호출한다. 버튼 리스너는 각 패널이 등록·해제하며 HUD 재연결 때 중복 등록하지 않는다. 초기 비활성 팝업도 루트가 참조하고 Render한다.
+LocalRosterCard는 번호·선택 테두리·관측 경과·공개 HP·중앙 예약 배지를, LocalApPanel은 사용 가능/예약 수치·단일 눈금 AP 게이지와 2×4 정사각 인벤토리를 담당한다. LocalMatchHeaderView와 LocalTurnTimerView는 메인 창과 독립된 상단 경기 상태 패널에 턴·페이즈·시간을 표시한다. LocalHudLayout은 실행 중 화면/안전 영역 변화에 배치를 갱신하고 세로 화면의 상단 상태·상대 로스터·명령 창을 분리한다. 편집 모드에서 매 프레임 씬을 수정하지 않으며 저작 도구가 RefreshLayout을 명시 호출한다. 버튼 리스너는 각 패널이 등록·해제하며 HUD 재연결 때 중복 등록하지 않는다. 초기 비활성 팝업도 루트가 참조하고 Render한다.
 
 BattleSession.View는 경기 Revision, 재생 Revision, 관점, 디버그 공개 여부가 같으면 표시 데이터를 재사용한다. 선택·호버·경로 미리보기 갱신은 기존 데이터를 공유하고, 예약·제작·준비·배치·턴 전환·재생 피해/시야 변화는 새 데이터를 만든다. 현재 시간은 SecondsLeft로 따로 읽으며 타이머 Update에서는 전체 View를 요청하지 않는다. 공유 View의 컬렉션과 캐릭터 상태는 표시 코드에서 수정하지 않는다.
 
@@ -175,14 +175,14 @@ LocalHudBuilder.WireViews와 LocalPlaytestBuilder.WireWorldViews가 기본 연�
 
 LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원본은 Art/UI/Icons의 256×256 PNG이며 버튼·로스터·전장 예약·AP가 같은 참조를 사용한다. 코드 판정은 아이콘이나 UI 오브젝트를 참조하지 않는다.
 
-LocalUiPalette는 로비·HUD의 표시 색을 공유한다. LocalMechUiAuthoring은 기존 View와 버튼 참조를 유지하며 두 UI 프리팹에 절삭 프레임·패널·글자 위계와 로비 배치를 적용한다. Art/UI/MechSkin의 Surface/Frame은 64×64 9-slice 스프라이트이고 전장 이미지는 공개 GameRules 지형과 FieldDefinition 바닥 색에서 만든 128×64 홀로그램 미리보기다. LocalBattleSetupView의 fieldFrames·characterLabels는 선택 표시와 실제 로스터 수치·번역을 갱신한다. 프레임·미리보기는 raycastTarget을 끄며 전투 입력/규칙에 관여하지 않는다. 일반 저작·콤팩트 HUD 갱신·로비/기본 맵 재생성 경로도 같은 스킨을 재적용한다.
+LocalUiPalette는 로비·HUD의 건메탈/회색 기본 표면·실버 주요 버튼·백색 UI 포커스와 아군/예약/위험의 의미색을 구분해 공유한다. LocalActionButtonsView는 지정 중에는 백색, 확정 예약에는 앰버를 적용하고 LocalBattleSetupView는 선택 전장의 프레임과 글자를 백색으로 갱신한다. 팀·전장 사거리·AP의 의미색은 변경하지 않는다. LocalMechUiAuthoring은 기존 View와 버튼 참조를 유지하며 두 UI 프리팹에 절삭 프레임·패널·글자 위계와 로비 배치를 적용한다. Art/UI/MechSkin의 Surface/Frame은 64×64 9-slice 스프라이트이고 전장 이미지는 공개 GameRules 지형과 FieldDefinition 바닥 색에서 만든 128×64 홀로그램 미리보기다. LocalBattleSetupView의 fieldFrames·characterLabels는 선택 표시와 실제 로스터 수치·번역을 갱신한다. 프레임·미리보기는 raycastTarget을 끄며 전투 입력/규칙에 관여하지 않는다. 일반 저작·콤팩트 HUD 갱신·로비/기본 맵 재생성 경로도 같은 스킨을 재적용한다.
 
 LocalInlineIconAuthoring은 같은 원본 PNG를 1024×1024 아틀라스와 LocalInlineIcons TMP SpriteAsset으로 묶는다. LocalCompactHudAuthoring이 프리팹 본문에 연결하며 원본 Sprite 임포트 설정은 바꾸지 않는다. LocalActionDescription은 ActionSpec·CharacterSpec·EquipmentSpec·상태 정의에서 문구를 만들고, LocalActionDetailsView는 공통 수치/공개 범위/현재 사용 상태만 연결한다. LocalActionTextTooltip은 TMP link 영역의 마우스 호버·터치 토글과 설명 변경/비활성화 시 닫기를 담당한다. 본문은 고정 글자 크기와 ScrollRect/RectMask2D를 사용해 긴 장비 설명이 메인 창을 밀지 않는다. 전투 판정·예약·쿨다운은 UI에 의존하지 않는다.
 
 BattleEvents.TargetCancelRequested는 BattleSession의 지정 상태만 정리하며 Match.Queue를 호출하지 않는다. SelectionClearRequested도 예약을 유지한다. T/대기는 기존 Queue를 통해 예약 예산을 해제한다. R 미장착은 CraftMenuRequested로 UI 선택창을 열고 실제 제작은 기존 CraftRequested와 교체 확인을 사용한다. 최초 미관측 최대 HP는 캐릭터 정의에서 표시하며 숨은 실제 MatchState를 조회하지 않는다.
 
 
-전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 비율·색·빌보드를 담당한다. LocalHealthBarTicks는 HP 1당 한 칸과 5 HP 단위의 굵은 눈금을 하나의 UI 메시로 그린다. 최대 HP가 바뀔 때만 눈금 메시를 갱신하며 칸마다 GameObject를 만들지 않는다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 캐릭터 발 위치를 화면 좌표로 바꾸고 아래에 여백을 더해 작은 예약 배지를 배치한다. 번호는 HP 바 왼쪽 프레임, 활성 상태는 바 위에 표시하며 HP 바는 2.16×0.3 월드 단위이며 모델 크기는 바꾸지 않는다.
+전장 HP는 LocalActorHealthView가 각 LocalActorView 하위 World HP Canvas의 빌보드·번호 프레임을 담당한다. LocalHealthBarView는 기존 HP/피해 Image의 앵커와 색·표시 상태를 갱신한다. LocalHealthBarTicks는 HP 1당 같은 간격의 고정 눈금 메시만 그린다. 최대 HP나 크기가 바뀔 때만 눈금을 갱신하며 칸마다 GameObject를 만들지 않는다. 숨은 실제 상태를 읽지 않고 LocalActorsView가 전달한 현재 공개 유닛만 사용하며 잔상/기지의 추가 HP 바는 숨긴다. GraphicRaycaster와 물리 콜라이더를 추가하지 않아 모델/타일 입력을 가로채지 않는다. 중첩은 타일 안의 격자 위치 분산이며 모델 배율은 1을 유지한다. LocalOrderMarkersView는 캐릭터 발 위치를 화면 좌표로 바꾸고 아래에 여백을 더해 작은 예약 배지를 배치한다. 번호는 HP 바 왼쪽 프레임, 활성 상태는 바 위에 표시하며 HP 바는 2.16×0.3 월드 단위이며 모델 크기는 바꾸지 않는다.
 
 LocalEquipmentView는 안전 영역 아래의 작은 팝업을 R 버튼의 월드 모서리에 맞춘다. 팝업이 열린 동안 LateUpdate에서 화면 크기/레이아웃 변화에 맞춰 위치를 보정하며 전체 화면 암막은 두지 않는다. 선택 변경·준비 잠금/재생 진입·선택 해제 시 기존 Render 경계에서 닫는다. 실제 제작/교체 확인은 기존 이벤트를 사용한다.
 
@@ -269,6 +269,8 @@ LocalBattleSession 프리팹의 CinemachineBrain은 Manual Camera와 Playback Ca
 BattlePlayback은 이동 스텝이 끝난 뒤 각 플레이어에게 보인 출발점과 도착점만 BattleMovementTrace로 저장한다. 빠른 재생도 같은 기록을 만든다. LocalPathView는 준비 단계의 예약 경로를, LocalMovementHistoryView는 종료 후 준비 단계에서 선택한 캐릭터의 이전 기록만 그린다. 재생 중에는 둘 다 숨긴다. 연속된 공개 끝점을 단일 LineRenderer로 모아 코너를 연결하고 부분 관측·포털·불연속 좌표에서는 끊는다. 초기화는 다음 재생 시작과 새 경기에서 처리한다.
 
 LocalBattleWorld의 포인터 조회는 현재 모델의 충돌을 먼저 확인하고 활성 상태인 마지막 관측 모델의 렌더러 영역을 검사한다. BattleInput은 결과의 ID를 준비 단계 선택에, 타일을 행동 지정에 사용한다. 실루엣의 선택 상세·이동 경로는 같은 관측자 뷰에서 조회한다.
+
+DEC-185에 따라 BattleInput.CancelInput이 Esc와 전장 우클릭의 제스처 정리를 공유한다. Armed 또는 진행 중인 캐릭터 경로 드래그를 기준으로 지정 취소/선택 해제를 구분하고, 먼저 누름·드래그·경로 버퍼를 비워 취소 뒤의 버튼 해제가 명령을 제출하지 않게 한다. 기존 BattleEvents.CancelTarget/ClearSelection을 호출하므로 확정 예약과 AP는 변경하지 않는다. Tile 이벤트는 좌표만 전달하며 빠른 이동 분기를 두지 않는다. UI 위·재생 중 우클릭은 전장 입력으로 소비하지 않고 초기 배치에서도 Tile을 호출하지 않는다.
 
 LocalMatchSetup이 양 팀이 공유할 맵 선택을 보관한다. FieldDefinition의 TerrainMap은 GameObject Brush로 배치한 3D 타일 프리팹을 보관한다. FieldTerrainCell은 프리팹의 지형 종류를 나타내며 FieldDefinition이 저장된 로컬 위치를 셀 좌표로 변환해 경기별 GameRules를 구성한다. FieldPalette 하나에 세 맵의 바닥·중립 바닥·낮은 장애물·벽 프리팹을 모은다. LocalTileHighlightsView와 LocalTileView가 전투 화면에 선택 맵의 지형을 표시한다. BattleTerrain은 타일 중심 사이의 벽 교차를 시야와 피해 범위 확산에 적용한다. BattleCombat.CanTarget은 전장 경계·맨해튼 사거리만 검사하고, IsInEffectArea/EffectArea는 지정 중심에서 각 효과 타일까지의 벽 차단을 추가한다. 예약 UI·피해·임시 시야·효과 재생·봇이 각각 같은 지정/범위 판정을 사용한다. 실행은 예약 중심까지의 벽 검사 없이 진행하며, 기존 BlockedByWall 큐와 벽 명중 전용 재생 분기는 제거했다. 경로 탐색·배치·부활·생성 후보도 같은 지형을 읽는다.
 
@@ -396,8 +398,18 @@ LocalActorView는 공통 시계로 위치를 보간하고 스텝 확정 Render�
 
 ## 전장 표시 디자인
 
-R-UI-43 / DEC-176. LocalFieldIndicatorStyle은 의미 색과 문양 속성, FieldIndicator.shader는 UV 기반 점선·사선·괄호·조준 문양·레일/화살표를 담당한다. LocalTileHighlightsView가 기존 규칙에서 표시 정보를 구하고 LocalTileView가 공유 평면/재질에 기본 문양과 선택·예약·대상 플래그를 전달한다. 플래그는 기본 범위 문양을 덮어 지우지 않는다. 전장 색은 LocalUiPalette의 SF HUD 색을 재사용한다.
+R-UI-43 / DEC-176. LocalFieldIndicatorStyle은 의미 색과 문양 속성, FieldIndicator.shader는 UV 기반 점선·사선·괄호·조준 문양·레일/화살표를 담당한다. LocalTileHighlightsView가 기존 규칙에서 표시 정보를 구하고 LocalTileView가 공유 평면/재질에 기본 문양과 선택·예약·대상 플래그를 전달한다. 플래그는 기본 범위 문양을 덮어 지우지 않는다. DEC-186에 따라 직접 경로 지정 중의 표시용 targetCell은 PathPreview의 마지막 타일을 사용한다. 최대 거리를 넘어선 커서나 경로를 되돌리는 입력에도 십자를 경로 끝점과 일치시키고, 일반/은신 이동·행동 버튼 없는 직접 드래그에 같은 표시를 쓴다. HoverCell과 명령 경로·거리 검증은 변경하지 않는다. 전장 색은 LocalUiPalette의 SF HUD 색을 재사용한다.
 
 LocalPathView와 LocalMovementHistoryView는 기존 LineRenderer와 풀/리비전 갱신을 유지하며 단위 폭 곡선과 거리당 반복 UV로 트랙을 그린다. DEC-177에 따라 재생 중에는 경로를 숨기고 기록의 메시도 만들지 않으며, 종료 후 선택한 캐릭터의 연속 관측 스텝만 단일 트랙으로 합친다. 부분 관측·포털·불연속 좌표는 끊고 끝점 마름모를 둔다. 이전 기록은 옅은 회청/회적색·불투명도 0.5, 새 지정/확정은 더 넓은 청록/앰버다. 초기 배치의 HoverCell에는 조준 플래그를 켜지 않는다. LocalActorView의 Selection은 같은 평면/재질의 괄호 프레임이다. LocalActionFeedback은 중심/전체 기하 범위 메시의 UV와 중심 플래그를 만들고 공통 재질 사본으로 예고·착탄·페이드를 재생한다. per-cell 중심 UV는 공격 재질에서만 활성화해 일반 타일/LineRenderer의 미지정 UV 채널과 구분한다. LocalParticleEffect는 마스크를 적용할 때 기존 MaterialPropertyBlock 문양 속성을 보존한다.
 
 BattleConfiguration.FieldIndicators는 재질 참조만 보관하고 경기 상태는 보관하지 않는다. LocalFieldIndicatorAuthoring은 원본 타일을 먼저 갱신하고 상속된 동일 표시 속성의 중복 오버라이드를 제거한다. 맵 배치·충돌체·외부 에셋은 변경하지 않는다. 공격 재질/메시는 기존 OnDestroy, 임시 표시/마스크는 기존 효과 수명, 실제 경로 풀은 세션 씬 수명으로 정리한다. [디자인과 관리 경로](FieldIndicators.md).
+
+DEC-181 UI 경계/체력/예약 보완: 로비·인게임은 uGUI/TMP 프리팹을 한 번 생성하고 각 View가 이벤트로 텍스트·색·HP 비율·표시 상태를 갱신한다. LocalHudLayout은 화면 크기/안전 영역, 월드 오버레이는 LateUpdate의 카메라 추적을 담당한다. LocalHealthBarTicks는 동일 간격의 고정 눈금 mesh만 그린다. LocalHealthBarView가 현재 HP와 이번 페이즈의 잃은 HP를 별도 Image 범위로 갱신한다. BattlePlayback의 PhaseHealthLost는 공개 필터를 지난 큐에서 과잉 피해를 실제 HP로 제한해 누적하며 페이즈 결과 확인/Reset/완료에 비운다. 전투 판정에는 사용하지 않는다. LocalOrderMarkersView는 기존 발밑 명령 외에 목표 번호·행동 배지와 동일 타일 배치도 갱신한다. LocalTileHighlightsView는 선택한 확정 예약의 영역을 표시한다.
+
+DEC-182: LocalMechUiAuthoring.Accent는 독립 조작 패널/대화창에 상단 내부 3px의 짧은 장식선을 배치하고 옛 모달 선을 비활성화한다. LocalApPanel은 25개의 정식 AP 아이콘을 최대 두 줄의 GridLayoutGroup으로 배치하고 화면 크기에 맞춰 셀을 갱신한다. LocalHealthBarTicks의 틈은 불투명하며 칸 폭의 40%/로컬 최대 4를 사용한다. LocalUiPalette.Status/Timing은 본문과 공통 스펙/상단 상태의 색 기준이다.
+
+DEC-183·187: LocalRosterCard/LocalBaseStatusView는 연속 바를 사용하고 LocalHealthBarTicks를 비활성화한다. 전장/상세의 고정 눈금은 활성화하며 공통 LocalHealthBarView가 HP/피해 Image를 갱신한다. 피해 해제는 Image를 숨기고 폭을 0으로 바꾸며 남은 HP와 프레임은 유지한다.
+
+DEC-184: AP는 두 줄 대신 한 줄·5개 그룹이다. LocalApPanel.RefreshPipLayout이 기존 GridLayoutGroup 자동 배치를 끈 채 셀 크기/위치를 직접 정해 매 5개 뒤 간격을 넓히며 저작/런타임이 같은 배치 함수를 사용한다. LocalCompactHudAuthoring.ApGaugeSprite는 원본 AP의 알파 경계+2px rect를 ApGauge.asset에 저장한다. 이 Sprite는 원본 텍스처를 참조하므로 원본 PNG와 아이콘 시트의 256×256 규격은 바뀌지 않는다.
+
+DEC-187 구현 위치: LocalCompactHudAuthoring.HealthBar가 배경 아래의 기존 HP Image와 Phase damage fill Image, 고정 눈금, LocalHealthBarView 참조를 연결한다. LocalPlaytestBuilder.AttachHealthBar와 로스터/기지/선택 저작이 같은 경로를 사용한다. HP/피해는 Graphic mesh를 직접 생성하지 않는다. 실제 판정/공개 필터와 PhaseHealthLost의 페이즈 수명은 BattlePlayback에 남긴다.
