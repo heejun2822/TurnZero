@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -138,6 +139,112 @@ namespace TurnZero.Tests
             session.GetComponentInChildren<BattleAudio>().enabled = false;
             session.Events.Cue(new BattleCue { Kind = CueKind.Attack, ActorId = 1, SourceVisible = true });
             Assert.That(Playing(), Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator TimerSoundsWarnOnceAndTickWithoutRepeatingPausedReadyOrSkippedSeconds()
+        {
+            SetSecondsLeft(11);
+            session.Events.Pause();
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Warning), Is.Zero);
+
+            SetSecondsLeft(10);
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Warning), Is.EqualTo(1));
+            Assert.That(Playing().Single().clip, Is.SameAs(player.Library.Find(BattleSoundId.Warning).Clips[0]));
+            player.StopAll();
+            session.Events.Refresh();
+            yield return null;
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Warning), Is.EqualTo(1));
+            session.Events.Switch();
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Warning), Is.EqualTo(1), "Changing viewers must not repeat the warning.");
+
+            SetSecondsLeft(5);
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Countdown), Is.EqualTo(1));
+            player.StopAll();
+            session.Events.Refresh();
+            yield return null;
+            session.Events.Switch();
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Countdown), Is.EqualTo(1));
+
+            SetSecondsLeft(3);
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Countdown), Is.EqualTo(2), "Skipped seconds must not produce a burst.");
+            player.StopAll();
+            session.Events.Pause();
+            SetSecondsLeft(2);
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Countdown), Is.EqualTo(2));
+            session.Events.Pause();
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Countdown), Is.EqualTo(3));
+
+            player.StopAll();
+            session.Events.Ready();
+            player.StopAll();
+            SetSecondsLeft(1);
+            yield return null;
+            Assert.That(session.View.Ready, Is.True);
+            Assert.That(PlayCount(BattleSoundId.Countdown), Is.EqualTo(3));
+            session.Events.Ready();
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Countdown), Is.EqualTo(4));
+        }
+
+        [UnityTest]
+        public IEnumerator TimerWarningRearmsOnRestartAndOnTheNextTurn()
+        {
+            SetSecondsLeft(10);
+            session.Events.Pause();
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Warning), Is.EqualTo(1));
+            session.Restart();
+            session.enabled = true;
+            float until = Time.realtimeSinceStartup + 3;
+            while (session.View.Phase != BattlePhase.Planning && Time.realtimeSinceStartup < until)
+            {
+                yield return null;
+            }
+
+            Assert.That(session.View.Phase, Is.EqualTo(BattlePhase.Planning));
+            SetSecondsLeft(10);
+            player.StopAll();
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Warning), Is.EqualTo(2));
+            session.enabled = true;
+            session.Events.Resolve();
+            session.Events.Resolve();
+            until = Time.realtimeSinceStartup + 5;
+            while ((session.Running || session.View.Phase != BattlePhase.Planning) && Time.realtimeSinceStartup < until)
+            {
+                yield return null;
+            }
+
+            Assert.That(session.View.Turn, Is.EqualTo(2));
+            Assert.That(session.View.Phase, Is.EqualTo(BattlePhase.Planning));
+            SetSecondsLeft(10);
+            player.StopAll();
+            yield return null;
+            Assert.That(PlayCount(BattleSoundId.Warning), Is.EqualTo(3));
+        }
+
+        private void SetSecondsLeft(double seconds)
+        {
+            session.enabled = false;
+            FieldInfo clock = typeof(BattleSession).GetField("clock", BindingFlags.Instance | BindingFlags.NonPublic);
+            clock.SetValue(session, session.Match.Deadline - seconds);
+        }
+
+        private int PlayCount(BattleSoundId id)
+        {
+            FieldInfo field = typeof(LocalSoundPlayer).GetField("variants", BindingFlags.Instance | BindingFlags.NonPublic);
+            Dictionary<BattleSoundId, int> counts = (Dictionary<BattleSoundId, int>)field.GetValue(player);
+            return counts.TryGetValue(id, out int count) ? count : 0;
         }
 
         private AudioSource[] Playing()

@@ -3,6 +3,7 @@ namespace TurnZero
     public static class GameDefinitions
     {
         public const string LanguagePreference = "TurnZero.Language";
+        public const int PlanningWarningSeconds = 10;
         // Fixed match structure; editable balance values remain in GameRules and data assets.
         public const int PlayerCount = 2;
         public const int CharactersPerTeam = 5;
@@ -187,6 +188,7 @@ namespace TurnZero
         Pickup, Craft, Deploy, Complete, Destroy, Revive, Portal, Swap, Impact, FireImpact,
         VanguardMove, ShadeMove, PyreMove, BinderMove, DeadeyeMove,
         VanguardAttack, ShadeAttack, PyreAttack, BinderAttack, DeadeyeAttack,
-        VanguardSkill, ShadeSkill, PyreSkill, BinderSkill, DeadeyeSkill
+        VanguardSkill, ShadeSkill, PyreSkill, BinderSkill, DeadeyeSkill,
+        Countdown
     }
 }

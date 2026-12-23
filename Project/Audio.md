@@ -1,10 +1,10 @@
 # 전투·UI 효과음
 
-2026-12-17 / DEC-174 / R-UI-41. `External/Sci-Fi Game Sound Effects`의 600개 WAV와 `External/Imphenzia/Blasters`의 4,368개 WAV를 조사했다. 긴 앰비언스·괴물 음성·엔진 루프는 이번 전술 재생에 넣지 않는다. 메카·무기·에너지·UI에서 35개 상황에 사용할 52개 클립을 골랐다.
+2026-12-17 / DEC-174 / R-UI-41. `External/Sci-Fi Game Sound Effects`의 600개 WAV와 `External/Imphenzia/Blasters`의 4,368개 WAV를 조사했다. 긴 앰비언스·괴물 음성·엔진 루프는 이번 전술 재생에 넣지 않는다. 초기 메카·무기·에너지·UI의 35개 상황에 52개 클립을 선정했고, 2026-12-22 / DEC-179에서 마감 알림을 보완해 현재 36개 상황·53개 클립을 사용한다.
 
 ## 원본과 게임용 사본
 
-원본은 보존한다. `Tools/Audio/prepare_sfx.py`가 `Art/Audio/Sfx`에 mono·44.1kHz·16bit WAV 사본을 만든다. 선행 무음과 긴 꼬리를 줄이고 시작/끝 페이드와 피크/RMS 기준 레벨 보정을 적용한다. 사본 합계 약 2.56MiB이며 PCM float로 미리 푼 실행 메모리는 더 크다. 전체 원본 폴더가 이 용량으로 줄었다는 뜻이 아니다.
+원본은 보존한다. `Tools/Audio/prepare_sfx.py`가 `Art/Audio/Sfx`에 mono·44.1kHz·16bit WAV 사본을 만든다. 선행 무음과 긴 꼬리를 줄이고 시작/끝 페이드와 피크/RMS 기준 레벨 보정을 적용한다. 사본 합계 약 2.64MiB이며 PCM float로 미리 푼 실행 메모리는 더 크다. 전체 원본 폴더가 이 용량으로 줄었다는 뜻이 아니다.
 
 `Tools/Audio/SfxManifest.json`에 모든 원본 경로·잘라낸 시작/길이·피크·게임 사본·이벤트 ID·볼륨·최소 간격을 기록한다. 게임은 이 JSON이나 외부 원본을 런타임에 읽지 않고 `Data/BattleAudio.asset`의 AudioClip 참조를 사용한다. 짧은 사본은 DecompressOnLoad·PCM·preload로 임포트한다.
 
@@ -18,7 +18,8 @@
 | 대기 전환/지정 취소/준비 취소 | UI cancel_negative_03 |
 | AP 부족·잘못된 대상 등 | UI cancel_negative_07. 번역된 문장이 아닌 LocalMessage 키로 판별 |
 | 턴 시작/공개 페이즈 | UI notification_03 / blip_notification_02 |
-| 계획 마감 5초 | UI beep_button_02, 턴당 1회. 일시정지에서는 생략 |
+| 계획 마감 10초 | UI notification_04, 약 0.89초의 경고음. 턴당 1회 |
+| 마지막 5~1초 | UI beep_button_01, 약 0.064초의 짧은 비프를 표시 초마다 1회 |
 | 승리/패배/무승부 | confirm_upgrade_10 / cancel_negative_06 / 짧은 에너지 완료음 |
 | Vanguard 이동/공격/스킬 | servo_01/02 / Imphenzia Short Average LowMid·Mid / magic_spell_impulse_01/02 |
 | Shade 이동/공격/스킬 | motion_metal_01/02 / Imphenzia Short Average High_003/004 / energy_whoosh_03/04 |
@@ -44,6 +45,10 @@ Shade의 실제 은신 스킬은 Skill 대신 `STEALTH MOVE` 이동 큐를 사�
 - 2D 재생으로 카메라 줌 때문에 소리가 사라지지 않게 하고 공개 타일 기준 약한 좌우 패닝만 적용한다. OS/사용자의 AudioListener 음량·음소거는 바꾸지 않는다.
 - `BattleAudio`는 공개된 BattleView와 CueRequested/ImpactRequested만 소비한다. 숨은 발사자는 전용 무기음을 내지 않고 공개된 착탄만 일반 소리로 재생한다. 시야 밖 위치를 공간 오디오 좌표로 사용하지 않는다.
 - 빠른 재생·재시작·시점 변경·비활성화·씬 종료에 잔음을 정리하고 이벤트를 해제한다. 시점 변경 때 처음 관측한 상태의 과거 효과음을 재생하지 않는다.
+
+## 타이머 알림
+
+경고색과 알림은 공통 `GameDefinitions.PlanningWarningSeconds`(10초)를 사용한다. 화면의 올림 처리한 남은 초와 같은 기준으로 10초에 경고하고 5·4·3·2·1초에는 짧은 비프를 재생한다. 5초 이하에서 처음 준비에 들어가면 긴 경고음 대신 해당 초의 비프만 재생한다. 프레임 지연으로 지나간 초는 몰아서 재생하지 않는다. 같은 초의 UI 갱신·언어/시점 변경은 반복 재생하지 않으며 다음 턴·재시작에서 알림 상태를 초기화한다. 일시정지·자기 팀 준비 완료·시뮬레이션·배치/종료·0초에서는 새 알림을 재생하지 않는다. 시스템 그룹의 기존 우선순위·월드 효과음 덕킹을 재사용하며 사용자 음량은 바꾸지 않는다. [후속 화면·사운드·검증](../output/hud-countdown/2026-12-22/README.md).
 
 ## 관리 지점
 

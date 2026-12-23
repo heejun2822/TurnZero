@@ -1,0 +1,38 @@
+[
+  {
+    "Id": "Warning",
+    "Group": "System",
+    "Volume": 0.45,
+    "MinimumInterval": 1,
+    "Paths": [
+      "Assets/ProjectFiles/Art/Audio/Sfx/Warning-1.wav"
+    ],
+    "Sources": [
+      {
+        "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_notification_04.wav",
+        "SourceSeconds": 1.0,
+        "StartSeconds": 0.0,
+        "Seconds": 0.8896371882086168,
+        "Peak": 0.72
+      }
+    ]
+  },
+  {
+    "Id": "Countdown",
+    "Group": "System",
+    "Volume": 0.4,
+    "MinimumInterval": 0.65,
+    "Paths": [
+      "Assets/ProjectFiles/Art/Audio/Sfx/Countdown-1.wav"
+    ],
+    "Sources": [
+      {
+        "Source": "TurnZero/Assets/External/Sci-Fi Game Sound Effects/UI/scifi_game_ui_beep_button_01.wav",
+        "SourceSeconds": 0.06349206349206349,
+        "StartSeconds": 0.0,
+        "Seconds": 0.06349206349206349,
+        "Peak": 0.7180480871828034
+      }
+    ]
+  }
+]

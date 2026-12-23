@@ -6,6 +6,8 @@ namespace TurnZero
     // Translates published replay/UI state into sound without reading hidden match entities.
     public sealed class BattleAudio : MonoBehaviour
     {
+        private const int CountdownSeconds = 5;
+
         [SerializeField]
         private LocalSoundPlayer player;
         private BattleSession session;
@@ -17,6 +19,8 @@ namespace TurnZero
         private int phase = -1;
         private bool finished;
         private bool warned;
+        private int warningTurn = -1;
+        private int countdownSecond = -1;
         private readonly Dictionary<int, int> health = new Dictionary<int, int>();
         private readonly Dictionary<int, bool> structures = new Dictionary<int, bool>();
         private readonly Dictionary<int, GridCell> items = new Dictionary<int, GridCell>();
@@ -59,7 +63,10 @@ namespace TurnZero
                 turn = newMatch ? 0 : view.Turn;
                 phase = newMatch ? -1 : session.PlaybackPhase;
                 finished = false;
-                warned = false;
+                if (newMatch)
+                {
+                    warningTurn = -1;
+                }
             }
 
             if (session.Running && session.IsFastForwarding)
@@ -71,7 +78,6 @@ namespace TurnZero
             if (view.Turn != turn)
             {
                 turn = view.Turn;
-                warned = false;
                 phase = -1;
                 stealthStarted.Clear();
                 if (view.Phase == BattlePhase.TurnStart || view.Phase == BattlePhase.Planning)
@@ -271,11 +277,38 @@ namespace TurnZero
 
         private void Update()
         {
-            if (session != null && !warned && !session.Paused && !session.Running &&
-                session.View.Phase == BattlePhase.Planning && session.SecondsLeft > 0 && session.SecondsLeft <= 5)
+            if (session == null)
+            {
+                return;
+            }
+
+            BattleView view = session.View;
+            if (warningTurn != view.Turn)
+            {
+                warningTurn = view.Turn;
+                warned = false;
+                countdownSecond = -1;
+            }
+
+            int seconds = Mathf.CeilToInt((float)session.SecondsLeft);
+            if (session.Paused || session.Running || view.Phase != BattlePhase.Planning || view.Ready || seconds <= 0)
+            {
+                return;
+            }
+
+            if (!warned && seconds <= GameDefinitions.PlanningWarningSeconds)
             {
                 warned = true;
-                player.Play(BattleSoundId.Warning);
+                if (seconds > CountdownSeconds)
+                {
+                    player.Play(BattleSoundId.Warning);
+                }
+            }
+
+            if (seconds <= CountdownSeconds && countdownSecond != seconds)
+            {
+                countdownSecond = seconds;
+                player.Play(BattleSoundId.Countdown);
             }
         }
 

@@ -50,6 +50,9 @@ namespace TurnZero
             timerText.text = phase == BattlePhase.Planning
                 ? $"{seconds / 60:00}:{seconds % 60:00}"
                 : phase == BattlePhase.TurnStart ? GameText.Get("ui.get_ready") : "--";
+            timerText.color = phase == BattlePhase.Planning && seconds <= GameDefinitions.PlanningWarningSeconds
+                ? LocalUiPalette.Enemy
+                : LocalUiPalette.Text;
         }
     }
 }
