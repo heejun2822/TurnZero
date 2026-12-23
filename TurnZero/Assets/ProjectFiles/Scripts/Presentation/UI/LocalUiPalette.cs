@@ -5,13 +5,17 @@ namespace TurnZero
     // Shared display colours for the lobby and the compact tactical HUD.
     public static class LocalUiPalette
     {
-        public static readonly Color Panel = new Color(0.055f, 0.085f, 0.115f, 1);
-        public static readonly Color Inset = new Color(0.035f, 0.060f, 0.085f, 0.96f);
-        public static readonly Color Raised = new Color(0.095f, 0.145f, 0.185f, 0.98f);
-        public static readonly Color Edge = new Color(0.27f, 0.36f, 0.42f, 0.68f);
-        public static readonly Color Frame = new Color(0.45f, 0.53f, 0.58f);
+        public static readonly Color Panel = new Color(0.065f, 0.075f, 0.09f, 1);
+        public static readonly Color Inset = new Color(0.035f, 0.043f, 0.055f, 0.96f);
+        public static readonly Color Raised = new Color(0.12f, 0.135f, 0.15f, 0.98f);
+        public static readonly Color Edge = new Color(0.32f, 0.35f, 0.39f, 0.68f);
+        public static readonly Color Frame = new Color(0.54f, 0.58f, 0.62f);
+        public static readonly Color Primary = new Color(0.82f, 0.85f, 0.88f);
+        public static readonly Color Focus = new Color(0.96f, 0.97f, 0.98f);
         public static readonly Color Text = new Color(0.89f, 0.94f, 0.96f);
-        public static readonly Color Muted = new Color(0.54f, 0.65f, 0.71f);
+        public static readonly Color Muted = new Color(0.60f, 0.63f, 0.67f);
+        public static readonly Color Status = new Color(173 / 255f, 143 / 255f, 230 / 255f);
+        public static readonly Color Timing = new Color(143 / 255f, 182 / 255f, 1);
         public static readonly Color Ally = new Color(0.24f, 0.78f, 0.77f);
         public static readonly Color Enemy = new Color(0.93f, 0.38f, 0.38f);
         public static readonly Color Target = new Color(0.40f, 0.88f, 0.91f);

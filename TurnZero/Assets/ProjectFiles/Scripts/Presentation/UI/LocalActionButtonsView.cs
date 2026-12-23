@@ -96,11 +96,12 @@ namespace TurnZero
                 bool highlighted = own && (int)reserved == (revive ? (int)BattleAction.Revive : i) && !craft;
                 bool targeting = edit && session.Armed &&
                     session.Action == (revive ? BattleAction.Revive : (BattleAction)i) && !craft;
-                Color targetingColor = LocalUiPalette.Target;
+                Color targetingColor = LocalUiPalette.Focus;
                 borders[i].color = targeting ? targetingColor :
                     highlighted ? LocalUiPalette.Reserved : LocalUiPalette.Frame;
-                actionLabels[i].color = targeting ? targetingColor : Color.white;
-                actionIcons[i].color = highlighted ? LocalUiPalette.Reserved : LocalUiPalette.Text;
+                actionLabels[i].color = targeting ? targetingColor : LocalUiPalette.Text;
+                actionIcons[i].color = targeting ? targetingColor :
+                    highlighted ? LocalUiPalette.Reserved : LocalUiPalette.Text;
                 bool canRevive = revive && own && unit.DiedTurn < view.Turn && view.OwnBase.Health > 0;
                 actionButtons[i].interactable = edit && affordable && !rooted &&
                     (i == (int)BattleAction.Wait || canRevive || unit.Alive && (craft || spec != null && unit.ReadyOn[i] <= view.Turn));

@@ -81,8 +81,8 @@ namespace TurnZero
 
                 if (i < fieldFrames.Length)
                 {
-                    fieldFrames[i].color = session.Setup.MapIndex == i ? LocalUiPalette.Ally : LocalUiPalette.Edge;
-                    fieldLabels[i].color = session.Setup.MapIndex == i ? LocalUiPalette.Target : LocalUiPalette.Text;
+                    fieldFrames[i].color = session.Setup.MapIndex == i ? LocalUiPalette.Focus : LocalUiPalette.Edge;
+                    fieldLabels[i].color = session.Setup.MapIndex == i ? LocalUiPalette.Focus : LocalUiPalette.Text;
                 }
             }
 

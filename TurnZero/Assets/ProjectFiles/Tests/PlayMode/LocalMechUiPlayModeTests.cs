@@ -47,7 +47,7 @@ namespace TurnZero.Tests
             Button field = Button("Battlefield 2");
             field.onClick.Invoke();
             Assert.That(lobby.Setup.MapIndex, Is.EqualTo(1));
-            Assert.That(field.transform.Find("Tech frame").GetComponent<Image>().color, Is.EqualTo(LocalUiPalette.Ally));
+            Assert.That(field.transform.Find("Tech frame").GetComponent<Image>().color, Is.EqualTo(LocalUiPalette.Focus));
             Assert.That(Button("Battlefield 1").transform.Find("Tech frame").GetComponent<Image>().color, Is.EqualTo(LocalUiPalette.Edge));
             TMP_Text[] labels = lobby.GetComponentsInChildren<TMP_Text>(true).Where(label => label.name == "Unit summary").ToArray();
             Assert.That(labels.Length, Is.EqualTo(GameDefinitions.CharactersPerTeam));

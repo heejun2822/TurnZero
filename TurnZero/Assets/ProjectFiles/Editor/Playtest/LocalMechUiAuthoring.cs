@@ -361,21 +361,24 @@ namespace TurnZero.Editor
             {
                 return;
             }
-            Surface(image.rectTransform, primary ? LocalUiPalette.Ally : LocalUiPalette.Raised,
+            Surface(image.rectTransform, primary ? LocalUiPalette.Primary : LocalUiPalette.Raised,
                 !button.name.StartsWith("Action ", StringComparison.Ordinal));
             ColorBlock colors = button.colors;
             colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1.16f, 1.19f, 1.20f);
-            colors.selectedColor = Color.white;
-            colors.pressedColor = new Color(0.72f, 0.87f, 0.89f);
-            colors.disabledColor = new Color(0.42f, 0.49f, 0.54f, 0.70f);
+            colors.highlightedColor = new Color(1.35f, 1.35f, 1.35f);
+            colors.selectedColor = new Color(1.22f, 1.22f, 1.22f);
+            colors.pressedColor = new Color(0.76f, 0.76f, 0.76f);
+            colors.disabledColor = new Color(0.42f, 0.42f, 0.42f, 0.70f);
             colors.fadeDuration = 0.09f;
             button.colors = colors;
-            if (primary)
+            TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
+            if (text != null)
             {
-                TMP_Text text = button.GetComponentInChildren<TMP_Text>(true);
-                text.color = LocalUiPalette.Inset;
-                text.fontStyle = FontStyles.Bold;
+                text.color = primary ? LocalUiPalette.Inset : LocalUiPalette.Text;
+                if (primary)
+                {
+                    text.fontStyle = FontStyles.Bold;
+                }
             }
         }
 
@@ -430,7 +433,11 @@ namespace TurnZero.Editor
 
         private static void Accent(RectTransform root)
         {
-            Rule(root, "Tech accent", 0.035f, 0.997f, 0.19f, LocalUiPalette.Ally);
+            Rule(root, "Tech accent", 0.035f, 1, 0.19f, LocalUiPalette.Frame);
+            RectTransform rect = (RectTransform)root.Find("Tech accent");
+            rect.pivot = new Vector2(0.5f, 1);
+            rect.anchoredPosition = new Vector2(0, -3);
+            rect.gameObject.SetActive(true);
         }
 
         private static void Rule(Transform parent, string name, float left, float y, float right, Color color)

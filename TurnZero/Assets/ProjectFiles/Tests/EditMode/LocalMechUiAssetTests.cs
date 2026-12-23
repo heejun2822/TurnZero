@@ -48,6 +48,7 @@ namespace TurnZero.Tests
                 }
 
                 Button start = root.GetComponentsInChildren<Button>(true).Single(button => button.name == "Start deployment");
+                Assert.That(Vector4.Distance(start.targetGraphic.color, LocalUiPalette.Primary), Is.LessThan(0.001f));
                 Assert.That(start.GetComponentInChildren<TMP_Text>().color.grayscale,
                     Is.LessThan(start.targetGraphic.color.grayscale * 0.4f), "Bright primary buttons need a dark label.");
                 foreach (Image decoration in root.GetComponentsInChildren<Image>(true).Where(image => image.name == "Tech frame"))
