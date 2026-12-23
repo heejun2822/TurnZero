@@ -810,6 +810,42 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator ReservedTargetsIdentifyTheirActorAndActionAndStackAtSharedTiles()
+        {
+            GridCell target = session.View.FindUnit(1).Cell;
+            foreach (int id in new[] { 1, 2 })
+            {
+                session.Events.Select(id);
+                session.Events.SetAction(BattleAction.Attack);
+                session.Events.Tile(target);
+                Assert.That(session.View.FindOrder(id), Is.Not.Null, session.Message);
+            }
+            session.Events.Select(1);
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            LocalOrderMarkersView orders = session.GetComponentInChildren<LocalOrderMarkersView>();
+            RectTransform first = (RectTransform)orders.transform.Find("Reserved targets/Order target 1");
+            RectTransform second = (RectTransform)orders.transform.Find("Reserved targets/Order target 3");
+            Assert.That(first.gameObject.activeSelf, Is.True);
+            Assert.That(second.gameObject.activeSelf, Is.True);
+            Assert.That(first.GetComponentInChildren<TMPro.TMP_Text>().text, Is.EqualTo("#1"));
+            Assert.That(second.GetComponentInChildren<TMPro.TMP_Text>().text, Is.EqualTo("#2"));
+            Assert.That(second.anchoredPosition.y - first.anchoredPosition.y, Is.GreaterThan(25));
+            Assert.That(first.GetComponent<Image>().color, Is.EqualTo(LocalUiPalette.Reserved));
+            Image expected = session.GetComponentInChildren<LocalActionButtonsView>()
+                .GetComponentsInChildren<Image>(true).Single(image => image.name == "Action icon" && image.transform.parent.name == "Action Attack");
+            Assert.That(first.transform.Find("Target action").GetComponent<Image>().sprite, Is.SameAs(expected.sprite));
+            session.Events.SetAction(BattleAction.Wait);
+            yield return null;
+            Assert.That(first.gameObject.activeSelf, Is.False);
+            Assert.That(second.gameObject.activeSelf, Is.True);
+            session.Events.Switch();
+            yield return null;
+            Assert.That(orders.transform.Find("Reserved targets").GetComponentsInChildren<Image>().Length, Is.Zero);
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator WorldHealthTicksFollowMaximumAndEmphasizeEveryFiveHealth()
         {
             LocalActorHealthView bar = session.GetComponentInChildren<LocalActorsView>().FindActor(1)

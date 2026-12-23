@@ -500,6 +500,10 @@ namespace TurnZero.Editor
 
             foreach (Transform child in view.transform)
             {
+                if (!child.name.StartsWith("World order ", StringComparison.Ordinal))
+                {
+                    continue;
+                }
                 ((RectTransform)child).sizeDelta = new Vector2(64, 20);
                 child.GetComponentInChildren<TMP_Text>(true).fontSize = 11;
             }
@@ -528,6 +532,30 @@ namespace TurnZero.Editor
                 view = root.gameObject.AddComponent<LocalOrderMarkersView>();
             }
             LocalPlaytestBuilder.Wire(view, ("icons", icons), ("markers", markers), ("pictures", pictures), ("costs", costs));
+            RectTransform targetRoot = Rect(root, "Reserved targets", 0, 0, 1, 1);
+            RectTransform[] targets = new RectTransform[GameDefinitions.CharactersPerTeam * 2];
+            Image[] targetPictures = new Image[targets.Length];
+            TMP_Text[] targetNumbers = new TMP_Text[targets.Length];
+            Image[] targetFrames = new Image[targets.Length];
+            for (int i = 0; i < targets.Length; i++)
+            {
+                targets[i] = Box(targetRoot, "Order target " + (i + 1), LocalUiPalette.Frame, 0.5f, 0.5f, 0.5f, 0.5f);
+                targets[i].sizeDelta = new Vector2(58, 24);
+                targetFrames[i] = targets[i].GetComponent<Image>();
+                targetFrames[i].raycastTarget = false;
+                RectTransform inner = Box(targets[i], "Target surface", LocalUiPalette.Panel, 0, 0, 1, 1);
+                inner.GetComponent<Image>().raycastTarget = false;
+                inner.GetComponent<Outline>().enabled = false;
+                targetFrames[i].GetComponent<Outline>().enabled = false;
+                inner.offsetMin = new Vector2(2, 2);
+                inner.offsetMax = new Vector2(-2, -2);
+                inner.SetAsFirstSibling();
+                targetNumbers[i] = Label(targets[i], "Target number", "", 13, 0.08f, 0.08f, 0.53f, 0.92f);
+                targetPictures[i] = Picture(targets[i], "Target action", icons.Get(HudIcon.Attack), 0.56f, 0.12f, 0.91f, 0.88f);
+                targets[i].gameObject.SetActive(false);
+            }
+            LocalPlaytestBuilder.Wire(view, ("targets", targets), ("targetPictures", targetPictures),
+                ("targetNumbers", targetNumbers), ("targetFrames", targetFrames));
             LocalPlaytestBuilder.Wire(hud, ("orderMarkers", view));
         }
 

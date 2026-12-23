@@ -71,7 +71,35 @@ namespace TurnZero
 
             foreach (BattleOrder order in view.Orders)
             {
-                reservedTargets.Add(order.Target);
+                if (order.Action != BattleAction.Wait)
+                {
+                    reservedTargets.Add(order.Target);
+                    BattleUnit owner = view.FindUnit(order.UnitId);
+                    if (order.Action == BattleAction.Equipment && owner != null && owner.Equipment >= 0 &&
+                        rules.Equipment[owner.Equipment].Effect == EquipmentEffect.Portal)
+                    {
+                        reservedTargets.Add(order.Exit);
+                    }
+                }
+            }
+
+            BattleOrder selectedOrder = selected == null ? null : view.FindOrder(selected.Id);
+            bool showReservation = view.Phase == BattlePhase.Planning && selected != null && selected.Owner == view.Player &&
+                !session.Armed && selectedOrder != null &&
+                selectedOrder.Action != BattleAction.Move && selectedOrder.Action != BattleAction.Wait &&
+                selectedOrder.Action != BattleAction.Revive;
+            if (showReservation)
+            {
+                ActionSpec reservedSpec = BattleCommands.Spec(rules, selected, selectedOrder.Action);
+                if (reservedSpec != null)
+                {
+                    bool damageArea = selectedOrder.Action == BattleAction.Attack || selectedOrder.Action == BattleAction.Skill;
+                    bool beaconArea = selectedOrder.Action == BattleAction.Equipment && selected.Equipment >= 0 &&
+                        rules.Equipment[selected.Equipment].Effect == EquipmentEffect.Beacon;
+                    attackPreview.UnionWith(damageArea
+                        ? BattleCombat.EffectArea(rules, selectedOrder.Target, reservedSpec.Area)
+                        : BattleVisibility.Area(rules, selectedOrder.Target, beaconArea ? reservedSpec.Area : 0));
+                }
             }
 
             if (planning && session.Armed && swapping)
@@ -171,6 +199,13 @@ namespace TurnZero
                         indicator = FieldIndicatorKind.Effect;
                         targeted = session.HoverCell == cell;
                     }
+                }
+
+                if (showReservation && attackPreview.Contains(cell))
+                {
+                    highlight = LocalFieldIndicatorStyle.Effect;
+                    indicator = FieldIndicatorKind.Effect;
+                    targeted = selectedOrder.Target == cell;
                 }
 
                 bool reserved = reservedTargets.Contains(cell);
