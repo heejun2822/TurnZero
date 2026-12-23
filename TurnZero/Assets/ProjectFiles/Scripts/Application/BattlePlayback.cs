@@ -11,6 +11,7 @@ namespace TurnZero
         private readonly BattleConfiguration configuration;
         private readonly BattleEvents events;
         private readonly HashSet<int> activeActors = new HashSet<int>();
+        private readonly Dictionary<int, int> phaseHealthLoss = new Dictionary<int, int>();
         private readonly Dictionary<int, BattleMovementSegment> movements = new Dictionary<int, BattleMovementSegment>();
         private readonly List<BattleMovementTrace>[] movementHistory = { new List<BattleMovementTrace>(), new List<BattleMovementTrace>() };
 
@@ -34,6 +35,7 @@ namespace TurnZero
             Phase = -1;
             PhaseStarting = false;
             activeActors.Clear();
+            phaseHealthLoss.Clear();
             movements.Clear();
             ClearMovementHistory();
             Revision++;
@@ -52,6 +54,11 @@ namespace TurnZero
         public bool TryGetMovement(int id, out BattleMovementSegment segment)
         {
             return movements.TryGetValue(id, out segment);
+        }
+
+        public int PhaseHealthLost(int id)
+        {
+            return phaseHealthLoss.TryGetValue(id, out int damage) ? damage : 0;
         }
 
         public static string PhaseTitle(int phase)
@@ -76,6 +83,8 @@ namespace TurnZero
             float movementEndsAt = 0;
             bool movementClockRunning = false;
             ClearMovementHistory();
+
+            phaseHealthLoss.Clear();
 
             for (int index = 0; index < timeline.Steps.Count; index++)
             {
@@ -125,6 +134,7 @@ namespace TurnZero
                         movementClockRunning = true;
                         foreach (BattleCue cue in cues)
                         {
+                            RecordHealthLoss(cue);
                             events.Cue(cue);
                         }
 
@@ -172,6 +182,7 @@ namespace TurnZero
                         bool attack = cue.Kind == CueKind.Attack || cue.Kind == CueKind.Skill;
                         yield return Delay(attack ? configuration.ActionSeconds * 0.5f : configuration.ActionSeconds);
                         int damage = VisibleDamage(Display, cue);
+                        RecordHealthLoss(cue);
                         step.ApplyCue(Display, cue, rules);
 
                         if (attack)
@@ -223,6 +234,8 @@ namespace TurnZero
                     announce(new LocalMessage("message.phase_complete", PhaseMessage(Phase)));
                     Refresh();
                     yield return Delay(configuration.ResultHoldSeconds);
+                    phaseHealthLoss.Clear();
+                    Refresh();
                     movementClockRunning = false;
                     movements.Clear();
                 }
@@ -231,6 +244,7 @@ namespace TurnZero
             activeActors.Clear();
             movements.Clear();
             Display = null;
+            phaseHealthLoss.Clear();
             Phase = -1;
             PhaseStarting = false;
             Revision++;
@@ -345,6 +359,30 @@ namespace TurnZero
             }
 
             MovementRevision++;
+        }
+
+        private void RecordHealthLoss(BattleCue cue)
+        {
+            // Cues have already been filtered for the current viewer.
+            foreach (KeyValuePair<int, int> hit in cue.UnitDamage)
+            {
+                BattleUnit unit = Display.Units.Find(value => value.Id == hit.Key);
+                AddHealthLoss(hit.Key, unit?.Health ?? 0, hit.Value);
+            }
+
+            for (int owner = 0; owner < GameDefinitions.PlayerCount; owner++)
+            {
+                AddHealthLoss(GameDefinitions.FirstBaseId + owner, Display.Bases[owner].Health, cue.BaseDamage[owner]);
+            }
+        }
+
+        private void AddHealthLoss(int id, int health, int damage)
+        {
+            int lost = Math.Min(Math.Max(0, health), Math.Max(0, damage));
+            if (lost > 0)
+            {
+                phaseHealthLoss[id] = PhaseHealthLost(id) + lost;
+            }
         }
 
         private static int VisibleDamage(MatchState display, BattleCue cue)

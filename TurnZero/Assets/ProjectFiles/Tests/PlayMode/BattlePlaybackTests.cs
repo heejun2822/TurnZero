@@ -52,6 +52,40 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator PhaseHealthLossAccumulatesClampsToActualHealthAndClearsWithoutPublishingHiddenDamage()
+        {
+            BattleTimeline timeline = AttackTimeline(3, 2, 99);
+            ResolutionStep step = timeline.Steps[0];
+            GridCell hidden = new GridCell(session.Rules.Width - 1, session.Rules.Height - 1);
+            step.Before.Units.Find(unit => unit.Id == 7).Cell = hidden;
+            step.After.Units.Find(unit => unit.Id == 7).Cell = hidden;
+            step.Cues[0].UnitDamage[7] = 5;
+            step.After.Units.Find(unit => unit.Id == 7).Health -= 5;
+            BattleEvents events = new BattleEvents();
+            BattlePlayback replay = new BattlePlayback(configuration, events);
+            List<int> losses = new List<int>();
+            bool clearedWhileStillShowingPhase = false;
+            events.ImpactRequested += (cue, damage) =>
+            {
+                losses.Add(replay.PhaseHealthLost(6));
+                Assert.That(replay.PhaseHealthLost(7), Is.Zero);
+            };
+            events.Changed += () =>
+            {
+                if (losses.Count == 3 && replay.Display != null && replay.PhaseHealthLost(6) == 0)
+                {
+                    clearedWhileStillShowingPhase = true;
+                }
+            };
+            yield return replay.Play(timeline, session.Rules, 0, false, _ => { });
+            CollectionAssert.AreEqual(new[] { 3, 5, session.Rules.Characters[0].Health }, losses);
+            Assert.That(clearedWhileStillShowingPhase, Is.True);
+            Assert.That(replay.PhaseHealthLost(6), Is.Zero);
+            replay.Reset();
+            Assert.That(replay.PhaseHealthLost(6), Is.Zero);
+        }
+
+        [UnityTest]
         public IEnumerator ActingActorsExcludePersistentAndHiddenSourcesAndClearOnFastForwardAndCompletion()
         {
             BattleTimeline timeline = AttackTimeline(0, 0, 0);

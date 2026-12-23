@@ -1,0 +1,111 @@
+{
+  "status": "completed",
+  "duration": 29.32,
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.ActingActorsExcludePersistentAndHiddenSourcesAndClearOnFastForwardAndCompletion",
+      "Status": "Passed",
+      "Duration": 7.182699,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.EmptyAndHiddenPhasesSkipWaitsButKeepStateAndRevealAllPlayback",
+      "Status": "Passed",
+      "Duration": 1.2179707,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.FastForwardKeepsOnlyEachPlayersObservedMovementEndpoints",
+      "Status": "Passed",
+      "Duration": 1.168677,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.FastForwardSkipsNewWaitsAndKeepsTheSameOrderedDamage",
+      "Status": "Passed",
+      "Duration": 1.3911262,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.HitsUpdateHealthAtImpactAndHoldEachResultBeforeTheNextAttack",
+      "Status": "Passed",
+      "Duration": 2.0826984,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.MissesHiddenTargetsAndAlreadyDepletedTargetsDoNotEmitHits",
+      "Status": "Passed",
+      "Duration": 1.9110924,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.MovementOverviewPrefersAnObservedContactOverMoreAllies",
+      "Status": "Passed",
+      "Duration": 1.3792463,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.MovementSegmentsShareAClockAndNeverAnticipateAHiddenEnemyTurn",
+      "Status": "Passed",
+      "Duration": 1.4944019,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.OnlyVisiblePhasesAreIntroducedOnceBeforeTheirActions",
+      "Status": "Passed",
+      "Duration": 1.6254082,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.PhaseHealthLossAccumulatesClampsToActualHealthAndClearsWithoutPublishingHiddenDamage",
+      "Status": "Passed",
+      "Duration": 1.7282797,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.PlaybackBlendsIntoThePublicShotAndBackToTheManualPose",
+      "Status": "Passed",
+      "Duration": 3.5484379,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.SessionShowsPhaseBannerAndHeaderThenClearsThemAfterResolution",
+      "Status": "Passed",
+      "Duration": 1.4642542,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.TurnWrapRewardStillShowsItsPhaseAndAppliesAP",
+      "Status": "Passed",
+      "Duration": 1.1237068,
+      "Message": null,
+      "StackTrace": null
+    },
+    {
+      "FullName": "TurnZero.Tests.BattlePlaybackTests.VisibleHitShakesTheCameraAndRestartClearsPlaybackAndShake",
+      "Status": "Passed",
+      "Duration": 1.8615832,
+      "Message": null,
+      "StackTrace": null
+    }
+  ]
+}

@@ -95,6 +95,11 @@ namespace TurnZero
             return replay.TryGetMovement(id, out segment);
         }
 
+        public int PhaseHealthLost(int id)
+        {
+            return replay.PhaseHealthLost(id);
+        }
+
         public bool CanAffordAction(BattleAction action)
         {
             BattleUnit unit = Selected;
