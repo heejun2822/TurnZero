@@ -1,0 +1,114 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "console get",
+    "parameters": {
+      "level": "warn",
+      "tail": "8"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 992,
+          "timestampUtc": "2026-12-23T02:06:41.7917637Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 993,
+          "timestampUtc": "2026-12-23T02:06:41.7983007Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 994,
+          "timestampUtc": "2026-12-23T02:06:41.7998048Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 1006,
+          "timestampUtc": "2026-12-23T02:08:44.1449278Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Animator is not playing an AnimatorController",
+          "stackTrace": "UnityEngine.Animator:HasState (int,int)\nTurnZero.Tests.BattlePresentationTests/<>c:<WalkingCycleAndBodyTurnContinueAcrossALogicalCorner>b__22_0 (UnityEngine.Animator) (at Assets/ProjectFiles/Tests/PlayMode/BattlePresentationTests.cs:683)\nSystem.Linq.Enumerable:Single<UnityEngine.Animator> (System.Collections.Generic.IEnumerable`1<UnityEngine.Animator>,System.Func`2<UnityEngine.Animator, bool>)\nTurnZero.Tests.BattlePresentationTests/<WalkingCycleAndBodyTurnContinueAcrossALogicalCorner>d__22:MoveNext () (at Assets/ProjectFiles/Tests/PlayMode/BattlePresentationTests.cs:683)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\n",
+          "seeded": false
+        },
+        {
+          "seq": 1007,
+          "timestampUtc": "2026-12-23T02:08:44.1464365Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Animator is not playing an AnimatorController",
+          "stackTrace": "UnityEngine.Animator:HasState (int,int)\nTurnZero.Tests.BattlePresentationTests/<>c:<WalkingCycleAndBodyTurnContinueAcrossALogicalCorner>b__22_0 (UnityEngine.Animator) (at Assets/ProjectFiles/Tests/PlayMode/BattlePresentationTests.cs:683)\nSystem.Linq.Enumerable:Single<UnityEngine.Animator> (System.Collections.Generic.IEnumerable`1<UnityEngine.Animator>,System.Func`2<UnityEngine.Animator, bool>)\nTurnZero.Tests.BattlePresentationTests/<WalkingCycleAndBodyTurnContinueAcrossALogicalCorner>d__22:MoveNext () (at Assets/ProjectFiles/Tests/PlayMode/BattlePresentationTests.cs:683)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\n",
+          "seeded": false
+        },
+        {
+          "seq": 1012,
+          "timestampUtc": "2026-12-23T02:13:35.4208243Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 1013,
+          "timestampUtc": "2026-12-23T02:13:35.4228314Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 1014,
+          "timestampUtc": "2026-12-23T02:13:35.4238311Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        }
+      ],
+      "cursor": 1022,
+      "session": "2c25fd2be16d49a39aa4ad753f8e2a1a",
+      "returned": 8,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 16,
+        "warn": 446,
+        "log": 384
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-12-23T02:16:55.1427337Z",
+        "ageMs": 201,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "consoleLogs": 6,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

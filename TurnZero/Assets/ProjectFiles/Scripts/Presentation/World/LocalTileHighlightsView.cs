@@ -51,6 +51,8 @@ namespace TurnZero
                 (session.Action == BattleAction.Move ||
                 session.Action == BattleAction.Skill &&
                 rules.Characters[selected.Slot].SkillEffect == SkillEffect.StealthMove);
+            bool drawingPath = planning && !session.Running && selected.Alive && session.PathPreview.Count > 0;
+            GridCell? targetCell = drawingPath ? session.PathPreview[session.PathPreview.Count - 1] : session.HoverCell;
             HashSet<GridCell> reachable = planning && session.Armed && moving
                 ? session.Match.Reachable(selected.Id, session.Action == BattleAction.Skill)
                 : null;
@@ -85,7 +87,7 @@ namespace TurnZero
 
             BattleOrder selectedOrder = selected == null ? null : view.FindOrder(selected.Id);
             bool showReservation = view.Phase == BattlePhase.Planning && selected != null && selected.Owner == view.Player &&
-                !session.Armed && selectedOrder != null &&
+                !session.Armed && !drawingPath && selectedOrder != null &&
                 selectedOrder.Action != BattleAction.Move && selectedOrder.Action != BattleAction.Wait &&
                 selectedOrder.Action != BattleAction.Revive;
             if (showReservation)
@@ -177,7 +179,7 @@ namespace TurnZero
                         bool placing = session.Action == BattleAction.Revive || session.Action == BattleAction.Equipment;
                         highlight = placing ? LocalFieldIndicatorStyle.Placement : LocalFieldIndicatorStyle.Range;
                         indicator = placing ? FieldIndicatorKind.Placement : FieldIndicatorKind.Range;
-                        targeted = session.HoverCell == cell;
+                        targeted = targetCell == cell;
                     }
 
                     int previewRadius = spec == null ? 0 : spec.Area;
@@ -197,7 +199,7 @@ namespace TurnZero
                     {
                         highlight = LocalFieldIndicatorStyle.Effect;
                         indicator = FieldIndicatorKind.Effect;
-                        targeted = session.HoverCell == cell;
+                        targeted = targetCell == cell;
                     }
                 }
 
@@ -206,6 +208,13 @@ namespace TurnZero
                     highlight = LocalFieldIndicatorStyle.Effect;
                     indicator = FieldIndicatorKind.Effect;
                     targeted = selectedOrder.Target == cell;
+                }
+
+                if (drawingPath && targetCell == cell)
+                {
+                    highlight = LocalFieldIndicatorStyle.Range;
+                    indicator = FieldIndicatorKind.Range;
+                    targeted = true;
                 }
 
                 bool reserved = reservedTargets.Contains(cell);

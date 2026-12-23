@@ -1,0 +1,29 @@
+{
+  "verified_at_kst": "2026-12-23T11:15:35.787241+09:00",
+  "runs": [
+    {
+      "file": "drag.json",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "duration": 4.61
+    },
+    {
+      "file": "presentation.json",
+      "summary": {
+        "total": 19,
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "duration": 30.87
+    }
+  ],
+  "passed": 20,
+  "scope": "One real mouse/touch drag fixture plus the 19 presentation regression cases. No new full-suite, device or player-build run."
+}

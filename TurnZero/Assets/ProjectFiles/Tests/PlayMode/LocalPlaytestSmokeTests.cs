@@ -943,7 +943,9 @@ namespace TurnZero.Tests
             try
             {
                 session.Events.Select(5, true);
-                session.Events.SetAction(BattleAction.Wait);
+                session.Events.SetAction(BattleAction.Attack);
+                session.Events.Tile(session.Selected.Cell);
+                Assert.That(session.View.FindOrder(5)?.Action, Is.EqualTo(BattleAction.Attack));
                 yield return null;
                 yield return null;
 
@@ -971,6 +973,7 @@ namespace TurnZero.Tests
                     yield return null;
 
                     Assert.That(session.PathPreview.Count, Is.EqualTo(Mathf.Min(step, maximum)));
+                    AssertDragTargetAt(new GridCell(start.X, start.Y + Mathf.Min(step, maximum)));
                 }
 
                 point = rig.Camera.WorldToScreenPoint(world.Position(new GridCell(start.X, start.Y + 1)) + Vector3.up * 0.05f);
@@ -982,6 +985,7 @@ namespace TurnZero.Tests
                 yield return null;
 
                 Assert.That(session.PathPreview.Count, Is.EqualTo(1));
+                AssertDragTargetAt(new GridCell(start.X, start.Y + 1));
                 GridCell end = new GridCell(start.X + 1, start.Y + 1);
 
                 point = rig.Camera.WorldToScreenPoint(world.Position(end) + Vector3.up * 0.05f);
@@ -993,6 +997,15 @@ namespace TurnZero.Tests
                 yield return null;
 
                 Assert.That(session.PathPreview.Last(), Is.EqualTo(end));
+                AssertDragTargetAt(end);
+
+                GridCell pastThePathLimit = new GridCell(start.X + 1, start.Y);
+                point = rig.Camera.WorldToScreenPoint(world.Position(pastThePathLimit) + Vector3.up * 0.05f);
+                InputSystem.QueueStateEvent(mouse, new MouseState { position = point }.WithButton(MouseButton.Left));
+                yield return null;
+                Assert.That(session.HoverCell, Is.EqualTo(pastThePathLimit));
+                Assert.That(session.PathPreview.Last(), Is.EqualTo(end));
+                AssertDragTargetAt(end);
 
                 InputSystem.QueueStateEvent(mouse, new MouseState
                 {
@@ -1056,6 +1069,7 @@ namespace TurnZero.Tests
                     yield return null;
 
                     Assert.That(session.PathPreview.Count, Is.EqualTo(Mathf.Min(step, maximum)));
+                    AssertDragTargetAt(new GridCell(start.X, start.Y + Mathf.Min(step, maximum)));
                 }
 
                 InputSystem.QueueStateEvent(touch, new TouchState
@@ -1078,6 +1092,25 @@ namespace TurnZero.Tests
             {
                 InputSystem.RemoveDevice(touch);
             }
+        }
+
+        private void AssertDragTargetAt(GridCell expected)
+        {
+            LocalFieldMap map = root.GetComponentInChildren<LocalFieldMap>();
+            MaterialPropertyBlock properties = new MaterialPropertyBlock();
+            int count = 0;
+            foreach (LocalTileView tile in map.Tiles)
+            {
+                Renderer marker = tile.transform.Find("Range outline").GetComponent<Renderer>();
+                marker.GetPropertyBlock(properties);
+                if (marker.gameObject.activeSelf && properties.GetFloat("_Targeted") > 0.5f)
+                {
+                    Assert.That(tile.Cell, Is.EqualTo(expected));
+                    count++;
+                }
+            }
+
+            Assert.That(count, Is.EqualTo(1), "The drag endpoint must have exactly one visible target marker.");
         }
 
         [UnityTest]
