@@ -638,7 +638,7 @@ namespace TurnZero.Editor
                 ("portrait", portrait),
                 ("accent", accent),
                 ("background", rect.GetComponent<Image>()),
-                ("healthFill", hpFill),
+                ("healthBar", LocalCompactHudAuthoring.HealthBar((RectTransform)hpFill.transform.parent, hpFill, false)),
                 ("nameText", name),
                 ("healthText", hp),
                 ("statusText", status),

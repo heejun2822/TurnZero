@@ -11,9 +11,7 @@ namespace TurnZero
         [SerializeField]
         private Image icon;
         [SerializeField]
-        private Image healthFill;
-        [SerializeField]
-        private LocalHealthBarTicks healthTicks;
+        private LocalHealthBarView healthBar;
         [SerializeField]
         private TMP_Text health;
         private BattleSession session;
@@ -29,12 +27,9 @@ namespace TurnZero
             Color team = enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally;
             icon.color = team;
             health.text = home == null ? $"-/{session.Rules.BaseHealth}" : $"{home.Health}/{session.Rules.BaseHealth}";
-            healthFill.color = team;
-            healthFill.rectTransform.anchorMax = new Vector2(home == null ? 0 : Mathf.Clamp01((float)home.Health / session.Rules.BaseHealth), 1);
-            healthFill.enabled = home != null && home.Health > 0;
             int id = GameDefinitions.FirstBaseId + (enemy ? 1 - view.Player : view.Player);
-            healthTicks.Render(home?.Health ?? 0, session.Rules.BaseHealth,
-                home == null || enemy && !view.EnemyBaseVisible ? 0 : session.PhaseHealthLost(id), false);
+            healthBar.Render(home?.Health ?? 0, session.Rules.BaseHealth, team,
+                home == null || enemy && !view.EnemyBaseVisible ? 0 : session.PhaseHealthLost(id));
         }
     }
 }

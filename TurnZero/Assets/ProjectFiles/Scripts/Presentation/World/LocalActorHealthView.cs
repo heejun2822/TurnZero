@@ -7,9 +7,7 @@ namespace TurnZero
     public sealed class LocalActorHealthView : MonoBehaviour
     {
         [SerializeField]
-        private Image fill;
-        [SerializeField]
-        private LocalHealthBarTicks ticks;
+        private LocalHealthBarView healthBar;
         [SerializeField]
         private Image slotFrame;
         [SerializeField]
@@ -34,11 +32,8 @@ namespace TurnZero
         {
             gameObject.SetActive(maximum > 0);
             SetOpacity(1);
-            fill.rectTransform.anchorMax = new Vector2(maximum > 0 ? Mathf.Clamp01((float)health / maximum) : 0, 1);
-            fill.color = color;
-            fill.enabled = health > 0;
+            healthBar.Render(health, maximum, color, lostHealth);
             slotFrame.color = Color.Lerp(color, new Color(0.2f, 0.24f, 0.28f), 0.25f);
-            ticks.Render(health, maximum, lostHealth);
         }
 
         private void LateUpdate()

@@ -594,6 +594,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &76665827658730508
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4635063661295248263}
+  - component: {fileID: 2430204337927969583}
+  - component: {fileID: 7902363741572697309}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4635063661295248263
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76665827658730508}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8785146857724596282}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2430204337927969583
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76665827658730508}
+  m_CullTransparentMesh: 1
+--- !u!114 &7902363741572697309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76665827658730508}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &82422063516824020
 GameObject:
   m_ObjectHideFlags: 0
@@ -880,6 +955,81 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
   player: {fileID: 1010478725667968522}
+--- !u!1 &138629897394839392
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2905314316668216886}
+  - component: {fileID: 4093098499741245376}
+  - component: {fileID: 2182303178422608068}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2905314316668216886
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138629897394839392}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3551585865208778954}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &4093098499741245376
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138629897394839392}
+  m_CullTransparentMesh: 1
+--- !u!114 &2182303178422608068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138629897394839392}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &160925972499635505
 GameObject:
   m_ObjectHideFlags: 0
@@ -1525,6 +1675,81 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3, g: 0.39, b: 0.44, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!1 &218677691940377010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5627285139159110784}
+  - component: {fileID: 4437326429754060769}
+  - component: {fileID: 3672248272837967187}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5627285139159110784
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218677691940377010}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1502244730625877196}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &4437326429754060769
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218677691940377010}
+  m_CullTransparentMesh: 1
+--- !u!114 &3672248272837967187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 218677691940377010}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &260607156338075361
 GameObject:
   m_ObjectHideFlags: 0
@@ -2079,6 +2304,7 @@ GameObject:
   - component: {fileID: 5193957925952274096}
   - component: {fileID: 2123412850100489605}
   - component: {fileID: 5543220411766021771}
+  - component: {fileID: 3696538581762326225}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -2099,6 +2325,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3300652428341014673}
+  - {fileID: 6460613971206444415}
   - {fileID: 8058509297575691304}
   m_Father: {fileID: 3055525651719384972}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2145,6 +2372,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3696538581762326225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 397244587945795663}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 2276550828105485041}
+  damageFill: {fileID: 7843018296889678622}
+  ticks: {fileID: 7894617677423019694}
 --- !u!1 &409166043775166243
 GameObject:
   m_ObjectHideFlags: 0
@@ -2823,6 +3065,7 @@ GameObject:
   - component: {fileID: 3551585865208778954}
   - component: {fileID: 2571512372863162648}
   - component: {fileID: 1086878698616248386}
+  - component: {fileID: 3680800855383403955}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -2843,6 +3086,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5621144075179894411}
+  - {fileID: 2905314316668216886}
   - {fileID: 1824175445709702293}
   m_Father: {fileID: 7631686923747969182}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2889,6 +3133,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3680800855383403955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439962429758957299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 319592212335547028}
+  damageFill: {fileID: 2182303178422608068}
+  ticks: {fileID: 4862353769323682027}
 --- !u!1 &443799400032448893
 GameObject:
   m_ObjectHideFlags: 0
@@ -6236,8 +6495,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalBaseStatusView
   enemy: 1
   icon: {fileID: 821128702142146214}
-  healthFill: {fileID: 2032863140304036825}
-  healthTicks: {fileID: 7168814998442677910}
+  healthBar: {fileID: 4531576181320712052}
   health: {fileID: 5681008019939527025}
 --- !u!1 &809926698078960767
 GameObject:
@@ -6250,6 +6508,7 @@ GameObject:
   - component: {fileID: 2861085409493786308}
   - component: {fileID: 1203461601108910494}
   - component: {fileID: 3579400112955504063}
+  - component: {fileID: 4145319365259953091}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -6270,6 +6529,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 123870106315212785}
+  - {fileID: 7743645259207291619}
   - {fileID: 4945374595393997582}
   m_Father: {fileID: 2744836767370987037}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6316,6 +6576,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4145319365259953091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809926698078960767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 5678104048926548331}
+  damageFill: {fileID: 7051207516282288658}
+  ticks: {fileID: 1309158605164757664}
 --- !u!1 &813296740762766385
 GameObject:
   m_ObjectHideFlags: 0
@@ -6616,8 +6891,7 @@ MonoBehaviour:
   portrait: {fileID: 4570297717859922022}
   accent: {fileID: 5739296288600436984}
   background: {fileID: 268369642725154221}
-  healthFill: {fileID: 1837625766817154094}
-  healthTicks: {fileID: 3941481394526001284}
+  healthBar: {fileID: 5640500302760396017}
   nameText: {fileID: 2704675454301798851}
   healthText: {fileID: 7570129145414729212}
   statusText: {fileID: 4280225823982790345}
@@ -6694,7 +6968,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 878754698466624517}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -6720,6 +6994,7 @@ GameObject:
   - component: {fileID: 1742064143569946582}
   - component: {fileID: 7894191454771809197}
   - component: {fileID: 8841851618195794308}
+  - component: {fileID: 2771263989777816046}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -6740,6 +7015,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4955151051360166773}
+  - {fileID: 5627285139159110784}
   - {fileID: 6882942237247434267}
   - {fileID: 9111367083722002756}
   m_Father: {fileID: 5414424307470947879}
@@ -6822,10 +7098,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 2473126571008828151}
-  ticks: {fileID: 6038220090321735585}
+  healthBar: {fileID: 2771263989777816046}
   slotFrame: {fileID: 5838874454001369068}
   slotLabel: {fileID: 6397210751539362955}
+--- !u!114 &2771263989777816046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883045662408009539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 2473126571008828151}
+  damageFill: {fileID: 3672248272837967187}
+  ticks: {fileID: 6038220090321735585}
 --- !u!1 &891252956822205777
 GameObject:
   m_ObjectHideFlags: 0
@@ -7566,6 +7856,7 @@ GameObject:
   - component: {fileID: 636306288375174918}
   - component: {fileID: 2956330694300521778}
   - component: {fileID: 4957592406367247550}
+  - component: {fileID: 1839809156793236537}
   m_Layer: 5
   m_Name: Base health track
   m_TagString: Untagged
@@ -7586,6 +7877,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5299794180236023641}
+  - {fileID: 8734536019959852816}
   - {fileID: 5780875847656024759}
   m_Father: {fileID: 5707089975047760056}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7647,6 +7939,21 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3, g: 0.39, b: 0.44, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!114 &1839809156793236537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 977100155655301668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 627409909422113773}
+  damageFill: {fileID: 369862480721333100}
+  ticks: {fileID: 6542452053848720646}
 --- !u!1 &985223931371032765
 GameObject:
   m_ObjectHideFlags: 0
@@ -8593,6 +8900,7 @@ GameObject:
   - component: {fileID: 6374729801378899197}
   - component: {fileID: 8422331462094652470}
   - component: {fileID: 475990528127319103}
+  - component: {fileID: 7462965631944832826}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -8613,6 +8921,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3224712194910822468}
+  - {fileID: 4207167348472316152}
   - {fileID: 8307508242469170867}
   - {fileID: 1035178275106164338}
   m_Father: {fileID: 452738076664400950}
@@ -8695,10 +9004,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 4943439216057160337}
-  ticks: {fileID: 3044690095859897740}
+  healthBar: {fileID: 7462965631944832826}
   slotFrame: {fileID: 6629804216724292170}
   slotLabel: {fileID: 2459389498736621408}
+--- !u!114 &7462965631944832826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109654811371620453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 4943439216057160337}
+  damageFill: {fileID: 7329435874738862102}
+  ticks: {fileID: 3044690095859897740}
 --- !u!1 &1116943801991077701
 GameObject:
   m_ObjectHideFlags: 0
@@ -8710,6 +9033,7 @@ GameObject:
   - component: {fileID: 2016642464983057876}
   - component: {fileID: 3041509523234489471}
   - component: {fileID: 482482619719896133}
+  - component: {fileID: 9174217667980181905}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -8730,6 +9054,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8023304979769601684}
+  - {fileID: 4336843162812899132}
   - {fileID: 908600459527330234}
   m_Father: {fileID: 5696351969370907500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -8776,6 +9101,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &9174217667980181905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1116943801991077701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 3243855389858486512}
+  damageFill: {fileID: 2586313111741540333}
+  ticks: {fileID: 512377689675637339}
 --- !u!1 &1146507411546899567
 GameObject:
   m_ObjectHideFlags: 0
@@ -8995,7 +9335,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1179094414493061443}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -9837,7 +10177,7 @@ GameObject:
   - component: {fileID: 2928555794113268574}
   - component: {fileID: 3151024600880086963}
   - component: {fileID: 5035927760533218202}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9979,6 +10319,7 @@ GameObject:
   - component: {fileID: 5448300085367819520}
   - component: {fileID: 7355003201417331335}
   - component: {fileID: 6909340390358176459}
+  - component: {fileID: 3121759951802322753}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -9999,6 +10340,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4345414906060703261}
+  - {fileID: 6407420344892734272}
   - {fileID: 3384674869171373143}
   - {fileID: 5083119263911076198}
   m_Father: {fileID: 2072861710691729870}
@@ -10081,10 +10423,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 8952860020095638581}
-  ticks: {fileID: 287242431425178760}
+  healthBar: {fileID: 3121759951802322753}
   slotFrame: {fileID: 2918961839023411560}
   slotLabel: {fileID: 5232428232004131350}
+--- !u!114 &3121759951802322753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1346836065646460958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 8952860020095638581}
+  damageFill: {fileID: 2637852563113151494}
+  ticks: {fileID: 287242431425178760}
 --- !u!1 &1361527133057026530
 GameObject:
   m_ObjectHideFlags: 0
@@ -11366,7 +11722,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1481814209242920660}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -12088,6 +12444,7 @@ GameObject:
   - component: {fileID: 1755004067703588323}
   - component: {fileID: 5853970863830475127}
   - component: {fileID: 7545357472543344588}
+  - component: {fileID: 600618698731069748}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -12108,6 +12465,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8531486528758936492}
+  - {fileID: 9212484463825523713}
   - {fileID: 4915124184979513}
   - {fileID: 6257797025344712514}
   m_Father: {fileID: 4465085933320031918}
@@ -12190,10 +12548,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 3756079640288885299}
-  ticks: {fileID: 1270022097257426730}
+  healthBar: {fileID: 600618698731069748}
   slotFrame: {fileID: 4094922565629542931}
   slotLabel: {fileID: 2765505523482527425}
+--- !u!114 &600618698731069748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1566175066071478695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 3756079640288885299}
+  damageFill: {fileID: 8721631413185869491}
+  ticks: {fileID: 1270022097257426730}
 --- !u!1 &1601569844337445394
 GameObject:
   m_ObjectHideFlags: 0
@@ -14033,8 +14405,7 @@ MonoBehaviour:
   portrait: {fileID: 5504144166625462068}
   accent: {fileID: 6921761148072454454}
   background: {fileID: 3751248753038696819}
-  healthFill: {fileID: 3243855389858486512}
-  healthTicks: {fileID: 512377689675637339}
+  healthBar: {fileID: 9174217667980181905}
   nameText: {fileID: 1443298626474461077}
   healthText: {fileID: 8518375037563818008}
   statusText: {fileID: 6714471498403897714}
@@ -15414,7 +15785,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2049196068289991991}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -17509,7 +17880,7 @@ GameObject:
   - component: {fileID: 286931697652981895}
   - component: {fileID: 7925493561719783843}
   - component: {fileID: 9136532438777980500}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17920,6 +18291,81 @@ MonoBehaviour:
   ghostModel: 1
   healthBar: {fileID: 2321165256619515554}
   contactShadow: {fileID: 8632526895885734095}
+--- !u!1 &2407361405861853177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8734536019959852816}
+  - component: {fileID: 8021094772861553566}
+  - component: {fileID: 369862480721333100}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8734536019959852816
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2407361405861853177}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7263294431354670509}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8021094772861553566
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2407361405861853177}
+  m_CullTransparentMesh: 1
+--- !u!114 &369862480721333100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2407361405861853177}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2409010355808212285
 GameObject:
   m_ObjectHideFlags: 0
@@ -17931,7 +18377,7 @@ GameObject:
   - component: {fileID: 6257797025344712514}
   - component: {fileID: 1270022097257426730}
   - component: {fileID: 3109088265724763256}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19501,7 +19947,7 @@ GameObject:
   - component: {fileID: 9111367083722002756}
   - component: {fileID: 6038220090321735585}
   - component: {fileID: 6947279294748486108}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19555,6 +20001,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2516181822851065227}
   m_CullTransparentMesh: 1
+--- !u!1 &2539419772528334675
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7692417400406054984}
+  - component: {fileID: 6551159726341549070}
+  - component: {fileID: 3379272818291684853}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7692417400406054984
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2539419772528334675}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 668427653561528676}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6551159726341549070
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2539419772528334675}
+  m_CullTransparentMesh: 1
+--- !u!114 &3379272818291684853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2539419772528334675}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2546694245569521010
 GameObject:
   m_ObjectHideFlags: 0
@@ -19905,6 +20426,81 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3, g: 0.39, b: 0.44, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!1 &2635539652102539291
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7641616221337296221}
+  - component: {fileID: 6956819288764534226}
+  - component: {fileID: 4623879913736497637}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7641616221337296221
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2635539652102539291}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5687370047929310417}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6956819288764534226
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2635539652102539291}
+  m_CullTransparentMesh: 1
+--- !u!114 &4623879913736497637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2635539652102539291}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2638441171940067994
 GameObject:
   m_ObjectHideFlags: 0
@@ -20362,6 +20958,81 @@ MonoBehaviour:
   ghostModel: 1
   healthBar: {fileID: 3503648330094137123}
   contactShadow: {fileID: 7772421376494208047}
+--- !u!1 &2701485784551295406
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3174805638869582696}
+  - component: {fileID: 1645685327470588571}
+  - component: {fileID: 6794233510281580035}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3174805638869582696
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2701485784551295406}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2180524281027409100}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1645685327470588571
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2701485784551295406}
+  m_CullTransparentMesh: 1
+--- !u!114 &6794233510281580035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2701485784551295406}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2720305448120071645
 GameObject:
   m_ObjectHideFlags: 0
@@ -20448,6 +21119,7 @@ GameObject:
   - component: {fileID: 3227513578104496485}
   - component: {fileID: 1053708107892375344}
   - component: {fileID: 295425176905594445}
+  - component: {fileID: 1361956091146799210}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -20468,6 +21140,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3126733631380959444}
+  - {fileID: 6768000748021594205}
   - {fileID: 8813222121128156859}
   m_Father: {fileID: 7450985253186083434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -20514,6 +21187,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1361956091146799210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2728096766070187677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 7151966610683904785}
+  damageFill: {fileID: 2682778764178019512}
+  ticks: {fileID: 5944239899551212227}
 --- !u!1 &2728627769642764857
 GameObject:
   m_ObjectHideFlags: 0
@@ -20662,7 +21350,7 @@ GameObject:
   - component: {fileID: 7909314739977349798}
   - component: {fileID: 1678725435809787661}
   - component: {fileID: 5039023236336092893}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21098,6 +21786,81 @@ MonoBehaviour:
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
   FollowOffset: {x: 0, y: 0, z: 0}
+--- !u!1 &2778320164356996305
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 85326036473395869}
+  - component: {fileID: 3193583701983488283}
+  - component: {fileID: 2123585306814971637}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &85326036473395869
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2778320164356996305}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7490835846507637133}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3193583701983488283
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2778320164356996305}
+  m_CullTransparentMesh: 1
+--- !u!114 &2123585306814971637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2778320164356996305}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2800351772301496996
 GameObject:
   m_ObjectHideFlags: 0
@@ -22010,6 +22773,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2873940404316012812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2352737677900228533}
+  - component: {fileID: 5904443838281697584}
+  - component: {fileID: 6730409061705639287}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2352737677900228533
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2873940404316012812}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 570997167923468}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5904443838281697584
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2873940404316012812}
+  m_CullTransparentMesh: 1
+--- !u!114 &6730409061705639287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2873940404316012812}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2874722441627404423
 GameObject:
   m_ObjectHideFlags: 0
@@ -22480,7 +23318,7 @@ GameObject:
   - component: {fileID: 2386829807512471562}
   - component: {fileID: 5575471347844775527}
   - component: {fileID: 6837877774016737356}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23197,6 +24035,7 @@ GameObject:
   - component: {fileID: 3568748681132697928}
   - component: {fileID: 4660288038341766074}
   - component: {fileID: 1201917576966995551}
+  - component: {fileID: 3709140339101542307}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -23217,6 +24056,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2776547834299899267}
+  - {fileID: 6125119940065950750}
   - {fileID: 4707917012785709063}
   - {fileID: 2386829807512471562}
   m_Father: {fileID: 8131946461110558797}
@@ -23299,10 +24139,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 7202072707426549824}
-  ticks: {fileID: 5575471347844775527}
+  healthBar: {fileID: 3709140339101542307}
   slotFrame: {fileID: 7352559145602314536}
   slotLabel: {fileID: 937814468030078250}
+--- !u!114 &3709140339101542307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3040523719005241833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 7202072707426549824}
+  damageFill: {fileID: 4270886213078125851}
+  ticks: {fileID: 5575471347844775527}
 --- !u!1 &3041429168738884708
 GameObject:
   m_ObjectHideFlags: 0
@@ -23588,6 +24442,7 @@ GameObject:
   - component: {fileID: 8785146857724596282}
   - component: {fileID: 6668559678366238132}
   - component: {fileID: 661320052313963402}
+  - component: {fileID: 8851623630808196238}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -23608,6 +24463,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2764897048608527389}
+  - {fileID: 4635063661295248263}
   - {fileID: 7442635543736293146}
   m_Father: {fileID: 2185910625652595977}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -23654,6 +24510,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8851623630808196238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3058368125783681358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 8620006684700618301}
+  damageFill: {fileID: 7902363741572697309}
+  ticks: {fileID: 7643855577098753465}
 --- !u!1 &3071009551347125615
 GameObject:
   m_ObjectHideFlags: 0
@@ -23941,6 +24812,7 @@ GameObject:
   - component: {fileID: 4000713506571894274}
   - component: {fileID: 5666236666427926233}
   - component: {fileID: 4557354275886035802}
+  - component: {fileID: 847500243912703365}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -23961,6 +24833,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1103547476426843526}
+  - {fileID: 928201858050438048}
   - {fileID: 2405611766334105069}
   - {fileID: 1258590124703146693}
   m_Father: {fileID: 5350670408305706409}
@@ -24043,10 +24916,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 518471272666538197}
-  ticks: {fileID: 5807735970660003438}
+  healthBar: {fileID: 847500243912703365}
   slotFrame: {fileID: 4129308112129069648}
   slotLabel: {fileID: 3899085443126583742}
+--- !u!114 &847500243912703365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3077378091248062892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 518471272666538197}
+  damageFill: {fileID: 6306896168962152645}
+  ticks: {fileID: 5807735970660003438}
 --- !u!1 &3109020726383601802
 GameObject:
   m_ObjectHideFlags: 0
@@ -24059,6 +24946,7 @@ GameObject:
   - component: {fileID: 4550295597291042154}
   - component: {fileID: 6817785114909180930}
   - component: {fileID: 649532750003342327}
+  - component: {fileID: 1846646328988518556}
   m_Layer: 5
   m_Name: Selected health track
   m_TagString: Untagged
@@ -24079,6 +24967,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2514992532348439290}
+  - {fileID: 322877565866039380}
   - {fileID: 8762505045720077417}
   m_Father: {fileID: 6543871908621007761}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -24140,6 +25029,96 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3, g: 0.39, b: 0.44, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!114 &1846646328988518556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3109020726383601802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 4448758241001886491}
+  damageFill: {fileID: 7260919299492258454}
+  ticks: {fileID: 6770793096583537273}
+--- !u!1 &3115139903491122669
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7018082347725812310}
+  - component: {fileID: 5652725812696601795}
+  - component: {fileID: 1638838811131978740}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7018082347725812310
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3115139903491122669}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6215341828526955603}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5652725812696601795
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3115139903491122669}
+  m_CullTransparentMesh: 1
+--- !u!114 &1638838811131978740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3115139903491122669}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &3115749682738867710
 GameObject:
   m_ObjectHideFlags: 0
@@ -24153,6 +25132,7 @@ GameObject:
   - component: {fileID: 5522382216776821927}
   - component: {fileID: 2078397657032500508}
   - component: {fileID: 1590762351911607327}
+  - component: {fileID: 6062796495446993244}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -24173,6 +25153,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5400696331546487958}
+  - {fileID: 3887215745747052235}
   - {fileID: 6336871325122787422}
   - {fileID: 7909314739977349798}
   m_Father: {fileID: 3201833918825879436}
@@ -24255,10 +25236,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 1907204529722556014}
-  ticks: {fileID: 1678725435809787661}
+  healthBar: {fileID: 6062796495446993244}
   slotFrame: {fileID: 5600647783359738141}
   slotLabel: {fileID: 7524997862205831465}
+--- !u!114 &6062796495446993244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3115749682738867710}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 1907204529722556014}
+  damageFill: {fileID: 6378578233525296766}
+  ticks: {fileID: 1678725435809787661}
 --- !u!1 &3127120429673604177
 GameObject:
   m_ObjectHideFlags: 0
@@ -24782,6 +25777,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &3224810981821558578
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6460613971206444415}
+  - component: {fileID: 8854410289753499247}
+  - component: {fileID: 7843018296889678622}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6460613971206444415
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3224810981821558578}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5193957925952274096}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8854410289753499247
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3224810981821558578}
+  m_CullTransparentMesh: 1
+--- !u!114 &7843018296889678622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3224810981821558578}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &3231698283761190942
 GameObject:
   m_ObjectHideFlags: 0
@@ -25243,7 +26313,7 @@ GameObject:
   - component: {fileID: 8020835041736150989}
   - component: {fileID: 4457950197791255284}
   - component: {fileID: 3050254161140648456}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25460,6 +26530,7 @@ GameObject:
   - component: {fileID: 1168635520172495513}
   - component: {fileID: 1673017979854777975}
   - component: {fileID: 3932231770612471399}
+  - component: {fileID: 3476373947014980129}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -25480,6 +26551,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2134467096173733113}
+  - {fileID: 7381485056399391305}
   - {fileID: 2058365654888567533}
   - {fileID: 6505834258554318457}
   m_Father: {fileID: 3909985543775969289}
@@ -25562,10 +26634,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 440451543336613454}
-  ticks: {fileID: 50795277679653534}
+  healthBar: {fileID: 3476373947014980129}
   slotFrame: {fileID: 7035398724297494334}
   slotLabel: {fileID: 6938590173866630746}
+--- !u!114 &3476373947014980129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3317140536765131605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 440451543336613454}
+  damageFill: {fileID: 5325070771937231008}
+  ticks: {fileID: 50795277679653534}
 --- !u!1 &3330225617602560692
 GameObject:
   m_ObjectHideFlags: 0
@@ -25974,6 +27060,7 @@ GameObject:
   - component: {fileID: 7272644403855527013}
   - component: {fileID: 428370957377365870}
   - component: {fileID: 3606141158246047174}
+  - component: {fileID: 6112369197440827454}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -25994,6 +27081,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3931526055645391076}
+  - {fileID: 7692417400406054984}
   - {fileID: 1815492420049232069}
   - {fileID: 5757102800446494991}
   m_Father: {fileID: 7906560169645599954}
@@ -26076,10 +27164,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 8481617894519798867}
-  ticks: {fileID: 3398636980660934480}
+  healthBar: {fileID: 6112369197440827454}
   slotFrame: {fileID: 3533775417890358313}
   slotLabel: {fileID: 4351766270509561515}
+--- !u!114 &6112369197440827454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3360076237589861711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 8481617894519798867}
+  damageFill: {fileID: 3379272818291684853}
+  ticks: {fileID: 3398636980660934480}
 --- !u!1 &3380878564022886795
 GameObject:
   m_ObjectHideFlags: 0
@@ -27359,6 +28461,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &3496191274697307617
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4207167348472316152}
+  - component: {fileID: 2556037383851769798}
+  - component: {fileID: 7329435874738862102}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4207167348472316152
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3496191274697307617}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1711408866117851408}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2556037383851769798
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3496191274697307617}
+  m_CullTransparentMesh: 1
+--- !u!114 &7329435874738862102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3496191274697307617}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &3496296991576553105
 GameObject:
   m_ObjectHideFlags: 0
@@ -27658,7 +28835,7 @@ GameObject:
   - component: {fileID: 1258590124703146693}
   - component: {fileID: 5807735970660003438}
   - component: {fileID: 4169324634633437960}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -28716,6 +29893,7 @@ GameObject:
   - component: {fileID: 4142315706291520081}
   - component: {fileID: 622310566847460743}
   - component: {fileID: 1080042421499038424}
+  - component: {fileID: 7726229844979822382}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -28736,6 +29914,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6318361429912297305}
+  - {fileID: 6480848425465720577}
   - {fileID: 5907264034104072843}
   - {fileID: 337526905287328449}
   m_Father: {fileID: 6689011522097397794}
@@ -28818,10 +29997,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 2478323173563633545}
-  ticks: {fileID: 8533239603413055565}
+  healthBar: {fileID: 7726229844979822382}
   slotFrame: {fileID: 2979733455363200744}
   slotLabel: {fileID: 221122174337892590}
+--- !u!114 &7726229844979822382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3653801040558941493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 2478323173563633545}
+  damageFill: {fileID: 2898865137129362650}
+  ticks: {fileID: 8533239603413055565}
 --- !u!1 &3658942910490686820
 GameObject:
   m_ObjectHideFlags: 0
@@ -29390,6 +30583,7 @@ GameObject:
   - component: {fileID: 1886030770791896962}
   - component: {fileID: 8128144408565313454}
   - component: {fileID: 2736369248843233199}
+  - component: {fileID: 1056770952326644451}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -29410,6 +30604,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4108485296680303132}
+  - {fileID: 489469159906086203}
   - {fileID: 3996922583721524779}
   - {fileID: 3499842897000495518}
   m_Father: {fileID: 5913473179364658562}
@@ -29492,10 +30687,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 6714667537126035631}
-  ticks: {fileID: 4046990257812071306}
+  healthBar: {fileID: 1056770952326644451}
   slotFrame: {fileID: 1223721787571529769}
   slotLabel: {fileID: 8856171879799579203}
+--- !u!114 &1056770952326644451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3773221394007830730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 6714667537126035631}
+  damageFill: {fileID: 3827036918575485312}
+  ticks: {fileID: 4046990257812071306}
 --- !u!1 &3781568898831434109
 GameObject:
   m_ObjectHideFlags: 0
@@ -31430,6 +32639,7 @@ GameObject:
   - component: {fileID: 2865194535904576578}
   - component: {fileID: 1275130552559549482}
   - component: {fileID: 8488019396066984900}
+  - component: {fileID: 4375450848532913414}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -31450,6 +32660,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5645542042600159359}
+  - {fileID: 7641616221337296221}
   - {fileID: 1851853923803068987}
   - {fileID: 2070866162202449872}
   m_Father: {fileID: 92092434467548902}
@@ -31532,10 +32743,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 6222623517877968234}
-  ticks: {fileID: 580213884394643411}
+  healthBar: {fileID: 4375450848532913414}
   slotFrame: {fileID: 4433976836249052120}
   slotLabel: {fileID: 8673911958694341476}
+--- !u!114 &4375450848532913414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3965648397594878273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 6222623517877968234}
+  damageFill: {fileID: 4623879913736497637}
+  ticks: {fileID: 580213884394643411}
 --- !u!1 &3971807047284479726
 GameObject:
   m_ObjectHideFlags: 0
@@ -32548,8 +33773,7 @@ MonoBehaviour:
   portrait: {fileID: 4729465973757031444}
   accent: {fileID: 2423351980389047517}
   background: {fileID: 4033319544177848594}
-  healthFill: {fileID: 7448464275476287823}
-  healthTicks: {fileID: 1908315704922235574}
+  healthBar: {fileID: 8473783405821671813}
   nameText: {fileID: 6911526850254294707}
   healthText: {fileID: 5431374927343978460}
   statusText: {fileID: 3169031046285261027}
@@ -34102,6 +35326,81 @@ MonoBehaviour:
   ghostModel: 1
   healthBar: {fileID: 4557354275886035802}
   contactShadow: {fileID: 1074987572954733107}
+--- !u!1 &4259675830426313438
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2884893880189145136}
+  - component: {fileID: 3411114853601838980}
+  - component: {fileID: 1263873816012071515}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2884893880189145136
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4259675830426313438}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5452651487516000625}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3411114853601838980
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4259675830426313438}
+  m_CullTransparentMesh: 1
+--- !u!114 &1263873816012071515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4259675830426313438}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &4288766211803863781
 GameObject:
   m_ObjectHideFlags: 0
@@ -34972,6 +36271,81 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3, g: 0.39, b: 0.44, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!1 &4396151067920850023
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5542128218917028506}
+  - component: {fileID: 4880346816320997094}
+  - component: {fileID: 9164326948952806563}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5542128218917028506
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4396151067920850023}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2961291133302560490}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &4880346816320997094
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4396151067920850023}
+  m_CullTransparentMesh: 1
+--- !u!114 &9164326948952806563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4396151067920850023}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &4404562500637807267
 GameObject:
   m_ObjectHideFlags: 0
@@ -35951,7 +37325,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4529084870765412326}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -36324,8 +37698,7 @@ MonoBehaviour:
   portrait: {fileID: 3328065008157775307}
   accent: {fileID: 9212397338010025900}
   background: {fileID: 5212679513990173039}
-  healthFill: {fileID: 2276550828105485041}
-  healthTicks: {fileID: 7894617677423019694}
+  healthBar: {fileID: 3696538581762326225}
   nameText: {fileID: 7394153355092303204}
   healthText: {fileID: 2616239410565614060}
   statusText: {fileID: 3978894788547196369}
@@ -37334,8 +38707,7 @@ MonoBehaviour:
   portrait: {fileID: 68483652770247452}
   accent: {fileID: 317913992382876919}
   background: {fileID: 2424592962764720507}
-  healthFill: {fileID: 100399410958640134}
-  healthTicks: {fileID: 9002175060477932411}
+  healthBar: {fileID: 7187039898649141346}
   nameText: {fileID: 115990346885582391}
   healthText: {fileID: 93916895877810609}
   statusText: {fileID: 156018199279873605}
@@ -39485,7 +40857,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4994150673407778484}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -39689,7 +41061,7 @@ GameObject:
   - component: {fileID: 5013407998155619246}
   - component: {fileID: 7862005928244470941}
   - component: {fileID: 1814179522999833041}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39756,6 +41128,7 @@ GameObject:
   - component: {fileID: 625943143307055133}
   - component: {fileID: 1005361286462758078}
   - component: {fileID: 1768835603938585064}
+  - component: {fileID: 8182776580995012289}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -39776,6 +41149,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8994468996505190014}
+  - {fileID: 4370229247965648083}
   - {fileID: 182450757389535489}
   - {fileID: 2928555794113268574}
   m_Father: {fileID: 6558219545713390739}
@@ -39858,10 +41232,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 3429253281588870002}
-  ticks: {fileID: 3151024600880086963}
+  healthBar: {fileID: 8182776580995012289}
   slotFrame: {fileID: 1008121870146645376}
   slotLabel: {fileID: 8296691217942950851}
+--- !u!114 &8182776580995012289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5002440980033524957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 3429253281588870002}
+  damageFill: {fileID: 1906576682818895797}
+  ticks: {fileID: 3151024600880086963}
 --- !u!1 &5016602818358587523
 GameObject:
   m_ObjectHideFlags: 0
@@ -39924,8 +41312,7 @@ MonoBehaviour:
   selectedStatus: {fileID: 551281175823893320}
   selectedPortrait: {fileID: 7815804179334481326}
   reservedInfo: {fileID: 931490972294282725}
-  healthFill: {fileID: 4448758241001886491}
-  healthTicks: {fileID: 6770793096583537273}
+  healthBar: {fileID: 1846646328988518556}
   portraitFrame: {fileID: 6871631947315287766}
   closeButton: {fileID: 8385896740987480899}
 --- !u!1 &5070001902098213105
@@ -40311,6 +41698,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &5106803645756847009
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 489469159906086203}
+  - component: {fileID: 3657221607644671726}
+  - component: {fileID: 3827036918575485312}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &489469159906086203
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5106803645756847009}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8823259150257214860}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3657221607644671726
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5106803645756847009}
+  m_CullTransparentMesh: 1
+--- !u!114 &3827036918575485312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5106803645756847009}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &5112491518145531280
 GameObject:
   m_ObjectHideFlags: 0
@@ -40461,6 +41923,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &5127205466459774345
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6407420344892734272}
+  - component: {fileID: 8312292876312888163}
+  - component: {fileID: 2637852563113151494}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6407420344892734272
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5127205466459774345}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3698733800887233945}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8312292876312888163
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5127205466459774345}
+  m_CullTransparentMesh: 1
+--- !u!114 &2637852563113151494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5127205466459774345}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &5129255176883296367
 GameObject:
   m_ObjectHideFlags: 0
@@ -40565,6 +42102,7 @@ GameObject:
   - component: {fileID: 570997167923468}
   - component: {fileID: 4676435972792154129}
   - component: {fileID: 2092729531685689351}
+  - component: {fileID: 7187039898649141346}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -40585,6 +42123,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1587867719352144320}
+  - {fileID: 2352737677900228533}
   - {fileID: 6147280081310818076}
   m_Father: {fileID: 2873141164661425422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -40631,6 +42170,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7187039898649141346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5130899319524384848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 100399410958640134}
+  damageFill: {fileID: 6730409061705639287}
+  ticks: {fileID: 9002175060477932411}
 --- !u!1 &5132766284011043347
 GameObject:
   m_ObjectHideFlags: 0
@@ -41929,7 +43483,7 @@ GameObject:
   - component: {fileID: 3439439117357185526}
   - component: {fileID: 2456817766156598503}
   - component: {fileID: 578302590877802667}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42634,6 +44188,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5406894716490066669
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5122181591232291148}
+  - component: {fileID: 5641303020543291603}
+  - component: {fileID: 4252948810170412037}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5122181591232291148
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5406894716490066669}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1187406480291363041}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5641303020543291603
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5406894716490066669}
+  m_CullTransparentMesh: 1
+--- !u!114 &4252948810170412037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5406894716490066669}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &5432939528679815060
 GameObject:
   m_ObjectHideFlags: 0
@@ -43054,7 +44683,7 @@ GameObject:
   - component: {fileID: 2600378449112260687}
   - component: {fileID: 2844175698236220715}
   - component: {fileID: 4623508134305271924}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43407,8 +45036,7 @@ MonoBehaviour:
   portrait: {fileID: 497518249194651636}
   accent: {fileID: 7617640633386493953}
   background: {fileID: 805715562248779469}
-  healthFill: {fileID: 7151966610683904785}
-  healthTicks: {fileID: 5944239899551212227}
+  healthBar: {fileID: 1361956091146799210}
   nameText: {fileID: 3702968800253676433}
   healthText: {fileID: 3597371958434315598}
   statusText: {fileID: 2735065883629905201}
@@ -43719,7 +45347,7 @@ GameObject:
   - component: {fileID: 5668481440988487318}
   - component: {fileID: 7770384538290555194}
   - component: {fileID: 6487809877475794534}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44193,7 +45821,7 @@ GameObject:
   - component: {fileID: 2070866162202449872}
   - component: {fileID: 580213884394643411}
   - component: {fileID: 3978978738341153002}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44453,6 +46081,81 @@ MonoBehaviour:
   m_Sprite: {fileID: 21300000, guid: 33d4fc2e98138d34f9050c8cf14d8a08, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &5611605641404524572
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7743645259207291619}
+  - component: {fileID: 2590139786909086787}
+  - component: {fileID: 7051207516282288658}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7743645259207291619
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5611605641404524572}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2861085409493786308}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2590139786909086787
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5611605641404524572}
+  m_CullTransparentMesh: 1
+--- !u!114 &7051207516282288658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5611605641404524572}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -44759,8 +46462,7 @@ MonoBehaviour:
   portrait: {fileID: 5132179606419437680}
   accent: {fileID: 8175736861614605822}
   background: {fileID: 440240051415921423}
-  healthFill: {fileID: 6724707747915516201}
-  healthTicks: {fileID: 5599530703411703956}
+  healthBar: {fileID: 7682261480489371448}
   nameText: {fileID: 3434006436429155728}
   healthText: {fileID: 7660345598938631272}
   statusText: {fileID: 883258357936415469}
@@ -45333,6 +47035,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5761937671928045708
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9212484463825523713}
+  - component: {fileID: 2752601722612028132}
+  - component: {fileID: 8721631413185869491}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &9212484463825523713
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5761937671928045708}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4530890830924935081}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2752601722612028132
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5761937671928045708}
+  m_CullTransparentMesh: 1
+--- !u!114 &8721631413185869491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5761937671928045708}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &5769197840216531325
 GameObject:
   m_ObjectHideFlags: 0
@@ -45943,6 +47720,81 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &5860283960559182783
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4237411916615097570}
+  - component: {fileID: 3931009801776110755}
+  - component: {fileID: 1371930295082726234}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4237411916615097570
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5860283960559182783}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5425919801850933277}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3931009801776110755
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5860283960559182783}
+  m_CullTransparentMesh: 1
+--- !u!114 &1371930295082726234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5860283960559182783}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &5873972841032520299
 GameObject:
   m_ObjectHideFlags: 0
@@ -46530,8 +48382,7 @@ MonoBehaviour:
   portrait: {fileID: 3306944537838265763}
   accent: {fileID: 1634775145383742964}
   background: {fileID: 3601449341802903444}
-  healthFill: {fileID: 5678104048926548331}
-  healthTicks: {fileID: 1309158605164757664}
+  healthBar: {fileID: 4145319365259953091}
   nameText: {fileID: 760241989447358509}
   healthText: {fileID: 5071476294638922030}
   statusText: {fileID: 5286541292544446530}
@@ -46569,6 +48420,7 @@ GameObject:
   - component: {fileID: 4453985826239397970}
   - component: {fileID: 1253900017060510767}
   - component: {fileID: 5500296569452768798}
+  - component: {fileID: 1006565812756229677}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -46589,6 +48441,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3887718215568573280}
+  - {fileID: 9031703945638855971}
   - {fileID: 6589008239961030565}
   - {fileID: 8020835041736150989}
   m_Father: {fileID: 5540569080608552223}
@@ -46671,10 +48524,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 7956243218644943715}
-  ticks: {fileID: 4457950197791255284}
+  healthBar: {fileID: 1006565812756229677}
   slotFrame: {fileID: 326412530017907669}
   slotLabel: {fileID: 2610121661194856299}
+--- !u!114 &1006565812756229677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5902858894894277713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 7956243218644943715}
+  damageFill: {fileID: 5650920500405156850}
+  ticks: {fileID: 4457950197791255284}
 --- !u!1 &5908549794993109482
 GameObject:
   m_ObjectHideFlags: 0
@@ -46764,6 +48631,7 @@ GameObject:
   - component: {fileID: 4792478637209690412}
   - component: {fileID: 7139133160858670180}
   - component: {fileID: 2957883686755780294}
+  - component: {fileID: 8549649241241956554}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -46784,6 +48652,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7136023638030447457}
+  - {fileID: 5122181591232291148}
   - {fileID: 4213258219822146592}
   - {fileID: 5013407998155619246}
   m_Father: {fileID: 8134207640632838168}
@@ -46866,10 +48735,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 1999422886568922088}
-  ticks: {fileID: 7862005928244470941}
+  healthBar: {fileID: 8549649241241956554}
   slotFrame: {fileID: 6216817818195309394}
   slotLabel: {fileID: 2565062694757546762}
+--- !u!114 &8549649241241956554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5917966702087454019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 1999422886568922088}
+  damageFill: {fileID: 4252948810170412037}
+  ticks: {fileID: 7862005928244470941}
 --- !u!1 &5926161090395716482
 GameObject:
   m_ObjectHideFlags: 0
@@ -47251,6 +49134,7 @@ GameObject:
   - component: {fileID: 3916770156398276712}
   - component: {fileID: 1107107061833410914}
   - component: {fileID: 2526994115538182392}
+  - component: {fileID: 2082354689472395412}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -47271,6 +49155,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3103894432179698224}
+  - {fileID: 7018082347725812310}
   - {fileID: 2298832655154436877}
   - {fileID: 3439439117357185526}
   m_Father: {fileID: 469715303950236905}
@@ -47353,10 +49238,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 3545168678836959117}
-  ticks: {fileID: 2456817766156598503}
+  healthBar: {fileID: 2082354689472395412}
   slotFrame: {fileID: 715394531211338122}
   slotLabel: {fileID: 2579930793550004605}
+--- !u!114 &2082354689472395412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5938602785281880441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 3545168678836959117}
+  damageFill: {fileID: 1638838811131978740}
+  ticks: {fileID: 2456817766156598503}
 --- !u!1 &5943709628025713693
 GameObject:
   m_ObjectHideFlags: 0
@@ -49214,6 +51113,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 4837365784576263083}
   m_maskType: 0
+--- !u!1 &6118254483705387062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6768000748021594205}
+  - component: {fileID: 9140122894570530909}
+  - component: {fileID: 2682778764178019512}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6768000748021594205
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6118254483705387062}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3227513578104496485}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &9140122894570530909
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6118254483705387062}
+  m_CullTransparentMesh: 1
+--- !u!114 &2682778764178019512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6118254483705387062}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &6158156272884785278
 GameObject:
   m_ObjectHideFlags: 0
@@ -50406,6 +52380,156 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &6421554298879858798
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6125119940065950750}
+  - component: {fileID: 3201355488310041745}
+  - component: {fileID: 4270886213078125851}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6125119940065950750
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6421554298879858798}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3290232476637665267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3201355488310041745
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6421554298879858798}
+  m_CullTransparentMesh: 1
+--- !u!114 &4270886213078125851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6421554298879858798}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &6428671442130261390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4370229247965648083}
+  - component: {fileID: 6377363826731171623}
+  - component: {fileID: 1906576682818895797}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4370229247965648083
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6428671442130261390}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3472081658344492807}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6377363826731171623
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6428671442130261390}
+  m_CullTransparentMesh: 1
+--- !u!114 &1906576682818895797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6428671442130261390}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &6444872852942261633
 GameObject:
   m_ObjectHideFlags: 0
@@ -50418,6 +52542,7 @@ GameObject:
   - component: {fileID: 8807908346520875450}
   - component: {fileID: 5907131684381722251}
   - component: {fileID: 2042035413043980466}
+  - component: {fileID: 4531576181320712052}
   m_Layer: 5
   m_Name: Base health track
   m_TagString: Untagged
@@ -50438,6 +52563,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4436708873101566094}
+  - {fileID: 85326036473395869}
   - {fileID: 2077349719851242344}
   m_Father: {fileID: 540980115891999569}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -50499,6 +52625,21 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3, g: 0.39, b: 0.44, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!114 &4531576181320712052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6444872852942261633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 2032863140304036825}
+  damageFill: {fileID: 2123585306814971637}
+  ticks: {fileID: 7168814998442677910}
 --- !u!1 &6448756916817569105
 GameObject:
   m_ObjectHideFlags: 0
@@ -50589,6 +52730,81 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6449854769598220992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6480848425465720577}
+  - component: {fileID: 1847978097754577783}
+  - component: {fileID: 2898865137129362650}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6480848425465720577
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6449854769598220992}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 809087888158112866}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1847978097754577783
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6449854769598220992}
+  m_CullTransparentMesh: 1
+--- !u!114 &2898865137129362650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6449854769598220992}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &6470671328433549380
 GameObject:
   m_ObjectHideFlags: 0
@@ -50643,8 +52859,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalBaseStatusView
   enemy: 0
   icon: {fileID: 1369462537318120190}
-  healthFill: {fileID: 627409909422113773}
-  healthTicks: {fileID: 6542452053848720646}
+  healthBar: {fileID: 1839809156793236537}
   health: {fileID: 4228666768481287807}
 --- !u!1 &6472579305851933975
 GameObject:
@@ -51477,7 +53692,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6558401692403125065}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -51852,6 +54067,7 @@ GameObject:
   - component: {fileID: 4211030973794074022}
   - component: {fileID: 4450869044088331851}
   - component: {fileID: 7230073128742560917}
+  - component: {fileID: 3600258167225789953}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -51872,6 +54088,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8755773413847579310}
+  - {fileID: 1234768310471471679}
   - {fileID: 2553324647586544823}
   - {fileID: 2600378449112260687}
   m_Father: {fileID: 226642229166891989}
@@ -51954,10 +54171,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 7456479317064781541}
-  ticks: {fileID: 2844175698236220715}
+  healthBar: {fileID: 3600258167225789953}
   slotFrame: {fileID: 7725031865093593816}
   slotLabel: {fileID: 1448772561333534092}
+--- !u!114 &3600258167225789953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6648871529501053296}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 7456479317064781541}
+  damageFill: {fileID: 6669930353627366838}
+  ticks: {fileID: 2844175698236220715}
 --- !u!1 &6660634976469737101
 GameObject:
   m_ObjectHideFlags: 0
@@ -52487,7 +54718,7 @@ GameObject:
   - component: {fileID: 7568550141560620981}
   - component: {fileID: 3419800599525492902}
   - component: {fileID: 387726597645508891}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -52798,7 +55029,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6724444616767245590}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -52822,7 +55053,7 @@ GameObject:
   - component: {fileID: 6505834258554318457}
   - component: {fileID: 50795277679653534}
   - component: {fileID: 7682960282354283856}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53593,7 +55824,7 @@ GameObject:
   - component: {fileID: 5757102800446494991}
   - component: {fileID: 3398636980660934480}
   - component: {fileID: 4724190061295878552}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53957,6 +56188,7 @@ GameObject:
   - component: {fileID: 1113032523095911521}
   - component: {fileID: 4380353531687218233}
   - component: {fileID: 3170016221999168591}
+  - component: {fileID: 5640500302760396017}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -53977,6 +56209,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2041363532220852368}
+  - {fileID: 2898988515725356168}
   - {fileID: 4513829907813308239}
   m_Father: {fileID: 7149911710260181343}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -54023,6 +56256,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5640500302760396017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6842123238468951923}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 1837625766817154094}
+  damageFill: {fileID: 1822811799060629857}
+  ticks: {fileID: 3941481394526001284}
 --- !u!1 &6857412273258767156
 GameObject:
   m_ObjectHideFlags: 0
@@ -54628,6 +56876,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &6930532724927191137
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4952273095737246618}
+  - component: {fileID: 9155075871029088559}
+  - component: {fileID: 6111314495764541815}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4952273095737246618
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930532724927191137}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4505992803187152375}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &9155075871029088559
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930532724927191137}
+  m_CullTransparentMesh: 1
+--- !u!114 &6111314495764541815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6930532724927191137}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &6940802424556084024
 GameObject:
   m_ObjectHideFlags: 0
@@ -55428,6 +57751,7 @@ GameObject:
   - component: {fileID: 3702635039338064251}
   - component: {fileID: 2607489875676922676}
   - component: {fileID: 3734375097492565613}
+  - component: {fileID: 7682261480489371448}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -55448,6 +57772,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5516806488131130687}
+  - {fileID: 3331846260794757117}
   - {fileID: 6138945901465437279}
   m_Father: {fileID: 2232736284182657427}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -55494,6 +57819,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7682261480489371448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7027068239194805144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 6724707747915516201}
+  damageFill: {fileID: 7812641931503203174}
+  ticks: {fileID: 5599530703411703956}
 --- !u!1 &7036469514174307058
 GameObject:
   m_ObjectHideFlags: 0
@@ -55505,7 +57845,7 @@ GameObject:
   - component: {fileID: 5563257531130105722}
   - component: {fileID: 2056019241444017650}
   - component: {fileID: 5741032885253397777}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56376,6 +58716,81 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &7119042744824380697
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3887215745747052235}
+  - component: {fileID: 2820898897487123857}
+  - component: {fileID: 6378578233525296766}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3887215745747052235
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7119042744824380697}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5430361383873051060}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2820898897487123857
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7119042744824380697}
+  m_CullTransparentMesh: 1
+--- !u!114 &6378578233525296766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7119042744824380697}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &7124815741694683259
 GameObject:
   m_ObjectHideFlags: 0
@@ -56639,6 +59054,81 @@ MonoBehaviour:
   m_EffectColor: {r: 0.3, g: 0.39, b: 0.44, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!1 &7141867288035598696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 928201858050438048}
+  - component: {fileID: 572404522223379478}
+  - component: {fileID: 6306896168962152645}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &928201858050438048
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7141867288035598696}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7643247833889877307}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &572404522223379478
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7141867288035598696}
+  m_CullTransparentMesh: 1
+--- !u!114 &6306896168962152645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7141867288035598696}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &7154812663843095554
 GameObject:
   m_ObjectHideFlags: 0
@@ -57436,6 +59926,7 @@ GameObject:
   - component: {fileID: 2108744220254692086}
   - component: {fileID: 4625558529320384028}
   - component: {fileID: 2321165256619515554}
+  - component: {fileID: 1980793025442737530}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -57456,6 +59947,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1769572239021975790}
+  - {fileID: 5542128218917028506}
   - {fileID: 1947117964214315095}
   - {fileID: 5668481440988487318}
   m_Father: {fileID: 7264665173054089717}
@@ -57538,10 +60030,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 8048750379262785939}
-  ticks: {fileID: 7770384538290555194}
+  healthBar: {fileID: 1980793025442737530}
   slotFrame: {fileID: 5294196976247200113}
   slotLabel: {fileID: 1755160876546433181}
+--- !u!114 &1980793025442737530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7284711206843748337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 8048750379262785939}
+  damageFill: {fileID: 9164326948952806563}
+  ticks: {fileID: 7770384538290555194}
 --- !u!1 &7284830371059522621
 GameObject:
   m_ObjectHideFlags: 0
@@ -57594,7 +60100,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7284830371059522621}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -57921,6 +60427,7 @@ GameObject:
   - component: {fileID: 666847100168176032}
   - component: {fileID: 4851225475486365956}
   - component: {fileID: 8511570406692960338}
+  - component: {fileID: 7434488063420537835}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -57941,6 +60448,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7873605317432275971}
+  - {fileID: 8651008777627766028}
   - {fileID: 6092189342833530408}
   - {fileID: 286931697652981895}
   m_Father: {fileID: 5553696838396795321}
@@ -58023,10 +60531,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 162377009019289632}
-  ticks: {fileID: 7925493561719783843}
+  healthBar: {fileID: 7434488063420537835}
   slotFrame: {fileID: 6928524973090515195}
   slotLabel: {fileID: 4719767441841813300}
+--- !u!114 &7434488063420537835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7325824444100282552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 162377009019289632}
+  damageFill: {fileID: 1932618426691573251}
+  ticks: {fileID: 7925493561719783843}
 --- !u!1 &7365899214183771159
 GameObject:
   m_ObjectHideFlags: 0
@@ -58353,7 +60875,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7425403198922410944}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -58650,7 +61172,7 @@ GameObject:
   - component: {fileID: 337526905287328449}
   - component: {fileID: 8533239603413055565}
   - component: {fileID: 8350807575569637117}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60068,6 +62590,7 @@ GameObject:
   - component: {fileID: 5425919801850933277}
   - component: {fileID: 6923677870185339217}
   - component: {fileID: 6460734925014590175}
+  - component: {fileID: 8473783405821671813}
   m_Layer: 5
   m_Name: Health track
   m_TagString: Untagged
@@ -60088,6 +62611,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3666966446521663639}
+  - {fileID: 4237411916615097570}
   - {fileID: 3853660365177965616}
   m_Father: {fileID: 2688671181235654523}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -60134,6 +62658,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8473783405821671813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7614766306869569083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 7448464275476287823}
+  damageFill: {fileID: 1371930295082726234}
+  ticks: {fileID: 1908315704922235574}
 --- !u!1 &7623133147650262464
 GameObject:
   m_ObjectHideFlags: 0
@@ -60579,8 +63118,7 @@ MonoBehaviour:
   portrait: {fileID: 2736190589378197471}
   accent: {fileID: 4644068449054940960}
   background: {fileID: 5475762187174798033}
-  healthFill: {fileID: 8620006684700618301}
-  healthTicks: {fileID: 7643855577098753465}
+  healthBar: {fileID: 8851623630808196238}
   nameText: {fileID: 6723858901826122708}
   healthText: {fileID: 4278543503097013225}
   statusText: {fileID: 3577407357337931895}
@@ -61390,7 +63928,7 @@ GameObject:
   - component: {fileID: 6008933875739484351}
   - component: {fileID: 6176406076307404712}
   - component: {fileID: 170775770138233774}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61444,6 +63982,81 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7717210174710772848}
   m_CullTransparentMesh: 1
+--- !u!1 &7728598613772307244
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4336843162812899132}
+  - component: {fileID: 7408828306787972362}
+  - component: {fileID: 2586313111741540333}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4336843162812899132
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7728598613772307244}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2016642464983057876}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7408828306787972362
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7728598613772307244}
+  m_CullTransparentMesh: 1
+--- !u!114 &2586313111741540333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7728598613772307244}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &7758939344933563654
 GameObject:
   m_ObjectHideFlags: 0
@@ -61868,6 +64481,7 @@ GameObject:
   - component: {fileID: 8836297827263426082}
   - component: {fileID: 4103513108699019318}
   - component: {fileID: 3154002412155242911}
+  - component: {fileID: 4780018713027860468}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -61888,6 +64502,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 13233974768014417}
+  - {fileID: 2884893880189145136}
   - {fileID: 4682698045625068671}
   - {fileID: 7568550141560620981}
   m_Father: {fileID: 6999717764121385635}
@@ -61970,10 +64585,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 4071919140873631423}
-  ticks: {fileID: 3419800599525492902}
+  healthBar: {fileID: 4780018713027860468}
   slotFrame: {fileID: 9064097579936823659}
   slotLabel: {fileID: 5223605038695580567}
+--- !u!114 &4780018713027860468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7791681042484018674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 4071919140873631423}
+  damageFill: {fileID: 1263873816012071515}
+  ticks: {fileID: 3419800599525492902}
 --- !u!1 &7799125100445125425
 GameObject:
   m_ObjectHideFlags: 0
@@ -63432,6 +66061,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &7968182018799343768
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9031703945638855971}
+  - component: {fileID: 4560350875126150620}
+  - component: {fileID: 5650920500405156850}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &9031703945638855971
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7968182018799343768}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7035589822166645072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &4560350875126150620
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7968182018799343768}
+  m_CullTransparentMesh: 1
+--- !u!114 &5650920500405156850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7968182018799343768}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &7989250618971336454
 GameObject:
   m_ObjectHideFlags: 0
@@ -63579,7 +66283,7 @@ GameObject:
   - component: {fileID: 3499842897000495518}
   - component: {fileID: 4046990257812071306}
   - component: {fileID: 2270881491871739935}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63984,6 +66688,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &8058019823075848920
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8651008777627766028}
+  - component: {fileID: 169461467654243823}
+  - component: {fileID: 1932618426691573251}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8651008777627766028
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8058019823075848920}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4264232399274399409}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &169461467654243823
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8058019823075848920}
+  m_CullTransparentMesh: 1
+--- !u!114 &1932618426691573251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8058019823075848920}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8073488248778689552
 GameObject:
   m_ObjectHideFlags: 0
@@ -65091,7 +67870,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8134932866216383144}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -66950,7 +69729,7 @@ GameObject:
   - component: {fileID: 1035178275106164338}
   - component: {fileID: 3044690095859897740}
   - component: {fileID: 303454732546631814}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67518,6 +70297,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8372538958121790858
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7381485056399391305}
+  - component: {fileID: 3501662514785961893}
+  - component: {fileID: 5325070771937231008}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7381485056399391305
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8372538958121790858}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5988635498850070185}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3501662514785961893
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8372538958121790858}
+  m_CullTransparentMesh: 1
+--- !u!114 &5325070771937231008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8372538958121790858}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8372745031256927207
 GameObject:
   m_ObjectHideFlags: 0
@@ -67531,6 +70385,7 @@ GameObject:
   - component: {fileID: 1075259920371723124}
   - component: {fileID: 7578177183176764763}
   - component: {fileID: 2775201296897000015}
+  - component: {fileID: 4447742664709279108}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -67551,6 +70406,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4038746331842777751}
+  - {fileID: 4952273095737246618}
   - {fileID: 70879111650126567}
   - {fileID: 5563257531130105722}
   m_Father: {fileID: 3405533506893652416}
@@ -67633,10 +70489,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 6322981120560758686}
-  ticks: {fileID: 2056019241444017650}
+  healthBar: {fileID: 4447742664709279108}
   slotFrame: {fileID: 3495435114952356562}
   slotLabel: {fileID: 2513528663207982672}
+--- !u!114 &4447742664709279108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8372745031256927207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 6322981120560758686}
+  damageFill: {fileID: 6111314495764541815}
+  ticks: {fileID: 2056019241444017650}
 --- !u!1 &8394066903790323964
 GameObject:
   m_ObjectHideFlags: 0
@@ -67774,6 +70644,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &8397879548479180706
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 322877565866039380}
+  - component: {fileID: 6147740246984314809}
+  - component: {fileID: 7260919299492258454}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &322877565866039380
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397879548479180706}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 237801673688288716}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6147740246984314809
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397879548479180706}
+  m_CullTransparentMesh: 1
+--- !u!114 &7260919299492258454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8397879548479180706}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8400733382623690104
 GameObject:
   m_ObjectHideFlags: 0
@@ -68607,6 +71552,81 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalUiSoundButton
   player: {fileID: 1010478725667968522}
+--- !u!1 &8576455619180835164
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1234768310471471679}
+  - component: {fileID: 2870797771144461611}
+  - component: {fileID: 6669930353627366838}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1234768310471471679
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8576455619180835164}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4444959980148427896}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2870797771144461611
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8576455619180835164}
+  m_CullTransparentMesh: 1
+--- !u!114 &6669930353627366838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8576455619180835164}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8583294081857033022
 GameObject:
   m_ObjectHideFlags: 0
@@ -69668,6 +72688,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &8749336182294546023
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2898988515725356168}
+  - component: {fileID: 2982934688155777214}
+  - component: {fileID: 1822811799060629857}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2898988515725356168
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8749336182294546023}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1113032523095911521}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2982934688155777214
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8749336182294546023}
+  m_CullTransparentMesh: 1
+--- !u!114 &1822811799060629857
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8749336182294546023}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8761861825841523273
 GameObject:
   m_ObjectHideFlags: 0
@@ -70183,6 +73278,7 @@ GameObject:
   - component: {fileID: 7792202947300608215}
   - component: {fileID: 4376047790744263453}
   - component: {fileID: 3503648330094137123}
+  - component: {fileID: 4881018559882401021}
   m_Layer: 0
   m_Name: World HP
   m_TagString: Untagged
@@ -70203,6 +73299,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4443962564934680361}
+  - {fileID: 3174805638869582696}
   - {fileID: 7190360017138907646}
   - {fileID: 6008933875739484351}
   m_Father: {fileID: 8261528840531827744}
@@ -70285,10 +73382,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbbca67f37febc24da18e07194f3e42a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalActorHealthView
-  fill: {fileID: 5737641957758481884}
-  ticks: {fileID: 6176406076307404712}
+  healthBar: {fileID: 4881018559882401021}
   slotFrame: {fileID: 2609734820993129743}
   slotLabel: {fileID: 200263941248240772}
+--- !u!114 &4881018559882401021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8823837513113765752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2798555ce6a4a24f844edd633f0c125, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.LocalHealthBarView
+  fill: {fileID: 5737641957758481884}
+  damageFill: {fileID: 6794233510281580035}
+  ticks: {fileID: 6176406076307404712}
 --- !u!1 &8827506109127200330
 GameObject:
   m_ObjectHideFlags: 0
@@ -70986,7 +74097,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9006761406183504393}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff6315174f438524880baecb240c6bcc, type: 3}
   m_Name: 
@@ -71605,8 +74716,7 @@ MonoBehaviour:
   portrait: {fileID: 861106687487418719}
   accent: {fileID: 8419714570975574083}
   background: {fileID: 7060558042398833080}
-  healthFill: {fileID: 319592212335547028}
-  healthTicks: {fileID: 4862353769323682027}
+  healthBar: {fileID: 3680800855383403955}
   nameText: {fileID: 7625503357703348320}
   healthText: {fileID: 1306875436066086499}
   statusText: {fileID: 8334488167923047366}
@@ -72633,6 +75743,81 @@ MonoBehaviour:
   ghostModel: 0
   healthBar: {fileID: 3932231770612471399}
   contactShadow: {fileID: 5254489082042900844}
+--- !u!1 &9141439860482808037
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3331846260794757117}
+  - component: {fileID: 7890058489887967390}
+  - component: {fileID: 7812641931503203174}
+  m_Layer: 5
+  m_Name: Phase damage fill
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3331846260794757117
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9141439860482808037}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3702635039338064251}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7890058489887967390
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9141439860482808037}
+  m_CullTransparentMesh: 1
+--- !u!114 &7812641931503203174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9141439860482808037}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.91, g: 0.72, b: 0.39, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &9151069290346593661
 GameObject:
   m_ObjectHideFlags: 0
@@ -73159,7 +76344,7 @@ GameObject:
   - component: {fileID: 5083119263911076198}
   - component: {fileID: 287242431425178760}
   - component: {fileID: 7096821116182965231}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: HP ticks
   m_TagString: Untagged
   m_Icon: {fileID: 0}

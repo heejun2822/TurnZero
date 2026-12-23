@@ -17,9 +17,7 @@ namespace TurnZero
         [SerializeField]
         private TMP_Text reservedInfo;
         [SerializeField]
-        private Image healthFill;
-        [SerializeField]
-        private LocalHealthBarTicks healthTicks;
+        private LocalHealthBarView healthBar;
         [SerializeField]
         private Image portraitFrame;
         [SerializeField]
@@ -64,9 +62,7 @@ namespace TurnZero
             bool stale = enemy && view.FindUnit(session.SelectedId) == null;
             selectedPortrait.color = definition == null ? Color.clear : stale ? new Color(0.45f, 0.47f, 0.5f) : Color.white;
             portraitFrame.color = enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally;
-            healthFill.rectTransform.anchorMax = new Vector2(definition == null ? 0 : Mathf.Clamp01((float)(unit?.Health ?? definition.Values.Health) / definition.Values.Health), 1);
-            healthFill.color = portraitFrame.color;
-            healthTicks.Render(unit?.Health ?? definition?.Values.Health ?? 0, definition?.Values.Health ?? 0,
+            healthBar.Render(unit?.Health ?? definition?.Values.Health ?? 0, definition?.Values.Health ?? 0, portraitFrame.color,
                 stale || unit == null ? 0 : session.PhaseHealthLost(unit.Id));
             selectedHealth.color = stale ? new Color(0.435f, 0.482f, 0.518f) : Color.white;
             reservedInfo.gameObject.SetActive(false);

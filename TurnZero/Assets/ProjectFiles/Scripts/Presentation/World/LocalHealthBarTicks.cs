@@ -7,21 +7,15 @@ namespace TurnZero
     public sealed class LocalHealthBarTicks : MaskableGraphic
     {
         private int maximum;
-        private int current;
-        private int lost;
-        private bool segmented = true;
 
-        public void Render(int health, int maximumHealth, int lostHealth = 0, bool segmented = true)
+        public void Render(int maximumHealth)
         {
-            if (maximum == maximumHealth && current == health && lost == lostHealth && this.segmented == segmented)
+            if (maximum == maximumHealth)
             {
                 return;
             }
 
             maximum = maximumHealth;
-            current = health;
-            lost = lostHealth;
-            this.segmented = segmented;
             SetVerticesDirty();
         }
 
@@ -35,24 +29,9 @@ namespace TurnZero
             }
 
             float cellWidth = bounds.width / maximum;
-            if (!segmented)
-            {
-                if (lost > 0)
-                {
-                    Quad(mesh, bounds.xMin + cellWidth * Mathf.Clamp(current, 0, maximum),
-                        bounds.xMin + cellWidth * Mathf.Clamp(current + lost, 0, maximum), bounds, LocalUiPalette.Reserved);
-                }
-                return;
-            }
-
             float gap = Mathf.Min(4, cellWidth * 0.4f);
             Color separator = color;
             separator.a = 1;
-            for (int health = Mathf.Max(0, current); health < Mathf.Min(maximum, current + lost); health++)
-            {
-                Quad(mesh, bounds.xMin + health * cellWidth + gap * 0.5f,
-                    bounds.xMin + (health + 1) * cellWidth - gap * 0.5f, bounds, LocalUiPalette.Reserved);
-            }
 
             for (int health = 0; health <= maximum; health++)
             {

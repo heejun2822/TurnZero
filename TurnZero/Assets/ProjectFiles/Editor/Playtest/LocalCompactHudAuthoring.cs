@@ -27,6 +27,10 @@ namespace TurnZero.Editor
             try
             {
                 Apply(root.GetComponentInChildren<LocalBattleHud>(true));
+                foreach (LocalActorView actor in root.GetComponentsInChildren<LocalActorView>(true))
+                {
+                    LocalPlaytestBuilder.AttachHealthBar(actor);
+                }
                 LocalLocalizationAuthoring.Apply(root);
                 LocalMechUiAuthoring.ApplyBattle(root.GetComponentInChildren<LocalBattleHud>(true));
                 LocalBattleAudioAuthoring.Configure(root);
@@ -230,7 +234,8 @@ namespace TurnZero.Editor
             cost.alignment = TextAlignmentOptions.Center;
             Image orderIcon = Picture(order, "Order icon", icons.Get(HudIcon.Wait), 0.3f, 0.1f, 0.7f, 0.9f);
             LocalPlaytestBuilder.Wire(card, ("icons", icons), ("healthIcon", heart), ("healthTrack", track.GetComponent<Image>()),
-                ("healthTicks", HealthTicks(track)), ("orderIcon", orderIcon), ("observationBadge", badge.gameObject));
+                ("healthBar", HealthBar(track, Find<Image>(card, "Health fill"), false)),
+                ("orderIcon", orderIcon), ("observationBadge", badge.gameObject));
         }
 
         private static LocalBaseStatusView Base(Transform parent, bool enemy, LocalHudIcons icons)
@@ -247,8 +252,8 @@ namespace TurnZero.Editor
             {
                 result = root.gameObject.AddComponent<LocalBaseStatusView>();
             }
-            LocalPlaytestBuilder.Wire(result, ("enemy", enemy), ("icon", icon), ("health", health), ("healthFill", fill),
-                ("healthTicks", HealthTicks(track)));
+            LocalPlaytestBuilder.Wire(result, ("enemy", enemy), ("icon", icon), ("health", health),
+                ("healthBar", HealthBar(track, fill, false)));
             return result;
         }
 
@@ -276,7 +281,7 @@ namespace TurnZero.Editor
             Find<TMP_Text>(view, "Reserved order").gameObject.SetActive(false);
             Button close = Button(root, "Clear selection", 0.94f, 0.68f, 1, 0.99f);
             Picture(close.transform, "Close icon", icons.Get(HudIcon.Close), 0.1f, 0.1f, 0.9f, 0.9f);
-            LocalPlaytestBuilder.Wire(view, ("healthFill", fill), ("healthTicks", HealthTicks(track)),
+            LocalPlaytestBuilder.Wire(view, ("healthBar", HealthBar(track, fill, true)),
                 ("portraitFrame", frame.GetComponent<Image>()), ("closeButton", close));
         }
 
@@ -645,21 +650,38 @@ namespace TurnZero.Editor
             return saved;
         }
 
-        private static LocalHealthBarTicks HealthTicks(RectTransform track)
+        internal static LocalHealthBarView HealthBar(RectTransform track, Image fill, bool segmented)
         {
-            Image fill = track.GetComponentsInChildren<Image>(true).First(image => image.transform != track);
             fill.sprite = null;
             fill.type = Image.Type.Simple;
+            fill.raycastTarget = false;
+            Image damage = Picture(track, "Phase damage fill", null, 0, 0, 1, 1);
+            damage.type = Image.Type.Simple;
+            damage.preserveAspect = false;
+            damage.color = LocalUiPalette.Reserved;
+            damage.enabled = false;
+            damage.rectTransform.offsetMin = fill.rectTransform.offsetMin;
+            damage.rectTransform.offsetMax = fill.rectTransform.offsetMax;
+            damage.transform.SetSiblingIndex(fill.transform.GetSiblingIndex() + 1);
             RectTransform root = Rect(track, "HP ticks", 0, 0, 1, 1);
             LocalHealthBarTicks ticks = root.GetComponent<LocalHealthBarTicks>();
             if (ticks == null)
             {
                 ticks = root.gameObject.AddComponent<LocalHealthBarTicks>();
+                ticks.color = LocalUiPalette.Inset;
             }
             ticks.raycastTarget = false;
-            ticks.color = LocalUiPalette.Inset;
+            ticks.enabled = segmented;
+            root.offsetMin = fill.rectTransform.offsetMin;
+            root.offsetMax = fill.rectTransform.offsetMax;
             root.SetAsLastSibling();
-            return ticks;
+            LocalHealthBarView view = track.GetComponent<LocalHealthBarView>();
+            if (view == null)
+            {
+                view = track.gameObject.AddComponent<LocalHealthBarView>();
+            }
+            LocalPlaytestBuilder.Wire(view, ("fill", fill), ("damageFill", damage), ("ticks", ticks));
+            return view;
         }
 
         private static T Find<T>(Component root, string name) where T : Component

@@ -12,6 +12,41 @@ namespace TurnZero.Tests
     public sealed class LocalCompactHudAssetTests
     {
         [Test]
+        public void HealthBarsHaveAuthoredImagesAndOnlyWorldAndDetailsEnableTicks()
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab");
+            try
+            {
+                LocalHealthBarView[] bars = root.GetComponentsInChildren<LocalHealthBarView>(true);
+                Assert.That(bars.Length, Is.GreaterThanOrEqualTo(23));
+                foreach (LocalHealthBarView bar in bars)
+                {
+                    SerializedObject serialized = new SerializedObject(bar);
+                    Image fill = (Image)serialized.FindProperty("fill").objectReferenceValue;
+                    Image damage = (Image)serialized.FindProperty("damageFill").objectReferenceValue;
+                    LocalHealthBarTicks ticks = (LocalHealthBarTicks)serialized.FindProperty("ticks").objectReferenceValue;
+                    Assert.That(fill, Is.Not.Null);
+                    Assert.That(damage, Is.Not.Null);
+                    Assert.That(ticks, Is.Not.Null);
+                    Assert.That(fill, Is.Not.SameAs(damage));
+                    Assert.That(fill.transform.parent, Is.SameAs(bar.transform));
+                    Assert.That(damage.transform.parent, Is.SameAs(bar.transform));
+                    Assert.That(ticks.transform.parent, Is.SameAs(bar.transform));
+                    Assert.That(fill.type, Is.EqualTo(Image.Type.Simple));
+                    Assert.That(damage.type, Is.EqualTo(Image.Type.Simple));
+                    Assert.That(fill.raycastTarget || damage.raycastTarget || ticks.raycastTarget, Is.False);
+                    Assert.That(ticks.transform.GetSiblingIndex(), Is.GreaterThan(damage.transform.GetSiblingIndex()));
+                    bool roster = bar.GetComponentInParent<LocalRosterCard>() != null || bar.GetComponentInParent<LocalBaseStatusView>() != null;
+                    Assert.That(ticks.enabled, Is.EqualTo(!roster));
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [Test]
         public void ApGaugeCropKeepsEveryVisiblePixelFromTheCanonicalIcon()
         {
             LocalHudIcons icons = AssetDatabase.LoadAssetAtPath<LocalHudIcons>(GameDefinitions.AssetRoot + "Data/LocalHudIcons.asset");

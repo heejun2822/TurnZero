@@ -846,7 +846,7 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
-        public IEnumerator WorldHealthTicksHaveEqualCellWidthsAndGapsAndShowExactPhaseDamage()
+        public IEnumerator WorldHealthFramesStayFixedWhileImagesShowExactHealthAndPhaseDamage()
         {
             LocalActorHealthView bar = session.GetComponentInChildren<LocalActorsView>().FindActor(1)
                 .GetComponentInChildren<LocalActorHealthView>(true);
@@ -876,14 +876,50 @@ namespace TurnZero.Tests
                 }
             }
 
-            bar.Render(5, 14, Color.cyan, 9);
+            bar.Render(14, 14, Color.cyan);
             Canvas.ForceUpdateCanvases();
-            Mesh damaged = ticks.canvasRenderer.GetMesh();
-            Color32 amber = LocalUiPalette.Reserved;
-            Assert.That(damaged.colors32.Count(tint => tint.Equals(amber)), Is.EqualTo(9 * 4));
-            bar.Render(5, 14, Color.cyan);
-            Canvas.ForceUpdateCanvases();
-            Assert.That(ticks.canvasRenderer.GetMesh().colors32.Count(tint => tint.Equals(amber)), Is.Zero);
+            Image fill = bar.transform.Find("HP fill").GetComponent<Image>();
+            Image damage = bar.transform.Find("Phase damage fill").GetComponent<Image>();
+            Rect frameBounds = ticks.rectTransform.rect;
+            int frameUpdates = 0;
+            UnityEngine.Events.UnityAction frameChanged = () => frameUpdates++;
+            ticks.RegisterDirtyVerticesCallback(frameChanged);
+            try
+            {
+                bar.Render(5, 14, Color.cyan, 9);
+                Canvas.ForceUpdateCanvases();
+                Assert.That(fill.rectTransform.anchorMax.x, Is.EqualTo(5f / 14).Within(0.001f));
+                Assert.That(damage.rectTransform.anchorMin.x, Is.EqualTo(5f / 14).Within(0.001f));
+                Assert.That(damage.rectTransform.anchorMax.x, Is.EqualTo(1));
+                Assert.That(damage.rectTransform.rect.width / frameBounds.width, Is.EqualTo(9f / 14).Within(0.001f));
+                Assert.That(damage.color, Is.EqualTo(LocalUiPalette.Reserved));
+                Assert.That(damage.enabled, Is.True);
+                Assert.That(ticks.rectTransform.rect, Is.EqualTo(frameBounds));
+                Assert.That(ticks.canvasRenderer.GetMesh().vertexCount, Is.EqualTo(15 * 4));
+                Assert.That(frameUpdates, Is.Zero, "HP/damage changes must not rebuild the fixed frame.");
+
+                bar.Render(0, 14, Color.cyan, 14);
+                Canvas.ForceUpdateCanvases();
+                Assert.That(fill.enabled, Is.False);
+                Assert.That(damage.enabled, Is.True);
+                Assert.That(damage.rectTransform.rect.width, Is.EqualTo(frameBounds.width).Within(0.001f));
+
+                bar.Render(5, 14, Color.cyan);
+                Canvas.ForceUpdateCanvases();
+                Assert.That(damage.enabled, Is.False);
+                Assert.That(damage.rectTransform.rect.width, Is.Zero.Within(0.001f));
+                Assert.That(fill.rectTransform.anchorMax.x, Is.EqualTo(5f / 14).Within(0.001f));
+                Assert.That(frameUpdates, Is.Zero);
+
+                bar.Render(5, 16, Color.cyan);
+                Canvas.ForceUpdateCanvases();
+                Assert.That(frameUpdates, Is.GreaterThan(0));
+                Assert.That(ticks.canvasRenderer.GetMesh().vertexCount, Is.EqualTo(17 * 4));
+            }
+            finally
+            {
+                ticks.UnregisterDirtyVerticesCallback(frameChanged);
+            }
 
             bar.Render(0, 0, Color.cyan);
             Assert.That(bar.gameObject.activeSelf, Is.False);

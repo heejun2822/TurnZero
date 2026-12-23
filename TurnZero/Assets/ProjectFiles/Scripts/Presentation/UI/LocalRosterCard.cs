@@ -19,9 +19,7 @@ namespace TurnZero
         [SerializeField]
         private Image background;
         [SerializeField]
-        private Image healthFill;
-        [SerializeField]
-        private LocalHealthBarTicks healthTicks;
+        private LocalHealthBarView healthBar;
         [SerializeField]
         private TMP_Text nameText;
         [SerializeField]
@@ -92,15 +90,11 @@ namespace TurnZero
             healthText.text = $"{health}/{definition.Values.Health}";
             healthText.color = healthColor;
             healthIcon.color = healthColor;
-            float healthRatio = Mathf.Clamp01((float)health / definition.Values.Health);
-
-            healthFill.rectTransform.anchorMax = new Vector2(healthRatio, 1);
-            healthFill.enabled = healthRatio > 0;
-            healthFill.color = visible
+            Color barColor = visible
                 ? enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally
                 : enemy ? new Color(0.49f, 0.17f, 0.18f) : new Color(0.045f, 0.3f, 0.3f);
             healthTrack.color = visible ? new Color(0.16f, 0.25f, 0.3f) : new Color(0.094f, 0.153f, 0.192f);
-            healthTicks.Render(health, definition.Values.Health, unit == null ? 0 : session.PhaseHealthLost(id), false);
+            healthBar.Render(health, definition.Values.Health, barColor, unit == null ? 0 : session.PhaseHealthLost(id));
             observationBadge.SetActive(enemy && unit == null);
             statusText.text = observation == null ? "-" : GameText.Get("ui.turns_short", Mathf.Max(0, view.Turn - observation.Turn));
             equipmentText.gameObject.SetActive(false);

@@ -338,7 +338,7 @@ namespace TurnZero.Editor
             number.text = ((actor.EntityId - 1) % GameDefinitions.CharactersPerTeam + 1).ToString();
             number.raycastTarget = false;
             slotObject.SetActive(actor.EntityId < GameDefinitions.FirstBaseId);
-            Wire(root.GetComponent<LocalActorHealthView>(), ("fill", fill), ("ticks", ticks),
+            Wire(root.GetComponent<LocalActorHealthView>(), ("healthBar", LocalCompactHudAuthoring.HealthBar(trackRect, fill, true)),
                 ("slotFrame", slotFrame), ("slotLabel", number));
             Wire(actor, ("healthBar", root.GetComponent<LocalActorHealthView>()));
             root.SetActive(false);

@@ -201,27 +201,35 @@ namespace TurnZero.Tests
             Assert.That(enemy.transform.Find("Health").GetComponent<TMP_Text>().text, Is.EqualTo("14/14"));
 
             LocalHealthBarTicks enemyOverlay = enemy.GetComponentInChildren<LocalHealthBarTicks>(true);
+            Assert.That(enemyOverlay.enabled, Is.False);
             Mesh enemyMesh = enemyOverlay.canvasRenderer.GetMesh();
             Assert.That(enemyMesh == null ? 0 : enemyMesh.vertexCount, Is.Zero);
             foreach (LocalBaseStatusView home in root.GetComponentsInChildren<LocalBaseStatusView>(true))
             {
-                Mesh mesh = home.GetComponentInChildren<LocalHealthBarTicks>(true).canvasRenderer.GetMesh();
+                LocalHealthBarTicks frame = home.GetComponentInChildren<LocalHealthBarTicks>(true);
+                Assert.That(frame.enabled, Is.False);
+                Mesh mesh = frame.canvasRenderer.GetMesh();
                 Assert.That(mesh == null ? 0 : mesh.vertexCount, Is.Zero);
             }
 
-            LocalHealthBarTicks overlay = track.GetComponentInChildren<LocalHealthBarTicks>(true);
-            overlay.Render(maximum - 3, maximum, 3, false);
+            LocalHealthBarView bar = track.GetComponent<LocalHealthBarView>();
+            Image damage = track.GetComponentsInChildren<Image>(true).Single(image => image.name == "Phase damage fill");
+            Rect frameBounds = track.rect;
+            bar.Render(maximum - 3, maximum, LocalUiPalette.Ally, 3);
             Canvas.ForceUpdateCanvases();
-            Mesh damage = overlay.canvasRenderer.GetMesh();
-            Assert.That(damage.vertexCount, Is.EqualTo(4));
-            Assert.That(damage.vertices[2].x - damage.vertices[0].x,
-                Is.EqualTo(track.rect.width * 3 / maximum).Within(0.001f));
-            overlay.Render(maximum - 3, maximum, 3);
+            Assert.That(damage.enabled, Is.True);
+            Assert.That(damage.rectTransform.rect.width / track.rect.width, Is.EqualTo(3f / maximum).Within(0.001f));
+            Assert.That(damage.rectTransform.anchorMin.x, Is.EqualTo((float)(maximum - 3) / maximum).Within(0.001f));
+            Assert.That(damage.rectTransform.anchorMax.x, Is.EqualTo(1));
+            Assert.That(damage.color, Is.EqualTo(LocalUiPalette.Reserved));
+            Assert.That(track.rect, Is.EqualTo(frameBounds));
+            Assert.That(track.GetComponentInChildren<LocalHealthBarTicks>(true).enabled, Is.False);
+            bar.Render(maximum - 3, maximum, LocalUiPalette.Ally);
             Canvas.ForceUpdateCanvases();
-            Assert.That(overlay.canvasRenderer.GetMesh().vertexCount, Is.GreaterThan(4));
-            overlay.Render(maximum - 3, maximum, 0, false);
-            Canvas.ForceUpdateCanvases();
-            Assert.That(overlay.canvasRenderer.GetMesh().vertexCount, Is.Zero);
+            Assert.That(damage.enabled, Is.False);
+            Assert.That(damage.rectTransform.rect.width, Is.Zero.Within(0.001f));
+            Assert.That(fill.rectTransform.rect.width / track.rect.width,
+                Is.EqualTo((float)(maximum - 3) / maximum).Within(0.001f));
 
             LogAssert.NoUnexpectedReceived();
         }
