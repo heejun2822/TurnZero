@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/UrbanReadabilityPreview.cs",
+      "entry": "TurnZero.Editor.UrbanReadabilityPreview.CaptureGridAfter"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 574,
+      "executeMs": 8456,
+      "assemblyName": "PipelineRunScript_UrbanReadabilityPreview_b1a98ef151d341f480b1267054da2c86",
+      "success": true,
+      "result": {
+        "Version": "after",
+        "MatchedBaseline": true,
+        "VisibleCells": 35,
+        "ExploredCells": 360,
+        "Directory": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\grid-visibility"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

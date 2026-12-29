@@ -149,7 +149,7 @@ namespace TurnZero.Editor
 
             foreach (int row in new[] { rules.HomeHeight, rules.HomeHeight + rules.NeutralHeight })
             {
-                Shape(
+                GameObject boundary = Shape(
                     "Field boundary",
                     board.transform,
                     PrimitiveType.Cube,
@@ -157,6 +157,7 @@ namespace TurnZero.Editor
                     new Vector3(rules.Width * configuration.Fields[0].TileSpacing, 0.025f, 0.045f),
                     amber,
                     false);
+                LocalBattleReadabilityAuthoring.ConfigureBoundary(boundary);
             }
 
             GameObject actorRoot = new GameObject("Characters and bases");
@@ -470,6 +471,10 @@ namespace TurnZero.Editor
             label.raycastTarget = false;
             label.textWrappingMode = TextWrappingModes.NoWrap;
             label.transform.rotation = Quaternion.Euler(56, 0, 0);
+            if (id >= GameDefinitions.FirstBaseId)
+            {
+                LocalBattleReadabilityAuthoring.ConfigureBaseLabel(label);
+            }
 
             LocalActorView actor = actorObject.GetComponent<LocalActorView>();
             Wire(

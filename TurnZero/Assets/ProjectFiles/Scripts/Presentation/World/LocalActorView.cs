@@ -38,7 +38,6 @@ namespace TurnZero
         private Vector3 selectionScale;
         private float hitUntil;
         private bool hitFlash;
-        private float authoredBaseLabelHeight = -1;
 
         public int EntityId => entityId;
         public GridCell Cell { get; private set; }
@@ -99,19 +98,6 @@ namespace TurnZero
 
             modelScale = modelRoot.transform.localScale;
             modelParts = modelRoot.GetComponentsInChildren<Renderer>(true);
-            if (entityId >= GameDefinitions.FirstBaseId && modelParts.Length > 0)
-            {
-                if (authoredBaseLabelHeight < 0)
-                {
-                    authoredBaseLabelHeight = label.transform.localPosition.y;
-                }
-
-                float top = modelParts.Max(part => part.bounds.max.y) - transform.position.y;
-                Vector3 position = label.transform.localPosition;
-                position.y = Mathf.Max(authoredBaseLabelHeight, top + 0.35f);
-                label.transform.localPosition = position;
-            }
-
             teamParts = modelParts.Where(r => r.name == "Team marker" || r.name.Contains("Scarf") || r.name.Contains("Banner")).ToArray();
             modelAnimation = modelRoot.GetComponent<LocalActorAnimation>();
             modelAnimation?.SetFrozen(ghostModel);
@@ -238,6 +224,7 @@ namespace TurnZero
 
                 block.SetColor("_BaseColor", ghost ? new Color(0.12f, 0.16f, 0.19f) : original);
                 block.SetFloat("_Readability", ghost ? 0 : 1);
+                block.SetFloat("_Observation", ghost ? 0.5f : 1);
                 block.SetFloat("_Cloak", !ghost && stealth ? 1 : 0);
                 renderer.SetPropertyBlock(block);
                 renderer.shadowCastingMode = ghost || stealth
@@ -262,6 +249,7 @@ namespace TurnZero
         {
             healthBar.Render(health, maximum, color, lostHealth);
         }
+
 
         public void MoveTo(Vector3 target, float seconds)
         {
@@ -471,6 +459,17 @@ namespace TurnZero
             if (viewCamera != null)
             {
                 label.transform.rotation = viewCamera.transform.rotation;
+                if (entityId >= GameDefinitions.FirstBaseId)
+                {
+                    Vector3 anchor = viewCamera.WorldToScreenPoint(transform.position);
+                    anchor.y -= 27;
+                    anchor.z = Mathf.Max(viewCamera.nearClipPlane + 0.1f, anchor.z - 4);
+                    label.transform.position = viewCamera.ScreenToWorldPoint(anchor);
+                    float height = viewCamera.orthographic ? viewCamera.orthographicSize * 2 :
+                        2 * Mathf.Max(0.1f, anchor.z) * Mathf.Tan(viewCamera.fieldOfView * Mathf.Deg2Rad * 0.5f);
+                    float scale = Mathf.Clamp(height / Mathf.Max(1, viewCamera.pixelHeight) * 100 / 2.8f, 0.6f, 1.2f);
+                    label.transform.localScale = Vector3.one * scale;
+                }
             }
 
             if (acting)

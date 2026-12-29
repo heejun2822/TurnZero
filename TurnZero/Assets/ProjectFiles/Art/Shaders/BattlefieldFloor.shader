@@ -6,6 +6,11 @@ Shader "TurnZero/Battlefield Floor"
         _BaseColor("Tint", Color) = (1, 1, 1, 1)
         _TextureContrast("Pattern contrast", Range(0, 1)) = 0.55
         _Saturation("Pattern saturation", Range(0, 1)) = 0.6
+        [HideInInspector] _UseFieldFog("Soft field fog", Float) = 0
+        [HideInInspector] _FieldFogMask("Field display mask", 2D) = "white" {}
+        [HideInInspector] _FieldFogOriginSize("Field mask bounds", Vector) = (0, 0, 1, 1)
+        [HideInInspector] _FieldGrid("Grid origin / spacing / enabled", Vector) = (0, 0, 1, 0)
+        [HideInInspector] _Observation("Current / remembered / unknown", Range(0, 1)) = 1
     }
 
     SubShader
@@ -33,7 +38,12 @@ Shader "TurnZero/Battlefield Floor"
                 half4 _BaseColor;
                 half _TextureContrast;
                 half _Saturation;
+                half _UseFieldFog;
+                float4 _FieldFogOriginSize;
+                float4 _FieldGrid;
+                half _Observation;
             CBUFFER_END
+            #include "FieldFog.hlsl"
 
             struct Attributes
             {
@@ -88,7 +98,14 @@ Shader "TurnZero/Battlefield Floor"
                 surface.normalTS = half3(0, 0, 1);
                 surface.smoothness = 0.18h;
                 surface.occlusion = 1;
-                return UniversalFragmentPBR(lighting, surface);
+                half4 color = UniversalFragmentPBR(lighting, surface);
+                if (_UseFieldFog > 0.5h)
+                {
+                    half2 visibility = FieldFogVisibility(input.positionWS, _FieldFogOriginSize);
+                    color.rgb = ApplyFieldFog(color.rgb, surface.albedo, lighting.normalWS, visibility);
+                    color.rgb = ApplyFieldGrid(color.rgb, lighting.normalWS, input.positionWS, _FieldGrid, visibility);
+                }
+                return color;
             }
             ENDHLSL
         }

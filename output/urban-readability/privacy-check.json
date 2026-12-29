@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/UrbanReadabilityPreview.cs",
+      "entry": "TurnZero.Editor.UrbanReadabilityPreview.VerifyHiddenState"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 152,
+      "executeMs": 123,
+      "assemblyName": "PipelineRunScript_UrbanReadabilityPreview_8970433d3ecd4eb3a31fff9af0530ef7",
+      "success": true,
+      "result": {
+        "IdenticalFrames": true,
+        "HiddenTerrainFragmentsChanged": 11,
+        "EnemyUnitsChanged": 5,
+        "EnemyBaseHealthChanged": true,
+        "Sha256": "28D55694D5510999026DEE6028427F93AD56792A413D0F767B661103578C3641"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/UrbanReadabilityPreview.cs",
+      "entry": "TurnZero.Editor.UrbanReadabilityPreview.InspectContourReadability"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 208,
+      "executeMs": 239,
+      "assemblyName": "PipelineRunScript_UrbanReadabilityPreview_2bdaa3247b454d439cab016db5f63d4f",
+      "success": true,
+      "result": {
+        "CheckedTiles": 600,
+        "VisibleCells": 35,
+        "ExactGridStateMismatches": 0,
+        "FogCenterMismatches": 0,
+        "MinimumVisibleCenter": 0.847058833,
+        "MaximumNonVisibleCenter": 0.149019614,
+        "CheckedTerrainRenderers": 153,
+        "GridOnTerrainModels": 0,
+        "RevealAll": false
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
+

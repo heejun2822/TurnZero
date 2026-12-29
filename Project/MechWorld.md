@@ -108,3 +108,43 @@ Blender에서는 이 파츠를 재배치하고 새 받침·장갑 몸체·셔터
 Unity에서는 Cyberpunk City의 `SM_MERGED_BP_Building9`, `SM_House_Shop_A_Front`, `SM_Vent_Round_F`, `SM_Pipe_Wall_Side_A`를 외곽 18곳에 직접 재사용한다. 기존 프로젝트용 URP 재질을 연결하고 Collider·원본 제어 스크립트·라이트·반사 프로브가 게임 입력이나 숨은 정보에 영향을 주지 않게 정리한다. `M_Steel_03`·`M_Concrete_02`의 기존 타일형 노멀도 새 금속·암석 표면에 공유한다. 이 직접 배치·재질 재사용은 Blender 메시 재사용 수량과 별도로 집계한다.
 
 Blender 쪽 실제 조합 횟수는 `Manifest.json`의 `Reuse.Placements`에, 모델별 원본 파츠는 `Models[].OwnedParts`에 기록한다. 삼각형 비중을 작업 시간이나 창작 기여도의 비율로 환산하지 않는다. 개선 전·후와 대형 구조물의 실제 Unity 렌더는 `output/mech-world/index.html`에서 비교한다.
+
+## 도시 대표 구역 시인성 보강
+
+1차 고정 카메라 비교는 `output/urban-readability/index.html`, 변경과 검수 조건은 같은 폴더의 `Report.md`에 보관한다. 도시 조명·아스팔트 재질을 보강하고 공유 시야 표현·필드 경계·월드 체력바와 기지 라벨을 정리했다. 1차 단계에서는 기존 메시·텍스처·반사 큐브맵을 사용했다.
+
+재생성 메뉴는 **TurnZero > Mech World > Apply Urban readability**다. `LocalBattleReadabilityAuthoring.ApplyUrban`이 도시 프로필·재질·배경과 세션 프리팹을 갱신한다. 전체 전장 재생성에도 도시 재질·프로필 설정과 경계·기지 라벨 스타일이 유지된다.
+
+`LocalTileView`는 미탐색 지형 오브젝트를 꺼 충돌체·자식 광원까지 숨기고 공통 바닥을 사용한다. `ReadableObject.shader`의 `_Observation`은 현재 시야 1, 마지막 관측 0.5, 미탐색 0이다. 기억 표현은 현재 광원·그림자·반사·피격 플래시와 독립적이다. 숨은 상태의 실제 정보를 새로 읽어 표시하지 않는다.
+
+`Tools/Checks/UrbanReadabilityPreview.cs`의 `CaptureAfter`는 보관한 개선 전 상태와 카메라·관측 셀·유닛 배치를 비교한다. `CaptureBefore`는 기존 기준을 덮어쓰지 않는다. `VerifyHiddenState`는 실제 미탐색 지형과 숨은 적 상태를 바꾼 두 렌더 이미지의 일치를 검사한다.
+
+## 도시 자유 형상과 연속 시야
+
+최신 비교는 [도시 형상·시야 갤러리](../output/organic-urban/index.html), 제작 범위와 검수 근거는 [검수 내역](../output/organic-urban/Report.md)에 기록한다. 도시 장애물·벽과 공통 기지·소품의 Blender 원본 15종을 다시 만들었으며, 대형 설비 6종에서 시야 처리용 조각 20개를 파생했다. 기존 전체 라이브러리는 72종이며 이번 작업에서 다른 테마의 지형을 모두 재제작한 것은 아니다.
+
+사각 받침과 칸별 벽체 대신 둥근 압력 용기, 열교환기, 곡선 배관, 열린 갠트리를 사용한다. 2칸·ㄴ자 3칸·십자 5칸 설비는 하나의 전체 모델을 만든 뒤 칸별 공개를 위해 잘라낸다. 이번 15종에는 보유 파츠 8종을 68회 배치했고 기존 PBR 맵을 재사용했다. Blender 원본은 `Tools/Art/Sources/MechWorld/UrbanIndustrial.blend`, 생성 명령과 대상 목록은 같은 폴더의 `UrbanIndustrialSource.json`에 있다. 추가 구매·외부 AI 생성·새 패키지 설치는 없다.
+
+재생성은 저장소 루트에서 다음 명령을 실행하고, Unity에서 **TurnZero > Mech World > Rebuild Urban industrial models** 메뉴를 사용한다. `RebuildUrbanModels`는 도시 프리팹·연결형 스탬프·공통 소품·재질을 갱신하며 저장된 필드 배치를 다시 칠하지 않는다.
+
+```powershell
+blender --background --factory-startup --python-exit-code 1 --python Tools/Art/Create-MechWorld.py -- --urban-industrial
+```
+
+도시 `FieldAppearance.ContinuousGround`는 칸별 바닥 외형을 이음새 없는 평면으로 바꾼다. 아스팔트는 월드 좌표 텍스처를 사용해 회전·교대 색상에 따른 격자가 드러나지 않는다. 이동·설치·선택·시야 차단 규칙과 충돌체는 기존 격자를 유지한다.
+
+`LocalFieldFogView`는 현재 관측·탐색 이력으로 보간과 블러를 거친 표현용 마스크를 만들고, `LocalTileView`가 렌더러별 `MaterialPropertyBlock`으로 전달한다. `FieldFog.hlsl`은 현재 시야·기억·미탐색의 명암을 자연스럽게 연결한다. 실제 적 공개, 미탐색 지형 비활성화, 파티클 차단에는 기존 엄격한 관측 판정을 사용한다. 부드러운 지형 경계가 적 공개 범위를 넓히지 않는다.
+
+`CaptureOrganicBefore`와 `CaptureOrganicAfter`는 같은 카메라·배치·현재 시야 35칸·탐색 이력 360칸을 비교한다. `VerifyOrganicHiddenState`는 숨은 지형 11조각·적 5기·적 기지 체력을 바꾼 두 프레임의 일치를 확인한다. 현재 검수는 Unity 에디터 기준이며 독립 PC 빌드의 프레임 시간·GPU 메모리·장시간 실행은 별도 측정이 필요하다.
+
+## 격자와 시야 판독 보강
+
+최신 화면은 [격자·시야 비교](../output/grid-visibility/index.html)에 보관한다. 곡선 시야와 연속 바닥 위에 실제 타일 격자를 추가했다. 현재 시야 셀은 연속선·작은 중앙 십자, 비시야 셀은 어두운 점선으로 구분한다. 시야 블러 폭을 줄여 타일 중심은 실제 판정과 분명하게 일치하도록 했다. 격자 대비는 곡선 명암 경계와 선택·사거리 표시를 가리지 않도록 낮췄다.
+
+`CaptureGridBefore`·`CaptureGridAfter`는 동일한 카메라·배치·시야를 검증한다. `InspectGridReadability`는 실제 600칸의 격자 상태와 시야 마스크 중심을 검사하고 확대·축소 화면을 촬영한다. `VerifyGridHiddenState`는 숨은 지형·적 상태를 바꾼 렌더의 일치를 검사한다. 구현·수정 위치는 [전장 표시 문서](FieldIndicators.md), 실제 검사 결과는 [검수 내역](../output/grid-visibility/Report.md)에 있다.
+
+## 곡선 시야에 이어지는 격자
+
+최신 화면은 [곡선 시야·연속 격자 비교](../output/grid-contour/index.html)에 보관한다. 이전 격자의 중앙 십자와 타일별 밝기·연속선/점선 전환을 제거했다. 같은 얇은 격자에 바닥과 동일한 연속 시야 값을 적용해 밝은 셀 테두리가 계단형 외곽을 만들지 않도록 했다. 타일 중심의 명암은 실제 시야 판정과 일치하는지 검사한다.
+
+`CaptureContourBefore`·`CaptureContourAfter`가 같은 카메라와 시야를 비교하고, `InspectContourReadability`가 600칸의 판정·확대·축소 화면을 검사한다. `VerifyContourGridContinuity`는 바닥의 이진 관측 속성을 뒤집어도 렌더가 바뀌지 않는지 확인하며 `VerifyContourHiddenState`는 숨은 상태의 렌더 일치를 검사한다. [변경·검수 내역](../output/grid-contour/Report.md)에 수치와 원본 JSON을 기록한다.

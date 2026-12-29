@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test run",
+    "parameters": {
+      "mode": "editor",
+      "filter": "UrbanReadabilityTests",
+      "async_tests": "false"
+    },
+    "result": {
+      "Summary": {
+        "Total": 3,
+        "Passed": 2,
+        "Failed": 1,
+        "Skipped": 0,
+        "Inconclusive": 0
+      },
+      "Results": [
+        {
+          "FullName": "TurnZero.Tests.UrbanReadabilityTests.UnexploredConnectedFootprintsUseTheCommonFloorInsteadOfTheirAuthoredShape",
+          "Status": "Passed",
+          "Duration": 0.6338092,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.UrbanReadabilityTests.UnknownTerrainDoesNotRenderItsSilhouetteOrShadowAndReturnsWhenObserved",
+          "Status": "Failed",
+          "Duration": 0.0261947,
+          "Message": "System.NullReferenceException : Object reference not set to an instance of an object",
+          "StackTrace": "  at TurnZero.Tests.UrbanReadabilityTests.UnknownTerrainDoesNotRenderItsSilhouetteOrShadowAndReturnsWhenObserved () [0x00059] in C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Tests\\EditMode\\UrbanReadabilityTests.cs:25 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <1eb9db207454431c84a47bcd81e79c37>:0 "
+        },
+        {
+          "FullName": "TurnZero.Tests.UrbanReadabilityTests.WorldLabelsAndFieldBoundariesDoNotAddPickingOrLightingArtifacts",
+          "Status": "Passed",
+          "Duration": 2.4592492,
+          "Message": null,
+          "StackTrace": null
+        }
+      ],
+      "Duration": 8.35,
+      "StatusPath": null,
+      "Mode": "EditMode",
+      "FilterApplied": "testname: UrbanReadabilityTests",
+      "success": true,
+      "result": null
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

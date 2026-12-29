@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurnZero · 곡선 시야와 연속 격자</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,'Malgun Gothic',sans-serif;background:#101820;color:#e2ebef}body{max-width:1440px;margin:auto;padding:28px}h1{font-size:clamp(26px,4vw,42px);margin:0 0 15px}p,li{line-height:1.7;color:#b4c4d0}nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}button,a{color:#97d7d6}button{font:inherit;padding:9px 16px;border:1px solid #48616f;border-radius:6px;background:#1c2b36;cursor:pointer}button[aria-pressed=true]{background:#8ecfcd;color:#102027}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e8b863;outline-offset:3px}.frame{position:relative;aspect-ratio:1.6;overflow:hidden;border:1px solid #456171;border-radius:8px;background:#050910}.frame img{width:100%;height:100%;object-fit:contain;display:block}.after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}.divider{position:absolute;left:50%;top:0;bottom:0;width:2px;background:white}.tag{position:absolute;top:12px;padding:6px 10px;background:#101820e8;border-radius:4px}.old{left:12px}.new{right:12px}label{display:block;margin-top:16px}input{width:100%;accent-color:#8ecfcd}details{padding:18px;border:1px solid #3e5364;border-radius:8px;margin-top:24px}a{text-underline-offset:3px}footer{color:#92a6b5;font-size:13px;margin-top:24px}
+</style>
+<h1>격자는 이어지고 · 시야는 곡선으로</h1>
+<p>타일별 밝은 외곽선과 중앙 십자를 제거했습니다. 모든 타일에 같은 얇은 격자를 그리고 곡선 시야 마스크에 따라 명도가 연속적으로 바뀝니다. 타일 중심의 바닥 명암으로 현재 시야와 비시야를 구분합니다.</p>
+<nav aria-label="비교 장면"><button data-view="tactical" aria-pressed="true">전장 카메라</button><button data-view="vision" aria-pressed="false">넓은 시야</button></nav>
+<div class="frame"><img id="before" src="before-tactical.png" alt="타일 외곽 강조와 중앙 십자가 있던 화면"><img id="after" class="after" src="after-tactical.png" alt="중앙 십자 없이 곡선 시야에 이어지는 격자"><div id="divider" class="divider"></div><span class="tag old">개선 전</span><span class="tag new">개선 후</span></div>
+<label for="slider">전후 비교 경계</label><input id="slider" type="range" min="0" max="100" value="50">
+<nav aria-label="비교 방법"><button id="old">개선 전 전체</button><button id="split">반씩 비교</button><button id="new">개선 후 전체</button></nav>
+<p>같은 1600×1000 카메라·배치·현재 시야 35칸·탐색 이력 360칸으로 촬영한 실제 Unity 렌더입니다. 중앙 문양과 외곽 강조가 사라지고 곡선 명암이 이어지는 모습을 비교할 수 있습니다.</p>
+<details open><summary>판정과 연속성 확인</summary><ul><li>실제 600칸의 타일 중심 명암과 시야 판정이 모두 일치했습니다. 현재 시야 중심은 밝은 구간, 비시야 중심은 어두운 구간을 유지합니다.</li><li>바닥 600개의 이진 관측 속성을 뒤집어도 렌더 프레임이 같았습니다. 격자가 타일별 상태 변화로 계단형 외곽을 다시 만드는 경로를 제거했습니다.</li><li>격자는 바닥에만 그리며 적·미탐색 구조물·효과 공개 판정은 유지합니다.</li></ul><p><a href="after-detail.png">시야 경계 확대</a> · <a href="after-zoomout.png">축소 카메라</a> · <a href="readability-audit.json">타일 판정 검사</a> · <a href="grid-continuity.json">격자 연속성 렌더 검사</a></p></details>
+<p><a id="raw-before" href="before-tactical.png">개선 전 원본</a> · <a id="raw-after" href="after-tactical.png">개선 후 원본</a> · <a href="Report.md">변경·검수 내역</a> · <a href="verification.json">검수 집계</a> · <a href="privacy-check.json">숨은 상태 렌더 검사</a></p>
+<footer>Unity 에디터에서 확대·축소 화면과 판정 일치를 확인했습니다. 실제 사용자 인지 속도와 독립 PC 빌드 성능은 측정하지 않았습니다.</footer>
+<script>
+let view='tactical';
+const $=s=>document.querySelector(s),slider=$('#slider');
+function split(value){slider.value=value;$('#after').style.clipPath=`inset(0 0 0 ${value}%)`;$('#divider').style.left=value+'%';$('.old').hidden=+value<10;$('.new').hidden=+value>90;}
+slider.addEventListener('input',()=>split(slider.value));
+$('#old').onclick=()=>split(100);$('#new').onclick=()=>split(0);$('#split').onclick=()=>split(50);
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{view=button.dataset.view;document.querySelectorAll('[data-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));for(const era of ['before','after']){const path=`${era}-${view}.png`;$('#'+era).src=path;$('#raw-'+era).href=path;}});
+</script>
+</html>

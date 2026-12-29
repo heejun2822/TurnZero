@@ -11,6 +11,7 @@ namespace TurnZero
         private BattleSession session;
         private LocalBattleMatch renderedMatch;
         private LocalTileView[] tiles;
+        private LocalFieldFogView fog;
         private readonly HashSet<GridCell> reservedTargets = new HashSet<GridCell>();
         private readonly HashSet<GridCell> swapTargets = new HashSet<GridCell>();
         private readonly HashSet<GridCell> attackPreview = new HashSet<GridCell>();
@@ -19,6 +20,11 @@ namespace TurnZero
         {
             session = value;
             tiles = map.Tiles;
+            fog = map.GetComponent<LocalFieldFogView>();
+            if (fog == null)
+            {
+                fog = map.gameObject.AddComponent<LocalFieldFogView>();
+            }
         }
 
         public void Render(BattleView view)
@@ -31,6 +37,8 @@ namespace TurnZero
                 renderedMatch = session.Match;
                 tiles = map.ApplyTerrain(field);
             }
+
+            fog.Render(view, map, rules.Width, rules.Height);
 
             map.SetBackdrop(appearance?.Backdrop);
 
@@ -235,13 +243,17 @@ namespace TurnZero
                 Color ground = owner < 0
                     ? Color.Lerp(new Color(0.28f, 0.25f, 0.20f), field.Ground, 0.35f)
                     : field.TileColor(cell.X, owner == 1 ? rules.Height - 1 - cell.Y : cell.Y);
+                if (appearance != null && appearance.ContinuousGround)
+                {
+                    ground = field.Ground;
+                }
 
                 Mesh deck = owner < 0 && appearance?.NeutralDeck != null ? appearance.NeutralDeck : appearance?.Deck;
                 GameObject terrainModel = terrain == TerrainKind.Wall
                     ? appearance?.Wall
                     : terrain == TerrainKind.LowObstacle ? appearance?.LowObstacle : null;
                 tile.Render(ground, view.Sight(cell), highlight, terrain, deck, terrainModel, appearance?.DeckMaterial,
-                    indicator, selectedTile, reserved, targeted);
+                    indicator, selectedTile, reserved, targeted, fog.Mask, fog.OriginSize, appearance?.ContinuousGround ?? false);
             }
 
         }

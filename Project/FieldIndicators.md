@@ -22,6 +22,12 @@
 
 ## 그리는 방식과 수정 위치
 
+상시 바닥 격자는 모든 셀에 같은 얇은 연속선을 사용한다. 중앙 십자와 타일별 외곽 강조는 표시하지 않는다. 격자의 명도는 바닥과 같은 곡선 시야 마스크를 따라 연속적으로 변한다. 실제 셀 크기와 월드 원점을 사용하고 바닥에만 그리므로 구조물 모델·충돌체·클릭 영역은 추가하지 않는다. 선택·사거리·예약 표시는 기존의 더 강한 색과 문양을 유지한다.
+
+곡선 시야는 셀당 8샘플, 반경 2샘플 블러 3회와 `smoothstep(0.30, 0.70)`으로 연결한다. `FieldFogVisibility`에서 구한 같은 연속 값을 바닥 명암과 격자가 공유한다. 격자가 이진 `_Observation` 값에 따라 밝기·점선을 바꾸지 않으므로 시야 외곽에 계단형 테두리를 만들지 않는다. 타일 중심이 현재 시야에서는 밝은 구간, 비시야에서는 어두운 구간에 놓이는지 실제 판정과 대조한다. 실제 적·미탐색 지형·효과의 공개 범위는 유지한다.
+
+관련 검사는 `FieldFogTests`, 실제 필드 전체 검사·확대·축소 촬영은 `UrbanReadabilityPreview.InspectContourReadability`다. `VerifyContourGridContinuity`는 바닥의 이진 관측 속성을 뒤집어도 렌더가 바뀌지 않는지 검사한다. [최신 곡선 시야·격자 비교](../output/grid-contour/index.html)를 함께 사용한다.
+
 - `LocalTileHighlightsView`가 기존 게임 규칙에서 후보·효과 범위·예약·선택 정보를 구한다. `LocalTileView`는 타일의 `Range outline`에 문양과 색을 전달한다.
 - `LocalFieldIndicatorStyle.cs`가 HUD 팔레트를 재사용하고 전장 전용 색과 셰이더 속성을 관리한다. 공통 문양 번호는 `GameDefinitions.cs`의 `FieldIndicatorKind`다.
 - `Art/Shaders/FieldIndicator.shader`가 UV 좌표로 점선·사선·괄호·십자·마름모·화살표 레일을 계산한다. PNG/텍스처 없이 그리며 `Field indicators.mat` 하나를 공유한다.

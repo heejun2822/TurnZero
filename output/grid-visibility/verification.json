@@ -1,0 +1,181 @@
+{
+  "Tests": [
+    {
+      "Suite": "FieldFogTests",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "BattlefieldReadabilityTests",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "FieldIndicatorAssetTests",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "BattlePresentationTests",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "HiddenParticleTests",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  ],
+  "Passed": 35,
+  "Failed": 0,
+  "MatchedCaptureBaseline": true,
+  "ReadabilityAudit": {
+    "CheckedTiles": 600,
+    "VisibleCells": 35,
+    "ExactGridStateMismatches": 0,
+    "FogCenterMismatches": 0,
+    "MinimumVisibleCenter": 0.847058833,
+    "MaximumNonVisibleCenter": 0.149019614,
+    "CheckedTerrainRenderers": 153,
+    "GridOnTerrainModels": 0,
+    "RevealAll": false
+  },
+  "PrivacyRender": {
+    "IdenticalFrames": true,
+    "HiddenTerrainFragmentsChanged": 11,
+    "EnemyUnitsChanged": 5,
+    "EnemyBaseHealthChanged": true,
+    "Sha256": "A9F2F99D08083618620D9F2693454F9900947DDE13D416E7EB9F4B1B2CBE9440"
+  },
+  "ReviewImages": [
+    {
+      "Path": "output/grid-visibility/after-detail.png",
+      "Filter": "lfs",
+      "Width": 1600,
+      "Height": 1000,
+      "Sha256": "b41cbaf3d934982db18428c95927a4b501564d5dd1e1d3bfdb66b9d8fbf69549"
+    },
+    {
+      "Path": "output/grid-visibility/after-tactical.png",
+      "Filter": "lfs",
+      "Width": 1600,
+      "Height": 1000,
+      "Sha256": "a2daf85b10319488a4e5ca140220e690182dfc788975260ebea98de045d45741"
+    },
+    {
+      "Path": "output/grid-visibility/after-vision.png",
+      "Filter": "lfs",
+      "Width": 1600,
+      "Height": 1000,
+      "Sha256": "cd5f8b5ee94ef75554d73d004e9aa0435f71d75eb84ec341382837d81bec641d"
+    },
+    {
+      "Path": "output/grid-visibility/after-zoomout.png",
+      "Filter": "lfs",
+      "Width": 1600,
+      "Height": 1000,
+      "Sha256": "8399761f1c12e484a408ec39896f8294e9a637c29844cb4fae13761f64c4b127"
+    },
+    {
+      "Path": "output/grid-visibility/before-tactical.png",
+      "Filter": "lfs",
+      "Width": 1600,
+      "Height": 1000,
+      "Sha256": "7ff37cfff2bf44c7a8d5ddd319d5058d9f1193b22bd7349a337c27b1cee094d6"
+    },
+    {
+      "Path": "output/grid-visibility/before-vision.png",
+      "Filter": "lfs",
+      "Width": 1600,
+      "Height": 1000,
+      "Sha256": "29ef2876edf4ab9d1f4e8c31f9262b5ad37a554ef1d5663f495d78e472ac7307"
+    },
+    {
+      "Path": "output/grid-visibility/hidden-a.png",
+      "Filter": "lfs",
+      "Width": 1600,
+      "Height": 1000,
+      "Sha256": "a9f2f99d08083618620d9f2693454f9900947dde13d416e7eb9f4b1b2cbe9440"
+    },
+    {
+      "Path": "output/grid-visibility/hidden-b.png",
+      "Filter": "lfs",
+      "Width": 1600,
+      "Height": 1000,
+      "Sha256": "a9f2f99d08083618620d9f2693454f9900947dde13d416e7eb9f4b1b2cbe9440"
+    }
+  ],
+  "FontSnapshotsRetained": [
+    {
+      "Font": "Pretendard-Bold SDF.asset",
+      "Baseline": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\TurnZero-Grid-Visibility-Baseline\\Fonts\\Pretendard-Bold SDF.asset",
+      "Current": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Art\\Fonts\\Pretendard-Bold SDF.asset",
+      "BaselineSha256": "01115a95b6516889fb56acca7139d15a9f4511e10032394983bda21551fcbb7f",
+      "CurrentSha256": "01115a95b6516889fb56acca7139d15a9f4511e10032394983bda21551fcbb7f",
+      "OnlyGlyphAtlasCacheChanged": true,
+      "Changed": false,
+      "FinalSha256": "01115a95b6516889fb56acca7139d15a9f4511e10032394983bda21551fcbb7f"
+    },
+    {
+      "Font": "Pretendard-Medium SDF.asset",
+      "Baseline": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\TurnZero-Grid-Visibility-Baseline\\Fonts\\Pretendard-Medium SDF.asset",
+      "Current": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Art\\Fonts\\Pretendard-Medium SDF.asset",
+      "BaselineSha256": "02fa31e5677559c866c4b216d3eea32df0c6937856fb54713f325928b44a8045",
+      "CurrentSha256": "02fa31e5677559c866c4b216d3eea32df0c6937856fb54713f325928b44a8045",
+      "OnlyGlyphAtlasCacheChanged": true,
+      "Changed": false,
+      "FinalSha256": "02fa31e5677559c866c4b216d3eea32df0c6937856fb54713f325928b44a8045"
+    },
+    {
+      "Font": "Pretendard-Regular SDF.asset",
+      "Baseline": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\TurnZero-Grid-Visibility-Baseline\\Fonts\\Pretendard-Regular SDF.asset",
+      "Current": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Art\\Fonts\\Pretendard-Regular SDF.asset",
+      "BaselineSha256": "42aabdbb673558a0b9c920921f202f1a7a7f7f4ad9d864a2edb140a7f2cb78d1",
+      "CurrentSha256": "17e70d72f148b48f1c1703d1f49ba726a1bd23aff5f5a8ed067febaae42df80d",
+      "OnlyGlyphAtlasCacheChanged": true,
+      "Changed": true,
+      "FinalSha256": "42aabdbb673558a0b9c920921f202f1a7a7f7f4ad9d864a2edb140a7f2cb78d1"
+    }
+  ],
+  "EditorRestored": {
+    "Scene": "LocalLobby",
+    "Dirty": false,
+    "Playing": false,
+    "RunInBackground": false,
+    "ShaderErrors": [
+      false,
+      false
+    ]
+  },
+  "Console": {
+    "sampledUtc": "2026-12-25T21:38:51.6362244Z",
+    "ageMs": 249,
+    "compilationFailed": false,
+    "compiling": false,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "consoleLogs": 6,
+    "seeded": true
+  },
+  "GraphifyUpdated": true,
+  "GalleryScriptSyntaxValid": true,
+  "GalleryLinksExist": true,
+  "UserReadTimeStudyPerformed": false,
+  "StandalonePcPerformanceMeasured": false,
+  "StagedOrCommittedByThisTask": false
+}

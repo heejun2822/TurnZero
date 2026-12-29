@@ -61,6 +61,22 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator BaseLabelStaysBelowTheModelOnScreenAndAboveTheFloorInWorldSpace()
+        {
+            LocalActorView home = session.GetComponentInChildren<LocalActorsView>().FindActor(GameDefinitions.FirstBaseId);
+            TMPro.TMP_Text label = home.GetComponentsInChildren<TMPro.TMP_Text>(true)
+                .Single(text => text.name == "Unit label");
+            yield return null;
+            Camera camera = Camera.main;
+            float feet = camera.WorldToScreenPoint(home.transform.position).y;
+            float caption = camera.WorldToScreenPoint(label.transform.position).y;
+            Assert.That(feet - caption, Is.EqualTo(27).Within(0.5f));
+            Assert.That(label.transform.position.y, Is.GreaterThan(home.transform.position.y),
+                "Moving the label down on screen must not bury it under the opaque field floor.");
+            Assert.That(label.transform.Find("Base label backing").GetComponent<Collider>(), Is.Null);
+        }
+
+        [UnityTest]
         public IEnumerator InitialPlacementDoesNotDrawTheHoverTargetReticle()
         {
             session.Events.Restart();

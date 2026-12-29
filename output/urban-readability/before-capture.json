@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/UrbanReadabilityPreview.cs",
+      "entry": "TurnZero.Editor.UrbanReadabilityPreview.CaptureBefore"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 9185,
+      "executeMs": 3868,
+      "assemblyName": "PipelineRunScript_UrbanReadabilityPreview_adcf12579e7441a48dd8e7f6228cdba4",
+      "success": true,
+      "result": {
+        "Version": "before",
+        "MatchedBaseline": false,
+        "VisibleCells": 35,
+        "ExploredCells": 460,
+        "Directory": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\urban-readability"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

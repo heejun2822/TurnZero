@@ -1,0 +1,110 @@
+{
+  "Scope": "Urban representative sector",
+  "Unity": "6000.3.5f2",
+  "Urp": "17.3.0",
+  "AdditionalPurchases": 0,
+  "BlenderModelsChanged": 0,
+  "Reuse": "Existing Urban meshes, Asphalt PBR textures, mech PBR materials, studio reflection cubemap, and owned backdrop modules",
+  "Comparison": {
+    "Version": "after",
+    "MatchedBaseline": true,
+    "VisibleCells": 35,
+    "ExploredCells": 460,
+    "Directory": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\urban-readability"
+  },
+  "Privacy": {
+    "IdenticalFrames": true,
+    "HiddenTerrainFragmentsChanged": 11,
+    "EnemyUnitsChanged": 5,
+    "EnemyBaseHealthChanged": true,
+    "Sha256": "28D55694D5510999026DEE6028427F93AD56792A413D0F767B661103578C3641"
+  },
+  "Tests": [
+    {
+      "Class": "UrbanReadabilityTests",
+      "Total": 3,
+      "Passed": 3,
+      "Failed": 0
+    },
+    {
+      "Class": "MechWorldContentTests",
+      "Total": 6,
+      "Passed": 6,
+      "Failed": 0
+    },
+    {
+      "Class": "PresentationComponentTests",
+      "Total": 2,
+      "Passed": 2,
+      "Failed": 0
+    },
+    {
+      "Class": "LocalContentTests",
+      "Total": 6,
+      "Passed": 6,
+      "Failed": 0
+    },
+    {
+      "Class": "BattlePresentationTests",
+      "Total": 20,
+      "Passed": 20,
+      "Failed": 0
+    },
+    {
+      "Class": "MechPresentationTests",
+      "Total": 5,
+      "Passed": 5,
+      "Failed": 0
+    }
+  ],
+  "TotalTests": 42.0,
+  "PassedTests": 42.0,
+  "FailedTests": 0.0,
+  "NewAssetsWithMetadata": 5,
+  "MissingMetadata": 0,
+  "DuplicateNewGuids": 0,
+  "BinaryPathsChecked": 6,
+  "LfsMatches": 6,
+  "Editor": {
+    "Scene": "Assets/ProjectFiles/Scenes/LocalLobby.unity",
+    "Dirty": false,
+    "Playing": false,
+    "Compiling": false,
+    "Background": false
+  },
+  "Console": {
+    "sampledUtc": "2026-12-24T13:11:07.1976757Z",
+    "ageMs": 208,
+    "compilationFailed": false,
+    "compiling": false,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "consoleLogs": 0,
+    "seeded": true
+  },
+  "Fonts": [
+    {
+      "File": "Pretendard-Bold SDF.asset",
+      "Matches": true
+    },
+    {
+      "File": "Pretendard-Medium SDF.asset",
+      "Matches": true
+    },
+    {
+      "File": "Pretendard-Regular SDF.asset",
+      "Matches": true
+    }
+  ],
+  "WhitespaceDiff": "passed",
+  "Graphify": "updated",
+  "StagedPointerCheck": "Not run: no staging or commit was performed",
+  "NotMeasured": [
+    "Standalone PC build",
+    "Target GPU frame time and long-session performance"
+  ],
+  "ScopeLimits": [
+    "No new combat VFX or damage prediction UI",
+    "Shared fog, world UI and field boundary presentation also affect other maps"
+  ]
+}

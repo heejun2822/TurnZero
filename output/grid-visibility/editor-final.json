@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "return new { Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, Dirty = UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty, Playing = UnityEditor.EditorApplication.isPlaying, RunInBackground = UnityEngine.Application.runInBackground, ShaderErrors = new[] { UnityEditor.ShaderUtil.ShaderHasError(UnityEngine.Shader.Find(\"TurnZero/Readable Object\")), UnityEditor.ShaderUtil.ShaderHasError(UnityEngine.Shader.Find(\"TurnZero/Battlefield Floor\")) } };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "Scene": "LocalLobby",
+        "Dirty": false,
+        "Playing": false,
+        "RunInBackground": false,
+        "ShaderErrors": [
+          false,
+          false
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

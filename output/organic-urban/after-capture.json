@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/UrbanReadabilityPreview.cs",
+      "entry": "TurnZero.Editor.UrbanReadabilityPreview.CaptureOrganicAfter"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 10837,
+      "executeMs": 3635,
+      "assemblyName": "PipelineRunScript_UrbanReadabilityPreview_57c32320d4994dcf80f586773d804a2f",
+      "success": true,
+      "result": {
+        "Version": "after",
+        "MatchedBaseline": true,
+        "VisibleCells": 35,
+        "ExploredCells": 360,
+        "Directory": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\organic-urban"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

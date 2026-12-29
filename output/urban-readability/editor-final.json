@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "return new { Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path, Dirty = UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty, Playing = UnityEditor.EditorApplication.isPlaying, Compiling = UnityEditor.EditorApplication.isCompiling, Background = UnityEngine.Application.runInBackground };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "Scene": "Assets/ProjectFiles/Scenes/LocalLobby.unity",
+        "Dirty": false,
+        "Playing": false,
+        "Compiling": false,
+        "Background": false
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

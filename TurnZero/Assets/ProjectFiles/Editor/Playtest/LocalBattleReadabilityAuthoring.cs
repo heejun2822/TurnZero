@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -11,6 +12,107 @@ namespace TurnZero.Editor
     public static class LocalBattleReadabilityAuthoring
     {
         private const string Materials = GameDefinitions.AssetRoot + "Art/Materials/Readability/";
+
+        [MenuItem("TurnZero/Mech World/Apply Urban readability")]
+        public static void ApplyUrban()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                throw new InvalidOperationException("Exit Play mode before updating Urban readability.");
+            }
+
+            FieldEnvironmentProfile profile = MechWorldProfileAuthoring.Build("Urban");
+            MechWorldBackdropAuthoring.Build("Urban", profile);
+            foreach (string name in new[] { "Asphalt", "UrbanBackdropGround" })
+            {
+                Material material = AssetDatabase.LoadAssetAtPath<Material>(GameDefinitions.MechWorldArtRoot + "Materials/" + name + ".mat");
+                material.SetFloat("_SurfaceGain", 2.2f);
+                material.SetFloat("_UrbanSurface", 1);
+                material.SetFloat("_BumpScale", 0.35f);
+                EditorUtility.SetDirty(material);
+                AssetDatabase.SaveAssetIfDirty(material);
+            }
+
+            string path = GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab";
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                foreach (Transform part in root.GetComponentsInChildren<Transform>(true).Where(part => part.name == "Field boundary"))
+                {
+                    ConfigureBoundary(part.gameObject);
+                }
+
+                foreach (LocalActorView actor in root.GetComponentsInChildren<LocalActorView>(true))
+                {
+                    if (actor.EntityId >= GameDefinitions.FirstBaseId)
+                    {
+                        ConfigureBaseLabel(actor.GetComponentInChildren<TMP_Text>(true));
+                    }
+                }
+
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        internal static void ConfigureBoundary(GameObject boundary)
+        {
+            string path = Materials + "Field boundary.mat";
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("TurnZero/Field Boundary"));
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            material.SetColor("_BaseColor", new Color(0.28f, 0.23f, 0.14f, 0.5f));
+            EditorUtility.SetDirty(material);
+            AssetDatabase.SaveAssetIfDirty(material);
+            Renderer renderer = boundary.GetComponent<Renderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            Vector3 position = boundary.transform.localPosition;
+            position.y = 0.035f;
+            boundary.transform.localPosition = position;
+            Vector3 scale = boundary.transform.localScale;
+            scale.z = 0.09f;
+            boundary.transform.localScale = scale;
+        }
+
+        internal static void ConfigureBaseLabel(TMP_Text label)
+        {
+            label.fontSize = 2.8f;
+            label.fontStyle = FontStyles.Bold;
+            label.rectTransform.sizeDelta = new Vector2(2.8f, 0.85f);
+            string path = Materials + "World label backing.mat";
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+                material.SetColor("_BaseColor", new Color(0.012f, 0.025f, 0.04f));
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            Transform existing = label.transform.Find("Base label backing");
+            GameObject backing = existing != null ? existing.gameObject : GameObject.CreatePrimitive(PrimitiveType.Quad);
+            backing.name = "Base label backing";
+            backing.transform.SetParent(label.transform, false);
+            backing.transform.localPosition = new Vector3(0, 0, 0.03f);
+            backing.transform.localScale = new Vector3(3, 0.95f, 1);
+            Renderer renderer = backing.GetComponent<Renderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            Collider collider = backing.GetComponent<Collider>();
+            if (collider != null)
+            {
+                Object.DestroyImmediate(collider);
+            }
+        }
 
         [MenuItem("TurnZero/Local Playtest/Apply battlefield readability")]
         public static void Apply()

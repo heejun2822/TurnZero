@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurnZero · 격자와 시야 판독</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,'Malgun Gothic',sans-serif;background:#101820;color:#e2ebef}body{max-width:1440px;margin:auto;padding:28px}h1{font-size:clamp(26px,4vw,42px);margin:0 0 15px}p,li{line-height:1.7;color:#b4c4d0}nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}button,a{color:#97d7d6}button{font:inherit;padding:9px 16px;border:1px solid #48616f;border-radius:6px;background:#1c2b36;cursor:pointer}button[aria-pressed=true]{background:#8ecfcd;color:#102027}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e8b863;outline-offset:3px}.frame{position:relative;aspect-ratio:1.6;overflow:hidden;border:1px solid #456171;border-radius:8px;background:#050910}.frame img{width:100%;height:100%;object-fit:contain;display:block}.after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}.divider{position:absolute;left:50%;top:0;bottom:0;width:2px;background:white}.tag{position:absolute;top:12px;padding:6px 10px;background:#101820e8;border-radius:4px}.old{left:12px}.new{right:12px}label{display:block;margin-top:16px}input{width:100%;accent-color:#8ecfcd}.legend{display:flex;gap:25px;flex-wrap:wrap;margin:20px 0}.sample{display:inline-block;width:28px;height:20px;border:1px solid #9abfc1;vertical-align:middle;text-align:center;line-height:18px;margin-right:8px;color:#9abfc1}.memory{border-style:dashed;border-color:#536575;color:transparent}.unknown{border-style:dashed;border-color:#283743;color:transparent}details{padding:18px;border:1px solid #3e5364;border-radius:8px;margin-top:24px}a{text-underline-offset:3px}footer{color:#92a6b5;font-size:13px;margin-top:24px}
+</style>
+<h1>타일은 정확하게 · 시야는 곡선으로</h1>
+<p><a href="../grid-contour/index.html">최신: 중앙 십자와 타일 외곽 강조를 제거한 곡선 시야·연속 격자</a> · 이 페이지는 이전 단계 기록입니다.</p>
+<p>바닥 위에 얇은 격자를 추가하고 시야 경계의 흐림 폭을 줄였습니다. 현재 시야 타일의 격자는 연속선과 중앙 십자로, 비시야 격자는 어두운 점선으로 표시합니다. 이 표시는 블러값 대신 실제 타일의 관측 판정을 따릅니다.</p>
+<div class="legend"><span><i class="sample">+</i>현재 시야</span><span><i class="sample memory">+</i>탐색했지만 비시야</span><span><i class="sample unknown">+</i>미탐색</span></div>
+<nav aria-label="비교 장면"><button data-view="tactical" aria-pressed="true">전장 카메라</button><button data-view="vision" aria-pressed="false">넓은 시야</button></nav>
+<div class="frame"><img id="before" src="before-tactical.png" alt="격자 추가 전"><img id="after" class="after" src="after-tactical.png" alt="격자와 선명한 시야 경계 적용 후"><div id="divider" class="divider"></div><span class="tag old">개선 전</span><span class="tag new">개선 후</span></div>
+<label for="slider">전후 비교 경계</label><input id="slider" type="range" min="0" max="100" value="50">
+<nav aria-label="비교 방법"><button id="old">개선 전 전체</button><button id="split">반씩 비교</button><button id="new">개선 후 전체</button></nav>
+<p>동일한 1600×1000 카메라·병력 배치·현재 시야 35칸·탐색 이력 360칸으로 촬영한 Unity 렌더입니다. 곡선 경계와 정확한 격자 표시를 함께 확인할 수 있습니다.</p>
+<details open><summary>경계 판독 검사</summary><ul><li>한 칸만 보이는 시야와 오목한 경계에서도 타일 중심이 실제 관측 판정과 일치하는지 검사합니다.</li><li>실제 필드의 모든 바닥 격자에 정확한 시야 상태가 전달되는지 확인하고, 미탐색 구조물·적·파티클의 엄격한 공개 규칙을 유지합니다.</li><li>격자는 바닥 셰이더에만 그립니다. 새 오브젝트·충돌체·클릭 영역이나 에셋 구매를 추가하지 않았습니다.</li></ul><p><a href="after-detail.png">시야 경계 확대</a> · <a href="after-zoomout.png">축소 카메라</a> · <a href="readability-audit.json">실제 필드 판독 검사</a></p></details>
+<p><a id="raw-before" href="before-tactical.png">개선 전 원본</a> · <a id="raw-after" href="after-tactical.png">개선 후 원본</a> · <a href="Report.md">변경·검수 내역</a> · <a href="verification.json">검수 집계</a></p>
+<footer>기존 곡면 모델·연속 바닥을 유지했습니다. 시각적 검수와 판정 일치 검사를 진행했으며 사용자 대상 인지 속도 실험이나 독립 PC 빌드 성능 측정은 하지 않았습니다.</footer>
+<script>
+let view='tactical';
+const $=s=>document.querySelector(s),slider=$('#slider');
+function split(value){slider.value=value;$('#after').style.clipPath=`inset(0 0 0 ${value}%)`;$('#divider').style.left=value+'%';$('.old').hidden=+value<10;$('.new').hidden=+value>90;}
+slider.addEventListener('input',()=>split(slider.value));
+$('#old').onclick=()=>split(100);$('#new').onclick=()=>split(0);$('#split').onclick=()=>split(50);
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{view=button.dataset.view;document.querySelectorAll('[data-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));for(const era of ['before','after']){const path=`${era}-${view}.png`;$('#'+era).src=path;$('#raw-'+era).href=path;}});
+</script>
+</html>

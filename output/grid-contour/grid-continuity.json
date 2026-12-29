@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/UrbanReadabilityPreview.cs",
+      "entry": "TurnZero.Editor.UrbanReadabilityPreview.VerifyContourGridContinuity"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 153,
+      "executeMs": 220,
+      "assemblyName": "PipelineRunScript_UrbanReadabilityPreview_eae8588a1e504448bf54b2ef5b6be5a1",
+      "success": true,
+      "result": {
+        "CheckedTileFloors": 600,
+        "IdenticalFrames": true,
+        "Sha256": "AC12F4DB8975CE115FB9779E746767F7D8B388BA3A992BF8A18E1F99194BC527"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
+

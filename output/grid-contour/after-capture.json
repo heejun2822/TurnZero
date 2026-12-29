@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/UrbanReadabilityPreview.cs",
+      "entry": "TurnZero.Editor.UrbanReadabilityPreview.CaptureContourAfter"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 359,
+      "executeMs": 4947,
+      "assemblyName": "PipelineRunScript_UrbanReadabilityPreview_81ddcd59268045f9b34e44ee4d5d2d56",
+      "success": true,
+      "result": {
+        "Version": "after",
+        "MatchedBaseline": true,
+        "VisibleCells": 35,
+        "ExploredCells": 360,
+        "Directory": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\grid-contour"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

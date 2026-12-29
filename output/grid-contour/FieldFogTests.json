@@ -1,0 +1,72 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test run",
+    "parameters": {
+      "mode": "editor",
+      "filter": "FieldFogTests",
+      "async_tests": "false"
+    },
+    "result": {
+      "Summary": {
+        "Total": 5,
+        "Passed": 5,
+        "Failed": 0,
+        "Skipped": 0,
+        "Inconclusive": 0
+      },
+      "Results": [
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.ContinuousUrbanFloorMeetsAcrossCellsWithoutChangingTheirCollider",
+          "Status": "Passed",
+          "Duration": 0.3576529,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.DisplayMaskHasContinuousEdgesAndNeverChangesAuthoritativeSight",
+          "Status": "Passed",
+          "Duration": 0.0043261,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.HiddenStateAndUnchangedVisionDoNotRegenerateTheMask",
+          "Status": "Passed",
+          "Duration": 0.1092307,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.IsolatedAndConcaveSightKeepEveryCellCenterOnItsAuthoritativeSide",
+          "Status": "Passed",
+          "Duration": 0.0041193,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.ResizingAndDestroyingTheViewReleaseItsOwnedTexture",
+          "Status": "Passed",
+          "Duration": 0.0022906,
+          "Message": null,
+          "StackTrace": null
+        }
+      ],
+      "Duration": 5.89,
+      "StatusPath": null,
+      "Mode": "EditMode",
+      "FilterApplied": "testname: FieldFogTests",
+      "success": true,
+      "result": null
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
+

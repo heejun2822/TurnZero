@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "console get",
+    "parameters": {
+      "tail": "5",
+      "level": "warn"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 2389,
+          "timestampUtc": "2026-12-24T12:55:34.9413386Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2390,
+          "timestampUtc": "2026-12-24T12:55:34.9584155Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2391,
+          "timestampUtc": "2026-12-24T12:55:34.9599469Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "The character used for Ellipsis is not available in font asset [Pretendard-Bold SDF] or any potential fallbacks. Switching Text Overflow mode to Truncate.",
+          "stackTrace": "UnityEngine.Debug:LogWarning (object,UnityEngine.Object)\nTMPro.TextMeshProUGUI:SetArraySizes (TMPro.TMP_Text/TextProcessingElement[]) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:1816)\nTMPro.TMP_Text:ParseInputText () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TMP_Text.cs:2044)\nTMPro.TextMeshProUGUI:OnPreRenderCanvas () (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:2496)\nTMPro.TextMeshProUGUI:Rebuild (UnityEngine.UI.CanvasUpdate) (at ./Library/PackageCache/com.unity.ugui@1890c14c96ff/Runtime/TMP/TextMeshProUGUI.cs:229)\nUnityEngine.GUIUtility:ProcessEvent (int,intptr,bool&)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2432,
+          "timestampUtc": "2026-12-24T12:58:19.4014929Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Animator is not playing an AnimatorController",
+          "stackTrace": "UnityEngine.Animator:HasState (int,int)\nTurnZero.Tests.BattlePresentationTests/<>c:<WalkingCycleAndBodyTurnContinueAcrossALogicalCorner>b__23_0 (UnityEngine.Animator) (at Assets/ProjectFiles/Tests/PlayMode/BattlePresentationTests.cs:699)\nSystem.Linq.Enumerable:Single<UnityEngine.Animator> (System.Collections.Generic.IEnumerable`1<UnityEngine.Animator>,System.Func`2<UnityEngine.Animator, bool>)\nTurnZero.Tests.BattlePresentationTests/<WalkingCycleAndBodyTurnContinueAcrossALogicalCorner>d__23:MoveNext () (at Assets/ProjectFiles/Tests/PlayMode/BattlePresentationTests.cs:699)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\n",
+          "seeded": false
+        },
+        {
+          "seq": 2433,
+          "timestampUtc": "2026-12-24T12:58:19.4024967Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Animator is not playing an AnimatorController",
+          "stackTrace": "UnityEngine.Animator:HasState (int,int)\nTurnZero.Tests.BattlePresentationTests/<>c:<WalkingCycleAndBodyTurnContinueAcrossALogicalCorner>b__23_0 (UnityEngine.Animator) (at Assets/ProjectFiles/Tests/PlayMode/BattlePresentationTests.cs:699)\nSystem.Linq.Enumerable:Single<UnityEngine.Animator> (System.Collections.Generic.IEnumerable`1<UnityEngine.Animator>,System.Func`2<UnityEngine.Animator, bool>)\nTurnZero.Tests.BattlePresentationTests/<WalkingCycleAndBodyTurnContinueAcrossALogicalCorner>d__23:MoveNext () (at Assets/ProjectFiles/Tests/PlayMode/BattlePresentationTests.cs:699)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\n",
+          "seeded": false
+        }
+      ],
+      "cursor": 2437,
+      "session": "2c25fd2be16d49a39aa4ad753f8e2a1a",
+      "returned": 5,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 11,
+        "warn": 1512,
+        "log": 477
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-12-24T12:59:42.0088725Z",
+        "ageMs": 127,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 2,
+        "consoleLogs": 6,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

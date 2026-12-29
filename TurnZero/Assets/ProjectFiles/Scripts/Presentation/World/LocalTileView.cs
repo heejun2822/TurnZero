@@ -7,6 +7,7 @@ namespace TurnZero
     {
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         private static readonly int Readability = Shader.PropertyToID("_Readability");
+        private static readonly int Observation = Shader.PropertyToID("_Observation");
 
         [SerializeField]
         private Renderer surface;
@@ -41,6 +42,9 @@ namespace TurnZero
         private Material authoredDeckMaterial;
         private GameObject authoredTerrainPrefab;
         private bool useAuthoredAppearance = true;
+        private Texture2D fieldFogMask;
+        private Vector4 fogOriginSize;
+        private bool continuousGround;
 
         public GridCell Cell
         {
@@ -69,8 +73,20 @@ namespace TurnZero
             FieldIndicatorKind indicator = FieldIndicatorKind.Range,
             bool selected = false,
             bool reserved = false,
-            bool targeted = false)
+            bool targeted = false,
+            Texture2D fogMask = null,
+            Vector4 fogBounds = default,
+            bool continuous = false)
         {
+            bool fogChanged = fieldFogMask != fogMask || fogOriginSize != fogBounds || continuousGround != continuous;
+            fieldFogMask = fogMask;
+            fogOriginSize = fogBounds;
+            continuousGround = continuous;
+            if (fogChanged)
+            {
+                currentDeck = null;
+            }
+
             if (block == null)
             {
                 block = new MaterialPropertyBlock();
@@ -87,9 +103,12 @@ namespace TurnZero
                 deckRenderer.sharedMaterial = deckMaterial != null ? deckMaterial : authoredDeckMaterial;
             }
 
-            if (useAuthoredAppearance && authoredCell != null && authoredCell.Kind == terrainKind)
+            if (sight != Sight.Unknown && useAuthoredAppearance && authoredCell != null && authoredCell.Kind == terrainKind)
             {
-                deck = authoredDeck;
+                if (!continuousGround)
+                {
+                    deck = authoredDeck;
+                }
                 terrainModel = authoredTerrainPrefab;
             }
 
@@ -111,7 +130,7 @@ namespace TurnZero
 
             if (currentDeck != null)
             {
-                Color tint = sight switch
+                Color tint = (SupportsSoftFog(deckRenderer) ? Sight.Visible : sight) switch
                 {
                     Sight.Visible => Color.Lerp(new Color(0.58f, 0.65f, 0.73f), ground, 0.48f),
                     Sight.Explored => new Color(0.18f, 0.21f, 0.26f),
@@ -121,7 +140,9 @@ namespace TurnZero
             }
             else
             {
-                Color color = sight == Sight.Unknown
+                Color color = SupportsSoftFog(surface)
+                    ? Color.Lerp(ground, new Color(0.78f, 0.87f, 0.93f), 0.65f)
+                    : sight == Sight.Unknown
                     ? new Color(0.005f, 0.008f, 0.013f)
                     : sight == Sight.Explored
                     ? new Color(0.09f, 0.11f, 0.15f)
@@ -132,6 +153,11 @@ namespace TurnZero
             if (terrain != terrainKind || terrainKind != TerrainKind.Ground && terrainPrefab != terrainModel)
             {
                 UpdateTerrain(terrainKind, terrainModel);
+            }
+
+            if (terrainObject != null)
+            {
+                terrainObject.SetActive(sight != Sight.Unknown);
             }
 
             if (terrainRenderers != null)
@@ -151,11 +177,13 @@ namespace TurnZero
 
                 foreach (Renderer renderer in terrainRenderers)
                 {
+                    renderer.enabled = sight != Sight.Unknown;
                     Material[] materials = renderer.sharedMaterials;
-                    Paint(renderer, materials[0].color * tint);
+                    Color rendererTint = SupportsSoftFog(renderer) ? new Color(0.94f, 0.98f, 1.04f) : tint;
+                    Paint(renderer, materials[0].color * rendererTint);
                     for (int index = 1; index < materials.Length; index++)
                     {
-                        Paint(renderer, materials[index].color * tint, index);
+                        Paint(renderer, materials[index].color * rendererTint, index);
                     }
                 }
             }
@@ -200,7 +228,13 @@ namespace TurnZero
             Bounds bounds = deck.bounds;
             float width = surface.transform.localScale.x + 0.18f;
             float depth = surface.transform.localScale.z + 0.18f;
-            if (useAuthoredAppearance && authoredStamp != null && authoredStamp.Definition != null &&
+            if (continuousGround)
+            {
+                float spacing = GetComponentInParent<Tilemap>().layoutGrid.cellSize.x;
+                width = spacing;
+                depth = spacing;
+            }
+            if (tileSight != Sight.Unknown && useAuthoredAppearance && authoredStamp != null && authoredStamp.Definition != null &&
                 authoredStamp.Definition.Kind == TerrainKind.Ground && authoredStamp.Definition.Cells.Length > 1)
             {
                 float spacing = GetComponentInParent<Tilemap>().layoutGrid.cellSize.x;
@@ -255,7 +289,21 @@ namespace TurnZero
         {
             color.a = 1;
             block.SetColor(BaseColor, color);
-            block.SetFloat(Readability, tileSight == Sight.Visible ? 1 : tileSight == Sight.Explored ? 0.25f : 0);
+            block.SetFloat(Readability, SupportsSoftFog(target) || tileSight == Sight.Visible ? 1 : tileSight == Sight.Explored ? 0.25f : 0);
+            block.SetFloat(Observation, tileSight == Sight.Visible ? 1 : tileSight == Sight.Explored ? 0.5f : 0);
+            block.SetFloat("_UseFieldFog", fieldFogMask != null ? 1 : 0);
+            block.SetTexture("_FieldFogMask", fieldFogMask != null ? fieldFogMask : Texture2D.whiteTexture);
+            block.SetVector("_FieldFogOriginSize", fogOriginSize);
+            Vector4 grid = Vector4.zero;
+            if (fieldFogMask != null && (target == deckRenderer || target == surface))
+            {
+                Tilemap field = GetComponentInParent<Tilemap>();
+                float spacing = field.layoutGrid.cellSize.x;
+                Vector3 origin = field.GetCellCenterWorld(Vector3Int.zero) - new Vector3(1, 0, 1) * spacing * 0.5f;
+                grid = new Vector4(origin.x, origin.z, spacing, 1);
+            }
+
+            block.SetVector("_FieldGrid", grid);
             if (materialIndex < 0)
             {
                 target.SetPropertyBlock(block);
@@ -264,6 +312,11 @@ namespace TurnZero
             {
                 target.SetPropertyBlock(block, materialIndex);
             }
+        }
+
+        private bool SupportsSoftFog(Renderer renderer)
+        {
+            return fieldFogMask != null && renderer != null && renderer.sharedMaterial.HasProperty("_UseFieldFog");
         }
     }
 }

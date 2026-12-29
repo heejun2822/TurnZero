@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "UnityEditor.AssetDatabase.ImportAsset(\"Assets/ProjectFiles/Art/Shaders/FieldFog.hlsl\", UnityEditor.ImportAssetOptions.ForceUpdate); UnityEditor.AssetDatabase.ImportAsset(\"Assets/ProjectFiles/Art/Shaders/ReadableObject.shader\", UnityEditor.ImportAssetOptions.ForceUpdate); UnityEditor.AssetDatabase.ImportAsset(\"Assets/ProjectFiles/Art/Shaders/BattlefieldFloor.shader\", UnityEditor.ImportAssetOptions.ForceUpdate); return new { ReadableError = UnityEditor.ShaderUtil.ShaderHasError(UnityEngine.Shader.Find(\"TurnZero/Readable Object\")), FloorError = UnityEditor.ShaderUtil.ShaderHasError(UnityEngine.Shader.Find(\"TurnZero/Battlefield Floor\")) };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "ReadableError": false,
+        "FloorError": false
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

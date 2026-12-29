@@ -1,0 +1,57 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test run",
+    "parameters": {
+      "mode": "editor",
+      "filter": "UrbanReadabilityTests",
+      "async_tests": "false"
+    },
+    "result": {
+      "Summary": {
+        "Total": 3,
+        "Passed": 3,
+        "Failed": 0,
+        "Skipped": 0,
+        "Inconclusive": 0
+      },
+      "Results": [
+        {
+          "FullName": "TurnZero.Tests.UrbanReadabilityTests.UnexploredConnectedFootprintsUseTheCommonFloorInsteadOfTheirAuthoredShape",
+          "Status": "Passed",
+          "Duration": 0.2610093,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.UrbanReadabilityTests.UnknownTerrainDoesNotRenderItsSilhouetteOrShadowAndReturnsWhenObserved",
+          "Status": "Passed",
+          "Duration": 0.0861195,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.UrbanReadabilityTests.WorldLabelsAndFieldBoundariesDoNotAddPickingOrLightingArtifacts",
+          "Status": "Passed",
+          "Duration": 0.7755362,
+          "Message": null,
+          "StackTrace": null
+        }
+      ],
+      "Duration": 6.19,
+      "StatusPath": null,
+      "Mode": "EditMode",
+      "FilterApplied": "testname: UrbanReadabilityTests",
+      "success": true,
+      "result": null
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

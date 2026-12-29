@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test run",
+    "parameters": {
+      "mode": "editor",
+      "filter": "MechWorldContentTests",
+      "async_tests": "false"
+    },
+    "result": {
+      "Summary": {
+        "Total": 6,
+        "Passed": 6,
+        "Failed": 0,
+        "Skipped": 0,
+        "Inconclusive": 0
+      },
+      "Results": [
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.ConnectedGroundHasNoInternalDeckGapAfterRendering",
+          "Status": "Passed",
+          "Duration": 0.3409403,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.ConnectedStampsHaveStableIdsAndCellFragmentsThatReconstructTheirSource",
+          "Status": "Passed",
+          "Duration": 2.4765775,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.EnvironmentLightingRestoresSceneStateWhenReleased",
+          "Status": "Passed",
+          "Duration": 0.0945654,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.EnvironmentModelsKeepValidMaterialsAndNoDemoDependencies",
+          "Status": "Passed",
+          "Duration": 1.1531288,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.FourFieldsKeepCellRulesConnectedSymmetricAndSupportDeployment",
+          "Status": "Passed",
+          "Duration": 0.0499538,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.StampPaintEraseUndoAndBoundaryRejectionAreAtomic",
+          "Status": "Passed",
+          "Duration": 0.4260825,
+          "Message": null,
+          "StackTrace": null
+        }
+      ],
+      "Duration": 7.29,
+      "StatusPath": null,
+      "Mode": "EditMode",
+      "FilterApplied": "testname: MechWorldContentTests",
+      "success": true,
+      "result": null
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

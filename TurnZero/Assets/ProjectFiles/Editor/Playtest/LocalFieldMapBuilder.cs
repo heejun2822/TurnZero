@@ -69,6 +69,7 @@ namespace TurnZero.Editor
                 int row = field.HomeHeight + i * field.NeutralHeight;
                 boundaries[i].localPosition = new Vector3(0, 0.01f, (row - height * 0.5f) * spacing);
                 boundaries[i].localScale = new Vector3(field.Width * spacing, 0.025f, 0.045f);
+                LocalBattleReadabilityAuthoring.ConfigureBoundary(boundaries[i].gameObject);
             }
         }
 

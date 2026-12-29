@@ -1,0 +1,64 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test run",
+    "parameters": {
+      "mode": "editor",
+      "filter": "FieldFogTests",
+      "async_tests": "false"
+    },
+    "result": {
+      "Summary": {
+        "Total": 4,
+        "Passed": 4,
+        "Failed": 0,
+        "Skipped": 0,
+        "Inconclusive": 0
+      },
+      "Results": [
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.ContinuousUrbanFloorMeetsAcrossCellsWithoutChangingTheirCollider",
+          "Status": "Passed",
+          "Duration": 0.2599759,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.DisplayMaskHasContinuousEdgesAndNeverChangesAuthoritativeSight",
+          "Status": "Passed",
+          "Duration": 0.0057495,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.HiddenStateAndUnchangedVisionDoNotRegenerateTheMask",
+          "Status": "Passed",
+          "Duration": 0.0900023,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.FieldFogTests.ResizingAndDestroyingTheViewReleaseItsOwnedTexture",
+          "Status": "Passed",
+          "Duration": 0.0027891,
+          "Message": null,
+          "StackTrace": null
+        }
+      ],
+      "Duration": 2.89,
+      "StatusPath": null,
+      "Mode": "EditMode",
+      "FilterApplied": "testname: FieldFogTests",
+      "success": true,
+      "result": null
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
