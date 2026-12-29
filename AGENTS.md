@@ -14,6 +14,14 @@
 - `.gitattributes` 변경은 해당 에셋과 같은 커밋에 포함한다. 규칙 추가 전에 이미 스테이징한 파일은 `git add --renormalize -- <에셋 경로>`로 다시 스테이징하고, 커밋 전 `git lfs status`와 스테이징된 파일 내용을 확인해 원본 바이너리 대신 LFS 포인터가 저장되는지 검증한다.
 - 코드와 Unity 텍스트 에셋(`.meta`, `.prefab`, `.unity`, `.mat`, 텍스트 형식의 `.asset` 등)은 일반 Git으로 유지한다. 에셋 폴더 전체에 LFS를 일괄 적용하지 않는다.
 
+## UI 스프라이트 제작
+
+- 가능하면 PNG의 가로·세로를 각각 4px의 배수로 맞춘다. 여백을 조절하고 선 두께와 원래 비율을 유지한다.
+- Canvas의 Reference Pixels Per Unit은 100을 기준으로 한다. 스프라이트 PPU는 제작 배율에 맞춘다. 1배 원본은 100, 2배로 그린 전투 HUD의 테두리·배경·장식은 200으로 통일한다. 같은 윤곽의 `Frame`과 `Surface`는 사용처 대신 모양으로 이름을 짓고 동일한 크기·Border·PPU를 쓴다.
+- 9-slice는 모서리와 장식을 고정 영역에 넣고, 늘어나는 중앙은 필터링에 필요한 여유만 남긴다. 최소 표시 크기와 실제 사용 크기에서 모서리와 이음새를 확인한다.
+- 같은 화면에서 함께 로드하는 UI는 Sprite Atlas로 묶는다. 전투 HUD 프레임은 `Assets/ProjectFiles/Art/UI/Atlases/HudFrames.spriteatlasv2`에 개별 등록하고 회전과 Tight Packing을 끈다.
+- POT(2의 거듭제곱) 크기는 아틀라스 페이지 단위로 관리한다. 개별 스프라이트는 NPOT를 허용하고 대상 플랫폼에서 패킹한 페이지의 크기·수·포맷을 확인한다.
+
 ## 코드 작업
 
 - 현재 게임의 기본 네임스페이스는 TurnZero, 에디터는 TurnZero.Editor, 테스트는 TurnZero.Tests를 사용한다.

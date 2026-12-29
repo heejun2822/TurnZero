@@ -9,6 +9,45 @@ namespace TurnZero.Tests
 {
     public sealed class LocalMechUiAssetTests
     {
+        [TestCase("Frames/FourCornerCutLayers", "FourCornerCut", null)]
+        [TestCase("Frames/BottomRightCutLayers", "BottomRightCut", null)]
+        [TestCase("Frames/DiagonalCutLayers", "DiagonalCut", null)]
+        [TestCase("Panels/TurnTimerLayers", "FourCornerCut", "CornerBrackets")]
+        [TestCase("Panels/CharacterDetailLayers", "FourCornerCut", "TopRightCrest")]
+        [TestCase("Buttons/ReadyButtonLayers", "DiagonalCut", "DiagonalHatches")]
+        public void LayerPrefabsKeepMatchingSlicedGeometry(string path, string shape, string decoration)
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(GameDefinitions.AssetRoot + "Prefabs/UI/" + path + ".prefab");
+            Assert.That(prefab, Is.Not.Null);
+            Transform root = prefab.transform;
+            Assert.That(root.childCount, Is.EqualTo(decoration == null ? 2 : 3));
+            Image background = root.Find("Surface").GetComponent<Image>();
+            Image frame = root.Find("Frame").GetComponent<Image>();
+            Assert.That(background.transform.GetSiblingIndex(), Is.Zero);
+            Assert.That(background.sprite.name, Is.EqualTo(shape + "Surface"));
+            Assert.That(frame.sprite.name, Is.EqualTo(shape + "Frame"));
+            Assert.That(background.sprite.border, Is.EqualTo(frame.sprite.border));
+            Assert.That(background.sprite.rect.size, Is.EqualTo(frame.sprite.rect.size));
+            Assert.That(background.rectTransform.offsetMin, Is.EqualTo(frame.rectTransform.offsetMin));
+            Assert.That(background.rectTransform.offsetMax, Is.EqualTo(frame.rectTransform.offsetMax));
+            Assert.That(background.color.a, Is.GreaterThan(0));
+            if (decoration != null)
+            {
+                Assert.That(root.Find("Decoration").GetComponent<Image>().sprite.name, Is.EqualTo(decoration));
+            }
+
+            foreach (Image layer in prefab.GetComponentsInChildren<Image>(true))
+            {
+                Assert.That(layer.sprite.pixelsPerUnit, Is.EqualTo(200));
+                Assert.That(layer.type, Is.EqualTo(Image.Type.Sliced));
+                Assert.That(layer.fillCenter, Is.EqualTo(layer == background));
+                Assert.That(layer.raycastTarget, Is.False);
+                TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(layer.sprite));
+                Assert.That(importer.mipmapEnabled, Is.False);
+                Assert.That(importer.alphaIsTransparency, Is.True);
+            }
+        }
+
         [Test]
         public void SkinSpritesHaveFixedCornersAndNoMipmaps()
         {

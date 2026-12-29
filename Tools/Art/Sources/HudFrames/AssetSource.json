@@ -1,0 +1,112 @@
+{
+  "AssetId": "HudFrames",
+  "Date": "2026-12-28",
+  "Reference": {
+    "File": "codex-clipboard-3761911f-65ef-4e31-8a4b-bf1aa090c164.png",
+    "Pixels": [1344, 756],
+    "Origin": "User-provided HUD screenshot. No separate license supplied.",
+    "Coordinates": "Reference bounds in px, from upper left [x, y, width, height]."
+  },
+  "Production": {
+    "Method": "Original draft silhouettes used built-in image_gen. Paths were traced from the supplied HUD screenshot. The diagonal cuts and hatch overlay extend the SVG set directly. Each filled silhouette uses its frame's SVG.",
+    "Export": "Rasterize each SVG with sharp 0.35.5 (librsvg 2.63.2) at density 288. Average alpha over each 4 by 4 block, round to nearest byte, use white unless specified per asset and export RGBA8 PNG at the declared SVG size. Output scale is 2x the source HUD.",
+    "Unity": "6000.3.5f2, Sprite Atlas V2, Full Rect, Single, 200 PPU, no mipmaps or compression, bilinear, clamp. Use uGUI Image.Type.Sliced and enable fillCenter only on surfaces.",
+    "Border": "Left, bottom, right, top in sprite pixels. ReferenceBounds is the original screenshot crop, not the exported dimensions.",
+    "Layers": "Prefabs contain a filled Surface below the matching Frame and optional Decoration. All Image layers ignore raycasts. TurnTimerLayers and CharacterDetailLayers align Surface and Frame at the same inset. ReadyButtonLayers keeps its state colour on Decoration.",
+    "Atlas": "Assets/ProjectFiles/Art/UI/Atlases/HudFrames.spriteatlasv2"
+  },
+  "Assets": [
+    {
+      "Name": "FourCornerCutFrame",
+      "Prefab": "Assets/ProjectFiles/Prefabs/UI/Frames/FourCornerCutLayers.prefab",
+      "Source": "FourCornerCutFrame.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Frames/FourCornerCutFrame.png",
+      "ReferenceBounds": [972, 413, 337, 308],
+      "ExportPixels": [64, 64],
+      "Border": [28, 28, 28, 28],
+      "Draft": "exec-53f294a5-dc77-4d03-a267-c780933fe12f.png",
+      "DraftPrompt": "Use case: background-extraction. Edit target: the supplied 1344 x 756 tactical UI screenshot. Isolate just ONE empty panel outer outline for a Unity 9-slice sprite. Just the plain AP panel OUTER frame in the lower right at x972–1309 y413–721. Width 337, height 308 in original pixels. A single, very thin closed rectangular white line with four identical tiny 45-degree chamfers, cut 9px from each corner. Keep all four edges quite plain, no tabs, no stripes. Remove the inner AP strip, ready button, and boxes. Precise, pixel-clean, flat, straight uniform WHITE fine linework only. The interior and exterior must be completely transparent. Remove the entire fill, all content, dividers, indicators, UI text, button symbols, icons, units, background and all nearby screen elements. Keep proportions, center the complete isolated outline alone with clear margin. No inner frame, no extra decoration, no blueprint, glow, dots, shadows, gradients, dark strokes, texture, mockup or checkerboard."
+    },
+    {
+      "Name": "BottomRightCutFrame",
+      "Prefab": "Assets/ProjectFiles/Prefabs/UI/Frames/BottomRightCutLayers.prefab",
+      "Source": "BottomRightCutFrame.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Frames/BottomRightCutFrame.png",
+      "ReferenceBounds": [134, 623, 60, 104],
+      "ExportPixels": [48, 48],
+      "Border": [16, 22, 22, 16],
+      "Draft": "exec-3e41c5e7-65f9-42ee-a659-fc392c263490.png",
+      "DraftPrompt": "Use case: background-extraction. Edit target: the supplied 1344 x 756 tactical UI screenshot. Isolate just ONE empty panel outer outline for a Unity 9-slice sprite. The frame of just one individual small character portrait card marked 1 in the lower left row, x134–194 y623–727 in the original. A tall narrow rectangle ratio 60:104 with a single thin continuous line. Tiny radius on top-left, top-right and bottom-left corners only, and a single straight asymmetrical 45-degree chamfer across the bottom RIGHT corner (7px of the 60px width). No lines or divisions inside. Preserve that specific bottom-right cut. Precise, pixel-clean, flat, straight uniform WHITE fine linework only. The interior and exterior must be completely transparent. Remove the entire fill, all content, dividers, indicators, UI text, button symbols, icons, units, background and all nearby screen elements. Keep proportions, center the complete isolated outline alone with clear margin. No inner frame, no extra decoration, no blueprint, glow, dots, shadows, gradients, dark strokes, texture, mockup or checkerboard."
+    },
+    {
+      "Name": "CornerBrackets",
+      "Source": "CornerBrackets.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Decorations/CornerBrackets.png",
+      "ReferenceBounds": [502, 25, 340, 62],
+      "ExportPixels": [388, 104],
+      "Border": [192, 50, 192, 50],
+      "Export": "White outer brackets and mirrored groups of seven #999999 hatches. No inner outline.",
+      "Prefab": "Assets/ProjectFiles/Prefabs/UI/Panels/TurnTimerLayers.prefab",
+      "Layout": "340 by 62 at 100 reference PPU. Stretch decoration to all edges and inset FourCornerCutFrame by 6 on all sides.",
+      "Draft": "exec-2429949f-7de7-4ac0-be14-0b6bb6a55dd6.png",
+      "DraftPrompt": "Use case: background-extraction. Edit target: the supplied 1344 x 756 UI screenshot. Isolate ONLY the outer frame of the turn and timer at the top middle x502–841 y25–86 as a single empty white HUD outline sprite on real transparent alpha. Preserve the very wide, straight and low 340:62 panel proportions, precise horizontal/vertical symmetry, four short 45-degree clipping corners. Keep the one continuous thin chamfered inner outline, and the four slightly thicker disconnected L-shaped corner accents outside the outline, each with matching 45° chamfer, extending about 15 percent of the width along the top/bottom, and the small groups of diagonal ticks on the lower left and lower right immediately after the thicker ends. Long horizontal borders should be straight and strictly uniform. Keep the original exact thin geometry. Remove the entire center fill, divider, text, numbers, icons, shadow, glow, backdrop, characters, all other panels and all other screenshot content. Pure white linework, true transparency inside and outside. One flat, pixel clean, centered, complete outline, landscape canvas. Do not add decoration, gradient, shading, black color, texture, mockup backgrounds or checkerboard."
+    },
+    {
+      "Name": "TopRightCrest",
+      "Source": "TopRightCrest.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Decorations/TopRightCrest.png",
+      "ReferenceBounds": [972, 35, 337, 367],
+      "ExportPixels": [200, 20],
+      "Border": [0, 0, 196, 16],
+      "Export": "Upper right crest in white and seven #CFCFCF hatches. Only this corner is painted.",
+      "Prefab": "Assets/ProjectFiles/Prefabs/UI/Panels/CharacterDetailLayers.prefab",
+      "Layout": "337 by 367 at 100 reference PPU. Stretch decoration to all edges and inset the top edge of FourCornerCutFrame by 7.",
+      "Draft": "exec-8fb6e196-b1a2-4b60-9e37-d2243bfbbd1d.png",
+      "DraftPrompt": "Use case: background-extraction. Edit target: the supplied 1344 x 756 tactical UI screenshot. Isolate just ONE empty panel outer outline for a Unity 9-slice sprite. Only the character details frame at top right x972–1309 y35–401. Thin nearly square 337:359 panel outline. Four matching short chamfers, each 9px at 45 degrees. Keep the little crest directly on top of the upper RIGHT end of the outside top border, a solid short white tab almost flush to the corner accompanied by eight tiny diagonal hatch marks leading into it from the left. No other accent anywhere else. Precise, pixel-clean, flat, straight uniform WHITE fine linework only. The interior and exterior must be completely transparent. Remove the entire fill, all content, dividers, indicators, UI text, button symbols, icons, units, background and all nearby screen elements. Keep proportions, center the complete isolated outline alone with clear margin. No inner frame, no extra decoration, no blueprint, glow, dots, shadows, gradients, dark strokes, texture, mockup or checkerboard."
+    },
+    {
+      "Name": "FourCornerCutSurface",
+      "Source": "FourCornerCutFrame.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Frames/FourCornerCutSurface.png",
+      "ExportPixels": [64, 64],
+      "Border": [28, 28, 28, 28],
+      "Export": "Use the matching frame path and stroke, replacing fill=\"none\" with fill=\"white\"."
+    },
+    {
+      "Name": "BottomRightCutSurface",
+      "Source": "BottomRightCutFrame.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Frames/BottomRightCutSurface.png",
+      "ExportPixels": [48, 48],
+      "Border": [16, 22, 22, 16],
+      "Export": "Use the matching frame path and stroke, replacing fill=\"none\" with fill=\"white\"."
+    },
+    {
+      "Name": "DiagonalCutFrame",
+      "Prefab": "Assets/ProjectFiles/Prefabs/UI/Frames/DiagonalCutLayers.prefab",
+      "Source": "DiagonalCutFrame.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Frames/DiagonalCutFrame.png",
+      "ExportPixels": [40, 40],
+      "Border": [18, 18, 18, 18],
+      "ReferenceBounds": [1038, 559, 45, 45]
+    },
+    {
+      "Name": "DiagonalCutSurface",
+      "Source": "DiagonalCutFrame.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Frames/DiagonalCutSurface.png",
+      "ExportPixels": [40, 40],
+      "Border": [18, 18, 18, 18],
+      "Export": "Use the matching frame path and stroke, replacing fill=\"none\" with fill=\"white\"."
+    },
+    {
+      "Name": "DiagonalHatches",
+      "Prefab": "Assets/ProjectFiles/Prefabs/UI/Buttons/ReadyButtonLayers.prefab",
+      "Source": "DiagonalHatches.svg",
+      "Sprite": "Assets/ProjectFiles/Art/UI/Decorations/DiagonalHatches.png",
+      "ExportPixels": [184, 40],
+      "Border": [88, 18, 88, 18],
+      "ReferenceBounds": [986, 670, 263, 36],
+      "Export": "Keep the two groups of six tapered-opacity stripes inside the cut corners. Use over DiagonalCutSurface with DiagonalCutFrame."
+    }
+  ],
+  "Updated": "2026-12-29"
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="184" height="40" viewBox="0 0 92 20">
+  <defs>
+    <path id="stripe" d="M0 8 L6 2 H10 L4 8 Z" fill="white"/>
+    <g id="hatches">
+      <use xlink:href="#stripe" x="2.5" opacity=".96"/>
+      <use xlink:href="#stripe" x="8.5" opacity=".80"/>
+      <use xlink:href="#stripe" x="14.5" opacity=".65"/>
+      <use xlink:href="#stripe" x="20.5" opacity=".49"/>
+      <use xlink:href="#stripe" x="26.5" opacity=".33"/>
+      <use xlink:href="#stripe" x="32.5" opacity=".17"/>
+    </g>
+  </defs>
+  <use xlink:href="#hatches"/>
+  <use xlink:href="#hatches" transform="rotate(180 46 10)"/>
+</svg>
