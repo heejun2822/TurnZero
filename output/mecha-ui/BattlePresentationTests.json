@@ -1,0 +1,189 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 63.68,
+      "summary": {
+        "total": 23,
+        "passed": 22,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.AttackHighlightsAndReservationsFollowNeutralTerrain",
+          "Status": "Passed",
+          "Duration": 6.0660813,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.BaseLabelStaysBelowTheModelOnScreenAndAboveTheFloorInWorldSpace",
+          "Status": "Passed",
+          "Duration": 1.3730992,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.CyberpunkFieldChangesWorldModelsAndRestoresTheOriginalField",
+          "Status": "Passed",
+          "Duration": 1.813829,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.DeathShowsReviveAndWaitAllowsCancellationAndRetainsHiddenEnemyDeathUntilObserved",
+          "Status": "Failed",
+          "Duration": 2.2894018,
+          "Message": "  Expected: (0.00, 1.00)\r\n  But was:  (0.08, 0.75)\r\n",
+          "StackTrace": "at TurnZero.Tests.BattlePresentationTests+<DeathShowsReviveAndWaitAllowsCancellationAndRetainsHiddenEnemyDeathUntilObserved>d__33.MoveNext () [0x00635] in C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Tests\\PlayMode\\BattlePresentationTests.cs:1351\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.EnemiesWalkAndFadeOnlyInsideTheObservedHalfOfABoundaryStep",
+          "Status": "Passed",
+          "Duration": 3.3243969,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.InitialPlacementDoesNotDrawTheHoverTargetReticle",
+          "Status": "Passed",
+          "Duration": 1.5126828,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.InsufficientApDisablesReviveAndDoesNotEnterTargetSelection",
+          "Status": "Passed",
+          "Duration": 1.4501241,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.InsufficientApStopsAllTargetingRoutesAndRefundsTheSelectedReservation",
+          "Status": "Passed",
+          "Duration": 19.863611,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.MovementCommitsEachStepWithoutAGapAndKeepsSameStepCuesTogether",
+          "Status": "Passed",
+          "Duration": 1.8407793,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.MovementTracksDistinguishDraftAndReservedRoutesAndDoNotConnectAttacks",
+          "Status": "Passed",
+          "Duration": 1.5886697,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.PreviousRoutesJoinCornersAndOnlyShowTheSelectedActorAfterPlayback",
+          "Status": "Passed",
+          "Duration": 1.8152411,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.RangeAndEffectPatternsKeepOverlappingSelectionAndReservationMarkers",
+          "Status": "Passed",
+          "Duration": 1.6164009,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.RememberedEnemyBarsStackUsingOnlyKnownCellsAndClearWhenReobserved",
+          "Status": "Passed",
+          "Duration": 1.4571222,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.RememberedEnemyStatusShowsOnlyItsSnapshotAgeAndNeverLiveHealth",
+          "Status": "Passed",
+          "Duration": 1.4133642,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.ReservedTargetsIdentifyTheirActorAndActionAndStackAtSharedTiles",
+          "Status": "Passed",
+          "Duration": 1.4898628,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.SimultaneousActorsUsePulsingGoldHighlightsAndRestoreSelectionAfterPlayback",
+          "Status": "Passed",
+          "Duration": 1.7381912,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.StatusBarsMatchAtEveryZoomAndAvoidCollisionsInCrowdedCells",
+          "Status": "Passed",
+          "Duration": 1.431054,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.ValidTargetsFinishTargetingWhileRejectedAndIntermediatePortalTargetsStayArmed",
+          "Status": "Passed",
+          "Duration": 1.4740276,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.WalkingCycleAndBodyTurnContinueAcrossALogicalCorner",
+          "Status": "Passed",
+          "Duration": 3.4493074,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.WorldDevicesSeparateKindsAndOnlyLightWhenOperationalAndObserved",
+          "Status": "Passed",
+          "Duration": 1.4740682,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.WorldHealthFramesStayFixedWhileImagesShowExactHealthAndPhaseDamage",
+          "Status": "Passed",
+          "Duration": 1.4188346,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.WorldHealthTracksHealthPerspectiveVisibilityAndFullSizeStacks",
+          "Status": "Passed",
+          "Duration": 1.4740904,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.WorldStatusesStayAboveHealthAndFollowActiveVisibleUnits",
+          "Status": "Passed",
+          "Duration": 1.5262023,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

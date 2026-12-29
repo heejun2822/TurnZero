@@ -18,7 +18,7 @@ namespace TurnZero.Editor
                 "Art/Models",
                 "Art/Materials",
                 "Art/Audio",
-                "Prefabs/UI",
+                "Prefabs/UI/Indicators",
                 "Prefabs/World",
                 "Scenes"
             })

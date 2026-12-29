@@ -116,6 +116,8 @@ namespace TurnZero
                 {
                     costs[i].text = GameText.Get("ui.turns_short", unit.ReadyOn[i] - view.Turn);
                 }
+
+
             }
 
         }

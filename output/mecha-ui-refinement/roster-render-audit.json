@@ -1,0 +1,69 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "TurnZero.LocalBattleHud hud = UnityEngine.Object.FindAnyObjectByType<TurnZero.LocalBattleHud>(); return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(hud.GetComponentsInChildren<TurnZero.LocalRosterCard>(true), card => card.name.StartsWith(\"Own\")), card => { UnityEditor.SerializedObject data = new UnityEditor.SerializedObject(card); TMPro.TMP_Text text = (TMPro.TMP_Text)data.FindProperty(\"healthText\").objectReferenceValue; UnityEngine.UI.Image accent = (UnityEngine.UI.Image)data.FindProperty(\"accent\").objectReferenceValue; return new { card.name, Value = text.text, Rendered = text.GetParsedText(), text.textInfo.characterCount, Color = UnityEngine.ColorUtility.ToHtmlStringRGBA(text.color), AccentColor = UnityEngine.ColorUtility.ToHtmlStringRGBA(accent.color), AccentSprite = accent.sprite.name }; }));"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "Own card 1",
+          "Value": "14/14",
+          "Rendered": "",
+          "characterCount": 0,
+          "Color": "FFFFFFFF",
+          "AccentColor": "3DC7C4FF",
+          "AccentSprite": "Frame"
+        },
+        {
+          "name": "Own card 2",
+          "Value": "7/7",
+          "Rendered": "",
+          "characterCount": 0,
+          "Color": "FFFFFFFF",
+          "AccentColor": "8A949EFF",
+          "AccentSprite": "Frame"
+        },
+        {
+          "name": "Own card 3",
+          "Value": "10/10",
+          "Rendered": "",
+          "characterCount": 0,
+          "Color": "FFFFFFFF",
+          "AccentColor": "8A949EFF",
+          "AccentSprite": "Frame"
+        },
+        {
+          "name": "Own card 4",
+          "Value": "9/9",
+          "Rendered": "",
+          "characterCount": 0,
+          "Color": "FFFFFFFF",
+          "AccentColor": "8A949EFF",
+          "AccentSprite": "Frame"
+        },
+        {
+          "name": "Own card 5",
+          "Value": "6/6",
+          "Rendered": "",
+          "characterCount": 0,
+          "Color": "FFFFFFFF",
+          "AccentColor": "8A949EFF",
+          "AccentSprite": "Frame"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

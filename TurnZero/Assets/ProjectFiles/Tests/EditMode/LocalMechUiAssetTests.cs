@@ -1,4 +1,5 @@
 using System.Linq;
+using System.IO;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
@@ -49,19 +50,67 @@ namespace TurnZero.Tests
         }
 
         [Test]
-        public void SkinSpritesHaveFixedCornersAndNoMipmaps()
+        public void ReferenceArtKeepsTransparentPortraitsRequestedCutsAndAllTimerHatches()
         {
-            foreach (string name in new[] { "Surface", "Frame" })
+            Texture2D pixels = new Texture2D(2, 2);
+            try
             {
-                string path = GameDefinitions.AssetRoot + "Art/UI/MechSkin/" + name + ".png";
-                Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
-                Assert.That(sprite, Is.Not.Null);
-                Assert.That(sprite.texture.width, Is.EqualTo(64));
-                Assert.That(sprite.texture.height, Is.EqualTo(64));
-                Assert.That(sprite.border, Is.EqualTo(new Vector4(12, 12, 12, 12)));
-                TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(path);
-                Assert.That(importer.mipmapEnabled, Is.False);
-                Assert.That(importer.alphaIsTransparency, Is.True);
+                string root = GameDefinitions.AssetRoot + "Art/UI/Frames/";
+                ImageConversion.LoadImage(pixels, File.ReadAllBytes(root + "BottomRightCutSurface.png"));
+                Assert.That(pixels.GetPixel(5, 42).a, Is.GreaterThan(0.9f), "The upper-left corner is rounded, not cut.");
+                Assert.That(pixels.GetPixel(45, 2).a, Is.Zero, "Only the lower-right corner is cut.");
+                ImageConversion.LoadImage(pixels, File.ReadAllBytes(root + "DiagonalCutSurface.png"));
+                int far = pixels.width - 4;
+                Assert.That(pixels.GetPixel(3, far).a, Is.Zero);
+                Assert.That(pixels.GetPixel(far, 3).a, Is.Zero);
+                Assert.That(pixels.GetPixel(3, 3).a, Is.GreaterThan(0.9f));
+                Assert.That(pixels.GetPixel(far, far).a, Is.GreaterThan(0.9f));
+                Assert.That(pixels.GetPixel(20, 20).a, Is.EqualTo(1));
+                ImageConversion.LoadImage(pixels, File.ReadAllBytes(root + "DiagonalCutFrame.png"));
+                Assert.That(pixels.GetPixel(20, 20).a, Is.Zero);
+
+                ImageConversion.LoadImage(pixels, File.ReadAllBytes(root + "FourCornerCutSurface.png"));
+                foreach (int x in new[] { 2, 61 })
+                {
+                    foreach (int y in new[] { 2, 61 })
+                    {
+                        Assert.That(pixels.GetPixel(x, y).a, Is.Zero, "All four timer corners are cut.");
+                    }
+                }
+
+                ImageConversion.LoadImage(pixels, File.ReadAllBytes(GameDefinitions.AssetRoot + "Art/UI/Decorations/CornerBrackets.png"));
+                foreach (int y in new[] { 2, pixels.height - 3 })
+                {
+                    foreach (int start in new[] { 0, pixels.width / 2 })
+                    {
+                        int stripes = 0;
+                        bool inside = false;
+                        for (int x = start; x < start + pixels.width / 2; x++)
+                        {
+                            Color pixel = pixels.GetPixel(x, y);
+                            bool stripe = pixel.a > 0.5f && pixel.r < 0.9f;
+                            if (stripe && !inside)
+                            {
+                                stripes++;
+                            }
+
+                            inside = stripe;
+                        }
+
+                        Assert.That(stripes, Is.EqualTo(7), $"Timer hatching at {start}, {y}");
+                    }
+                }
+
+                for (int i = 1; i <= GameDefinitions.CharactersPerTeam; i++)
+                {
+                    ImageConversion.LoadImage(pixels, File.ReadAllBytes(GameDefinitions.AssetRoot + "Art/UI/Portraits/CHR-0" + i + ".png"));
+                    Assert.That(pixels.GetPixel(0, 0).a, Is.Zero, "The team-colour backing must show through.");
+                    Assert.That(pixels.GetPixels32().Any(pixel => pixel.a > 0), Is.True, "The mech remains visible.");
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(pixels);
             }
         }
 
@@ -81,15 +130,20 @@ namespace TurnZero.Tests
                 foreach (Image preview in previews)
                 {
                     Assert.That(preview.sprite, Is.Not.Null);
-                    Assert.That(preview.preserveAspect, Is.True);
+                    Assert.That(preview.preserveAspect, Is.True,
+                        "Terrain previews preserve their source aspect, including the existing 512x320 renders.");
                     Assert.That(preview.raycastTarget, Is.False);
                 }
 
                 Button start = root.GetComponentsInChildren<Button>(true).Single(button => button.name == "Start deployment");
-                Assert.That(Vector4.Distance(start.targetGraphic.color, LocalUiPalette.Primary), Is.LessThan(0.001f));
+                Assert.That(Vector4.Distance(start.targetGraphic.color, LocalUiPalette.Command), Is.LessThan(0.001f));
                 Assert.That(start.GetComponentInChildren<TMP_Text>().color.grayscale,
-                    Is.LessThan(start.targetGraphic.color.grayscale * 0.4f), "Bright primary buttons need a dark label.");
-                foreach (Image decoration in root.GetComponentsInChildren<Image>(true).Where(image => image.name == "Tech frame"))
+                    Is.GreaterThan(start.targetGraphic.color.grayscale * 3), "Dark command buttons need a bright label.");
+                Assert.That(start.transform.Find("DiagonalCutLayers/Surface").GetComponent<Image>(), Is.EqualTo(start.targetGraphic));
+                Assert.That(root.GetComponentsInChildren<Transform>(true).Any(child => child.name == "Command LED"), Is.False);
+                Assert.That(root.GetComponentsInChildren<Transform>(true).Count(child => child.name == "BottomRightCutLayers"),
+                    Is.EqualTo(GameDefinitions.CharactersPerTeam));
+                foreach (Image decoration in root.GetComponentsInChildren<Image>(true).Where(image => image.name == "Frame"))
                 {
                     Assert.That(decoration.raycastTarget, Is.False);
                 }
@@ -123,31 +177,64 @@ namespace TurnZero.Tests
         }
 
         [Test]
-        public void PanelTrimsStayInsideTheirFrameAndLegacyFullWidthLinesAreHidden()
+        public void ReapplyingSkinKeepsReferenceOrnamentsAndNeverRestoresOldAccents()
         {
             GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab");
             try
             {
+                LocalBattleHud hud = root.GetComponentInChildren<LocalBattleHud>(true);
+                TurnZero.Editor.LocalMechUiAuthoring.ApplyBattle(hud);
+                int count = root.GetComponentsInChildren<Transform>(true).Length;
+                TurnZero.Editor.LocalMechUiAuthoring.ApplyBattle(hud);
+                Assert.That(root.GetComponentsInChildren<Transform>(true).Length, Is.EqualTo(count));
+                Assert.That(root.GetComponentsInChildren<Transform>(true).Any(child =>
+                    child.name == "Tech accent" || child.name == "State rail" || child.name == "Exterior trim" ||
+                    child.name == "Upper hatch" || child.name == "Lower hatch" || child.name == "Corner hatches" ||
+                    child.name == "Command LED"), Is.False);
                 foreach (Transform old in root.GetComponentsInChildren<Transform>(true)
                     .Where(child => child.name == "Command accent" || child.name == "Modal accent"))
                 {
                     Assert.That(old.gameObject.activeSelf, Is.False);
                 }
-                foreach (string name in new[] { "AP and inventory", "Command panel", "Controls guide body" })
-                {
-                    RectTransform panel = root.GetComponentsInChildren<RectTransform>(true).Single(rect => rect.name == name);
-                    RectTransform trim = (RectTransform)panel.Find("Tech accent");
-                    Assert.That(trim.gameObject.activeSelf, Is.True);
-                    Assert.That(trim.anchorMin, Is.EqualTo(new Vector2(0.035f, 1)));
-                    Assert.That(trim.anchorMax, Is.EqualTo(new Vector2(0.19f, 1)));
-                    Assert.That(trim.pivot.y, Is.EqualTo(1));
-                    Assert.That(trim.anchoredPosition.y, Is.EqualTo(-3));
-                    Assert.That(trim.GetComponent<Image>().raycastTarget, Is.False);
-                }
+                Image decoration = root.GetComponentsInChildren<Image>(true).Single(image => image.sprite != null && image.sprite.name == "DiagonalHatches");
+                Assert.That(decoration.sprite.name, Is.EqualTo("DiagonalHatches"));
+                Assert.That(decoration.raycastTarget, Is.False);
+                Assert.That(decoration.fillCenter, Is.False);
+                Assert.That(decoration.type, Is.EqualTo(Image.Type.Sliced));
+                RectTransform header = root.GetComponentsInChildren<RectTransform>(true).Single(rect => rect.name == "Match header");
+                Assert.That(header.Find("TurnTimerLayers/Surface").GetComponent<Image>().sprite.name, Is.EqualTo("FourCornerCutSurface"));
+                AssertPanelLayers(hud, "Match header", "TurnTimerLayers", "CornerBrackets");
+                AssertPanelLayers(hud, "Command panel", "CharacterDetailLayers", "TopRightCrest");
+                Button close = root.GetComponentsInChildren<Button>(true).Single(button => button.name == "Clear selection");
+                Assert.That(close.GetComponent<Image>().color.a, Is.Zero);
+                Assert.That(close.transform.Find("Tech frame"), Is.Null);
             }
             finally
             {
                 PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        private static void AssertPanelLayers(LocalBattleHud hud, string panelName, string layersName, string decoration)
+        {
+            Transform panel = hud.GetComponentsInChildren<Transform>(true).Single(child => child.name == panelName);
+            RectTransform layers = (RectTransform)panel.Find(layersName);
+            Assert.That(layers, Is.Not.Null);
+            Assert.That(panel.Find("Tech frame"), Is.Null);
+            Assert.That(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(layers.gameObject),
+                Is.EqualTo(GameDefinitions.AssetRoot + "Prefabs/UI/Panels/" + layersName + ".prefab"));
+
+            Image frame = layers.Find("Frame").GetComponent<Image>();
+            Image trim = layers.Find("Decoration").GetComponent<Image>();
+            Assert.That(frame.sprite.name, Is.EqualTo("FourCornerCutFrame"));
+            Assert.That(trim.sprite.name, Is.EqualTo(decoration));
+            Assert.That(layers.offsetMin + frame.rectTransform.offsetMin, Is.EqualTo(Vector2.zero));
+            Assert.That(layers.offsetMax + frame.rectTransform.offsetMax, Is.EqualTo(Vector2.zero));
+            foreach (Image layer in new[] { frame, trim })
+            {
+                Assert.That(layer.type, Is.EqualTo(Image.Type.Sliced));
+                Assert.That(layer.fillCenter, Is.False);
+                Assert.That(layer.raycastTarget, Is.False);
             }
         }
 
@@ -159,20 +246,56 @@ namespace TurnZero.Tests
             {
                 Transform main = root.GetComponentsInChildren<Transform>(true).Single(child => child.name == "AP and inventory");
                 Transform command = root.GetComponentsInChildren<Transform>(true).Single(child => child.name == "Command panel");
+                LocalBattleHud hud = root.GetComponentInChildren<LocalBattleHud>(true);
+                AssertPanelLayers(hud, "Match header", "TurnTimerLayers", "CornerBrackets");
+                AssertPanelLayers(hud, "Command panel", "CharacterDetailLayers", "TopRightCrest");
+                Assert.That(main.Find("FourCornerCutLayers/Frame").GetComponent<Image>().sprite.name, Is.EqualTo("FourCornerCutFrame"));
                 Assert.That(main.IsChildOf(command), Is.False);
-                Assert.That(main.GetComponent<Image>().color.a, Is.EqualTo(1));
-                Assert.That(command.GetComponent<Image>().color.a, Is.EqualTo(1));
+                Assert.That(main.Find("FourCornerCutLayers/Surface").GetComponent<Image>().color.a, Is.EqualTo(1));
+                Assert.That(command.Find("CharacterDetailLayers/Surface").GetComponent<Image>().color.a, Is.EqualTo(1));
                 foreach (Image accent in root.GetComponentsInChildren<Image>(true).Where(image =>
                     image.name == "Command accent" || image.name == "Modal accent" || image.name == "Tech accent"))
                 {
                     Color.RGBToHSV(accent.color, out float hue, out float saturation, out float value);
                     Assert.That(saturation, Is.LessThan(0.2f), accent.name);
                 }
-                Assert.That(main.GetComponentsInChildren<Transform>(true).Count(child => child.name.StartsWith("Inventory slot ")), Is.EqualTo(8));
+                Transform[] slots = main.GetComponentsInChildren<Transform>(true)
+                    .Where(child => child.name.StartsWith("Inventory slot ")).ToArray();
+                Assert.That(slots.Length, Is.EqualTo(8));
+                Transform ready = main.GetComponentsInChildren<Button>(true).Single(button => button.name == "Ready").transform;
+                Transform controls = hud.GetComponentsInChildren<Button>(true).Single(button => button.name == "Controls").transform;
+                foreach (Transform control in slots.Concat(new[] { ready, controls }))
+                {
+                    Transform layers = control.Find(control == ready ? "ReadyButtonLayers" : "DiagonalCutLayers");
+                    Assert.That(PrefabUtility.IsPartOfPrefabInstance(layers), Is.True);
+                    Image background = layers.Find("Surface").GetComponent<Image>();
+                    Image edge = layers.Find("Frame").GetComponent<Image>();
+                    Assert.That(control.GetComponent<Image>().color.a, Is.Zero, "No duplicate surface on the input rectangle.");
+                    if (control.TryGetComponent(out Button button))
+                    {
+                        Assert.That(button.targetGraphic, Is.EqualTo(background));
+                    }
+
+                    Assert.That(background.sprite.name, Is.EqualTo("DiagonalCutSurface"), control.name);
+                    Assert.That(background.fillCenter, Is.True);
+                    Assert.That(edge.sprite.name, Is.EqualTo("DiagonalCutFrame"), control.name);
+                    Assert.That(edge.gameObject.activeSelf, Is.True);
+                    Assert.That(edge.fillCenter, Is.False);
+                    Assert.That(edge.raycastTarget, Is.False);
+                    foreach (Image layer in new[] { background, edge })
+                    {
+                        Assert.That(layer.type, Is.EqualTo(Image.Type.Sliced));
+                        Assert.That(layer.sprite.pixelsPerUnit, Is.EqualTo(200));
+                        Assert.That(layer.pixelsPerUnitMultiplier, Is.EqualTo(1));
+                        Assert.That(layer.sprite.border, Is.EqualTo(Vector4.one * 18));
+                    }
+                    Assert.That(layers.Find("Decoration") != null, Is.EqualTo(control == ready));
+                }
+
                 LocalActionButtonsView actions = root.GetComponentInChildren<LocalActionButtonsView>(true);
                 foreach (Button button in actions.GetComponentsInChildren<Button>(true))
                 {
-                    Assert.That(button.GetComponent<Image>().sprite.name, Is.EqualTo("Frame"));
+                    Assert.That(button.GetComponent<Image>().sprite.name, Is.EqualTo("BottomRightCutFrame"));
                     Assert.That(button.transform.Find("Button surface/Tech frame"), Is.Null, "Action buttons have one state border.");
                 }
             }

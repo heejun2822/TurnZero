@@ -1,0 +1,79 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "UnityEngine.GameObject root = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(TurnZero.GameDefinitions.AssetRoot + \"Prefabs/LocalBattleSession.prefab\"); return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(root.GetComponentsInChildren<TMPro.TMP_Text>(true), text => text.name == \"Hotkey\" || text.name == \"Action cost\" || text.name == \"Enter key label\"), text => new { text.name, Font = text.font.name, Style = text.fontStyle.ToString() }));"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "Enter key label",
+          "Font": "Pretendard-Medium SDF",
+          "Style": "Normal"
+        },
+        {
+          "name": "Hotkey",
+          "Font": "Pretendard-Medium SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Action cost",
+          "Font": "Pretendard-Bold SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Hotkey",
+          "Font": "Pretendard-Medium SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Action cost",
+          "Font": "Pretendard-Bold SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Hotkey",
+          "Font": "Pretendard-Medium SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Action cost",
+          "Font": "Pretendard-Bold SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Hotkey",
+          "Font": "Pretendard-Medium SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Action cost",
+          "Font": "Pretendard-Bold SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Hotkey",
+          "Font": "Pretendard-Medium SDF",
+          "Style": "Bold"
+        },
+        {
+          "name": "Action cost",
+          "Font": "Pretendard-Bold SDF",
+          "Style": "Bold"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

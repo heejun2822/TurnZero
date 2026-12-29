@@ -403,6 +403,13 @@ namespace TurnZero.Tests
             session.Events.AutoDeploy();
             yield return Planning();
 
+            // Warm the selected panel before testing the real-time double-tap window.
+            session.Events.Select(5);
+            yield return null;
+            yield return null;
+            session.Events.ClearSelection();
+            yield return null;
+
             Mouse mouse = InputSystem.AddDevice<Mouse>();
             Keyboard keyboard = InputSystem.AddDevice<Keyboard>();
 
@@ -410,6 +417,8 @@ namespace TurnZero.Tests
             {
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Digit5));
                 yield return null;
+
+                double firstKeyFrameTime = Time.unscaledTimeAsDouble;
 
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return null;
@@ -419,13 +428,16 @@ namespace TurnZero.Tests
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Digit5));
                 yield return null;
 
+                double secondKeyFrameTime = Time.unscaledTimeAsDouble;
+
                 InputSystem.QueueStateEvent(keyboard, new KeyboardState());
                 yield return null;
 
                 LocalBattleCamera rig = root.GetComponentInChildren<LocalBattleCamera>();
                 LocalBattleWorld world = root.GetComponentInChildren<LocalBattleWorld>();
 
-                Assert.That(Vector3.Distance(rig.FocusPoint, world.Position(session.Selected.Cell)), Is.LessThan(0.01f));
+                Assert.That(Vector3.Distance(rig.FocusPoint, world.Position(session.Selected.Cell)), Is.LessThan(0.01f),
+                    $"Double-tap frame interval: {secondKeyFrameTime - firstKeyFrameTime:F3}s (limit 0.32s).");
 
                 yield return null;
                 yield return null;

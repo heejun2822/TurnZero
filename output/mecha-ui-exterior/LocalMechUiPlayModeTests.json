@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 10.87,
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TurnZero.Tests.LocalMechUiPlayModeTests.LobbySelectionAndRosterStayLiveAcrossLanguageChanges",
+          "Status": "Passed",
+          "Duration": 6.3339262,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.LocalMechUiPlayModeTests.QuickDeployKeepsTheBattleFieldClearAndTheMainPanelFixed",
+          "Status": "Passed",
+          "Duration": 3.5402004,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

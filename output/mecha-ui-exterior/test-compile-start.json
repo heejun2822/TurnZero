@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script recompile",
+    "parameters": {},
+    "result": {
+      "status": "compiling",
+      "message": "Recompilation started. Poll script recompile_status until completed."
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "--port without --project-path looks the Editor up among all running Editors, which can take a slow scan of every process. Pass --project-path to name the Editor's project directly."
+  ]
+}

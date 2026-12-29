@@ -165,7 +165,7 @@ BattleView는 플레이어에게 공개할 정보를 담는 일반 C# 데이터�
 | World device model | LocalWorldMarkerView | 표면 재질을 보존하고 가동등·관측 상태·라벨 표시 |
 | Items, structures and effects / Battle effects | LocalBattleEffectsView | 공개 투사체·피격 범위 재생과 재시작 시 정리 |
 
-LocalRosterCard는 번호·선택 테두리·관측 경과·공개 HP·중앙 예약 배지를, LocalApPanel은 사용 가능/예약 수치·단일 눈금 AP 게이지와 2×4 정사각 인벤토리를 담당한다. LocalMatchHeaderView와 LocalTurnTimerView는 메인 창과 독립된 상단 경기 상태 패널에 턴·페이즈·시간을 표시한다. LocalHudLayout은 실행 중 화면/안전 영역 변화에 배치를 갱신하고 세로 화면의 상단 상태·상대 로스터·명령 창을 분리한다. 편집 모드에서 매 프레임 씬을 수정하지 않으며 저작 도구가 RefreshLayout을 명시 호출한다. 버튼 리스너는 각 패널이 등록·해제하며 HUD 재연결 때 중복 등록하지 않는다. 초기 비활성 팝업도 루트가 참조하고 Render한다.
+LocalRosterCard는 번호·선택 테두리·정사각형 초상·관측 경과·공개 HP·예약 행동 행을, LocalApPanel은 사용 가능/예약 수치·단일 눈금 AP 게이지와 2×4 정사각 인벤토리를 담당한다. LocalMatchHeaderView와 LocalTurnTimerView는 메인 창과 독립된 상단 경기 상태 패널에 턴·페이즈·시간을 표시한다. LocalHudLayout은 안전 영역 안에서 장식이 돌출되는 폭을 포함해 여백을 맞추고, 좁은 화면에서는 타이머·상대 로스터·전투 기록을 위에서부터 순서대로 배치한다. AP 창과 상세 창은 같은 열의 높이를 나눠 쓴다. 편집 모드에서 매 프레임 씬을 수정하지 않으며 저작 도구가 RefreshLayout을 명시 호출한다. 버튼 리스너는 각 패널이 등록·해제하며 HUD 재연결 때 중복 등록하지 않는다. 초기 비활성 팝업도 루트가 참조하고 Render한다.
 
 BattleSession.View는 경기 Revision, 재생 Revision, 관점, 디버그 공개 여부가 같으면 표시 데이터를 재사용한다. 선택·호버·경로 미리보기 갱신은 기존 데이터를 공유하고, 예약·제작·준비·배치·턴 전환·재생 피해/시야 변화는 새 데이터를 만든다. 현재 시간은 SecondsLeft로 따로 읽으며 타이머 Update에서는 전체 View를 요청하지 않는다. 공유 View의 컬렉션과 캐릭터 상태는 표시 코드에서 수정하지 않는다.
 
@@ -175,7 +175,7 @@ LocalHudBuilder.WireViews와 LocalPlaytestBuilder.WireWorldViews가 기본 연�
 
 LocalHudIcons.asset은 HudIcon enum 순서의 16개 Sprite를 공유한다. 원본은 Art/UI/Icons의 256×256 PNG이며 버튼·로스터·전장 예약·AP가 같은 참조를 사용한다. 코드 판정은 아이콘이나 UI 오브젝트를 참조하지 않는다.
 
-LocalUiPalette는 로비·HUD의 건메탈/회색 기본 표면·실버 주요 버튼·백색 UI 포커스와 아군/예약/위험의 의미색을 구분해 공유한다. LocalActionButtonsView는 지정 중에는 백색, 확정 예약에는 앰버를 적용하고 LocalBattleSetupView는 선택 전장의 프레임과 글자를 백색으로 갱신한다. 팀·전장 사거리·AP의 의미색은 변경하지 않는다. LocalMechUiAuthoring은 기존 View와 버튼 참조를 유지하며 두 UI 프리팹에 절삭 프레임·패널·글자 위계와 로비 배치를 적용한다. Art/UI/MechSkin의 Surface/Frame은 64×64 9-slice 스프라이트이고 전장 이미지는 공개 GameRules 지형과 FieldDefinition 바닥 색에서 만든 128×64 홀로그램 미리보기다. LocalBattleSetupView의 fieldFrames·characterLabels는 선택 표시와 실제 로스터 수치·번역을 갱신한다. 프레임·미리보기는 raycastTarget을 끄며 전투 입력/규칙에 관여하지 않는다. 일반 저작·콤팩트 HUD 갱신·로비/기본 맵 재생성 경로도 같은 스킨을 재적용한다.
+LocalUiPalette는 로비·HUD의 건메탈/회색 기본 표면·청록 주요 버튼·백색 UI 포커스와 아군/예약/위험의 의미색을 구분해 공유한다. LocalActionButtonsView는 지정 중에는 백색, 확정 예약에는 앰버를 적용하고 LocalBattleSetupView는 선택 전장의 프레임과 글자를 백색으로 갱신한다. 팀·전장 사거리·AP의 의미색은 변경하지 않는다. LocalMechUiAuthoring은 기존 View와 버튼 참조를 유지하며 두 UI 프리팹에 절삭 프레임·패널·글자 위계와 로비 배치를 적용한다. 공용 프레임과 전장 미리보기의 경로는 [UI 에셋 구성](#ui-layers)을 따른다. LocalBattleSetupView의 fieldFrames·characterLabels는 선택 표시와 실제 로스터 수치·번역을 갱신한다. 프레임·미리보기는 raycastTarget을 끄며 전투 입력/규칙에 관여하지 않는다. 일반 저작·콤팩트 HUD 갱신·로비/기본 맵 재생성 경로도 같은 스킨을 재적용한다.
 
 LocalInlineIconAuthoring은 같은 원본 PNG를 1024×1024 아틀라스와 LocalInlineIcons TMP SpriteAsset으로 묶는다. LocalCompactHudAuthoring이 프리팹 본문에 연결하며 원본 Sprite 임포트 설정은 바꾸지 않는다. LocalActionDescription은 ActionSpec·CharacterSpec·EquipmentSpec·상태 정의에서 문구를 만들고, LocalActionDetailsView는 공통 수치/공개 범위/현재 사용 상태만 연결한다. LocalActionTextTooltip은 TMP link 영역의 마우스 호버·터치 토글과 설명 변경/비활성화 시 닫기를 담당한다. 본문은 고정 글자 크기와 ScrollRect/RectMask2D를 사용해 긴 장비 설명이 메인 창을 밀지 않는다. 전투 판정·예약·쿨다운은 UI에 의존하지 않는다.
 
@@ -406,7 +406,24 @@ BattleConfiguration.FieldIndicators는 재질 참조만 보관하고 경기 상�
 
 DEC-181 UI 경계/체력/예약 보완: 로비·인게임은 uGUI/TMP 프리팹을 한 번 생성하고 각 View가 이벤트로 텍스트·색·HP 비율·표시 상태를 갱신한다. LocalHudLayout은 화면 크기/안전 영역, 월드 오버레이는 LateUpdate의 카메라 추적을 담당한다. LocalHealthBarTicks는 동일 간격의 고정 눈금 mesh만 그린다. LocalHealthBarView가 현재 HP와 이번 페이즈의 잃은 HP를 별도 Image 범위로 갱신한다. BattlePlayback의 PhaseHealthLost는 공개 필터를 지난 큐에서 과잉 피해를 실제 HP로 제한해 누적하며 페이즈 결과 확인/Reset/완료에 비운다. 전투 판정에는 사용하지 않는다. LocalOrderMarkersView는 기존 발밑 명령 외에 목표 번호·행동 배지와 동일 타일 배치도 갱신한다. LocalTileHighlightsView는 선택한 확정 예약의 영역을 표시한다.
 
-DEC-182: LocalMechUiAuthoring.Accent는 독립 조작 패널/대화창에 상단 내부 3px의 짧은 장식선을 배치하고 옛 모달 선을 비활성화한다. LocalApPanel은 25개의 정식 AP 아이콘을 최대 두 줄의 GridLayoutGroup으로 배치하고 화면 크기에 맞춰 셀을 갱신한다. LocalHealthBarTicks의 틈은 불투명하며 칸 폭의 40%/로컬 최대 4를 사용한다. LocalUiPalette.Status/Timing은 본문과 공통 스펙/상단 상태의 색 기준이다.
+<a id="ui-layers"></a>
+
+DEC-182: LocalMechUiAuthoring은 로비와 전투의 uGUI 프리팹에 [공용 이미지와 조합 프리팹](../Tools/Art/Sources/HudFrames/AssetSource.json)을 적용한다. 프로젝트 경로의 기준은 `Assets/ProjectFiles`다.
+
+| 경로 | 관리 대상 |
+|---|---|
+| `Art/UI/Frames` | 같은 윤곽의 내부 배경(Surface)과 테두리(Frame) |
+| `Art/UI/Decorations` | CornerBrackets, TopRightCrest, DiagonalHatches, RoundBadge |
+| `Art/UI/Atlases` | [HudFrames 아틀라스](../TurnZero/Assets/ProjectFiles/Art/UI/Atlases/HudFrames.spriteatlasv2) |
+| `Art/UI/FieldPreviews`, `Portraits`, `Icons` | 전장 미리보기, 초상화, 아이콘 |
+| `Prefabs/UI/Frames` | FourCornerCutLayers, BottomRightCutLayers, DiagonalCutLayers |
+| `Prefabs/UI/Panels` | TurnTimerLayers, CharacterDetailLayers |
+| `Prefabs/UI/Buttons` | ReadyButtonLayers |
+| `Prefabs/UI/Indicators` | ApPip |
+
+조합 프리팹은 Surface와 Frame을 같은 경계에 맞추고 장식이 있으면 Decoration을 겹친다. 타이머와 상세 패널은 장식만 패널 밖으로 돌출된다. 버튼의 입력은 원래 오브젝트가 받고 색상 전환은 내부 Surface에 적용한다. READY는 LocalReadyButtonView에서 빗금 색을 갱신한다. 로스터와 행동 버튼은 상태별 색상 갱신에 쓰는 기존 Image에 공용 BottomRightCut 스프라이트를 직접 연결한다.
+
+런타임에는 기존 Image/TMP가 스프라이트와 공개 수치를 표시한다. LocalCharacterPortraitAuthoring은 기존 메카 모델의 색·알파를 보존한 RGBA 초상화를 촬영한다. LocalApPanel은 25개의 정식 AP 아이콘을 최대 두 줄의 GridLayoutGroup으로 배치하고 화면 크기에 맞춰 셀을 갱신한다. LocalHealthBarTicks의 틈은 불투명하며 칸 폭의 40%/로컬 최대 4를 사용한다. LocalUiPalette.Status/Timing은 설명 본문의 의미색이며 공통 스펙 수치·아이콘은 Text 색을 사용한다.
 
 DEC-183·187: LocalRosterCard/LocalBaseStatusView는 연속 바를 사용하고 LocalHealthBarTicks를 비활성화한다. 전장/상세의 고정 눈금은 활성화하며 공통 LocalHealthBarView가 HP/피해 Image를 갱신한다. 피해 해제는 Image를 숨기고 폭을 0으로 바꾸며 남은 HP와 프레임은 유지한다.
 

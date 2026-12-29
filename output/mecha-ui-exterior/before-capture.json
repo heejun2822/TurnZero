@@ -1,0 +1,45 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/MechaUiPreview.cs",
+      "entry": "TurnZero.Editor.MechaUiPreview.CaptureExteriorBefore"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 25761,
+      "executeMs": 8649,
+      "assemblyName": "PipelineRunScript_MechaUiPreview_2c19f293974d47e0a37074d82707e959",
+      "success": true,
+      "result": {
+        "Version": "before",
+        "RevealAll": false,
+        "Remembered": 3,
+        "Width": 1920,
+        "Height": 1080
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "notifications": [
+    {
+      "code": "AGENT_PLUGIN_AVAILABLE",
+      "message": "Tip for AI agents: Unity's plugin for Codex adds skills for working on Unity projects. Ask the user before running unity setup codex.",
+      "data": {
+        "integration": "codex"
+      },
+      "remediation": {
+        "command": "unity setup codex",
+        "requiresUserApproval": true
+      }
+    }
+  ]
+}

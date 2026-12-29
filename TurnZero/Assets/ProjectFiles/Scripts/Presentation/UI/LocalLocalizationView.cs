@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
@@ -17,6 +18,7 @@ namespace TurnZero
 
         private void Awake()
         {
+            TMP_Settings.useModernHangulLineBreakingRules = true;
             canvas.alpha = 0;
             canvas.interactable = false;
         }

@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "editor.playmode start",
+    "parameters": {},
+    "result": "Entered play mode",
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "notifications": [
+    {
+      "code": "AGENT_PIPELINE_SKILL_MISSING",
+      "message": "Tip for AI agents: unity command drives the Unity Editor through the Pipeline package, and the unity-pipeline skill shows you how. Ask the user before running unity skill install codex --skill unity-pipeline.",
+      "data": {
+        "client": "codex"
+      },
+      "remediation": {
+        "command": "unity skill install codex --skill unity-pipeline",
+        "requiresUserApproval": true
+      }
+    }
+  ]
+}

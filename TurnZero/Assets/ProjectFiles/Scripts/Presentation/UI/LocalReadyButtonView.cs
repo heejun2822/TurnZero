@@ -7,6 +7,8 @@ namespace TurnZero
     public sealed class LocalReadyButtonView : MonoBehaviour
     {
         [SerializeField]
+        private Image stateHatches;
+        [SerializeField]
         private Button readyButton;
         [SerializeField]
         private TMP_Text readyLabel;
@@ -27,6 +29,11 @@ namespace TurnZero
             bool autoCamera = cameraRig.CanResumeAuto;
             readyLabel.text = GameText.Get(autoCamera ? "ui.auto_camera" : view.Ready ? "ui.unready" : "ui.ready");
             readyButton.interactable = autoCamera || view.Phase == BattlePhase.Planning && !session.Running;
+            if (stateHatches != null)
+            {
+                stateHatches.color = !readyButton.interactable ? LocalUiPalette.Empty :
+                    autoCamera ? LocalUiPalette.Timing : view.Ready ? LocalUiPalette.Reserved : LocalUiPalette.Ally;
+            }
         }
 
         private void Click()

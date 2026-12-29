@@ -11,6 +11,9 @@ namespace TurnZero
         public static readonly Color Edge = new Color(0.32f, 0.35f, 0.39f, 0.68f);
         public static readonly Color Frame = new Color(0.54f, 0.58f, 0.62f);
         public static readonly Color Primary = new Color(0.82f, 0.85f, 0.88f);
+        public static readonly Color SlotSurface = new Color(0.09f, 0.15f, 0.18f);
+        public static readonly Color Command = new Color(0.035f, 0.16f, 0.18f);
+        public static readonly Color ConsoleFrame = new Color(0.34f, 0.49f, 0.53f, 0.92f);
         public static readonly Color Focus = new Color(0.96f, 0.97f, 0.98f);
         public static readonly Color Text = new Color(0.89f, 0.94f, 0.96f);
         public static readonly Color Muted = new Color(0.60f, 0.63f, 0.67f);

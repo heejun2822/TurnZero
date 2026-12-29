@@ -44,7 +44,7 @@ namespace TurnZero.Tests
         [Test]
         public void HudAuthoringCreatesTheSameWiredComponentHierarchy()
         {
-            string pipPath = GameDefinitions.AssetRoot + "Prefabs/UI/ApPip.prefab";
+            string pipPath = GameDefinitions.AssetRoot + "Prefabs/UI/Indicators/ApPip.prefab";
             byte[] pipBytes = File.ReadAllBytes(pipPath);
             SceneSetup[] previous = EditorSceneManager.GetSceneManagerSetup();
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -61,6 +61,8 @@ namespace TurnZero.Tests
                 object builder = Activator.CreateInstance(builderType, root, configuration, configuration.CreateRules(), font);
                 LocalBattleHud hud = (LocalBattleHud)builderType.GetMethod("Build", BindingFlags.Public | BindingFlags.Instance)
                     .Invoke(builder, null);
+                TurnZero.Editor.LocalLocalizationAuthoring.Apply(root);
+                TurnZero.Editor.LocalMechUiAuthoring.ApplyBattle(hud);
 
                 Assert.That(hud.GetComponentsInChildren<LocalTurnTimerView>(true).Length, Is.EqualTo(1));
                 Assert.That(hud.GetComponentsInChildren<LocalEquipmentConfirmationView>(true).Length, Is.EqualTo(1));

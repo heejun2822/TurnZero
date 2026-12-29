@@ -15,6 +15,8 @@ namespace TurnZero
         [SerializeField]
         private Image portrait;
         [SerializeField]
+        private Image portraitPanel;
+        [SerializeField]
         private Image accent;
         [SerializeField]
         private Image background;
@@ -81,18 +83,19 @@ namespace TurnZero
             deathMark.gameObject.SetActive(dead);
             Color healthColor = visible ? Color.white : new Color(0.435f, 0.482f, 0.518f);
             portrait.color = visible ? Color.white : new Color(0.45f, 0.47f, 0.5f);
+            Color team = enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally;
             accent.color = session.SelectedId == id
-                ? enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally
-                : LocalUiPalette.Frame;
-            background.color = Color.clear;
+                ? team : Color.Lerp(LocalUiPalette.ConsoleFrame, team, 0.65f);
+            background.color = LocalUiPalette.Panel;
+            portraitPanel.color = Color.Lerp(LocalUiPalette.Panel, team, 0.12f);
             nameText.text = (slot + 1).ToString();
             int health = known?.Health ?? definition.Values.Health;
             healthText.text = $"{health}/{definition.Values.Health}";
             healthText.color = healthColor;
-            healthIcon.color = healthColor;
             Color barColor = visible
-                ? enemy ? LocalUiPalette.Enemy : LocalUiPalette.Ally
+                ? team
                 : enemy ? new Color(0.49f, 0.17f, 0.18f) : new Color(0.045f, 0.3f, 0.3f);
+            healthIcon.color = barColor;
             healthTrack.color = visible ? new Color(0.16f, 0.25f, 0.3f) : new Color(0.094f, 0.153f, 0.192f);
             healthBar.Render(health, definition.Values.Health, barColor, unit == null ? 0 : session.PhaseHealthLost(id));
             observationBadge.SetActive(enemy && unit == null);
@@ -107,8 +110,8 @@ namespace TurnZero
                 ? ""
                 : $"{BattleCommands.Cost(session.Rules, known, action, view.Turn)} AP";
             orderText.color = orderIcon.color;
-            orderIcon.rectTransform.anchorMin = new Vector2(action == BattleAction.Wait ? 0.3f : 0.08f, 0.1f);
-            orderIcon.rectTransform.anchorMax = new Vector2(action == BattleAction.Wait ? 0.7f : 0.45f, 0.9f);
+            orderIcon.rectTransform.anchorMin = new Vector2(action == BattleAction.Wait ? 0.28f : 0, 0);
+            orderIcon.rectTransform.anchorMax = new Vector2(action == BattleAction.Wait ? 0.72f : 0.42f, 1);
             button.interactable = !session.Running && view.Phase != BattlePhase.Setup;
         }
     }

@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "System.Type type = typeof(UnityEditor.EditorWindow).Assembly.GetType(\"UnityEditor.LogEntries\"); System.Reflection.MethodInfo method = type.GetMethod(\"GetCountsByType\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); object[] arguments = new object[] {0, 0, 0}; method.Invoke(null, arguments); return new {compilationFailed = UnityEditor.EditorUtility.scriptCompilationFailed, consoleErrors = arguments[0], consoleWarnings = arguments[1], consoleLogs = arguments[2]};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "compilationFailed": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "consoleLogs": 6
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

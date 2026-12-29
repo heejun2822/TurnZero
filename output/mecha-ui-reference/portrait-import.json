@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "command",
+  "data": null,
+  "errors": [
+    {
+      "code": "EDITOR_TIMEOUT",
+      "message": "Pipeline server returned 504 Gateway Timeout: Request Timed Out. 'script eval' did not complete within its 30 s timeout. It may still be running and its effects may still land. Pass a larger --timeout (seconds), or submit it as a job. The Editor may still be running the command. Check before you run it again."
+    }
+  ],
+  "warnings": []
+}

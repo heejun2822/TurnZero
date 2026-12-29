@@ -1,0 +1,115 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "UnityEngine.GameObject root = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(TurnZero.GameDefinitions.AssetRoot + \"Prefabs/LocalBattleSession.prefab\"); string[] names = { \"Keycap\", \"Cost band\", \"Stat Phase\", \"Inventory slot 1\", \"Enter keycap\" }; return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(root.GetComponentsInChildren<UnityEngine.UI.Image>(true), item => System.Array.IndexOf(names, item.name) >= 0), item => new { item.name, Parent = item.transform.parent.name, Color = UnityEngine.ColorUtility.ToHtmlStringRGBA(item.color), Sprite = item.sprite == null ? \"none\" : item.sprite.name, Shader = item.material.shader.name }));"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "Enter keycap",
+          "Parent": "Ready",
+          "Color": "090B0EF5",
+          "Sprite": "Surface",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Inventory slot 1",
+          "Parent": "Inventory slots",
+          "Color": "090B0EF5",
+          "Sprite": "Surface",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Cost band",
+          "Parent": "Action Move",
+          "Color": "090B0EF5",
+          "Sprite": "none",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Keycap",
+          "Parent": "Action Move",
+          "Color": "090B0EF5",
+          "Sprite": "Surface",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Cost band",
+          "Parent": "Action Attack",
+          "Color": "090B0EF5",
+          "Sprite": "none",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Keycap",
+          "Parent": "Action Attack",
+          "Color": "090B0EF5",
+          "Sprite": "Surface",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Cost band",
+          "Parent": "Action Skill",
+          "Color": "090B0EF5",
+          "Sprite": "none",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Keycap",
+          "Parent": "Action Skill",
+          "Color": "090B0EF5",
+          "Sprite": "Surface",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Cost band",
+          "Parent": "Action Equipment",
+          "Color": "090B0EF5",
+          "Sprite": "none",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Keycap",
+          "Parent": "Action Equipment",
+          "Color": "090B0EF5",
+          "Sprite": "Surface",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Cost band",
+          "Parent": "Action Wait",
+          "Color": "090B0EF5",
+          "Sprite": "none",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Keycap",
+          "Parent": "Action Wait",
+          "Color": "090B0EF5",
+          "Sprite": "Surface",
+          "Shader": "UI/Default"
+        },
+        {
+          "name": "Stat Phase",
+          "Parent": "Action detail",
+          "Color": "090B0EF5",
+          "Sprite": "Surface",
+          "Shader": "UI/Default"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

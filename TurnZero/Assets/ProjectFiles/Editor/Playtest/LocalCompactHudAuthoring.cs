@@ -112,6 +112,7 @@ namespace TurnZero.Editor
             Place((RectTransform)guide.transform, 0.855f, 0.025f, 0.965f, 0.16f);
             guide.GetComponentInChildren<TMP_Text>(true).text = "";
             Picture(guide.transform, "Settings icon", icons.Get(HudIcon.Equipment), 0.17f, 0.17f, 0.83f, 0.83f);
+            LocalPlaytestBuilder.Wire(hud.GetComponent<LocalHudLayout>(), ("controls", (RectTransform)guide.transform));
             for (int i = 0; i < tools.childCount; i++)
             {
                 Place((RectTransform)tools.GetChild(i), i / 5f + 0.005f, 0, (i + 1) / 5f - 0.005f, 1);
@@ -470,7 +471,7 @@ namespace TurnZero.Editor
                 pip.type = Image.Type.Simple;
                 pip.preserveAspect = true;
             }
-            string pipPath = GameDefinitions.AssetRoot + "Prefabs/UI/ApPip.prefab";
+            string pipPath = GameDefinitions.AssetRoot + "Prefabs/UI/Indicators/ApPip.prefab";
             GameObject pipRoot = PrefabUtility.LoadPrefabContents(pipPath);
             pipRoot.GetComponent<Image>().sprite = pipSprite;
             pipRoot.GetComponent<Image>().type = Image.Type.Simple;

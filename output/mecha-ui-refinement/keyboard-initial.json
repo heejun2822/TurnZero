@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 8.05,
+      "summary": {
+        "total": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TurnZero.Tests.LocalPlaytestSmokeTests.KeyboardMousePathDragZoomPanAndUiBlockingUseRealInputEvents",
+          "Status": "Failed",
+          "Duration": 7.1050493,
+          "Message": "  Expected: less than 0.00999999978f\r\n  But was:  3.3541019f\r\n",
+          "StackTrace": "at TurnZero.Tests.LocalPlaytestSmokeTests+<KeyboardMousePathDragZoomPanAndUiBlockingUseRealInputEvents>d__19.MoveNext () [0x00204] in C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Tests\\PlayMode\\LocalPlaytestSmokeTests.cs:428\r\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44\r\n"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

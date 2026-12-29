@@ -399,6 +399,7 @@ namespace TurnZero.Editor
                 ("ap", ap),
                 ("toolbar", toolbar),
                 ("hint", hint),
+                ("combatLog", log.rectTransform),
                 ("selectionHeader", selection),
                 ("actions", actions),
                 ("details", detail),
@@ -688,7 +689,7 @@ namespace TurnZero.Editor
             image.color = cyan;
             image.raycastTarget = false;
 
-            Image pipPrefab = PrefabUtility.SaveAsPrefabAsset(template, GameDefinitions.AssetRoot + "Prefabs/UI/ApPip.prefab")
+            Image pipPrefab = PrefabUtility.SaveAsPrefabAsset(template, GameDefinitions.AssetRoot + "Prefabs/UI/Indicators/ApPip.prefab")
                 .GetComponent<Image>();
 
             UnityEngine.Object.DestroyImmediate(template);

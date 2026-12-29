@@ -152,7 +152,7 @@ namespace TurnZero.Tests
         }
 
         [Test]
-        public void AllPortraitsUseContinuousTwoPixelBordersOutsideTheSameImageBounds()
+        public void SelectionPortraitHasItsBorderAndRosterFramesSurroundWholeCards()
         {
             GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab");
             try
@@ -160,10 +160,21 @@ namespace TurnZero.Tests
                 foreach (Image border in root.GetComponentsInChildren<Image>(true)
                     .Where(image => image.name == "Team accent" || image.name == "Selected portrait frame"))
                 {
+                    if (border.name == "Team accent")
+                    {
+                        Assert.That(border.sprite.name, Is.EqualTo("BottomRightCutFrame"));
+                        Assert.That(border.fillCenter, Is.False);
+                        Assert.That(border.rectTransform.anchorMin, Is.EqualTo(Vector2.zero));
+                        Assert.That(border.rectTransform.anchorMax, Is.EqualTo(Vector2.one));
+                        Assert.That(border.rectTransform.offsetMin, Is.EqualTo(Vector2.zero));
+                        Assert.That(border.rectTransform.offsetMax, Is.EqualTo(Vector2.zero));
+                        continue;
+                    }
+
                     string portraitName = border.name == "Team accent" ? "Portrait" : "Selected portrait";
                     RectTransform portrait = (RectTransform)border.transform.parent.Find(portraitName);
-                    Assert.That(border.sprite.name, Is.EqualTo("PortraitBorder"));
-                    Assert.That(border.sprite.border, Is.EqualTo(new Vector4(2, 2, 2, 2)));
+                    Assert.That(border.sprite.name, Is.EqualTo("BottomRightCutFrame"));
+                    Assert.That(border.sprite.border, Is.EqualTo(new Vector4(16, 22, 22, 16)));
                     Assert.That(border.fillCenter, Is.False);
                     Assert.That(border.pixelsPerUnitMultiplier, Is.EqualTo(1));
                     Assert.That(border.rectTransform.anchorMin, Is.EqualTo(portrait.anchorMin));
@@ -180,19 +191,32 @@ namespace TurnZero.Tests
         }
 
         [Test]
-        public void EveryOwnOrderBadgeHasCenteredAnchorsAndConsistentMargins()
+        public void RosterPortraitsAndHealthMatchAcrossTeamsAndOwnOrdersHaveNoBackdrop()
         {
             GameObject root = PrefabUtility.LoadPrefabContents(GameDefinitions.AssetRoot + "Prefabs/LocalBattleSession.prefab");
             try
             {
-                foreach (LocalRosterCard card in root.GetComponentsInChildren<LocalRosterCard>(true).Where(card => card.name.StartsWith("Own", StringComparison.Ordinal)))
+                LocalRosterCard[] cards = root.GetComponentsInChildren<LocalRosterCard>(true);
+                LocalRosterCard enemy = cards.First(card => card.name.StartsWith("Enemy", StringComparison.Ordinal));
+                foreach (LocalRosterCard card in cards)
                 {
+                    foreach (string name in new[] { "Portrait", "Roster portrait surface", "Health", "HP heart", "Health track" })
+                    {
+                        RectTransform rect = (RectTransform)card.transform.Find(name);
+                        RectTransform reference = (RectTransform)enemy.transform.Find(name);
+                        Assert.That(rect.anchorMin, Is.EqualTo(reference.anchorMin), name);
+                        Assert.That(rect.anchorMax, Is.EqualTo(reference.anchorMax), name);
+                        Assert.That(rect.offsetMin, Is.EqualTo(reference.offsetMin), name);
+                        Assert.That(rect.offsetMax, Is.EqualTo(reference.offsetMax), name);
+                    }
+                    Assert.That(card.transform.Find("Roster portrait frame"), Is.Null);
+                    Assert.That(card.transform.Find("Portrait").GetComponent<Image>().preserveAspect, Is.True);
                     RectTransform badge = (RectTransform)card.transform.Find("Reserved action badge");
-                    Assert.That(badge.anchorMin.x + badge.anchorMax.x, Is.EqualTo(1).Within(0.001f));
-                    Assert.That(badge.anchorMin.x, Is.GreaterThan(0));
-                    Assert.That(badge.anchorMax.x, Is.LessThan(1));
-                    Assert.That(badge.anchorMin.y, Is.GreaterThan(0));
-                    Assert.That(badge.anchorMax.y - badge.anchorMin.y, Is.EqualTo(0.24f).Within(0.001f));
+                    Assert.That(badge.rect.height, Is.GreaterThanOrEqualTo(24));
+                    Assert.That(badge.offsetMin.x, Is.EqualTo(-badge.offsetMax.x));
+                    Assert.That(badge.GetComponent<Image>().color.a, Is.Zero);
+                    Assert.That(badge.Find("Tech frame"), Is.Null);
+                    Assert.That(card.transform.Find("Observation age").GetComponent<Image>().sprite.name, Is.EqualTo("RoundBadge"));
                 }
             }
             finally

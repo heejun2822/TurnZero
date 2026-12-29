@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/MechaUiPreview.cs",
+      "entry": "TurnZero.Editor.MechaUiPreview.CaptureReferenceBefore"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 4625,
+      "executeMs": 5652,
+      "assemblyName": "PipelineRunScript_MechaUiPreview_614d35db530e45e6b39cfefea2f54bc9",
+      "success": true,
+      "result": {
+        "Version": "before",
+        "RevealAll": false,
+        "Remembered": 3,
+        "Width": 1920,
+        "Height": 1080
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

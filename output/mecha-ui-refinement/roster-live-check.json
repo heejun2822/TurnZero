@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "TurnZero.LocalBattleHud hud = UnityEngine.Object.FindAnyObjectByType<TurnZero.LocalBattleHud>(); foreach (TurnZero.LocalRosterCard card in hud.GetComponentsInChildren<TurnZero.LocalRosterCard>()) { if (!card.name.StartsWith(\"Own\")) { continue; } UnityEditor.SerializedObject data = new UnityEditor.SerializedObject(card); TMPro.TMP_Text text = (TMPro.TMP_Text)data.FindProperty(\"healthText\").objectReferenceValue; text.rectTransform.anchorMin = new UnityEngine.Vector2(0.27f, 0.345f); text.rectTransform.anchorMax = new UnityEngine.Vector2(0.96f, 0.535f); text.ForceMeshUpdate(true, true); foreach (UnityEngine.UI.Image image in card.GetComponentsInChildren<UnityEngine.UI.Image>()) { image.SetAllDirty(); } } UnityEngine.Canvas.ForceUpdateCanvases(); UnityEngine.ScreenCapture.CaptureScreenshot(System.IO.Path.GetFullPath(\"../output/mecha-ui-refinement/roster-live-check.png\")); return \"Roster mesh refreshed with taller HP text rectangles\";"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": "Roster mesh refreshed with taller HP text rectangles"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

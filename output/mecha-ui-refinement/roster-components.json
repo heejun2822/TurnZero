@@ -1,0 +1,151 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "TurnZero.LocalBattleHud hud = UnityEngine.Object.FindAnyObjectByType<TurnZero.LocalBattleHud>(); TurnZero.LocalRosterCard card = System.Linq.Enumerable.First(hud.GetComponentsInChildren<TurnZero.LocalRosterCard>(), item => item.name == \"Own card 2\"); return new { RootComponents = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(card.GetComponents<UnityEngine.Component>(), item => item.GetType().Name)), Texts = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(card.GetComponentsInChildren<TMPro.TMP_Text>(true), text => new { text.name, text.enabled, Material = text.fontSharedMaterial.name, Font = text.font.name, Rect = text.rectTransform.rect.ToString(), Components = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(text.GetComponents<UnityEngine.Component>(), item => item.GetType().Name)) })), Images = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(card.GetComponentsInChildren<UnityEngine.UI.Image>(true), image => new { image.name, Sprite = image.sprite == null ? \"none\" : image.sprite.name, Shader = image.material.shader.name })) };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "RootComponents": [
+          "RectTransform",
+          "CanvasRenderer",
+          "Image",
+          "Button",
+          "LocalRosterCard",
+          "LocalUiSoundButton"
+        ],
+        "Texts": [
+          {
+            "name": "Health",
+            "enabled": true,
+            "Material": "Pretendard-Bold SDF Material",
+            "Font": "Pretendard-Bold SDF",
+            "Rect": "(x:-27.47, y:-7.09, width:54.94, height:14.18)",
+            "Components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "TextMeshProUGUI"
+            ]
+          },
+          {
+            "name": "Equipment",
+            "enabled": true,
+            "Material": "Pretendard-Medium SDF Material",
+            "Font": "Pretendard-Medium SDF",
+            "Rect": "(x:-36.63, y:-7.37, width:73.25, height:14.75)",
+            "Components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "TextMeshProUGUI"
+            ]
+          },
+          {
+            "name": "Status",
+            "enabled": true,
+            "Material": "Pretendard-Medium SDF Material",
+            "Font": "Pretendard-Medium SDF",
+            "Rect": "(x:-19.51, y:-11.91, width:39.01, height:23.82)",
+            "Components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "TextMeshProUGUI"
+            ]
+          },
+          {
+            "name": "Order",
+            "enabled": true,
+            "Material": "Pretendard-Medium SDF Material",
+            "Font": "Pretendard-Medium SDF",
+            "Rect": "(x:-18.48, y:-10.89, width:36.95, height:21.78)",
+            "Components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "TextMeshProUGUI"
+            ]
+          },
+          {
+            "name": "Character name",
+            "enabled": true,
+            "Material": "Pretendard-Medium SDF Material",
+            "Font": "Pretendard-Medium SDF",
+            "Rect": "(x:-11.15, y:-10.49, width:22.29, height:20.99)",
+            "Components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "TextMeshProUGUI"
+            ]
+          }
+        ],
+        "Images": [
+          {
+            "name": "Own card 2",
+            "Sprite": "Surface",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Portrait",
+            "Sprite": "CHR-02",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Death mark",
+            "Sprite": "close",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Health track",
+            "Sprite": "none",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Health fill",
+            "Sprite": "none",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Phase damage fill",
+            "Sprite": "none",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "HP heart",
+            "Sprite": "health",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Observation age",
+            "Sprite": "Surface",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Reserved action badge",
+            "Sprite": "UISprite",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Order icon",
+            "Sprite": "wait",
+            "Shader": "UI/Default"
+          },
+          {
+            "name": "Team accent",
+            "Sprite": "Frame",
+            "Shader": "UI/Default"
+          }
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

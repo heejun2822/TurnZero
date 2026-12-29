@@ -1,0 +1,104 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "TurnZero.LocalBattleHud hud = UnityEngine.Object.FindAnyObjectByType<TurnZero.LocalBattleHud>(); return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(hud.GetComponentsInChildren<TurnZero.LocalRosterCard>(true), card => { UnityEditor.SerializedObject data = new UnityEditor.SerializedObject(card); TMPro.TMP_Text health = (TMPro.TMP_Text)data.FindProperty(\"healthText\").objectReferenceValue; return new { card.name, Slot = data.FindProperty(\"slot\").intValue, Enemy = data.FindProperty(\"enemy\").boolValue, Health = health.text, HealthObject = health.GetInstanceID(), HealthParent = health.transform.parent.name }; }));"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "Enemy card 1",
+          "Slot": 0,
+          "Enemy": true,
+          "Health": "14/14",
+          "HealthObject": -125934018,
+          "HealthParent": "Enemy card 1"
+        },
+        {
+          "name": "Enemy card 2",
+          "Slot": 1,
+          "Enemy": true,
+          "Health": "7/7",
+          "HealthObject": -125934168,
+          "HealthParent": "Enemy card 2"
+        },
+        {
+          "name": "Enemy card 3",
+          "Slot": 2,
+          "Enemy": true,
+          "Health": "10/10",
+          "HealthObject": -125934318,
+          "HealthParent": "Enemy card 3"
+        },
+        {
+          "name": "Enemy card 4",
+          "Slot": 3,
+          "Enemy": true,
+          "Health": "9/9",
+          "HealthObject": -125934468,
+          "HealthParent": "Enemy card 4"
+        },
+        {
+          "name": "Enemy card 5",
+          "Slot": 4,
+          "Enemy": true,
+          "Health": "6/6",
+          "HealthObject": -125934618,
+          "HealthParent": "Enemy card 5"
+        },
+        {
+          "name": "Own card 1",
+          "Slot": 0,
+          "Enemy": false,
+          "Health": "14/14",
+          "HealthObject": -125934856,
+          "HealthParent": "Own card 1"
+        },
+        {
+          "name": "Own card 2",
+          "Slot": 1,
+          "Enemy": false,
+          "Health": "7/7",
+          "HealthObject": -125935006,
+          "HealthParent": "Own card 2"
+        },
+        {
+          "name": "Own card 3",
+          "Slot": 2,
+          "Enemy": false,
+          "Health": "10/10",
+          "HealthObject": -125935156,
+          "HealthParent": "Own card 3"
+        },
+        {
+          "name": "Own card 4",
+          "Slot": 3,
+          "Enemy": false,
+          "Health": "9/9",
+          "HealthObject": -125935306,
+          "HealthParent": "Own card 4"
+        },
+        {
+          "name": "Own card 5",
+          "Slot": 4,
+          "Enemy": false,
+          "Health": "6/6",
+          "HealthObject": -125935456,
+          "HealthParent": "Own card 5"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,54 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "TurnZero.LocalBattleHud hud = UnityEngine.Object.FindAnyObjectByType<TurnZero.LocalBattleHud>(); return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(hud.GetComponentsInChildren<TurnZero.LocalRosterCard>(), card => card.name.StartsWith(\"Own\")), card => { UnityEditor.SerializedObject data = new UnityEditor.SerializedObject(card); TMPro.TMP_Text text = (TMPro.TMP_Text)data.FindProperty(\"healthText\").objectReferenceValue; return new { card.name, text.text, Rendered = text.GetParsedText(), text.textInfo.characterCount }; }));"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        {
+          "name": "Own card 1",
+          "text": "14/14",
+          "Rendered": "14/14",
+          "characterCount": 5
+        },
+        {
+          "name": "Own card 2",
+          "text": "7/7",
+          "Rendered": "7/7",
+          "characterCount": 3
+        },
+        {
+          "name": "Own card 3",
+          "text": "10/10",
+          "Rendered": "10/10",
+          "characterCount": 5
+        },
+        {
+          "name": "Own card 4",
+          "text": "9/9",
+          "Rendered": "9/9",
+          "characterCount": 3
+        },
+        {
+          "name": "Own card 5",
+          "text": "6/6",
+          "Rendered": "6/6",
+          "characterCount": 3
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

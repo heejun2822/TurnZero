@@ -34,6 +34,7 @@ namespace TurnZero.Editor
                 importer.textureType = TextureImporterType.Sprite;
                 importer.spriteImportMode = SpriteImportMode.Single;
                 importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.filterMode = FilterMode.Bilinear;
                 importer.SaveAndReimport();
@@ -74,29 +75,56 @@ namespace TurnZero.Editor
                 preview.camera.nearClipPlane = 0.1f;
                 preview.camera.farClipPlane = 30;
                 preview.camera.clearFlags = CameraClearFlags.SolidColor;
-                preview.camera.backgroundColor = new Color(0.035f, 0.065f, 0.09f);
+                preview.camera.backgroundColor = Color.clear;
                 preview.ambientColor = new Color(0.55f, 0.55f, 0.55f);
                 preview.lights[0].intensity = 1.3f;
                 preview.lights[0].transform.rotation = Quaternion.Euler(35, -30, 0);
                 preview.lights[1].intensity = 0.8f;
                 preview.lights[1].transform.rotation = Quaternion.Euler(320, 130, 0);
-                preview.BeginStaticPreview(new Rect(0, 0, 256, 256));
-                preview.Render(true, false);
-                Texture2D image = preview.EndStaticPreview();
+                Texture2D black = null;
+                Texture2D white = null;
+                Texture2D transparent = null;
 
                 try
                 {
-                    File.WriteAllBytes(path, image.EncodeToPNG());
+                    black = RenderPortrait(preview, Color.black);
+                    white = RenderPortrait(preview, Color.white);
+                    transparent = new Texture2D(256, 256, TextureFormat.RGBA32, false);
+                    // The preview's RGB output omits alpha; two background renders recover coverage in linear space.
+                    Color[] pixels = black.GetPixels();
+                    Color[] lightPixels = white.GetPixels();
+                    for (int i = 0; i < pixels.Length; i++)
+                    {
+                        Color dark = pixels[i].linear;
+                        Color light = lightPixels[i].linear;
+                        float coverage = 1 - Mathf.Clamp01(Mathf.Max(light.r - dark.r, light.g - dark.g, light.b - dark.b));
+                        Color color = coverage > 1 / 255f ? (dark / coverage).gamma : Color.clear;
+                        color.a = coverage;
+                        pixels[i] = color;
+                    }
+                    transparent.SetPixels(pixels);
+                    transparent.Apply();
+                    File.WriteAllBytes(path, transparent.EncodeToPNG());
                 }
                 finally
                 {
-                    UnityEngine.Object.DestroyImmediate(image);
+                    UnityEngine.Object.DestroyImmediate(black);
+                    UnityEngine.Object.DestroyImmediate(white);
+                    UnityEngine.Object.DestroyImmediate(transparent);
                 }
             }
             finally
             {
                 preview.Cleanup();
             }
+        }
+
+        private static Texture2D RenderPortrait(PreviewRenderUtility preview, Color background)
+        {
+            preview.BeginStaticPreview(new Rect(0, 0, 256, 256));
+            preview.camera.backgroundColor = background;
+            preview.Render(true, false);
+            return preview.EndStaticPreview();
         }
     }
 }

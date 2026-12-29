@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "UnityEngine.Application.runInBackground = false; UnityEngine.PlayerPrefs.SetString(TurnZero.GameDefinitions.LanguagePreference, \"ko\"); UnityEngine.PlayerPrefs.Save(); UnityEditor.PlayModeWindow.SetCustomRenderingResolution(1600, 900, \"TurnZero QA\"); System.Type log = typeof(UnityEditor.EditorWindow).Assembly.GetType(\"UnityEditor.LogEntries\"); object[] counts = new object[] {0, 0, 0}; log.GetMethod(\"GetCountsByType\", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).Invoke(null, counts); UnityEngine.SceneManagement.Scene scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene(); return new {Scene = scene.name, Dirty = scene.isDirty, Playing = UnityEditor.EditorApplication.isPlaying, Background = UnityEngine.Application.runInBackground, Locale = UnityEngine.PlayerPrefs.GetString(TurnZero.GameDefinitions.LanguagePreference), CompilationFailed = UnityEditor.EditorUtility.scriptCompilationFailed, ConsoleErrors = counts[0], ConsoleWarnings = counts[1]};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "Scene": "LocalLobby",
+        "Dirty": false,
+        "Playing": false,
+        "Background": false,
+        "Locale": "ko",
+        "CompilationFailed": false,
+        "ConsoleErrors": 0,
+        "ConsoleWarnings": 0
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

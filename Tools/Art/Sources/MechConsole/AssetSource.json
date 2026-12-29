@@ -1,0 +1,41 @@
+{
+  "AssetId": "MechConsole",
+  "Date": "2026-12-27",
+  "Origin": "Project-owned procedural UI sprites and re-rendered portraits from existing mech models",
+  "Source": "TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs and LocalMechUiSprites.cs",
+  "Tool": "Unity Editor Texture2D generator; no external generation service or new package",
+  "Outputs": [
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/Surface.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/Frame.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/RoundedSurface.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/RoundedFrame.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/TimerSurface.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/TimerFrame.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/TimerCorners.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/PanelCrest.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/HatchStrip.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/MechSkin/RoundBadge.png"
+  ],
+  "Export": "RGBA PNG, FullRect, bilinear, no mipmaps, uncompressed. Standard frame variants: 64x64 / 12px nine-slice. TimerCorners: 128x128 / 36px borders. RoundBadge: 64x64 / 8px borders. Fixed ornaments: PanelCrest 128x12, HatchStrip 64x8.",
+  "Reference": "User-supplied military mech HUD concept; chamfered corners and brackets",
+  "Reused": "Existing Pretendard fonts, canonical HUD icons, mech portraits, terrain previews and UI wiring; original third-party licenses remain unchanged",
+  "Regenerate": "TurnZero > Local Playtest > Apply mech UI skin; Update character portraits re-renders the five existing mech models.",
+  "Targets": [
+    "LocalBattleSession.prefab",
+    "LocalLobby.prefab"
+  ],
+  "AdditionalPurchase": false,
+  "FrameStyle": "Component-specific baked PNG sprites: subtle rounded corners with a lower-right cut for roster and action cards; four cut corners and thick exterior corner strokes with hatching for the timer; a trapezoid and hatch crest above character details. No legacy exterior elbow trims or action selection rails.",
+  "Refinement": "Removed duplicate inset backdrops; flat common-color stats; eight outline slots; independent roster cards; regrouped match header.",
+  "Renderer": "uGUI Image.Type.Sliced for repeated frame and surface sprites; fixed-size Image ornaments; TMP text and existing icon sprites. Generation runs only in the Unity authoring menu, never per frame.",
+  "PortraitSource": "Existing CharacterDefinition.Model prefabs rendered by LocalCharacterPortraitAuthoring with the original camera, pose and lighting. Two background renders recover coverage in linear space and export straight-alpha RGBA, without changing global URP settings.",
+  "PortraitOutputs": [
+    "TurnZero/Assets/ProjectFiles/Art/UI/Portraits/CHR-01.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/Portraits/CHR-02.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/Portraits/CHR-03.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/Portraits/CHR-04.png",
+    "TurnZero/Assets/ProjectFiles/Art/UI/Portraits/CHR-05.png"
+  ],
+  "PortraitExport": "256x256 RGBA PNG, Sprite, bilinear, no mipmaps, uncompressed, alphaIsTransparency. Existing PNG paths and .meta GUIDs retained.",
+  "LastUpdated": "2026-12-28"
+}

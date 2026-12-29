@@ -13,7 +13,7 @@ namespace TurnZero.Editor
 {
     public static class LocalSceneAuthoring
     {
-        internal static void UpdateLobbyFields(BattleConfiguration configuration)
+        public static void UpdateLobbyFields(BattleConfiguration configuration)
         {
             string path = GameDefinitions.AssetRoot + "Prefabs/LocalLobby.prefab";
             GameObject root = PrefabUtility.LoadPrefabContents(path);

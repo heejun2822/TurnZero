@@ -1,0 +1,114 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "console get",
+    "parameters": {
+      "level": "warning",
+      "tail": "8"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 3789,
+          "timestampUtc": "2026-12-27T01:57:48.6924558Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Can't call Animator.Update on inactive object",
+          "stackTrace": "UnityEngine.Animator:Update (single)\nTurnZero.Editor.MechaUiPreview/<Capture>d__4:MoveNext () (at C:/Users/ASUS/Documents/EvenI/TurnZero/Tools/Checks/MechaUiPreview.cs:160)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 3790,
+          "timestampUtc": "2026-12-27T01:57:48.693463Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Animator does not have an AnimatorController",
+          "stackTrace": "UnityEngine.Animator:Play (int,int,single)\nTurnZero.Editor.MechaUiPreview/<Capture>d__4:MoveNext () (at C:/Users/ASUS/Documents/EvenI/TurnZero/Tools/Checks/MechaUiPreview.cs:159)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 3791,
+          "timestampUtc": "2026-12-27T01:57:48.693463Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Game object with animator is inactive",
+          "stackTrace": "UnityEngine.Animator:Play (int,int,single)\nTurnZero.Editor.MechaUiPreview/<Capture>d__4:MoveNext () (at C:/Users/ASUS/Documents/EvenI/TurnZero/Tools/Checks/MechaUiPreview.cs:159)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 3792,
+          "timestampUtc": "2026-12-27T01:57:48.693463Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Can't call Animator.Update on inactive object",
+          "stackTrace": "UnityEngine.Animator:Update (single)\nTurnZero.Editor.MechaUiPreview/<Capture>d__4:MoveNext () (at C:/Users/ASUS/Documents/EvenI/TurnZero/Tools/Checks/MechaUiPreview.cs:160)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 3793,
+          "timestampUtc": "2026-12-27T01:57:48.693463Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Game object with animator is inactive",
+          "stackTrace": "UnityEngine.Animator:Play (int,int,single)\nTurnZero.Editor.MechaUiPreview/<Capture>d__4:MoveNext () (at C:/Users/ASUS/Documents/EvenI/TurnZero/Tools/Checks/MechaUiPreview.cs:159)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 3794,
+          "timestampUtc": "2026-12-27T01:57:48.693463Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Can't call Animator.Update on inactive object",
+          "stackTrace": "UnityEngine.Animator:Update (single)\nTurnZero.Editor.MechaUiPreview/<Capture>d__4:MoveNext () (at C:/Users/ASUS/Documents/EvenI/TurnZero/Tools/Checks/MechaUiPreview.cs:160)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 3795,
+          "timestampUtc": "2026-12-27T01:57:48.693463Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Game object with animator is inactive",
+          "stackTrace": "UnityEngine.Animator:Play (int,int,single)\nTurnZero.Editor.MechaUiPreview/<Capture>d__4:MoveNext () (at C:/Users/ASUS/Documents/EvenI/TurnZero/Tools/Checks/MechaUiPreview.cs:159)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 3796,
+          "timestampUtc": "2026-12-27T01:57:48.693463Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Can't call Animator.Update on inactive object",
+          "stackTrace": "UnityEngine.Animator:Update (single)\nTurnZero.Editor.MechaUiPreview/<Capture>d__4:MoveNext () (at C:/Users/ASUS/Documents/EvenI/TurnZero/Tools/Checks/MechaUiPreview.cs:160)\nUnityEngine.UnitySynchronizationContext:ExecuteTasks ()\n",
+          "seeded": false
+        }
+      ],
+      "cursor": 3796,
+      "session": "2c25fd2be16d49a39aa4ad753f8e2a1a",
+      "returned": 8,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 20,
+        "warn": 1508,
+        "log": 472
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-12-27T01:59:27.3425703Z",
+        "ageMs": 31,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 122,
+        "consoleLogs": 0,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

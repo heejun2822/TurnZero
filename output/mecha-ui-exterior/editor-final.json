@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "UnityEngine.Application.runInBackground = false; UnityEngine.PlayerPrefs.SetString(TurnZero.GameDefinitions.LanguagePreference, \"ko\"); UnityEngine.PlayerPrefs.Save(); UnityEditor.PlayModeWindow.SetCustomRenderingResolution(1600, 900, \"TurnZero QA\"); UnityEngine.SceneManagement.Scene scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene(); return new {Scene = scene.name, Dirty = scene.isDirty, Playing = UnityEditor.EditorApplication.isPlaying, Background = UnityEngine.Application.runInBackground, Locale = UnityEngine.PlayerPrefs.GetString(TurnZero.GameDefinitions.LanguagePreference)};"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "Scene": "LocalLobby",
+        "Dirty": false,
+        "Playing": false,
+        "Background": false,
+        "Locale": "ko"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

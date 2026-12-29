@@ -1,0 +1,61 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "TurnZero.LocalBattleHud hud = UnityEngine.Object.FindAnyObjectByType<TurnZero.LocalBattleHud>(); return System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(hud.GetComponentsInChildren<TurnZero.LocalRosterCard>(true), card => card.name == \"Own card 2\"), card => System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(card.GetComponentsInChildren<TMPro.TMP_Text>(true), text => new { text.name, text.text, Active = text.gameObject.activeInHierarchy, Parent = text.transform.parent.name, Characters = text.textInfo.characterCount }))));"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": [
+        [
+          {
+            "name": "Health",
+            "text": "7/7",
+            "Active": true,
+            "Parent": "Own card 2",
+            "Characters": 0
+          },
+          {
+            "name": "Equipment",
+            "text": "NO EQUIPMENT",
+            "Active": false,
+            "Parent": "Own card 2",
+            "Characters": 12
+          },
+          {
+            "name": "Status",
+            "text": "-",
+            "Active": false,
+            "Parent": "Observation age",
+            "Characters": 5
+          },
+          {
+            "name": "Order",
+            "text": "",
+            "Active": true,
+            "Parent": "Reserved action badge",
+            "Characters": 0
+          },
+          {
+            "name": "Character name",
+            "text": "2",
+            "Active": true,
+            "Parent": "Own card 2",
+            "Characters": 1
+          }
+        ]
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

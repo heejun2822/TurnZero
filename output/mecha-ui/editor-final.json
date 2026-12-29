@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "return new { Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, Dirty = UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty, Playing = UnityEditor.EditorApplication.isPlaying, Background = UnityEngine.Application.runInBackground, Locale = UnityEngine.PlayerPrefs.GetString(TurnZero.GameDefinitions.LanguagePreference, \"ko\") };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "Scene": "LocalLobby",
+        "Dirty": false,
+        "Playing": false,
+        "Background": false,
+        "Locale": "ko"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

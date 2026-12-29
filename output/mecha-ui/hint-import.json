@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/MechaUiPreview.cs",
+      "entry": "TurnZero.Editor.MechaUiPreview.ImportTargetHint"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 2836,
+      "executeMs": 789,
+      "assemblyName": "PipelineRunScript_MechaUiPreview_a6adbafc431b4b83a50f71b666f4052d",
+      "success": true,
+      "result": {
+        "Korean": "목표 타일을 클릭하세요. 캐릭터 드래그로 경로를 그리고 우클릭으로 지정을 취소합니다.",
+        "English": "Click a target tile. Drag a character to plan movement; right-click cancels targeting."
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
