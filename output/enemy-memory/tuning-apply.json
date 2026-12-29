@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "TurnZero.Editor.LocalActorMemoryAuthoring.Apply(); return \"Final memory status dimensions applied\";"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": "Final memory status dimensions applied"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

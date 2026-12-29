@@ -1,0 +1,31 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "UnityEngine.GameObject root = UnityEditor.PrefabUtility.LoadPrefabContents(\"Assets/ProjectFiles/Prefabs/LocalBattleSession.prefab\"); try { return new { Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, Playing = UnityEditor.EditorApplication.isPlaying, Background = UnityEngine.Application.runInBackground, Locale = UnityEngine.PlayerPrefs.GetString(\"TurnZero.Language\", \"ko\"), StatusViews = root.GetComponentsInChildren<TurnZero.LocalActorHealthView>(true).Length, MemoryFrames = root.GetComponentsInChildren<UnityEngine.Transform>(true).Count(t => t.name == \"Memory state\"), ShaderError = UnityEditor.ShaderUtil.ShaderHasError(UnityEngine.Shader.Find(\"TurnZero/Readable Object\")) }; } finally { UnityEditor.PrefabUtility.UnloadPrefabContents(root); }"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "Scene": "LocalLobby",
+        "Playing": false,
+        "Background": false,
+        "Locale": "ko",
+        "StatusViews": 22,
+        "MemoryFrames": 22,
+        "ShaderError": false
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

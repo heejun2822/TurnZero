@@ -28,6 +28,14 @@ namespace TurnZero
             {
                 ghost.Bind(camera);
             }
+
+            LocalActorStatusLayout layout = GetComponent<LocalActorStatusLayout>();
+            if (layout == null)
+            {
+                layout = gameObject.AddComponent<LocalActorStatusLayout>();
+            }
+
+            layout.Bind(camera, GetComponentsInChildren<LocalActorHealthView>(true));
         }
 
         public void Render(BattleView view)
@@ -146,12 +154,16 @@ namespace TurnZero
                     seen != null,
                     seen?.Unit.Cell ?? default,
                     seen == null ? Vector3.zero : map.Position(seen.Unit.Cell),
-                    seen == null
-                    ? ""
-                    : GameText.Get("ui.last_seen", LocalContentText.Character(rules.Characters[seen.Unit.Slot]), view.Turn - seen.Turn, seen.Unit.Health),
+                    "",
                     seen == null ? Color.gray : LocalBattleWorld.Team(1),
                     seen?.Unit.Id == session.SelectedId,
-                    true);
+                    true,
+                    false);
+                if (seen != null)
+                {
+                    int stackIndex = view.LastSeen.Count(other => other.Unit.Cell == seen.Unit.Cell && other.Unit.Id < seen.Unit.Id);
+                    ghost.RenderMemory(view.Turn - seen.Turn, stackIndex);
+                }
             }
 
         }

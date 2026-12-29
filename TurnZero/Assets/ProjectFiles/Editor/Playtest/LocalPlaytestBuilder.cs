@@ -254,7 +254,7 @@ namespace TurnZero.Editor
             root.transform.localPosition = Vector3.up * 2.05f;
             root.transform.localScale = Vector3.one * 0.01f;
             RectTransform trackRect = root.GetComponent<RectTransform>();
-            trackRect.sizeDelta = new Vector2(216, 30);
+            trackRect.sizeDelta = new Vector2(216, 44);
             // Centre the bar together with its 44px badge and 4px gap.
             trackRect.pivot = new Vector2(84f / 216, 0.5f);
             Canvas canvas = root.GetComponent<Canvas>();
@@ -305,7 +305,7 @@ namespace TurnZero.Editor
             slotFrame.rectTransform.anchorMax = new Vector2(0, 0.5f);
             slotFrame.rectTransform.pivot = new Vector2(0.5f, 0.5f);
             slotFrame.rectTransform.anchoredPosition = new Vector2(-26, 0);
-            slotFrame.rectTransform.sizeDelta = new Vector2(44, 40);
+            slotFrame.rectTransform.sizeDelta = new Vector2(44, 44);
             slotFrame.raycastTarget = false;
 
             Transform existingFace = slotObject.transform.Find("Slot face");
@@ -332,7 +332,7 @@ namespace TurnZero.Editor
             number.rectTransform.offsetMin = Vector2.zero;
             number.rectTransform.offsetMax = Vector2.zero;
             number.font = TMP_Settings.defaultFontAsset;
-            number.fontSize = 34;
+            number.fontSize = 40;
             number.fontStyle = FontStyles.Bold;
             number.alignment = TextAlignmentOptions.Center;
             number.color = Color.white;
@@ -342,6 +342,7 @@ namespace TurnZero.Editor
             Wire(root.GetComponent<LocalActorHealthView>(), ("healthBar", LocalCompactHudAuthoring.HealthBar(trackRect, fill, true)),
                 ("slotFrame", slotFrame), ("slotLabel", number));
             Wire(actor, ("healthBar", root.GetComponent<LocalActorHealthView>()));
+            LocalActorMemoryAuthoring.Configure(root.GetComponent<LocalActorHealthView>());
             root.SetActive(false);
         }
 

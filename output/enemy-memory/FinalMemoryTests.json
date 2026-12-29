@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 7.56,
+      "summary": {
+        "total": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.RememberedEnemyBarsStackUsingOnlyKnownCellsAndClearWhenReobserved",
+          "Status": "Passed",
+          "Duration": 5.3752947,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.BattlePresentationTests.RememberedEnemyStatusShowsOnlyItsSnapshotAgeAndNeverLiveHealth",
+          "Status": "Passed",
+          "Duration": 1.5660248,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

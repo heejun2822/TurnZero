@@ -61,7 +61,8 @@ namespace TurnZero
         {
             viewCamera = camera;
             healthBar.Bind(camera, entityId < GameDefinitions.FirstBaseId
-                ? (entityId - 1) % GameDefinitions.CharactersPerTeam + 1 : 0);
+                ? (entityId - 1) % GameDefinitions.CharactersPerTeam + 1 : 0,
+                entityId < GameDefinitions.FirstBaseId ? label : null);
             if (selectionScale == Vector3.zero)
             {
                 selectionScale = selection.transform.localScale;
@@ -225,6 +226,7 @@ namespace TurnZero
                 block.SetColor("_BaseColor", ghost ? new Color(0.12f, 0.16f, 0.19f) : original);
                 block.SetFloat("_Readability", ghost ? 0 : 1);
                 block.SetFloat("_Observation", ghost ? 0.5f : 1);
+                block.SetFloat("_MemorySilhouette", ghost && entityId < GameDefinitions.FirstBaseId ? 1 : 0);
                 block.SetFloat("_Cloak", !ghost && stealth ? 1 : 0);
                 renderer.SetPropertyBlock(block);
                 renderer.shadowCastingMode = ghost || stealth
@@ -250,6 +252,10 @@ namespace TurnZero
             healthBar.Render(health, maximum, color, lostHealth);
         }
 
+        public void RenderMemory(int turnsAgo, int stackIndex)
+        {
+            healthBar.RenderMemory(turnsAgo, stackIndex);
+        }
 
         public void MoveTo(Vector3 target, float seconds)
         {

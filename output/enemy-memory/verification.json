@@ -1,0 +1,199 @@
+{
+  "Tests": [
+    {
+      "Suite": "PresentationComponentTests",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "BattlefieldReadabilityTests",
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "LocalCompactHudAssetTests",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "BattlePresentationTests",
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "LastSeenSelectionTests",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    {
+      "Suite": "FinalMemoryTests",
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  ],
+  "UniqueTestsPassed": 40,
+  "FinalMemoryTestsRechecked": 2,
+  "Failed": 0,
+  "Capture": {
+    "Version": "after",
+    "MatchedBaseline": true,
+    "RememberedEnemies": 3,
+    "VisibleEnemy": 10,
+    "NeverObservedEnemy": 9,
+    "HiddenStateFramesIdentical": true,
+    "RevealAll": false
+  },
+  "HiddenStateSha256": "1fefb0d150caf70e557d8ad534801c41ec08c629defb2680a892e208d5a96b6f",
+  "ChosenVariant": "Memory status bar plus restrained neutral silhouette",
+  "BeforeBarOnlyAndCombinedAvailable": true,
+  "Assets": {
+    "Images": [
+      {
+        "Path": "output/enemy-memory/after-detail.png",
+        "Filter": "lfs",
+        "Sha256": "793b5dae47eac4fb719bb0bbb5e4e192c4ca4a419541297c61234f01172df204",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/after-en.png",
+        "Filter": "lfs",
+        "Sha256": "76c5b7926cfd4f81721fce2f2567437072feccb764b193b6343170d89e842c17",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/after-tactical.png",
+        "Filter": "lfs",
+        "Sha256": "e6494cba2295f9f518d7be5cb814aefaa187ae7f24bd9cf47421cc8b4806b945",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/after-zoomout.png",
+        "Filter": "lfs",
+        "Sha256": "a55e486cc0ff2a8256bfc9c172fa5179afafff1c2190cc0698d393abb71909d4",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/bar-and-silhouette.png",
+        "Filter": "lfs",
+        "Sha256": "e6494cba2295f9f518d7be5cb814aefaa187ae7f24bd9cf47421cc8b4806b945",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/bar-only.png",
+        "Filter": "lfs",
+        "Sha256": "30b46c388dfbe63dc747572e91138bc7dde5a8fab108c4fed7e641d3f484c9bf",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/before-tactical.png",
+        "Filter": "lfs",
+        "Sha256": "d7d7f1058d2783c693d9dfa103f174fb51c2c5338ad96942c40ff4bbe93c079b",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/hidden-a.png",
+        "Filter": "lfs",
+        "Sha256": "1fefb0d150caf70e557d8ad534801c41ec08c629defb2680a892e208d5a96b6f",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/hidden-b.png",
+        "Filter": "lfs",
+        "Sha256": "1fefb0d150caf70e557d8ad534801c41ec08c629defb2680a892e208d5a96b6f",
+        "Draft": false
+      },
+      {
+        "Path": "output/enemy-memory/setup-draft.png",
+        "Filter": "lfs",
+        "Sha256": "1e3aaa8c0a11ab8588eee617c2008a9f6752c183a5b76f002e3b9445dafaf0aa",
+        "Draft": true
+      }
+    ],
+    "NewScriptMetaPresent": true,
+    "NewUiTextures": 0,
+    "NewModels": 0
+  },
+  "FontSnapshotsRetained": [
+    {
+      "Font": "Pretendard-Bold SDF.asset",
+      "Baseline": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\TurnZero-Enemy-Memory-Baseline\\Fonts\\Pretendard-Bold SDF.asset",
+      "Current": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Art\\Fonts\\Pretendard-Bold SDF.asset",
+      "BaselineSha256": "01115a95b6516889fb56acca7139d15a9f4511e10032394983bda21551fcbb7f",
+      "CurrentSha256": "01115a95b6516889fb56acca7139d15a9f4511e10032394983bda21551fcbb7f",
+      "OnlyGlyphAtlasCacheChanged": true,
+      "Changed": false,
+      "FinalSha256": "01115a95b6516889fb56acca7139d15a9f4511e10032394983bda21551fcbb7f"
+    },
+    {
+      "Font": "Pretendard-Medium SDF.asset",
+      "Baseline": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\TurnZero-Enemy-Memory-Baseline\\Fonts\\Pretendard-Medium SDF.asset",
+      "Current": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Art\\Fonts\\Pretendard-Medium SDF.asset",
+      "BaselineSha256": "02fa31e5677559c866c4b216d3eea32df0c6937856fb54713f325928b44a8045",
+      "CurrentSha256": "02fa31e5677559c866c4b216d3eea32df0c6937856fb54713f325928b44a8045",
+      "OnlyGlyphAtlasCacheChanged": true,
+      "Changed": false,
+      "FinalSha256": "02fa31e5677559c866c4b216d3eea32df0c6937856fb54713f325928b44a8045"
+    },
+    {
+      "Font": "Pretendard-Regular SDF.asset",
+      "Baseline": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\TurnZero-Enemy-Memory-Baseline\\Fonts\\Pretendard-Regular SDF.asset",
+      "Current": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Art\\Fonts\\Pretendard-Regular SDF.asset",
+      "BaselineSha256": "42aabdbb673558a0b9c920921f202f1a7a7f7f4ad9d864a2edb140a7f2cb78d1",
+      "CurrentSha256": "42aabdbb673558a0b9c920921f202f1a7a7f7f4ad9d864a2edb140a7f2cb78d1",
+      "OnlyGlyphAtlasCacheChanged": true,
+      "Changed": false,
+      "FinalSha256": "42aabdbb673558a0b9c920921f202f1a7a7f7f4ad9d864a2edb140a7f2cb78d1"
+    }
+  ],
+  "AuthoringIdempotency": {
+    "Scene": "LocalLobby",
+    "Playing": false,
+    "Background": false,
+    "Locale": "ko",
+    "StatusViews": 22,
+    "MemoryFrames": 22,
+    "ShaderError": false
+  },
+  "EditorRestored": {
+    "Scene": "LocalLobby",
+    "Dirty": false,
+    "Playing": false,
+    "Background": false,
+    "Locale": "ko",
+    "ShaderError": false
+  },
+  "Console": {
+    "sampledUtc": "2026-12-25T22:41:35.6046431Z",
+    "ageMs": 109,
+    "compilationFailed": false,
+    "compiling": false,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "consoleLogs": 6,
+    "seeded": true
+  },
+  "GraphifyUpdated": true,
+  "GalleryScriptSyntaxValid": true,
+  "GalleryLinksExist": true,
+  "StandalonePcPerformanceMeasured": false,
+  "HumanReadabilityStudyPerformed": false,
+  "StagedOrCommittedByThisTask": false
+}

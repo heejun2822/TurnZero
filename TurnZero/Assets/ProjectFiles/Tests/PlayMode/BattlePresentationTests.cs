@@ -61,6 +61,181 @@ namespace TurnZero.Tests
         }
 
         [UnityTest]
+        public IEnumerator StatusBarsMatchAtEveryZoomAndAvoidCollisionsInCrowdedCells()
+        {
+            LocalActorsView actors = session.GetComponentInChildren<LocalActorsView>();
+            BattleView view = session.View;
+            GridCell cell = new GridCell(4, 5);
+            view.Turn = 8;
+            view.Units.RemoveAll(unit => unit.Owner != view.Player);
+            foreach (BattleUnit unit in view.Units)
+            {
+                unit.Cell = cell;
+            }
+
+            view.LastSeen = Enumerable.Range(6, 5).Select(id => new UnitObservation
+            {
+                Unit = new BattleUnit { Id = id, Owner = 1, Slot = id - 6, Placed = true, Health = 1, Cell = cell },
+                Turn = view.Turn - (id - 5)
+            }).ToList();
+            actors.Render(view);
+            Camera camera = Camera.main;
+            float previousSize = camera.orthographicSize;
+            Vector3 previousPosition = camera.transform.position;
+            Quaternion previousRotation = camera.transform.rotation;
+            Vector3 target = session.GetComponentInChildren<LocalFieldMap>().Position(cell);
+            camera.transform.position = target + new Vector3(0, 26, -27);
+            camera.transform.LookAt(target);
+            try
+            {
+                foreach (float zoom in new[] { 12.5f, 24, 30 })
+                {
+                    camera.orthographicSize = zoom;
+                    LocalActorHealthView[] bars = actors.GetComponentsInChildren<LocalActorHealthView>();
+                    Assert.That(bars.Length, Is.EqualTo(10));
+                    foreach (LocalActorHealthView bar in bars)
+                    {
+                        bar.SendMessage("LateUpdate");
+                    }
+
+                    actors.GetComponent<LocalActorStatusLayout>().SendMessage("LateUpdate");
+                    Rect[] bounds = bars.Select(bar =>
+                    {
+                        Vector3[] corners = new Vector3[4];
+                        Vector2 minimum = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
+                        Vector2 maximum = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
+                        foreach (RectTransform rect in new[] { (RectTransform)bar.transform,
+                            (RectTransform)bar.transform.Find("Slot frame"), (RectTransform)bar.transform.Find("Memory state") })
+                        {
+                            if (!rect.gameObject.activeInHierarchy)
+                            {
+                                continue;
+                            }
+
+                            rect.GetWorldCorners(corners);
+                            foreach (Vector3 corner in corners)
+                            {
+                                Vector3 point = camera.WorldToScreenPoint(corner);
+                                minimum = Vector2.Min(minimum, point);
+                                maximum = Vector2.Max(maximum, point);
+                            }
+                        }
+
+                        return Rect.MinMaxRect(minimum.x, minimum.y, maximum.x, maximum.y);
+                    }).ToArray();
+                    foreach (Rect rect in bounds)
+                    {
+                        Assert.That(rect.width, Is.EqualTo(104).Within(0.5f));
+                        Assert.That(rect.height, Is.EqualTo(104f * 44 / 264).Within(0.5f));
+                    }
+
+                    for (int first = 0; first < bounds.Length; first++)
+                    {
+                        for (int second = first + 1; second < bounds.Length; second++)
+                        {
+                            Assert.That(bounds[first].Overlaps(bounds[second]), Is.False,
+                                "Labels overlap at zoom " + zoom);
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                camera.orthographicSize = previousSize;
+                camera.transform.SetPositionAndRotation(previousPosition, previousRotation);
+            }
+
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RememberedEnemyStatusShowsOnlyItsSnapshotAgeAndNeverLiveHealth()
+        {
+            LocalActorsView actors = session.GetComponentInChildren<LocalActorsView>();
+            BattleView view = session.View;
+            view.Turn = 8;
+            view.Units.RemoveAll(unit => unit.Id == 6);
+            BattleUnit observed = new BattleUnit
+            {
+                Id = 6,
+                Owner = 1,
+                Slot = 0,
+                Placed = true,
+                Health = 4,
+                Cell = new GridCell(4, 5)
+            };
+            view.LastSeen = new List<UnitObservation> { new UnitObservation { Unit = observed, Turn = 5 } };
+            actors.Render(view);
+            LocalActorView ghost = actors.GetComponentsInChildren<LocalActorView>().Single(actor => actor.name == "Last seen 6");
+            Transform bar = ghost.transform.Find("World HP");
+            TMPro.TMP_Text age = bar.Find("Memory state/Memory face/Memory age").GetComponent<TMPro.TMP_Text>();
+            Assert.That(age.text, Is.EqualTo("3T AGO"));
+            Assert.That(bar.Find("Slot frame/Slot face/Slot number").GetComponent<TMPro.TMP_Text>().text, Is.EqualTo("1"));
+            Assert.That(ghost.transform.Find("Unit label").gameObject.activeSelf, Is.False);
+            Assert.That(bar.Find("Memory state").gameObject.activeSelf, Is.True);
+            Assert.That(bar.Find("HP fill").GetComponent<Image>().enabled, Is.False);
+            Assert.That(bar.Find("Phase damage fill").GetComponent<Image>().enabled, Is.False);
+            Assert.That(bar.GetComponentsInChildren<Graphic>(true).All(graphic => !graphic.raycastTarget), Is.True);
+            MaterialPropertyBlock properties = new MaterialPropertyBlock();
+            Renderer body = ghost.transform.Find("Model").GetComponentsInChildren<Renderer>().First();
+            body.GetPropertyBlock(properties);
+            Assert.That(properties.GetFloat("_MemorySilhouette"), Is.EqualTo(1));
+            Assert.That(properties.GetFloat("_Cloak"), Is.Zero);
+            Assert.That(body.shadowCastingMode, Is.EqualTo(UnityEngine.Rendering.ShadowCastingMode.Off));
+            observed.Health = 1;
+            actors.Render(view);
+            Assert.That(age.text, Is.EqualTo("3T AGO"));
+            Assert.That(bar.Find("HP fill").GetComponent<Image>().enabled, Is.False);
+            view.Turn++;
+            actors.Render(view);
+            Assert.That(age.text, Is.EqualTo("4T AGO"));
+            LocalActorView home = actors.FindActor(GameDefinitions.FirstBaseId);
+            home.Render(true, home.Cell, home.transform.position, "BASE", LocalUiPalette.Muted, false, true);
+            Renderer baseBody = home.transform.Find("Model").GetComponentsInChildren<Renderer>().First();
+            baseBody.GetPropertyBlock(properties);
+            Assert.That(properties.GetFloat("_MemorySilhouette"), Is.Zero);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RememberedEnemyBarsStackUsingOnlyKnownCellsAndClearWhenReobserved()
+        {
+            LocalActorsView actors = session.GetComponentInChildren<LocalActorsView>();
+            BattleView view = session.View;
+            view.Units.RemoveAll(unit => unit.Id == 6 || unit.Id == 7);
+            BattleUnit first = new BattleUnit { Id = 6, Owner = 1, Slot = 0, Placed = true, Health = 4, Cell = new GridCell(4, 5) };
+            BattleUnit second = new BattleUnit { Id = 7, Owner = 1, Slot = 1, Placed = true, Health = 3, Cell = first.Cell };
+            view.LastSeen = new List<UnitObservation>
+            {
+                new UnitObservation { Unit = first, Turn = view.Turn },
+                new UnitObservation { Unit = second, Turn = view.Turn }
+            };
+            actors.Render(view);
+            LocalActorView[] ghosts = actors.GetComponentsInChildren<LocalActorView>()
+                .Where(actor => actor.name == "Last seen 6" || actor.name == "Last seen 7").OrderBy(actor => actor.EntityId).ToArray();
+            foreach (LocalActorView ghost in ghosts)
+            {
+                ghost.GetComponentInChildren<LocalActorHealthView>().SendMessage("LateUpdate");
+            }
+
+            Vector3 firstScreen = Camera.main.WorldToScreenPoint(ghosts[0].transform.Find("World HP").position);
+            Vector3 secondScreen = Camera.main.WorldToScreenPoint(ghosts[1].transform.Find("World HP").position);
+            Assert.That(secondScreen.y - firstScreen.y, Is.GreaterThan(7));
+            view.LastSeen.RemoveAt(0);
+            view.Units.Add(first.Copy());
+            actors.Render(view);
+            Assert.That(ghosts[0].gameObject.activeSelf, Is.False);
+            LocalActorView live = actors.FindActor(6);
+            Assert.That(live.gameObject.activeSelf, Is.True);
+            Assert.That(live.transform.Find("World HP/Memory state").gameObject.activeSelf, Is.False);
+            Assert.That(live.transform.Find("World HP/HP fill").GetComponent<Image>().enabled, Is.True);
+            view.LastSeen.Clear();
+            actors.Render(view);
+            Assert.That(ghosts[1].gameObject.activeSelf, Is.False);
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator BaseLabelStaysBelowTheModelOnScreenAndAboveTheFloorInWorldSpace()
         {
             LocalActorView home = session.GetComponentInChildren<LocalActorsView>().FindActor(GameDefinitions.FirstBaseId);
@@ -1015,8 +1190,11 @@ namespace TurnZero.Tests
             Assert.That(actors.FindActor(GameDefinitions.FirstBaseId).transform.Find("Model")
                 .GetComponentsInChildren<MeshFilter>().Any(filter => filter.sharedMesh == core), Is.True);
             Transform home = actors.FindActor(GameDefinitions.FirstBaseId).transform;
-            float top = home.Find("Model").GetComponentsInChildren<Renderer>().Max(renderer => renderer.bounds.max.y);
-            Assert.That(home.Find("Unit label").position.y, Is.GreaterThan(top + 0.25f));
+            yield return null;
+            float labelMargin = Camera.main.WorldToScreenPoint(home.position).y -
+                Camera.main.WorldToScreenPoint(home.Find("Unit label").position).y;
+            Assert.That(labelMargin, Is.EqualTo(27).Within(0.5f));
+            Assert.That(home.Find("Unit label").position.y, Is.GreaterThan(home.position.y));
             LocalFieldMap map = session.GetComponentInChildren<LocalFieldMap>();
             Assert.That(map.Tiles[0].transform.Find("Deck panel").GetComponent<Renderer>().sharedMaterial,
                 Is.SameAs(appearance.DeckMaterial));
@@ -1054,6 +1232,7 @@ namespace TurnZero.Tests
             session.Events.Pause();
             Assert.That(actors.FindActor(GameDefinitions.FirstBaseId).transform.Find("Model")
                 .GetComponentsInChildren<MeshFilter>().Any(filter => filter.sharedMesh == core), Is.False);
+            yield return null;
             Assert.That(map.Tiles[0].transform.Find("Deck panel").GetComponent<Renderer>().sharedMaterial.shader.name,
                 Is.EqualTo("TurnZero/Battlefield Floor"));
             Assert.That(home.Find("Unit label").localPosition.y, Is.EqualTo(originalLabelHeight).Within(0.001f));

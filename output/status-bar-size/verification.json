@@ -1,0 +1,86 @@
+{
+  "Passed": true,
+  "Tests": {
+    "BattlePresentationTests.json": {
+      "total": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "PresentationComponentTests.json": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "LocalCompactHudAssetTests.json": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "UniqueTestsPassed": 32,
+  "RenderCases": [
+    {
+      "Name": "normal",
+      "Overlaps": 0,
+      "Bars": 9
+    },
+    {
+      "Name": "zoom24",
+      "Overlaps": 0,
+      "Bars": 9
+    },
+    {
+      "Name": "zoom30",
+      "Overlaps": 0,
+      "Bars": 9
+    },
+    {
+      "Name": "memory-stack5",
+      "Overlaps": 0,
+      "Bars": 10
+    },
+    {
+      "Name": "live-stack5",
+      "Overlaps": 0,
+      "Bars": 5
+    }
+  ],
+  "BeforeOverlaps": {
+    "normal": 0,
+    "zoom24": 3,
+    "zoom30": 3,
+    "memory-stack5": 3,
+    "live-stack5": 4
+  },
+  "WidthRangePixels": [
+    115.555542,
+    115.5556
+  ],
+  "HeightRangePixels": [
+    19.2591858,
+    19.2593384
+  ],
+  "SamePublicState": true,
+  "HiddenStateFramesIdentical": true,
+  "RevealAll": false,
+  "LfsPngCount": 25,
+  "FontAssetsPreserved": true,
+  "Editor": {
+    "Scene": "LocalLobby",
+    "Dirty": false,
+    "Playing": false,
+    "Background": false,
+    "Locale": "ko"
+  },
+  "ConsoleErrors": 0,
+  "GalleryScriptSyntaxValid": true,
+  "StandalonePcBuildPerformanceMeasured": false,
+  "GraphUpdated": true,
+  "GitDiffCheckPassed": true
+}

@@ -1,0 +1,42 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "UnityEngine.Application.runInBackground = false; return new { Scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, Dirty = UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty, Playing = UnityEditor.EditorApplication.isPlaying, Background = UnityEngine.Application.runInBackground, Locale = UnityEngine.PlayerPrefs.GetString(\"TurnZero.Language\", \"ko\") };"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "Scene": "LocalLobby",
+        "Dirty": false,
+        "Playing": false,
+        "Background": false,
+        "Locale": "ko"
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "notifications": [
+    {
+      "code": "AGENT_PIPELINE_SKILL_MISSING",
+      "message": "Tip for AI agents: unity command drives the Unity Editor through the Pipeline package, and the unity-pipeline skill shows you how. Ask the user before running unity skill install codex --skill unity-pipeline.",
+      "data": {
+        "client": "codex"
+      },
+      "remediation": {
+        "command": "unity skill install codex --skill unity-pipeline",
+        "requiresUserApproval": true
+      }
+    }
+  ]
+}

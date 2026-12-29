@@ -1,0 +1,69 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "console get",
+    "parameters": {
+      "level": "error",
+      "tail": "3"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 2750,
+          "timestampUtc": "2026-12-25T21:27:32.1626025Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Shader error in 'TurnZero/Readable Object': syntax error: unexpected token 'line' at Assets/ProjectFiles/Art/Shaders/FieldFog.hlsl(61) (on d3d11)\n\nCompiling Subshader: 0, Pass: DepthOnly, Vertex program with <no keywords>\nPlatform defines: SHADER_API_DESKTOP UNITY_ENABLE_DETAIL_NORMALMAP UNITY_ENABLE_REFLECTION_BUFFERS UNITY_LIGHTMAP_FULL_HDR UNITY_LIGHT_PROBE_PROXY_VOLUME UNITY_PBS_USE_BRDF1 UNITY_PLATFORM_SUPPORTS_DEPTH_FETCH UNITY_SPECCUBE_BLENDING UNITY_SPECCUBE_BOX_PROJECTION UNITY_USE_DITHER_MASK_FOR_ALPHABLENDED_SHADOWS\nDisabled keywords: INSTANCING_ON SHADER_API_GLES30 SHADER_API_GLES31 SHADER_API_GLES32 UNITY_ASTC_NORMALMAP_ENCODING UNITY_COLORSPACE_GAMMA UNITY_FRAMEBUFFER_FETCH_AVAILABLE UNITY_HARDWARE_TIER1 UNITY_HARDWARE_TIER2 UNITY_HARDWARE_TIER3 UNITY_LIGHTMAP_DLDR_ENCODING UNITY_LIGHTMAP_RGBM_ENCODING UNITY_METAL_SHADOWS_USE_POINT_FILTERING UNITY_NO_DXT5nm UNITY_NO_SCREENSPACE_SHADOWS UNITY_PBS_USE_BRDF2 UNITY_PBS_USE_BRDF3 UNITY_PRETRANSFORM_TO_DISPLAY_ORIENTATION UNITY_UNIFIED_SHADER_PRECISION_MODEL UNITY_VIRTUAL_TEXTURING",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 2963,
+          "timestampUtc": "2026-12-26T21:07:20.1448356Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Assets\\ProjectFiles\\Tests\\PlayMode\\BattlePresentationTests.cs(97,60): error CS1061: 'LocalActorHealthView' does not contain a definition for 'ScreenBounds' and no accessible extension method 'ScreenBounds' accepting a first argument of type 'LocalActorHealthView' could be found (are you missing a using directive or an assembly reference?)",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 2973,
+          "timestampUtc": "2026-12-26T21:08:07.9384363Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Assets\\ProjectFiles\\Tests\\PlayMode\\BattlePresentationTests.cs(102,60): error CS1061: 'LocalActorHealthView' does not contain a definition for 'ScreenBounds' and no accessible extension method 'ScreenBounds' accepting a first argument of type 'LocalActorHealthView' could be found (are you missing a using directive or an assembly reference?)",
+          "stackTrace": "",
+          "seeded": false
+        }
+      ],
+      "cursor": 2973,
+      "session": "2c25fd2be16d49a39aa4ad753f8e2a1a",
+      "returned": 3,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 23,
+        "warn": 1450,
+        "log": 527
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-12-26T21:08:18.5638066Z",
+        "ageMs": 67,
+        "compilationFailed": true,
+        "compiling": false,
+        "consoleErrors": 1,
+        "consoleWarnings": 0,
+        "consoleLogs": 0,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

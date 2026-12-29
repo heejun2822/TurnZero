@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "TurnZero.Editor.LocalActorMemoryAuthoring.Apply(); UnityEngine.GameObject root = UnityEditor.PrefabUtility.LoadPrefabContents(\"Assets/ProjectFiles/Prefabs/LocalBattleSession.prefab\"); try { return new { StatusViews = root.GetComponentsInChildren<TurnZero.LocalActorHealthView>(true).Length, MemoryFrames = root.GetComponentsInChildren<UnityEngine.Transform>(true).Count(t => t.name == \"Memory state\") }; } finally { UnityEditor.PrefabUtility.UnloadPrefabContents(root); }"
+    },
+    "result": {
+      "output": null,
+      "diagnostics": [],
+      "success": true,
+      "result": {
+        "StatusViews": 22,
+        "MemoryFrames": 22
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

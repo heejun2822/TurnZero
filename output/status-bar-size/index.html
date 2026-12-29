@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurnZero · 상태바 크기와 겹침 개선</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,'Malgun Gothic',sans-serif;background:#101820;color:#e2ebef}body{max-width:1440px;margin:auto;padding:28px}h1{font-size:clamp(26px,4vw,42px);margin:0 0 15px}p,li{line-height:1.7;color:#b4c4d0}nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}button,a{color:#a8d6d8}button{font:inherit;padding:9px 16px;border:1px solid #48616f;border-radius:6px;background:#1c2b36;cursor:pointer}button[aria-pressed=true]{background:#c2ccd2;color:#102027}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e8b863;outline-offset:3px}.frame{position:relative;aspect-ratio:1.6;overflow:hidden;border:1px solid #456171;border-radius:8px;background:#050910}.frame img{width:100%;height:100%;object-fit:contain;display:block}.after{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}.divider{position:absolute;left:50%;top:0;bottom:0;width:2px;background:white}.tag{position:absolute;top:12px;padding:6px 10px;background:#101820e8;border-radius:4px}.old{left:12px}.new{right:12px}label{display:block;margin-top:16px}input{width:100%;accent-color:#bfcbd3}details{padding:18px;border:1px solid #3e5364;border-radius:8px;margin-top:24px}a{text-underline-offset:3px}footer{color:#92a6b5;font-size:13px;margin-top:24px}
+</style>
+<h1>같은 크기의 상태바 · 줌아웃에서도 또렷하게</h1>
+<p>체력바와 기억 상태바를 함께 확대하고 폭·높이를 같게 맞췄습니다. 번호와 관측 경과의 글자를 키우고, 밝은 글자·프레임과 어두운 배경의 대비를 높였습니다. 줌아웃에서도 크기를 유지하며 겹치는 상태바는 위아래로 비켜 배치합니다.</p>
+<nav aria-label="비교 장면"><button data-view="normal" aria-pressed="true">기본 카메라</button><button data-view="zoom24" aria-pressed="false">줌아웃 24</button><button data-view="zoom30" aria-pressed="false">줌아웃 30</button><button data-view="memory-stack5" aria-pressed="false">기억 5기 + 현재 1기</button><button data-view="live-stack5" aria-pressed="false">현재 유닛 5기 같은 칸</button></nav>
+<div class="frame"><img id="before" src="before-normal.png" alt="확대 전 상태바"><img id="after" class="after" src="after-normal.png" alt="크기를 맞춰 확대하고 겹침을 보정한 상태바"><div id="divider" class="divider"></div><span class="tag old">개선 전</span><span class="tag new">개선 후</span></div>
+<label for="slider">전후 비교 경계</label><input id="slider" type="range" min="0" max="100" value="50">
+<nav aria-label="비교 방법"><button id="old">개선 전 전체</button><button id="split">반씩 비교</button><button id="new">개선 후 전체</button></nav>
+<p>같은 1600×1000 렌더 조건과 공개 관측 정보를 사용한 검수 장면입니다. 기본·두 줌아웃·두 겹침 조건 모두 확대 후 상태바끼리 겹치는 쌍은 0이었습니다. 실제 유닛 위치와 마지막 관측 위치는 이동하지 않았습니다.</p>
+<details open><summary>크기와 배치 검수</summary><ul><li>검수 이미지에서 두 상태바 모두 약 115.6×19.3px로 일치했습니다. 줌아웃해도 같은 크기를 유지합니다.</li><li>기억 5기와 현재 유닛 1기를 같은 칸에 놓은 조건, 현재 유닛 5기 조건을 실제 렌더로 확인했습니다.</li><li>자동 검사에서는 같은 칸의 현재 5기·기억 5기 총 10개 상태바를 세 가지 줌에서 확인했습니다.</li><li>화면에 표시된 상태바만 배치에 참여합니다. 숨은 적과 완전히 사라진 상태바는 다른 상태바를 움직이지 않습니다.</li></ul><p><a href="before-metrics.json">개선 전 실측</a> · <a href="after-metrics.json">개선 후 실측</a> · <a href="after-en.png">영어 표시</a></p></details>
+<p><a id="raw-before" href="before-normal.png">개선 전 원본</a> · <a id="raw-after" href="after-normal.png">개선 후 원본</a> · <a href="Report.md">변경·검수 내역</a> · <a href="verification.json">검수 집계</a></p>
+<footer>고정된 관측 정보를 구성해 촬영한 실제 Unity 렌더입니다. 실제 사용자 인지 속도와 독립 PC 빌드 성능은 측정하지 않았습니다.</footer>
+<script>
+const $=s=>document.querySelector(s),slider=$('#slider');
+function split(value){slider.value=value;$('#after').style.clipPath=`inset(0 0 0 ${value}%)`;$('#divider').style.left=value+'%';$('.old').hidden=+value<10;$('.new').hidden=+value>90;}
+slider.addEventListener('input',()=>split(slider.value));
+$('#old').onclick=()=>split(100);$('#new').onclick=()=>split(0);$('#split').onclick=()=>split(50);
+document.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{document.querySelectorAll('[data-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));for(const era of ['before','after']){const path=`${era}-${button.dataset.view}.png`;$('#'+era).src=path;$('#raw-'+era).href=path;}});
+</script>
+</html>

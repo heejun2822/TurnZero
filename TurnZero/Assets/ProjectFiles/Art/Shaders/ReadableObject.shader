@@ -19,6 +19,7 @@ Shader "TurnZero/Readable Object"
         _RimStrength("Rim strength", Range(0, 1)) = 0.45
         _Readability("Observed effects", Range(0, 1)) = 1
         _Observation("Current / remembered / unknown", Range(0, 1)) = 1
+        [HideInInspector] _MemorySilhouette("Remembered unit contrast", Range(0, 1)) = 0
         _SurfaceGain("Surface exposure", Range(0, 4)) = 1
         _UrbanSurface("Industrial ground variation", Range(0, 1)) = 0
         [HideInInspector] _UseFieldFog("Soft field fog", Float) = 0
@@ -52,6 +53,7 @@ Shader "TurnZero/Readable Object"
             half _RimStrength;
             half _Readability;
             half _Observation;
+            half _MemorySilhouette;
             half _SurfaceGain;
             half _UrbanSurface;
             half _UseFieldFog;
@@ -193,7 +195,10 @@ Shader "TurnZero/Readable Object"
                     half detail = saturate(dot(surface.albedo, half3(0.2126h, 0.7152h, 0.0722h)) * 6);
                     half3 memory = half3(0.045h, 0.062h, 0.090h) *
                         (0.75h + 0.25h * saturate(normalWS.y)) * lerp(0.85h, 1.05h, detail);
-                    return half4(memory, 1);
+                    half rim = pow(1 - saturate(abs(dot(normalWS, lighting.viewDirectionWS))), 3);
+                    half3 silhouette = half3(0.090h, 0.110h, 0.130h) *
+                        (0.75h + 0.25h * saturate(normalWS.y)) + half3(0.180h, 0.210h, 0.240h) * rim;
+                    return half4(lerp(memory, silhouette, _MemorySilhouette), 1);
                 }
                 surface.alpha = 1;
                 surface.normalTS = half3(0, 0, 1);

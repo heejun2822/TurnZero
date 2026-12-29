@@ -1,0 +1,34 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/EnemyMemoryPreview.cs",
+      "entry": "TurnZero.Editor.EnemyMemoryPreview.CaptureBefore"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 13735,
+      "executeMs": 4103,
+      "assemblyName": "PipelineRunScript_EnemyMemoryPreview_f22b2d00036147d9b5feea71c24d8cf1",
+      "success": true,
+      "result": {
+        "Version": "before",
+        "MatchedBaseline": false,
+        "RememberedEnemies": 3,
+        "VisibleEnemy": 10,
+        "NeverObservedEnemy": 9,
+        "HiddenStateFramesIdentical": false,
+        "RevealAll": false
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
