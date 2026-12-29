@@ -11,7 +11,7 @@
 
 ## 1. 디렉터리와 책임
 
-경로는 Unity 프로젝트 TurnZero를 기준으로 한다. 현재 로컬 씬은 Assets/ProjectFiles/Scenes/LocalBattle.unity다. 이전 프로토타입은 Assets/ProjectFiles/Prototype에 유지하며 현재 코어와 구분한다.
+경로는 Unity 프로젝트 TurnZero를 기준으로 한다. 현재 로컬 씬은 Assets/ProjectFiles/Scenes/LocalBattle.unity다. 이전 프로토타입은 Assets/ProjectFiles/Prototype에 보관하며 기본 탐색·일반 검사에서 제외한다. 현행 Domain·Runtime·EditorTools는 이전 어셈블리에 의존하지 않는다. LocalGameContent.Model의 기본 프리팹 생성 폴백은 이전 캐릭터 프리팹을 참조하므로 해당 에셋은 보존한다.
 
 | 위치 | 책임 / 주요 타입 |
 |---|---|
@@ -26,7 +26,7 @@
 | [Editor](../TurnZero/Assets/ProjectFiles/Editor) | LocalPlaytestAuthoring 메뉴, LocalPlaytestBuilder 씬 조합, LocalFieldMapBuilder·LocalHudBuilder 저작, LocalGameContent 기본 에셋 |
 | [Data](../TurnZero/Assets/ProjectFiles/Data), [Prefabs](../TurnZero/Assets/ProjectFiles/Prefabs), [Scenes](../TurnZero/Assets/ProjectFiles/Scenes) | 편집 가능한 경기/콘텐츠 데이터·세션 프리팹·씬 |
 | [Tests](../TurnZero/Assets/ProjectFiles/Tests) | 현재 인게임의 EditMode·PlayMode 검증 |
-| [Prototype](../TurnZero/Assets/ProjectFiles/Prototype) | 이전 전투 코어·맵·뷰·테스트의 회귀용 보관 |
+| [Prototype](../TurnZero/Assets/ProjectFiles/Prototype) | 보관 구현·에셋. 기본 탐색/검사 제외, 이전 테스트는 TURNZERO_PROTOTYPE_TESTS로 명시적 활성화. [검사 범위](LocalPlaytest.md) |
 
 External은 가져온 에셋, Resources는 런타임 로드용 공통 이미지다. 구조 조사 시 현재 게임 코드는 ProjectFiles부터 확인한다.
 

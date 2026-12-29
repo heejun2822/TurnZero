@@ -176,7 +176,23 @@ dotnet run --project Tools/Checks/TurnZero.Checks.csproj
 
 검증 ID·기대 결과·과거 실행 범위와 새 결과는 [Verification.md](Verification.md)에 관리한다. Tools/Checks/Results는 실행 로그·XML·렌더 증거 저장 위치이며 과거 기록의 경로가 현재 체크아웃에 존재하는지는 실행 시 함께 확인한다.
 
-이전 씬 Assets/ProjectFiles/Prototype/Scenes/Battle.unity는 회귀용이다. [보관 프로토타입 가이드](Archive/2026-10-28/Prototype.md)의 16×24 맵·4인 편성·옛 조작을 현재 LocalBattle 가이드에 섞지 않는다.
+일반 Unity 검사는 관련 테스트 이름 또는 현행 `TurnZero.Tests.EditMode`, `TurnZero.Tests.PlayMode` 어셈블리 필터를 지정한다. Unity 전체 발견 목록에 있는 패키지 예제 검사는 현행 게임 검증에서 제외한다. `Assets/ProjectFiles/Prototype`의 이전 코어·씬·타일맵·PlayMode 검사는 기본 컴파일/발견 대상에서 제외한다. 이전 구현을 확인할 때만 Unity의 해당 빌드 대상 Scripting Define Symbols에 `TURNZERO_PROTOTYPE_TESTS`를 추가하고, 보관 어셈블리 `TurnZero.Tests` 또는 `TurnZero.PlayModeTests`를 지정해 실행한다. 확인 후 심벌을 제거하면 기본 범위로 돌아간다.
+
+현행 어셈블리 전체의 회귀가 필요할 때만 아래처럼 범위를 지정한다. 평소에는 변경된 기능의 클래스·메서드 검사부터 실행한다.
+
+```powershell
+unity command test run --mode editor --filter_type assembly --filter TurnZero.Tests.EditMode --async_tests true
+unity command test run --mode playmode --filter_type assembly --filter TurnZero.Tests.PlayMode --async_tests true
+unity command test status
+```
+
+위의 .NET 검사 명령도 현행 규칙만 실행한다. 이전 코어 검사까지 포함하려면 다음 명령을 명시적으로 사용한다.
+
+```powershell
+dotnet run --project Tools/Checks/TurnZero.Checks.csproj -p:IncludePrototypeTests=true
+```
+
+이전 씬 `Assets/ProjectFiles/Prototype/Scenes/Battle.unity`와 빌드 씬 등록·기본 모델 생성 폴백은 보존한다. [보관 프로토타입 가이드](Archive/2026-10-28/Prototype.md)의 16×24 맵·4인 편성·옛 조작을 현재 LocalBattle 가이드에 섞지 않는다.
 
 모델 수정 후 **TurnZero → Local Playtest → Update character portraits**로 5종 초상화를 다시 촬영할 수 있다. 모델 외형 일괄 저작과 전체 로컬 콘텐츠 생성에도 같은 촬영 경로가 연결되어 있다.
 

@@ -29,7 +29,7 @@ Git의 최초 확인 날짜는 저장소에서 추적되는 최초 시점이다.
 | [LocalPlaytest.md](2026-10-28/LocalPlaytest.md) | PT-01~14와 기획 후속 설명이 누적된 기존 가이드 |
 | [Prototype.md](2026-10-28/Prototype.md) | 이전 Battle.unity 실행·맵/프리팹 편집·회귀 검증 방법 |
 
-Prototype 코드·씬·테스트는 Assets/ProjectFiles/Prototype에 유지한다. 보관은 회귀 도구 삭제를 뜻하지 않는다.
+Prototype 코드·씬·테스트는 Assets/ProjectFiles/Prototype에 보존하되 현재 게임의 기본 탐색·일반 검증 대상에서 제외한다. 현행 생성 도구의 기본 모델 폴백이 이전 프리팹을 참조하므로 폴더를 일괄 삭제하지 않는다. 이전 테스트는 명시적으로 활성화할 수 있으며 절차는 [현재 플레이테스트 가이드](../LocalPlaytest.md)에서 관리한다. 아래의 보관 판본은 작성 당시 기록으로 유지한다.
 
 ## 3. 보존 확인 기준
 

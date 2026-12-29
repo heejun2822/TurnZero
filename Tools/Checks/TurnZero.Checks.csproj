@@ -4,9 +4,14 @@
     <TargetFramework>net8.0</TargetFramework>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
-  <ItemGroup>
+  <PropertyGroup Condition="'$(IncludePrototypeTests)' == 'true'">
+    <DefineConstants>$(DefineConstants);TURNZERO_PROTOTYPE_TESTS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IncludePrototypeTests)' == 'true'">
     <Compile Include="../../TurnZero/Assets/ProjectFiles/Prototype/Scripts/Core/*.cs" />
     <Compile Include="../../TurnZero/Assets/ProjectFiles/Prototype/Tests/Editor/BattleTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <Compile Include="../../TurnZero/Assets/ProjectFiles/Scripts/Domain/**/*.cs" />
     <Compile Include="../../TurnZero/Assets/ProjectFiles/Scripts/Application/BattleBotController.cs" />
     <Compile Include="../../TurnZero/Assets/ProjectFiles/Tests/EditMode/BattleBotTests.cs" />

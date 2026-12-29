@@ -3,5 +3,6 @@
     "rootNamespace": "TurnZero.Tests",
     "references": ["TurnZero.Core", "TurnZero.Prototype", "TurnZero.Editor", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.2D.Tilemap.Editor", "Unity.2D.Tilemap.Extras.Editor"],
     "includePlatforms": ["Editor"],
+    "defineConstraints": ["TURNZERO_PROTOTYPE_TESTS"],
     "optionalUnityReferences": ["TestAssemblies"]
 }

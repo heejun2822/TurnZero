@@ -2,5 +2,6 @@
     "name": "TurnZero.PlayModeTests",
     "rootNamespace": "TurnZero.Tests",
     "references": ["TurnZero.Core", "TurnZero.Prototype", "Unity.InputSystem", "UnityEngine.UI", "Unity.TextMeshPro", "Unity.RenderPipelines.Universal.Runtime"],
+    "defineConstraints": ["TURNZERO_PROTOTYPE_TESTS"],
     "optionalUnityReferences": ["TestAssemblies"]
 }
