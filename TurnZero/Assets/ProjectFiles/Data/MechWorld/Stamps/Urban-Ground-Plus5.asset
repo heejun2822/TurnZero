@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Urban-Ground-Plus5
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Urban Ground Plus5
+  AssetId: urban.ground.plus5
+  CompleteModel: {fileID: 901542072522615055, guid: c3a8bc07d14de6c40a64c5f46f72b558, type: 3}
+  Kind: 0
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  CellPrefabs:
+  - {fileID: 6441345918045758129, guid: 7c14d10b32e66b8468f4b1fbb4799996, type: 3}
+  - {fileID: 8597544572111969816, guid: 1002d53774b1ee3499987967ccfcdda4, type: 3}
+  - {fileID: 5506780306030078019, guid: 9f7ac6d3dfadcf8418e8fc57f063db0f, type: 3}
+  - {fileID: 1565869693425960271, guid: 464924a80f91e964098b5fe8aee94fb2, type: 3}
+  - {fileID: 8278750707956327626, guid: a646613d421921644ae9816a48b03d49, type: 3}

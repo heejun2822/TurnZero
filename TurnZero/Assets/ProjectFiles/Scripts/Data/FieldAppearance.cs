@@ -9,6 +9,7 @@ namespace TurnZero
         public Mesh Deck;
         public Mesh NeutralDeck;
         public Material DeckMaterial;
+        public bool ContinuousGround;
         public GameObject Wall;
         public GameObject LowObstacle;
         public GameObject Backdrop;

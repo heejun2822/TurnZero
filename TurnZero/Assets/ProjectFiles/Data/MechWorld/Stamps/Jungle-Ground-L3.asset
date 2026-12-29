@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Jungle-Ground-L3
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Jungle Ground L3
+  AssetId: jungle.ground.l3
+  CompleteModel: {fileID: 4115726346899815701, guid: 345e779ccee94234787bf1533e410a2a, type: 3}
+  Kind: 0
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  CellPrefabs:
+  - {fileID: 6744973684735272579, guid: 52b62cc21563e97418c92bbecfd2470e, type: 3}
+  - {fileID: 1749212782693643877, guid: cdac5bb3f8dce604c9e461d3ac01f703, type: 3}
+  - {fileID: 4639301405924372973, guid: 3009eda68d0fbac40b438209acf69076, type: 3}

@@ -36,6 +36,7 @@ namespace TurnZero
         private bool tileReserved;
         private bool tileTargeted;
         private FieldTerrainCell authoredCell;
+        private FieldStampCell authoredStamp;
         private Mesh authoredDeck;
         private Material authoredDeckMaterial;
         private GameObject authoredTerrainPrefab;
@@ -74,6 +75,7 @@ namespace TurnZero
             {
                 block = new MaterialPropertyBlock();
                 authoredCell = GetComponent<FieldTerrainCell>();
+                authoredStamp = GetComponent<FieldStampCell>();
                 authoredDeck = deckPanel != null ? deckPanel.sharedMesh : null;
                 authoredDeckMaterial = deckRenderer != null ? deckRenderer.sharedMaterial : null;
                 authoredTerrainPrefab = terrainPrefab;
@@ -198,6 +200,14 @@ namespace TurnZero
             Bounds bounds = deck.bounds;
             float width = surface.transform.localScale.x + 0.18f;
             float depth = surface.transform.localScale.z + 0.18f;
+            if (useAuthoredAppearance && authoredStamp != null && authoredStamp.Definition != null &&
+                authoredStamp.Definition.Kind == TerrainKind.Ground && authoredStamp.Definition.Cells.Length > 1)
+            {
+                float spacing = GetComponentInParent<Tilemap>().layoutGrid.cellSize.x;
+                width = spacing;
+                depth = spacing;
+            }
+
             Vector3 scale = new Vector3(width / bounds.size.x, 0.55f, depth / bounds.size.z);
             Vector3 topCenter = new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
             deckPanel.transform.localScale = scale;

@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 12.54,
+      "summary": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.AConfirmedDeathLeavesOnlyATemporaryNonInteractiveFall",
+          "Status": "Passed",
+          "Duration": 5.0130347,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.OnlyAnObservedNewShotStartsTheWeaponAnimation",
+          "Status": "Passed",
+          "Duration": 1.5361512,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.ReadabilityEffectsTurnOffForLastSeenModelsAndRestoreWhenObserved",
+          "Status": "Passed",
+          "Duration": 1.4900117,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.ReviveClearsWeaponPlaybackAndReturnsToNormalIdleSpeed",
+          "Status": "Passed",
+          "Duration": 2.3374043,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.UnscaledWalkingAnimatesWithoutMovingTheRulesOrTheModelRoot",
+          "Status": "Passed",
+          "Duration": 1.8500238,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "console get",
+    "parameters": {
+      "tail": "1"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 1235,
+          "timestampUtc": "2026-12-23T07:55:24.0045196Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "Loaded 1 ExamplePackConfig assets",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nSyntyPackageHelper:LoadSyntyPackageHelperConfigs () (at Assets/External/Synty/SyntyPackageHelper/Editor/SyntyPackageHelper.cs:46)\nSyntyPackageHelper:OnProjectChanged () (at Assets/External/Synty/SyntyPackageHelper/Editor/SyntyPackageHelper.cs:55)\nUnityEditor.AssetDatabase:Refresh ()\nUnity.Pipeline.Editor.Commands.Capture.CaptureCommands:WriteIfRequested (byte[],string) (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Editor/Commands/Capture/CaptureCommands.cs:416)\nUnity.Pipeline.Editor.Commands.Capture.CaptureCommands:Capture (System.Func`3<int, int, byte[]>,string,int,int,string,bool,int) (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Editor/Commands/Capture/CaptureCommands.cs:118)\nUnity.Pipeline.Editor.Commands.Capture.CaptureCommands:GameView (int,int,string,string,bool,int,string) (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Editor/Commands/Capture/CaptureCommands.cs:67)\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Commands.DefaultCommandQueue:InvokeDirect (Unity.Pipeline.Commands.CommandContext,Unity.Pipeline.Commands.CommandInfo,object[]) (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs:487)\nUnity.Pipeline.Commands.DefaultCommandQueue/<>c__DisplayClass19_0:<Invoke>b__1 () (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs:409)\nUnity.Pipeline.Threading.Dispatcher/WorkItem`1<object>:ExecuteCore () (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Runtime/Common/Dispatcher.cs:342)\nUnity.Pipeline.Threading.Dispatcher/WorkItem:Execute () (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Runtime/Common/Dispatcher.cs:285)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue (int) (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Runtime/Common/Dispatcher.cs:251)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue () (at ./Library/PackageCache/com.unity.pipeline@f311b58065e4/Runtime/Common/Dispatcher.cs:266)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\n",
+          "seeded": false
+        }
+      ],
+      "cursor": 1235,
+      "session": "2c25fd2be16d49a39aa4ad753f8e2a1a",
+      "returned": 1,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 20,
+        "warn": 567,
+        "log": 472
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-12-23T08:00:09.303178Z",
+        "ageMs": 274,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "consoleLogs": 1,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

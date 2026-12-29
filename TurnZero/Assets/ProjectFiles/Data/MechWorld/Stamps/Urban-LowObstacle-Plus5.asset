@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Urban-LowObstacle-Plus5
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Urban LowObstacle Plus5
+  AssetId: urban.lowobstacle.plus5
+  CompleteModel: {fileID: 4667518361668539611, guid: 62111b3a34633ba4d8326a09c541efcb, type: 3}
+  Kind: 1
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  CellPrefabs:
+  - {fileID: 7278577543897034169, guid: 23af4d13a50c7a34ea0740bb8c27032c, type: 3}
+  - {fileID: 5068612757279046679, guid: 272721670da283c4fbc7d598e95d257c, type: 3}
+  - {fileID: 2826343987335830231, guid: aafc8d910d282154892eb813f61ee4c9, type: 3}
+  - {fileID: 404952499177472732, guid: 18949b2cdb53fed468e7e7e2fdd76f51, type: 3}
+  - {fileID: 7163247403108051587, guid: 0c63d90ee85e97e4094dc520543c08a0, type: 3}

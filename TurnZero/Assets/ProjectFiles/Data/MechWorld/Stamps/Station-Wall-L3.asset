@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Station-Wall-L3
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Station Wall L3
+  AssetId: station.wall.l3
+  CompleteModel: {fileID: 7298734535356574133, guid: 73b650296c82fa944ab6077b2f331177, type: 3}
+  Kind: 2
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  CellPrefabs:
+  - {fileID: 497240322546271655, guid: 1b67dfc69e15f9f4282d0883d1c17b3a, type: 3}
+  - {fileID: 6242425509333783451, guid: 1c8e28a1055f59548a72b4aabb662a50, type: 3}
+  - {fileID: 1016561662235653574, guid: 16a096510e44ba14e83f8e5b0dadc41e, type: 3}

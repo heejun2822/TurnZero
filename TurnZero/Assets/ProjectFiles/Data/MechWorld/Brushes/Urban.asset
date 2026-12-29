@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33101f93de909cc4a8ad03799d2f72d3, type: 3}
+  m_Name: Urban
+  m_EditorClassIdentifier: TurnZero.EditorTools::TurnZero.Editor.TerrainStampBrush
+  Stamp: {fileID: 11400000, guid: 9f5cb0098e8da2446aff02ab6b470e8a, type: 2}
+  GroundPrefab: {fileID: 5107008209257941362, guid: fde7b922b9e9fc942b33f08014d4a97a, type: 3}
+  FieldSize: {x: 20, y: 30}
+  QuarterTurns: 0

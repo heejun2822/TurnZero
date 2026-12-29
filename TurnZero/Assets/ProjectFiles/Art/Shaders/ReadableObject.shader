@@ -18,6 +18,13 @@ Shader "TurnZero/Readable Object"
         _RimColor("Rim color", Color) = (0.55, 0.72, 0.82, 1)
         _RimStrength("Rim strength", Range(0, 1)) = 0.45
         _Readability("Observed effects", Range(0, 1)) = 1
+        _Observation("Current / remembered / unknown", Range(0, 1)) = 1
+        _SurfaceGain("Surface exposure", Range(0, 4)) = 1
+        _UrbanSurface("Industrial ground variation", Range(0, 1)) = 0
+        [HideInInspector] _UseFieldFog("Soft field fog", Float) = 0
+        [HideInInspector] _FieldFogMask("Field display mask", 2D) = "white" {}
+        [HideInInspector] _FieldFogOriginSize("Field mask bounds", Vector) = (0, 0, 1, 1)
+        [HideInInspector] _FieldGrid("Grid origin / spacing / enabled", Vector) = (0, 0, 1, 0)
         _Cloak("Optical cloak", Range(0, 1)) = 0
         _HitFlash("Hit flash", Range(0, 1)) = 0
         _Visibility("Visibility transition", Range(0, 1)) = 1
@@ -44,12 +51,19 @@ Shader "TurnZero/Readable Object"
             half _Roughness;
             half _RimStrength;
             half _Readability;
+            half _Observation;
+            half _SurfaceGain;
+            half _UrbanSurface;
+            half _UseFieldFog;
+            float4 _FieldFogOriginSize;
+            float4 _FieldGrid;
             half _Cloak;
             half _HitFlash;
             half _Visibility;
             half _Cutoff;
             half _Cull;
         CBUFFER_END
+        #include "FieldFog.hlsl"
         void ClipCloak(float2 pixel)
         {
             float noise = frac(52.9829189 * frac(dot(floor(pixel), float2(0.06711056, 0.00583715))));
@@ -65,6 +79,7 @@ Shader "TurnZero/Readable Object"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile_instancing
+            #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
@@ -103,6 +118,7 @@ Shader "TurnZero/Readable Object"
                 half4 tangentWS : TEXCOORD2;
                 float2 uv : TEXCOORD3;
                 half3 vertexLighting : TEXCOORD4;
+                half fogFactor : TEXCOORD5;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -118,7 +134,12 @@ Shader "TurnZero/Readable Object"
                 output.normalWS = normal.normalWS;
                 output.tangentWS = half4(normal.tangentWS, input.tangentOS.w * GetOddNegativeScale());
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
+                if (_UrbanSurface > 0.5h)
+                {
+                    output.uv = position.positionWS.xz / 6;
+                }
                 output.vertexLighting = VertexLighting(position.positionWS, normal.normalWS);
+                output.fogFactor = ComputeFogFactor(position.positionCS.z);
                 return output;
             }
 
@@ -126,12 +147,21 @@ Shader "TurnZero/Readable Object"
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 ClipCloak(input.positionCS.xy);
+                if (_UseFieldFog < 0.5h && _Observation < 0.25h)
+                {
+                    return half4(0.006h, 0.010h, 0.018h, 1);
+                }
+
                 half3 normalWS = normalize(input.normalWS);
                 #if defined(_NORMALMAP)
                     half3 tangent = normalize(input.tangentWS.xyz);
                     half3 bitangent = input.tangentWS.w * cross(normalWS, tangent);
                     half3 normalTS = SampleNormal(input.uv, TEXTURE2D_ARGS(_BumpMap, sampler_BumpMap), _BumpScale);
                     normalWS = normalize(TransformTangentToWorld(normalTS, half3x3(tangent, bitangent, normalWS)));
+                    if (_UrbanSurface > 0.5h)
+                    {
+                        normalWS = normalize(half3(normalTS.x, normalTS.z, normalTS.y));
+                    }
                 #endif
 
                 InputData lighting = (InputData)0;
@@ -149,6 +179,22 @@ Shader "TurnZero/Readable Object"
 
                 SurfaceData surface = (SurfaceData)0;
                 surface.albedo = SampleAlbedoAlpha(input.uv, TEXTURE2D_ARGS(_BaseMap, sampler_BaseMap)).rgb * _BaseColor.rgb;
+                surface.albedo *= _SurfaceGain;
+                if (_UrbanSurface > 0.5h)
+                {
+                    half repair = smoothstep(0.30h, 0.75h, FieldFogNoise(input.positionWS.xz * 0.09));
+                    half wear = FieldFogNoise(input.positionWS.xz * 0.23 + float2(31, 17));
+                    surface.albedo *= lerp(0.80h, 1.20h, repair) * lerp(0.88h, 1.06h, wear);
+                }
+
+                if (_UseFieldFog < 0.5h && _Observation < 0.75h)
+                {
+                    // Memory shading is independent of current lights, shadows and reflections.
+                    half detail = saturate(dot(surface.albedo, half3(0.2126h, 0.7152h, 0.0722h)) * 6);
+                    half3 memory = half3(0.045h, 0.062h, 0.090h) *
+                        (0.75h + 0.25h * saturate(normalWS.y)) * lerp(0.85h, 1.05h, detail);
+                    return half4(memory, 1);
+                }
                 surface.alpha = 1;
                 surface.normalTS = half3(0, 0, 1);
                 surface.metallic = _Metallic;
@@ -172,6 +218,13 @@ Shader "TurnZero/Readable Object"
                     + _RimColor.rgb * edge * _RimStrength) * _Readability;
                 half4 color = UniversalFragmentPBR(lighting, surface);
                 color.rgb = lerp(color.rgb, half3(1.5, 0.8, 0.55), _HitFlash * _Readability);
+                color.rgb = MixFog(color.rgb, input.fogFactor);
+                if (_UseFieldFog > 0.5h)
+                {
+                    half2 visibility = FieldFogVisibility(input.positionWS, _FieldFogOriginSize);
+                    color.rgb = ApplyFieldFog(color.rgb, surface.albedo, normalWS, visibility);
+                    color.rgb = ApplyFieldGrid(color.rgb, normalWS, input.positionWS, _FieldGrid, visibility);
+                }
                 return color;
             }
             ENDHLSL

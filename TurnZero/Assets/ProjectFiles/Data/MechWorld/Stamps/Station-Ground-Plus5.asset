@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Station-Ground-Plus5
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Station Ground Plus5
+  AssetId: station.ground.plus5
+  CompleteModel: {fileID: 1237983113607782438, guid: fe0abef533b92474f9fed8b985636b3b, type: 3}
+  Kind: 0
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  CellPrefabs:
+  - {fileID: 2882664701352637113, guid: 318efe3208c97bd4587a14cf9b5e0860, type: 3}
+  - {fileID: 8028522498763063231, guid: bd5ef9e3b39e3204f927601b1658470d, type: 3}
+  - {fileID: 931036758977687986, guid: a6154a26bd3488c43934983816ca35b5, type: 3}
+  - {fileID: 4879788800407444993, guid: 168ace67b27e488459d06a4022e68dfe, type: 3}
+  - {fileID: 5865598785951352636, guid: ddc229e56f609f242b6b3f200bae0e5f, type: 3}

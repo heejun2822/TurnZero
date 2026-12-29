@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Urban-Wall-L3
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Urban Wall L3
+  AssetId: urban.wall.l3
+  CompleteModel: {fileID: 4006695844725068609, guid: 63c045b61ee35b743aebb9cba520e3b8, type: 3}
+  Kind: 2
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  CellPrefabs:
+  - {fileID: 727614085641206721, guid: 3b6752f91335cd94e97cde39f47994a4, type: 3}
+  - {fileID: 581042423269739907, guid: b2a64d9ee85c7124fba595e6275f4b02, type: 3}
+  - {fileID: 7614370098035580295, guid: 66a8fad52c204374ab82d8c77801e5f7, type: 3}

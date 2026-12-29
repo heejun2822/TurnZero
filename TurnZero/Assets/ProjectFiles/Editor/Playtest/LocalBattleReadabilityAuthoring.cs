@@ -98,7 +98,7 @@ namespace TurnZero.Editor
 
                     if (source.shader.name == "TurnZero/Readable Object")
                     {
-                        source.SetFloat("_RimStrength", 0.24f);
+                        source.SetFloat("_RimStrength", 0.08f);
                         EditorUtility.SetDirty(source);
                         continue;
                     }
@@ -114,7 +114,7 @@ namespace TurnZero.Editor
                     material.CopyPropertiesFromMaterial(source);
                     material.shader = Shader.Find("TurnZero/Readable Object");
                     material.SetColor("_RimColor", new Color(0.55f, 0.72f, 0.82f));
-                    material.SetFloat("_RimStrength", 0.24f);
+                    material.SetFloat("_RimStrength", 0.08f);
                     material.SetFloat("_Readability", 1);
                     material.enableInstancing = true;
                     EditorUtility.SetDirty(material);

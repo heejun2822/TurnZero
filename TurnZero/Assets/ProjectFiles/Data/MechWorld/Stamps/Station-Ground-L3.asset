@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Station-Ground-L3
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Station Ground L3
+  AssetId: station.ground.l3
+  CompleteModel: {fileID: 5869467982724940834, guid: 686e1d662f8186d46b86263a65e63fdf, type: 3}
+  Kind: 0
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  CellPrefabs:
+  - {fileID: 8059545804816830108, guid: bbcc3e72b07954640a4fb66f96d45e1a, type: 3}
+  - {fileID: 7347742458886275331, guid: f944b5849e196914f890cf8140e03a83, type: 3}
+  - {fileID: 2787172834947104101, guid: e89411bcd7f67d348bb95ad544b2bf60, type: 3}

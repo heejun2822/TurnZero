@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed9042f9f9632564cbf7b78e27e4a70c, type: 3}
+  m_Name: Station
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.FieldDefinition
+  DisplayName: Orbital Foundry
+  LocalizationKey: content.field.mechStation
+  Width: 20
+  HomeHeight: 12
+  NeutralHeight: 6
+  TileSpacing: 3
+  Ground: {r: 1, g: 1, b: 1, a: 1}
+  Alternate: {r: 0.93, g: 0.95, b: 0.97, a: 1}
+  HomeTiles:
+  TerrainMap: {fileID: 3885367836495856195, guid: c2ac01e53699f5f4e91be21a8a10465f, type: 3}
+  TerrainRows: []
+  Appearance:
+    Deck: {fileID: 4300000, guid: bc0970987b76d9b44a3dcdd7f11ec1de, type: 2}
+    NeutralDeck: {fileID: 0}
+    DeckMaterial: {fileID: 2100000, guid: 963318224acd2134e9a48282355c7bd8, type: 2}
+    Wall: {fileID: 6147149629616424681, guid: ae2f97b36dd19d64ab6fa622922b2450, type: 3}
+    LowObstacle: {fileID: 3011276997154571165, guid: d18c1c9def5c946478405956d3adf150, type: 3}
+    Backdrop: {fileID: 4583894158109911730, guid: 154adda7219090d44ba95300adf97ea8, type: 3}
+    UsePaintedModels: 1
+    BaseModel: {fileID: 4688092418980778453, guid: ca128e778c35ccc41b0f95e518376c1c, type: 3}
+    Item: {fileID: 8197732466855774543, guid: cbca3272a4a737c48a5e56de63cdcf3d, type: 3}
+    PortalEntrance: {fileID: 1852161587121848859, guid: d383a3515a4ab244f91cbee7e3814922, type: 3}
+    PortalExit: {fileID: 23037496178756723, guid: f13529cae8a56ac46ad87d6bd375320e, type: 3}
+    Beacon: {fileID: 6724731409751394822, guid: a348ad367fc938446972d263009dc835, type: 3}
+    PortalEntranceEffect: {fileID: 764034764376154684, guid: 57ca709554bf1e74993b6eb87ed2d1dc, type: 3}
+    PortalExitEffect: {fileID: 4778401592102532040, guid: 6545f46303c4e3e43b13b6c1eb760151, type: 3}

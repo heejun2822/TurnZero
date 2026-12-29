@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Urban-LowObstacle-Domino
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Urban LowObstacle Domino
+  AssetId: urban.lowobstacle.domino
+  CompleteModel: {fileID: 7393264797740689916, guid: cae5314506b845d48991d76ec9eb48f8, type: 3}
+  Kind: 1
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  CellPrefabs:
+  - {fileID: 1268376226144545727, guid: dcb93b11a823cc6479ab81d314ba37f3, type: 3}
+  - {fileID: 8646810843617606496, guid: 7d0113bef3dc8624f92801c1cd4314ea, type: 3}

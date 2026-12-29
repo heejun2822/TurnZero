@@ -1,0 +1,71 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/MechWorldPlaycheck.cs",
+      "entry": "TurnZero.Editor.MechWorldPlaycheck.Run"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 88,
+      "executeMs": 11703,
+      "assemblyName": "PipelineRunScript_MechWorldPlaycheck_9c0727ff22634794abc68c47fb86c24c",
+      "success": true,
+      "result": [
+        {
+          "Theme": "Urban",
+          "Phase": "Planning",
+          "Tiles": 600,
+          "Units": 10,
+          "Environment": "Urban",
+          "KeyIntensity": 4.5,
+          "CameraPostProcessing": true,
+          "BasePicking": true,
+          "ActiveRenderers": 998
+        },
+        {
+          "Theme": "Station",
+          "Phase": "Planning",
+          "Tiles": 600,
+          "Units": 10,
+          "Environment": "Station",
+          "KeyIntensity": 5,
+          "CameraPostProcessing": true,
+          "BasePicking": true,
+          "ActiveRenderers": 1036
+        },
+        {
+          "Theme": "Desert",
+          "Phase": "Planning",
+          "Tiles": 600,
+          "Units": 10,
+          "Environment": "Desert",
+          "KeyIntensity": 5.5,
+          "CameraPostProcessing": true,
+          "BasePicking": true,
+          "ActiveRenderers": 778
+        },
+        {
+          "Theme": "Jungle",
+          "Phase": "Planning",
+          "Tiles": 600,
+          "Units": 10,
+          "Environment": "Jungle",
+          "KeyIntensity": 4.5,
+          "CameraPostProcessing": true,
+          "BasePicking": true,
+          "ActiveRenderers": 860
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

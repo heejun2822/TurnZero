@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Station-LowObstacle-Domino
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Station LowObstacle Domino
+  AssetId: station.lowobstacle.domino
+  CompleteModel: {fileID: 7638407017362815361, guid: c0009f38fb28acd42b55d86ade56da1f, type: 3}
+  Kind: 1
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  CellPrefabs:
+  - {fileID: 3816928189294490728, guid: e4cc0b810aa205443a17711154fbf433, type: 3}
+  - {fileID: 7169756106279435824, guid: 14d5aed2a1445e04fbd0968839e8cf67, type: 3}

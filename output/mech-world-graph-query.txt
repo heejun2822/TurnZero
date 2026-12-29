@@ -1,0 +1,28 @@
+Graph: graphify-out/graph.json (4080 nodes) | Traversal: BFS depth=2 | Start: ['LocalMechUiAuthoring', '연결', 'Q: 4번 - 아이템이 있는 타일을 지나갈 때 혹은 도착했을 때 바로 획득하고 필드 위 아이템을 반투명하게 흐릿하게 만들어서 획득을 성공했다는 것과 이번 턴이 마무리될 때 사라진다는 것을 시각적으로 표현해주면 좋을 것 같아', '4.2. 필드와 점유'] | 84 nodes found
+
+[!] TRUNCATED: showing 23 of 84 nodes (~1000-token budget). The answer may be among the 61 cut nodes — raise the token budget (CLI: --budget) or narrow the query (e.g. context_filter=['call'], or get_node for a specific symbol).
+
+NODE LocalMechUiAuthoring [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L12 community=LocalMechUiAuthoring]
+NODE 연결 [src=Project/Archive/2026-10-28/GameArchitecture.md loc=L24 community=인게임 구조]
+NODE Q: 4번 - 아이템이 있는 타일을 지나갈 때 혹은 도착했을 때 바로 획득하고 필드 위 아이템을 반투명하게 흐릿하게 만들어서 획득을 성공했다는 것과 이번 턴이 마무리될 때 사라진다는 것을 시각적으로 표현해주면 좋을 것 같아 [src=graphify-out/memory/query_20261028_182941912255_c7_immediate_pickup_fade_dec101_108.md loc=L9 community=Q: 4번 - 아이템이 있는 타일을 지나갈 때 혹은 도착했을 때 바로 획득하고 필드 위 아이템을 반투명하게 흐릿하게 만들어서 획득을 성공했다는 것과 이번 턴이 마무리될 때 사라진다는 것을 시각적으로 표현해주면 좋을 것 같아]
+NODE 4.2. 필드와 점유 [src=Project/Archive/2026-10-28/DevelopmentPlan.md loc=L147 community=4. 시스템별 요구사항과 규칙]
+NODE .ApplyLobby() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L148 community=.ApplyLobby]
+NODE .ApplyBattle() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L49 community=.ApplyBattle]
+NODE 4. 시스템별 요구사항과 규칙 [src=Project/Archive/2026-10-28/DevelopmentPlan.md loc=L119 community=4. 시스템별 요구사항과 규칙]
+NODE .MapPreview() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L323 community=LocalMechUiAuthoring]
+NODE .Rect() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L539 community=.ApplyLobby]
+NODE .Surface() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L415 community=.ApplyBattle]
+NODE .Rule() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L487 community=.ApplyLobby]
+NODE .Label() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L514 community=.ApplyLobby]
+NODE .Picture() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L500 community=.ApplyBattle]
+NODE .UpgradePrefabs() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L19 community=LocalMechUiAuthoring]
+NODE .DisableOutline() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L469 community=.ApplyBattle]
+NODE .StyleButton() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L387 community=.ApplyBattle]
+NODE 인게임 구조 [src=Project/Archive/2026-10-28/GameArchitecture.md loc=L1 community=인게임 구조]
+NODE .Accent() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L478 community=.ApplyLobby]
+NODE .EnsureSprites() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L258 community=LocalMechUiAuthoring]
+NODE .Frame() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L447 community=.ApplyBattle]
+NODE .Upgrade() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L33 community=LocalMechUiAuthoring]
+NODE Sprite [src= loc= community=LocalMechUiAuthoring]
+NODE .CornerButton() [src=TurnZero/Assets/ProjectFiles/Editor/Playtest/LocalMechUiAuthoring.cs loc=L377 community=.ApplyBattle]
+... (truncated — 61 more nodes cut by ~1000-token budget. Narrow with context_filter=['call'] or use get_node for a specific symbol)

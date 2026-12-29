@@ -1,0 +1,66 @@
+{
+  "AssetId": "MechWorld",
+  "SourceType": "Owned asset kitbash plus original Blender geometry and procedural surfaces",
+  "Generator": "Tools/Art/Create-MechWorld.py",
+  "BlenderVersion": "5.3.1",
+  "Seed": 73191,
+  "ExternalGenerationServices": [],
+  "SourceFile": "MechWorld.blend",
+  "GameFiles": "TurnZero/Assets/ProjectFiles/Art/MechWorld",
+  "Target": "PC; 3-metre grid cells; original Mech Constructor character assets remain separate",
+  "Export": "FBX mesh only; metres; forward -Z, up Y; no animation or embedded textures",
+  "Textures": "14 shared 512px sets; Albedo sRGB, Normal linear, Surface linear R=metallic G=occlusion A=smoothness",
+  "Rebuild": "blender --background --factory-startup --python-exit-code 1 --python Tools/Art/Create-MechWorld.py",
+  "UnityMenu": "TurnZero/Mech World/Build all environments and props",
+  "Reuse": {
+    "SourceParts": [
+      "Antenna",
+      "Cargo",
+      "Cockpit",
+      "Frame",
+      "Fuel",
+      "IndustrialUnit",
+      "Jetpack",
+      "Motor",
+      "Pipes",
+      "Power",
+      "Rubble",
+      "Shield",
+      "Vent"
+    ],
+    "Placements": 178,
+    "ReusedInputTriangles": 310701,
+    "SourcePrefabs": [
+      "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_container.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_jetpack_2x.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Cockpit_tractor.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+      "Assets/External/Mech_Constructor_Spiders/Prefabs/Antenna_Long.prefab",
+      "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+      "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+      "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_03.prefab",
+      "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+      "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Sidewalk_Rubble_01.prefab",
+      "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab"
+    ],
+    "Method": "Unity static-pose extraction with retained UVs; Blender reassembly, new hulls, routed pipes, geology, erosion, foliage and exact per-cell mesh clipping"
+  },
+  "Notes": "Contains derivatives of the project's owned Mech Constructor and Polygon Sci-Fi City assets. Original UVs and existing mech PBR maps are retained. Do not redistribute source parts as a standalone asset pack.",
+  "UnityReuse": {
+    "BackdropPrefabs": [
+      "SM_MERGED_BP_Building9",
+      "SM_House_Shop_A_Front",
+      "SM_Vent_Round_F",
+      "SM_Pipe_Wall_Side_A"
+    ],
+    "BackdropSource": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/",
+    "BackdropPlacements": 18,
+    "SurfaceNormals": [
+      "M_Steel_03",
+      "M_Concrete_02"
+    ],
+    "Policy": "Static highest-detail LOD for Blender extraction; original character rigs untouched; background colliders, scripts, lights and reflection probes removed or disabled"
+  }
+}

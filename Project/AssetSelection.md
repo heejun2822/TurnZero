@@ -1,5 +1,7 @@
 # 전장 에셋 선택과 Relay Foundry — 2026-12-17
 
+후속 아트 방향은 [MechWorld 환경 키트](MechWorld.md)를 따른다. PC 기준의 묵직한 메카 금속과 맞추기 위해 네 테마의 신규 원본을 제작했으며 아래 내용은 기존 Synty·Cyberpunk·Relay Foundry 비교와 기존 전장의 기록이다.
+
 현재 게임의 맵·소품은 **POLYGON Sci-Fi City를 기본으로 채택**한다. Mech Constructor 캐릭터와 기존 Synty Particle FX는 유지한다. CyberpunkCity는 별도의 도시 분위기 맵과 비교 자료로 남긴다. 같은 전장에 두 팩을 넓게 섞을 실익은 작다. 필요한 단일 소품이 Synty에 없을 때만 크기·색·광택·텍스처 밀도를 맞춰 선별하는 편이 낫다.
 
 이번 판단은 로컬에 임포트한 원본, 현재 프로젝트의 URP 변환본과 실제 맵 구성을 조사한 결과다. 스토어 소개의 폴리곤 수나 폴더 전체 용량을 실행 성능으로 대체하지 않는다. 측정 원본은 [에셋 조사 결과](../output/asset-review/2026-12-17/README.md)에 둔다.

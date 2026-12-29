@@ -322,9 +322,14 @@ namespace TurnZero.Editor
 
         private static Sprite MapPreview(BattleConfiguration configuration, int index)
         {
-            string path = SkinRoot + "Field-" + (index + 1) + ".png";
-            GameRules rules = configuration.CreateRules(index);
+            string path = GameDefinitions.AssetRoot + "Art/UI/FieldPreviews/Field-" + (index + 1) + ".png";
             FieldDefinition field = configuration.Fields[index];
+            if (AssetDatabase.GetAssetPath(field).StartsWith(GameDefinitions.MechWorldDataRoot) && File.Exists(path))
+            {
+                return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            }
+
+            GameRules rules = configuration.CreateRules(index);
             Texture2D texture = new Texture2D(128, 64, TextureFormat.RGBA32, false);
             Color[] pixels = Enumerable.Repeat(Color.clear, 128 * 64).ToArray();
             for (int y = 0; y < rules.Height; y++)

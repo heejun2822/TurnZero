@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Desert-Ground-L3
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Desert Ground L3
+  AssetId: desert.ground.l3
+  CompleteModel: {fileID: 6616829430319108751, guid: 7ef3ee45af5a7534e8926c723969b870, type: 3}
+  Kind: 0
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  CellPrefabs:
+  - {fileID: 4283599330795894956, guid: 0c3553451b48a7148bfb23af211474d5, type: 3}
+  - {fileID: 1614917908817493941, guid: 5020c9ad9846eb14c91424215f72c3e3, type: 3}
+  - {fileID: 6736661664742220279, guid: 9a48a0a00e990af46b1106efe43e99d8, type: 3}

@@ -42,8 +42,7 @@ namespace TurnZero.Tests
                 foreach (Image preview in previews)
                 {
                     Assert.That(preview.sprite, Is.Not.Null);
-                    Assert.That(Mathf.IsPowerOfTwo(preview.sprite.texture.width), Is.True);
-                    Assert.That(Mathf.IsPowerOfTwo(preview.sprite.texture.height), Is.True);
+                    Assert.That(preview.preserveAspect, Is.True);
                     Assert.That(preview.raycastTarget, Is.False);
                 }
 

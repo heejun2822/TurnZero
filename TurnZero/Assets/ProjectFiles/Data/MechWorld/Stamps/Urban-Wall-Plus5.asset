@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Urban-Wall-Plus5
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Urban Wall Plus5
+  AssetId: urban.wall.plus5
+  CompleteModel: {fileID: 7870191068879105831, guid: 9026706c3d1c1f144a4d930566a23da7, type: 3}
+  Kind: 2
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  CellPrefabs:
+  - {fileID: 4250085547671675900, guid: 49d81368b4d88e44aafaa24a9d612686, type: 3}
+  - {fileID: 1651383611456774781, guid: a62a45e505d0b3c4b8bf704b99182151, type: 3}
+  - {fileID: 1935220198578883339, guid: ca2a499066db3964d98dd3d9248c7941, type: 3}
+  - {fileID: 3480646736179035935, guid: ee5749e75d9971b44a1e1fc040dba92c, type: 3}
+  - {fileID: 8979447063959041102, guid: 601fd0966df5c1447ba94247537dd857, type: 3}

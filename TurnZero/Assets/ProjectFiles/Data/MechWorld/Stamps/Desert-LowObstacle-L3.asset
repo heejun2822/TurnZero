@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Desert-LowObstacle-L3
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Desert LowObstacle L3
+  AssetId: desert.lowobstacle.l3
+  CompleteModel: {fileID: 1794105987869684318, guid: 7cc9b288189075f49be09567ae58e05a, type: 3}
+  Kind: 1
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  CellPrefabs:
+  - {fileID: 3446713310377497784, guid: 8131755fbe0a84b4588391ceb1c63b9e, type: 3}
+  - {fileID: 3043249573006279260, guid: 0bc06f6f3547c954ea9dc9a140a7a9a4, type: 3}
+  - {fileID: 2328367286676258171, guid: c09293cbdc70391478bd75517481a50f, type: 3}

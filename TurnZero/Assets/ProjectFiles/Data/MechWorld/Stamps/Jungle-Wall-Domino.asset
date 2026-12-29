@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Jungle-Wall-Domino
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Jungle Wall Domino
+  AssetId: jungle.wall.domino
+  CompleteModel: {fileID: 8029028207558666261, guid: cd82044565eea864c92932f39e50f4d1, type: 3}
+  Kind: 2
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  CellPrefabs:
+  - {fileID: 3156628421808385288, guid: 2651aa99ea470cf4086bded51425c4b6, type: 3}
+  - {fileID: 1585122778477694596, guid: 6688d61f2f51ccc41b1ae3070a2700fa, type: 3}

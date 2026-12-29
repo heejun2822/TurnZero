@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33101f93de909cc4a8ad03799d2f72d3, type: 3}
+  m_Name: Station
+  m_EditorClassIdentifier: TurnZero.EditorTools::TurnZero.Editor.TerrainStampBrush
+  Stamp: {fileID: 11400000, guid: 884215835f40a2c44a24d4239e693bd4, type: 2}
+  GroundPrefab: {fileID: 2563590195811090398, guid: 266df6d885bb416438983740e17ed431, type: 3}
+  FieldSize: {x: 20, y: 30}
+  QuarterTurns: 0

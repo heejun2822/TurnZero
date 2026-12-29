@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Jungle-LowObstacle-L3
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Jungle LowObstacle L3
+  AssetId: jungle.lowobstacle.l3
+  CompleteModel: {fileID: 2998841954684970854, guid: c14b5c5b47e81b946bf65c914be926c2, type: 3}
+  Kind: 1
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  CellPrefabs:
+  - {fileID: 5307181645631114739, guid: 3676b33ddc63d4d44945d73294e83457, type: 3}
+  - {fileID: 506511627526961045, guid: 752c33d5031057d4c95224a3d23e27c2, type: 3}
+  - {fileID: 8654597530854593279, guid: 48dfa66f29080694da356455515804f2, type: 3}

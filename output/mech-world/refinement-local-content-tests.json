@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test run",
+    "parameters": {
+      "mode": "editor",
+      "filter": "LocalContentTests",
+      "async_tests": "false"
+    },
+    "result": {
+      "Summary": {
+        "Total": 6,
+        "Passed": 6,
+        "Failed": 0,
+        "Skipped": 0,
+        "Inconclusive": 0
+      },
+      "Results": [
+        {
+          "FullName": "TurnZero.Tests.LocalContentTests.AuthoredContentMatchesDevelopmentPlanAndCopiesRulesWithoutMutatingAssets",
+          "Status": "Passed",
+          "Duration": 0.9137281,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.LocalContentTests.LocalSceneUsesComposedServicesFiveCardsPerTeamAndTwentyFivePips",
+          "Status": "Passed",
+          "Duration": 2.0905639,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.LocalContentTests.NativeGameObjectBrushEditsRetainCellCoordinatesAndPrefabReferences",
+          "Status": "Passed",
+          "Duration": 7.0773014,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.LocalContentTests.SampleBattlefieldsAreDistinctSymmetricConnectedAndAllowQuickDeployment",
+          "Status": "Passed",
+          "Duration": 0.0640278,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.LocalContentTests.TerrainPalettePaintAndEraseChangesNewMatchRules",
+          "Status": "Passed",
+          "Duration": 0.1355183,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.LocalContentTests.TilePaletteOpensWithTheNativeBrushAndSelectedField",
+          "Status": "Passed",
+          "Duration": 2.0223262,
+          "Message": null,
+          "StackTrace": null
+        }
+      ],
+      "Duration": 17.86,
+      "StatusPath": null,
+      "Mode": "EditMode",
+      "FilterApplied": "testname: LocalContentTests",
+      "success": true,
+      "result": null
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

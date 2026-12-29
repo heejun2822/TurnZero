@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 41.32,
+      "summary": {
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.AConfirmedDeathLeavesOnlyATemporaryNonInteractiveFall",
+          "Status": "Failed",
+          "Duration": 31.0013445,
+          "Message": "UnityEngine.MissingReferenceException : The object of type 'UnityEngine.Animator' has been destroyed but you are still trying to access it.\nYour script should either check if it is null or you should not destroy the object.",
+          "StackTrace": "  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x0006a] in <18b3b31e3d8341f487466ebb6800bc67>:0 \r\n  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00010] in <18b3b31e3d8341f487466ebb6800bc67>:0 \r\n  at UnityEngine.Animator.GetAnimatorStateInfo (System.Int32 layerIndex, UnityEngine.StateInfoIndex stateInfoIndex, UnityEngine.AnimatorStateInfo& info) [0x00006] in <8b4e2e1c1b11422d919f9c0bd81bb8c6>:0 \r\n  at UnityEngine.Animator.GetCurrentAnimatorStateInfo (System.Int32 layerIndex) [0x00001] in <8b4e2e1c1b11422d919f9c0bd81bb8c6>:0 \r\n  at TurnZero.Tests.MechPresentationTests+<AConfirmedDeathLeavesOnlyATemporaryNonInteractiveFall>d__11.MoveNext () [0x00149] in C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero\\Assets\\ProjectFiles\\Tests\\PlayMode\\MechPresentationTests.cs:148 \r\n  at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\\Library\\PackageCache\\com.unity.test-framework@0b7a23ab2e1d\\UnityEngine.TestRunner\\NUnitExtensions\\Attributes\\TestEnumerator.cs:44 "
+        },
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.OnlyAnObservedNewShotStartsTheWeaponAnimation",
+          "Status": "Passed",
+          "Duration": 3.075317,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.ReadabilityEffectsTurnOffForLastSeenModelsAndRestoreWhenObserved",
+          "Status": "Passed",
+          "Duration": 2.4103281,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.ReviveClearsWeaponPlaybackAndReturnsToNormalIdleSpeed",
+          "Status": "Passed",
+          "Duration": 2.3730299,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechPresentationTests.UnscaledWalkingAnimatesWithoutMovingTheRulesOrTheModelRoot",
+          "Status": "Passed",
+          "Duration": 2.05897,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,181 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/MechWorldInspection.cs",
+      "entry": "TurnZero.Editor.MechWorldInspection.Build"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 15005,
+      "executeMs": 232248,
+      "assemblyName": "PipelineRunScript_MechWorldInspection_19e81f84be6c4c0a92f7e32529f435f9",
+      "success": true,
+      "result": {
+        "Pipeline": "PC_RPAsset",
+        "Quality": "PC",
+        "Shadows": "All",
+        "ProfileKey": 5,
+        "Models": [
+          {
+            "Name": "StationFloor",
+            "Meshes": [
+              {
+                "Name": "StationFloor",
+                "Bounds": "(2.99, 2.99, 0.30)",
+                "World": "(2.99, 0.30, 2.99)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              }
+            ]
+          },
+          {
+            "Name": "CommandFoundry",
+            "Meshes": [
+              {
+                "Name": "CommandFoundry_Armor",
+                "Bounds": "(2.40, 2.15, 2.28)",
+                "World": "(2.40, 2.28, 2.15)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              },
+              {
+                "Name": "CommandFoundry_DarkSteel",
+                "Bounds": "(2.85, 2.85, 1.99)",
+                "World": "(2.85, 1.99, 2.85)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              },
+              {
+                "Name": "CommandFoundry_SalvagedLight",
+                "Bounds": "(2.52, 1.37, 1.94)",
+                "World": "(2.52, 1.94, 1.37)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              },
+              {
+                "Name": "CommandFoundry_SalvagedSpider",
+                "Bounds": "(1.70, 1.18, 2.08)",
+                "World": "(1.70, 2.08, 1.18)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              },
+              {
+                "Name": "CommandFoundry_Steel",
+                "Bounds": "(2.29, 1.97, 2.96)",
+                "World": "(2.29, 2.96, 1.97)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              }
+            ]
+          },
+          {
+            "Name": "HabitatBlock",
+            "Meshes": [
+              {
+                "Name": "HabitatBlock_Armor",
+                "Bounds": "(7.22, 7.10, 10.83)",
+                "World": "(7.22, 10.83, 7.10)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              },
+              {
+                "Name": "HabitatBlock_Concrete",
+                "Bounds": "(9.00, 8.00, 9.95)",
+                "World": "(9.00, 9.95, 8.00)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              },
+              {
+                "Name": "HabitatBlock_Cyan",
+                "Bounds": "(6.19, 0.03, 7.02)",
+                "World": "(6.19, 7.02, 0.04)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              },
+              {
+                "Name": "HabitatBlock_DarkSteel",
+                "Bounds": "(7.80, 7.00, 9.05)",
+                "World": "(7.80, 9.05, 7.00)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              },
+              {
+                "Name": "HabitatBlock_Steel",
+                "Bounds": "(2.46, 0.04, 0.52)",
+                "World": "(2.46, 0.52, 0.04)",
+                "Scale": "(1.00, 1.00, 1.00)"
+              }
+            ]
+          }
+        ],
+        "MechMaterials": [
+          {
+            "Name": "Vanguard Light White 4CA6FF Armor",
+            "Shader": "TurnZero/Readable Object",
+            "Metallic": 0,
+            "Smoothness": 0.72,
+            "MetalMap": "Assets/External/Mech_Constructor_LtMed/Materials/MC_LtMed_Metallic_Smoothness.png",
+            "Keywords": [
+              "_EMISSION",
+              "_METALLICSPECGLOSSMAP",
+              "_NORMALMAP",
+              "_METALLICGLOSSMAP"
+            ]
+          },
+          {
+            "Name": "Vanguard Light White FFFFFF Armor",
+            "Shader": "TurnZero/Readable Object",
+            "Metallic": 0,
+            "Smoothness": 0.72,
+            "MetalMap": "Assets/External/Mech_Constructor_LtMed/Materials/MC_LtMed_Metallic_Smoothness.png",
+            "Keywords": [
+              "_EMISSION",
+              "_METALLICSPECGLOSSMAP",
+              "_NORMALMAP",
+              "_METALLICGLOSSMAP"
+            ]
+          },
+          {
+            "Name": "Vanguard Light Blue FFFFFF Armor",
+            "Shader": "TurnZero/Readable Object",
+            "Metallic": 0,
+            "Smoothness": 0.72,
+            "MetalMap": "Assets/External/Mech_Constructor_LtMed/Materials/MC_LtMed_Metallic_Smoothness.png",
+            "Keywords": [
+              "_EMISSION",
+              "_METALLICSPECGLOSSMAP",
+              "_NORMALMAP",
+              "_METALLICGLOSSMAP"
+            ]
+          },
+          {
+            "Name": "Vanguard Light Black FFFFFF Armor",
+            "Shader": "TurnZero/Readable Object",
+            "Metallic": 0,
+            "Smoothness": 0.72,
+            "MetalMap": "Assets/External/Mech_Constructor_LtMed/Materials/MC_LtMed_Metallic_Smoothness.png",
+            "Keywords": [
+              "_EMISSION",
+              "_METALLICSPECGLOSSMAP",
+              "_NORMALMAP",
+              "_METALLICGLOSSMAP"
+            ]
+          },
+          {
+            "Name": "Team beacon",
+            "Shader": "TurnZero/Readable Object",
+            "Metallic": 0,
+            "Smoothness": 0.72,
+            "MetalMap": "Assets/External/Mech_Constructor_LtMed/Materials/MC_LtMed_Metallic_Smoothness.png",
+            "Keywords": [
+              "_EMISSION",
+              "_METALLICSPECGLOSSMAP",
+              "_NORMALMAP",
+              "_METALLICGLOSSMAP"
+            ]
+          }
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

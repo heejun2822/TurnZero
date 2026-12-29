@@ -1,0 +1,56 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 1.54,
+      "summary": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.EnvironmentLightingRestoresSceneStateWhenReleased",
+          "Status": "Passed",
+          "Duration": 0.2256945,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.FourFieldsKeepCellRulesConnectedSymmetricAndSupportDeployment",
+          "Status": "Passed",
+          "Duration": 0.3943513,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.OriginalModelsAndMaterialsHaveNoCityPackGeometryDependencies",
+          "Status": "Passed",
+          "Duration": 0.4048467,
+          "Message": null,
+          "StackTrace": null
+        },
+        {
+          "FullName": "TurnZero.Tests.MechWorldContentTests.StampPaintEraseUndoAndBoundaryRejectionAreAtomic",
+          "Status": "Passed",
+          "Duration": 0.2572998,
+          "Message": null,
+          "StackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

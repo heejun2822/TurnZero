@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Jungle-LowObstacle-Plus5
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Jungle LowObstacle Plus5
+  AssetId: jungle.lowobstacle.plus5
+  CompleteModel: {fileID: 8461402945397675752, guid: d62200aacef9b0d4f9a4970b6f978f2f, type: 3}
+  Kind: 1
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  CellPrefabs:
+  - {fileID: 5586778016256124286, guid: 96fb8c1df6314874c8614d700a76d6bc, type: 3}
+  - {fileID: 5730648009942875740, guid: e939a843f70f43c4b9bf77eeaca8eb68, type: 3}
+  - {fileID: 8001629761570473415, guid: a3df171422a5b1a419a8efc294a84a7e, type: 3}
+  - {fileID: 3653089517083293298, guid: c3fc6b54c70457b4c8a7aacc9c6210ad, type: 3}
+  - {fileID: 3954430572851359349, guid: 25614fa4cde9ab441bfbba9d65ff0070, type: 3}

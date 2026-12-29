@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41ac8be75fd1a96418cd74b836fd60f9, type: 3}
+  m_Name: Station
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.FieldEnvironmentProfile
+  AmbientSky: {r: 0.09, g: 0.13, b: 0.18, a: 1}
+  AmbientEquator: {r: 0.09, g: 0.11, b: 0.13, a: 1}
+  AmbientGround: {r: 0.055, g: 0.065, b: 0.075, a: 1}
+  KeyColor: {r: 1, g: 0.88, b: 0.75, a: 1}
+  KeyDirection: {x: 52, y: -38, z: 0}
+  KeyIntensity: 5
+  FillColor: {r: 0.38, g: 0.66, b: 1, a: 1}
+  FillDirection: {x: 30, y: 145, z: 0}
+  FillIntensity: 0.18
+  FogColor: {r: 0.09, g: 0.14, b: 0.22, a: 1}
+  FogDensity: 0.0013
+  Skybox: {fileID: 2100000, guid: aea1c21a7144f3746b72ee02a942490d, type: 2}
+  Reflection: {fileID: 8900000, guid: a69c03db820febd46ad09e9a59f716ff, type: 2}
+  ReflectionIntensity: 1.25
+  Grade: {fileID: 11400000, guid: bc72f64ab9e9945469b0eb41c76490b1, type: 2}

@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEditor.SceneManagement;
 using UnityEditor.Tilemaps;
 using UnityEditor;
@@ -24,9 +25,18 @@ namespace TurnZero.Editor
             }
 
             Tilemap terrain = stage.prefabContentsRoot.GetComponentInChildren<Tilemap>();
-            GameObjectBrush brush = AssetDatabase.LoadAssetAtPath<GameObjectBrush>(GameDefinitions.FieldBrushPath);
+            GridBrushBase brush = AssetDatabase.LoadAssetAtPath<GameObjectBrush>(GameDefinitions.FieldBrushPath);
             string palette = AssetDatabase.GetAssetPath(field) == GameDefinitions.FoundryFieldPath
                 ? GameDefinitions.FoundryPalettePath : GameDefinitions.FieldPalettePath;
+            if (AssetDatabase.GetAssetPath(field).StartsWith(GameDefinitions.MechWorldDataRoot))
+            {
+                string theme = Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(field));
+                TerrainStampBrush stampBrush = AssetDatabase.LoadAssetAtPath<TerrainStampBrush>(GameDefinitions.MechWorldDataRoot + "Brushes/" + theme + ".asset");
+                stampBrush.FieldSize = new Vector2Int(field.Width, field.HomeHeight * 2 + field.NeutralHeight);
+                brush = stampBrush;
+                palette = GameDefinitions.MechWorldArtRoot + "Prefabs/Palettes/" + theme + ".prefab";
+            }
+
             OpenPalette(terrain, brush, palette);
 
             SceneView scene = SceneView.lastActiveSceneView;

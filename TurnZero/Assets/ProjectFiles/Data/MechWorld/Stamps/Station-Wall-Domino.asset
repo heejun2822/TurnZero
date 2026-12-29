@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Station-Wall-Domino
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Station Wall Domino
+  AssetId: station.wall.domino
+  CompleteModel: {fileID: 6861491486931100946, guid: d888abffccefecb4c82384ae02959f4a, type: 3}
+  Kind: 2
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  CellPrefabs:
+  - {fileID: 5796377924073547254, guid: 0a6f998c54d7a4a4d84aa77b46d0294b, type: 3}
+  - {fileID: 3636701877530840818, guid: 98a4400022c219246be935f19f65240a, type: 3}

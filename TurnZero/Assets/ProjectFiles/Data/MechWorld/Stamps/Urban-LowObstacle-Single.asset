@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Urban-LowObstacle-Single
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Urban LowObstacle Single
+  AssetId: urban.lowobstacle.single
+  CompleteModel: {fileID: 0}
+  Kind: 1
+  Cells:
+  - {x: 0, y: 0}
+  CellPrefabs:
+  - {fileID: 7223167054160029463, guid: d98ae7b16fd0c664bae7656187a35597, type: 3}

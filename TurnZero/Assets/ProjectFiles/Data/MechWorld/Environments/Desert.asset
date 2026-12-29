@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41ac8be75fd1a96418cd74b836fd60f9, type: 3}
+  m_Name: Desert
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.FieldEnvironmentProfile
+  AmbientSky: {r: 0.27, g: 0.28, b: 0.3, a: 1}
+  AmbientEquator: {r: 0.09, g: 0.11, b: 0.13, a: 1}
+  AmbientGround: {r: 0.055, g: 0.065, b: 0.075, a: 1}
+  KeyColor: {r: 1, g: 0.82, b: 0.62, a: 1}
+  KeyDirection: {x: 38, y: -38, z: 0}
+  KeyIntensity: 5.5
+  FillColor: {r: 0.53, g: 0.69, b: 1, a: 1}
+  FillDirection: {x: 30, y: 145, z: 0}
+  FillIntensity: 0.18
+  FogColor: {r: 0.37, g: 0.29, b: 0.21, a: 1}
+  FogDensity: 0.002
+  Skybox: {fileID: 2100000, guid: 8d526b94aef55294184ce01f53fecea5, type: 2}
+  Reflection: {fileID: 8900000, guid: a69c03db820febd46ad09e9a59f716ff, type: 2}
+  ReflectionIntensity: 1.05
+  Grade: {fileID: 11400000, guid: 778755879b6784c43868b4cfaed6e597, type: 2}

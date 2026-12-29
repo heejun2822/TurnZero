@@ -1,0 +1,2910 @@
+{
+  "Generator": "Tools/Art/Create-MechWorld.py",
+  "BlenderVersion": "5.3.1",
+  "Seed": 73191,
+  "TileSpacing": 3.0,
+  "Materials": [
+    {
+      "Name": "Armor",
+      "Color": [
+        0.2,
+        0.26,
+        0.29
+      ],
+      "Metallic": 0.74,
+      "Smoothness": 0.5800000000000001,
+      "Emissive": false
+    },
+    {
+      "Name": "Steel",
+      "Color": [
+        0.4,
+        0.45,
+        0.46
+      ],
+      "Metallic": 0.94,
+      "Smoothness": 0.72,
+      "Emissive": false
+    },
+    {
+      "Name": "DarkSteel",
+      "Color": [
+        0.075,
+        0.095,
+        0.105
+      ],
+      "Metallic": 0.8,
+      "Smoothness": 0.48,
+      "Emissive": false
+    },
+    {
+      "Name": "Paint",
+      "Color": [
+        0.55,
+        0.28,
+        0.1
+      ],
+      "Metallic": 0.4,
+      "Smoothness": 0.52,
+      "Emissive": false
+    },
+    {
+      "Name": "Concrete",
+      "Color": [
+        0.38,
+        0.36,
+        0.32
+      ],
+      "Metallic": 0.0,
+      "Smoothness": 0.16000000000000003,
+      "Emissive": false
+    },
+    {
+      "Name": "Asphalt",
+      "Color": [
+        0.15,
+        0.17,
+        0.18
+      ],
+      "Metallic": 0.0,
+      "Smoothness": 0.08999999999999997,
+      "Emissive": false
+    },
+    {
+      "Name": "Sand",
+      "Color": [
+        0.57,
+        0.39,
+        0.21
+      ],
+      "Metallic": 0.0,
+      "Smoothness": 0.08999999999999997,
+      "Emissive": false
+    },
+    {
+      "Name": "Rock",
+      "Color": [
+        0.32,
+        0.26,
+        0.2
+      ],
+      "Metallic": 0.0,
+      "Smoothness": 0.09999999999999998,
+      "Emissive": false
+    },
+    {
+      "Name": "Mud",
+      "Color": [
+        0.18,
+        0.21,
+        0.14
+      ],
+      "Metallic": 0.0,
+      "Smoothness": 0.39,
+      "Emissive": false
+    },
+    {
+      "Name": "MossRock",
+      "Color": [
+        0.22,
+        0.27,
+        0.2
+      ],
+      "Metallic": 0.0,
+      "Smoothness": 0.12,
+      "Emissive": false
+    },
+    {
+      "Name": "Bark",
+      "Color": [
+        0.18,
+        0.13,
+        0.075
+      ],
+      "Metallic": 0.0,
+      "Smoothness": 0.10999999999999999,
+      "Emissive": false
+    },
+    {
+      "Name": "Leaf",
+      "Color": [
+        0.13,
+        0.25,
+        0.1
+      ],
+      "Metallic": 0.0,
+      "Smoothness": 0.25,
+      "Emissive": false
+    },
+    {
+      "Name": "Cyan",
+      "Color": [
+        0.12,
+        0.55,
+        0.66
+      ],
+      "Metallic": 0.45,
+      "Smoothness": 0.76,
+      "Emissive": true
+    },
+    {
+      "Name": "Amber",
+      "Color": [
+        0.76,
+        0.36,
+        0.07
+      ],
+      "Metallic": 0.4,
+      "Smoothness": 0.7,
+      "Emissive": true
+    }
+  ],
+  "Models": [
+    {
+      "Name": "UrbanFloor",
+      "Category": "Cell",
+      "Triangles": 324,
+      "Materials": [
+        "Asphalt"
+      ],
+      "BlenderDimensions": [
+        2.990000009536743,
+        2.990000009536743,
+        0.30000001192092896
+      ]
+    },
+    {
+      "Name": "UrbanCover",
+      "Category": "Cell",
+      "Triangles": 20632,
+      "Materials": [
+        "DarkSteel",
+        "Steel",
+        "SalvagedSpider"
+      ],
+      "BlenderDimensions": [
+        2.2818881273269653,
+        1.7279623746871948,
+        0.9099999591708183
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ]
+    },
+    {
+      "Name": "UrbanWall",
+      "Category": "Cell",
+      "Triangles": 36469,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedLight",
+        "SalvagedSpider",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        2.171048402786255,
+        2.1391021013259888,
+        2.6497104093432426
+      ],
+      "OwnedParts": [
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ]
+    },
+    {
+      "Name": "UrbanFloorB",
+      "Category": "Cell",
+      "Triangles": 1188,
+      "Materials": [
+        "Asphalt"
+      ],
+      "BlenderDimensions": [
+        2.990000009536743,
+        2.990000009536743,
+        0.30000001192092896
+      ]
+    },
+    {
+      "Name": "UrbanCoverB",
+      "Category": "Cell",
+      "Triangles": 20632,
+      "Materials": [
+        "DarkSteel",
+        "Steel",
+        "SalvagedSpider"
+      ],
+      "BlenderDimensions": [
+        2.2818881273269653,
+        1.7279623746871948,
+        0.9099999591708183
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ]
+    },
+    {
+      "Name": "UrbanWallB",
+      "Category": "Cell",
+      "Triangles": 36469,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedLight",
+        "SalvagedSpider",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        2.171048402786255,
+        2.138684630393982,
+        2.6497104093432426
+      ],
+      "OwnedParts": [
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ]
+    },
+    {
+      "Name": "StationFloor",
+      "Category": "Cell",
+      "Triangles": 540,
+      "Materials": [
+        "Armor"
+      ],
+      "BlenderDimensions": [
+        2.990000009536743,
+        2.990000009536743,
+        0.3005000203847885
+      ]
+    },
+    {
+      "Name": "StationCover",
+      "Category": "Cell",
+      "Triangles": 12968,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        1.1249999813735485
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        }
+      ]
+    },
+    {
+      "Name": "StationWall",
+      "Category": "Cell",
+      "Triangles": 14148,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        2.910000067204237
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Power",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_03.prefab",
+          "InputTriangles": 552
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        }
+      ]
+    },
+    {
+      "Name": "StationFloorB",
+      "Category": "Cell",
+      "Triangles": 1728,
+      "Materials": [
+        "Armor"
+      ],
+      "BlenderDimensions": [
+        2.990000009536743,
+        2.990000009536743,
+        0.3005000203847885
+      ]
+    },
+    {
+      "Name": "StationCoverB",
+      "Category": "Cell",
+      "Triangles": 12968,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        1.1249999813735485
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        }
+      ]
+    },
+    {
+      "Name": "StationWallB",
+      "Category": "Cell",
+      "Triangles": 14149,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        2.910000067204237
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Power",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_03.prefab",
+          "InputTriangles": 552
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        }
+      ]
+    },
+    {
+      "Name": "DesertFloor",
+      "Category": "Cell",
+      "Triangles": 12,
+      "Materials": [
+        "Sand"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        0.30000001192092896
+      ]
+    },
+    {
+      "Name": "DesertCover",
+      "Category": "Cell",
+      "Triangles": 862,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        1.2192696332931519
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ]
+    },
+    {
+      "Name": "DesertWall",
+      "Category": "Cell",
+      "Triangles": 862,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        3.2192695140838623
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ]
+    },
+    {
+      "Name": "DesertFloorB",
+      "Category": "Cell",
+      "Triangles": 12,
+      "Materials": [
+        "Sand"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        0.30000001192092896
+      ]
+    },
+    {
+      "Name": "DesertCoverB",
+      "Category": "Cell",
+      "Triangles": 862,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        1.2226746082305908
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ]
+    },
+    {
+      "Name": "DesertWallB",
+      "Category": "Cell",
+      "Triangles": 862,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        3.222674608230591
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ]
+    },
+    {
+      "Name": "JungleFloor",
+      "Category": "Cell",
+      "Triangles": 12,
+      "Materials": [
+        "Mud"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        0.30000001192092896
+      ]
+    },
+    {
+      "Name": "JungleCover",
+      "Category": "Cell",
+      "Triangles": 1848,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        1.2192696332931519
+      ],
+      "OwnedParts": []
+    },
+    {
+      "Name": "JungleWall",
+      "Category": "Cell",
+      "Triangles": 1848,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        3.2192695140838623
+      ],
+      "OwnedParts": []
+    },
+    {
+      "Name": "JungleFloorB",
+      "Category": "Cell",
+      "Triangles": 12,
+      "Materials": [
+        "Mud"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        0.30000001192092896
+      ]
+    },
+    {
+      "Name": "JungleCoverB",
+      "Category": "Cell",
+      "Triangles": 1848,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        1.2226746082305908
+      ],
+      "OwnedParts": []
+    },
+    {
+      "Name": "JungleWallB",
+      "Category": "Cell",
+      "Triangles": 1848,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        3.0,
+        3.0,
+        3.222674608230591
+      ],
+      "OwnedParts": []
+    },
+    {
+      "Name": "CommandFoundry",
+      "Category": "Prop",
+      "Triangles": 36612,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedSpider",
+        "SalvagedLight",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        2.528400182723999,
+        2.480116128921509,
+        3.0400002002716064
+      ],
+      "OwnedParts": [
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Cockpit",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Cockpit_tractor.prefab",
+          "InputTriangles": 218
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "Antenna",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Antenna_Long.prefab",
+          "InputTriangles": 39
+        }
+      ]
+    },
+    {
+      "Name": "TransferPad",
+      "Category": "Prop",
+      "Triangles": 5954,
+      "Materials": [
+        "DarkSteel",
+        "Steel",
+        "SalvagedLight",
+        "Cyan",
+        "SalvagedSpider"
+      ],
+      "BlenderDimensions": [
+        2.5001211166381836,
+        2.4600000381469727,
+        0.4599999710917473
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ]
+    },
+    {
+      "Name": "SensorMast",
+      "Category": "Prop",
+      "Triangles": 4840,
+      "Materials": [
+        "SalvagedSpider",
+        "DarkSteel",
+        "SalvagedLight",
+        "Steel",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        1.6770915985107422,
+        0.8521355986595154,
+        2.7855804562568665
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Cockpit",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Cockpit_tractor.prefab",
+          "InputTriangles": 218
+        },
+        {
+          "Part": "Antenna",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Antenna_Long.prefab",
+          "InputTriangles": 39
+        }
+      ]
+    },
+    {
+      "Name": "SalvageCrate",
+      "Category": "Prop",
+      "Triangles": 3236,
+      "Materials": [
+        "SalvagedLight",
+        "DarkSteel",
+        "Steel",
+        "Armor",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        1.7300000190734863,
+        1.2335493564605713,
+        0.9751468822360039
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Cargo",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_container.prefab",
+          "InputTriangles": 80
+        }
+      ]
+    },
+    {
+      "Name": "ReactorModule",
+      "Category": "Prop",
+      "Triangles": 1441,
+      "Materials": [
+        "SalvagedSpider",
+        "SalvagedLight",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        1.4375351071357727,
+        1.1942479610443115,
+        1.1699779629707336
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        }
+      ]
+    },
+    {
+      "Name": "HabitatBlock",
+      "Category": "Backdrop",
+      "Triangles": 4968,
+      "Materials": [
+        "Concrete",
+        "DarkSteel",
+        "Armor",
+        "Cyan",
+        "Steel"
+      ],
+      "BlenderDimensions": [
+        9.0,
+        8.0,
+        11.075000762939453
+      ]
+    },
+    {
+      "Name": "ServiceGantry",
+      "Category": "Backdrop",
+      "Triangles": 11796,
+      "Materials": [
+        "Armor",
+        "DarkSteel",
+        "Paint",
+        "Steel"
+      ],
+      "BlenderDimensions": [
+        10.199999809265137,
+        2.799999952316284,
+        6.994999885559082
+      ]
+    },
+    {
+      "Name": "StationDock",
+      "Category": "Backdrop",
+      "Triangles": 16512,
+      "Materials": [
+        "Armor",
+        "DarkSteel",
+        "Paint",
+        "Steel"
+      ],
+      "BlenderDimensions": [
+        10.199999809265137,
+        3.225000023841858,
+        6.994999885559082
+      ]
+    },
+    {
+      "Name": "DesertMesa",
+      "Category": "Backdrop",
+      "Triangles": 485,
+      "Materials": [
+        "Rock"
+      ],
+      "BlenderDimensions": [
+        14.272024631500244,
+        6.4166107177734375,
+        7.264130800962448
+      ]
+    },
+    {
+      "Name": "JungleEscarpment",
+      "Category": "Backdrop",
+      "Triangles": 2417,
+      "Materials": [
+        "MossRock",
+        "Bark"
+      ],
+      "BlenderDimensions": [
+        14.272024631500244,
+        6.4166107177734375,
+        7.320816725492477
+      ]
+    },
+    {
+      "Name": "CanopyPalm",
+      "Category": "Backdrop",
+      "Triangles": 3140,
+      "Materials": [
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        6.400000095367432,
+        6.096032619476318,
+        7.1067443788051605
+      ]
+    },
+    {
+      "Name": "CargoContainer",
+      "Category": "Backdrop",
+      "Triangles": 4704,
+      "Materials": [
+        "Armor",
+        "DarkSteel",
+        "Paint",
+        "Steel"
+      ],
+      "BlenderDimensions": [
+        2.7699999809265137,
+        5.802482843399048,
+        2.5999999046325684
+      ]
+    },
+    {
+      "Name": "UrbanGroundDomino",
+      "Category": "Connected ground",
+      "Triangles": 132,
+      "Materials": [
+        "Asphalt"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        3.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "UrbanGroundDominoCell0",
+        "UrbanGroundDominoCell1"
+      ]
+    },
+    {
+      "Name": "UrbanCoverDomino",
+      "Category": "Connected terrain",
+      "Triangles": 26644,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedSpider",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        5.10386848449707,
+        1.9404486417770386,
+        1.074485570192337
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "UrbanCoverDominoCell0",
+        "UrbanCoverDominoCell1"
+      ]
+    },
+    {
+      "Name": "UrbanWallDomino",
+      "Category": "Connected terrain",
+      "Triangles": 50570,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedSpider",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        5.580000877380371,
+        2.224711537361145,
+        2.5683830976486206
+      ],
+      "OwnedParts": [
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "UrbanWallDominoCell0",
+        "UrbanWallDominoCell1"
+      ]
+    },
+    {
+      "Name": "UrbanGroundL3",
+      "Category": "Connected ground",
+      "Triangles": 188,
+      "Materials": [
+        "Asphalt"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        6.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "UrbanGroundL3Cell0",
+        "UrbanGroundL3Cell1",
+        "UrbanGroundL3Cell2"
+      ]
+    },
+    {
+      "Name": "UrbanCoverL3",
+      "Category": "Connected terrain",
+      "Triangles": 47372,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedSpider",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        5.16622519493103,
+        4.940448641777039,
+        1.074485570192337
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "UrbanCoverL3Cell0",
+        "UrbanCoverL3Cell1",
+        "UrbanCoverL3Cell2"
+      ]
+    },
+    {
+      "Name": "UrbanWallL3",
+      "Category": "Connected terrain",
+      "Triangles": 88479,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedSpider",
+        "Paint",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        5.580000877380371,
+        5.159153699874878,
+        2.649710536003113
+      ],
+      "OwnedParts": [
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "UrbanWallL3Cell0",
+        "UrbanWallL3Cell1",
+        "UrbanWallL3Cell2"
+      ]
+    },
+    {
+      "Name": "UrbanGroundPlus5",
+      "Category": "Connected ground",
+      "Triangles": 332,
+      "Materials": [
+        "Asphalt"
+      ],
+      "BlenderDimensions": [
+        9.0,
+        9.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "UrbanGroundPlus5Cell0",
+        "UrbanGroundPlus5Cell1",
+        "UrbanGroundPlus5Cell2",
+        "UrbanGroundPlus5Cell3",
+        "UrbanGroundPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "UrbanCoverPlus5",
+      "Category": "Connected terrain",
+      "Triangles": 70660,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedSpider",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        8.10386848449707,
+        7.8441994190216064,
+        1.068940907716751
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "UrbanCoverPlus5Cell0",
+        "UrbanCoverPlus5Cell1",
+        "UrbanCoverPlus5Cell2",
+        "UrbanCoverPlus5Cell3",
+        "UrbanCoverPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "UrbanWallPlus5",
+      "Category": "Connected terrain",
+      "Triangles": 128948,
+      "Materials": [
+        "Armor",
+        "Steel",
+        "DarkSteel",
+        "SalvagedSpider",
+        "Paint",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        8.58000135421753,
+        8.139102458953857,
+        2.649710536003113
+      ],
+      "OwnedParts": [
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "Frame",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+          "InputTriangles": 423
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "UrbanWallPlus5Cell0",
+        "UrbanWallPlus5Cell1",
+        "UrbanWallPlus5Cell2",
+        "UrbanWallPlus5Cell3",
+        "UrbanWallPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "StationGroundDomino",
+      "Category": "Connected ground",
+      "Triangles": 132,
+      "Materials": [
+        "Armor"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        3.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "StationGroundDominoCell0",
+        "StationGroundDominoCell1"
+      ]
+    },
+    {
+      "Name": "StationCoverDomino",
+      "Category": "Connected terrain",
+      "Triangles": 25898,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel",
+        "SalvagedLight",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        3.0,
+        1.1249999813735485
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "StationCoverDominoCell0",
+        "StationCoverDominoCell1"
+      ]
+    },
+    {
+      "Name": "StationWallDomino",
+      "Category": "Connected terrain",
+      "Triangles": 28210,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel",
+        "SalvagedLight",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        3.0225000381469727,
+        2.9399998001754284
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Power",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_03.prefab",
+          "InputTriangles": 552
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "StationWallDominoCell0",
+        "StationWallDominoCell1"
+      ]
+    },
+    {
+      "Name": "StationGroundL3",
+      "Category": "Connected ground",
+      "Triangles": 188,
+      "Materials": [
+        "Armor"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        6.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "StationGroundL3Cell0",
+        "StationGroundL3Cell1",
+        "StationGroundL3Cell2"
+      ]
+    },
+    {
+      "Name": "StationCoverL3",
+      "Category": "Connected terrain",
+      "Triangles": 39146,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel",
+        "SalvagedLight",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        6.0,
+        1.1249999813735485
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "StationCoverL3Cell0",
+        "StationCoverL3Cell1",
+        "StationCoverL3Cell2"
+      ]
+    },
+    {
+      "Name": "StationWallL3",
+      "Category": "Connected terrain",
+      "Triangles": 42338,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel",
+        "SalvagedLight",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        6.022500038146973,
+        2.9400000385940075
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Power",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_03.prefab",
+          "InputTriangles": 552
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "StationWallL3Cell0",
+        "StationWallL3Cell1",
+        "StationWallL3Cell2"
+      ]
+    },
+    {
+      "Name": "StationGroundPlus5",
+      "Category": "Connected ground",
+      "Triangles": 332,
+      "Materials": [
+        "Armor"
+      ],
+      "BlenderDimensions": [
+        9.0,
+        9.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "StationGroundPlus5Cell0",
+        "StationGroundPlus5Cell1",
+        "StationGroundPlus5Cell2",
+        "StationGroundPlus5Cell3",
+        "StationGroundPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "StationCoverPlus5",
+      "Category": "Connected terrain",
+      "Triangles": 65452,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel",
+        "SalvagedLight",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        9.0,
+        9.0,
+        1.1249999813735485
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Vent",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab",
+          "InputTriangles": 96
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "StationCoverPlus5Cell0",
+        "StationCoverPlus5Cell1",
+        "StationCoverPlus5Cell2",
+        "StationCoverPlus5Cell3",
+        "StationCoverPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "StationWallPlus5",
+      "Category": "Connected terrain",
+      "Triangles": 70404,
+      "Materials": [
+        "DarkSteel",
+        "Armor",
+        "SalvagedSpider",
+        "Steel",
+        "SalvagedLight",
+        "Paint"
+      ],
+      "BlenderDimensions": [
+        9.0,
+        9.022500038146973,
+        2.9400000385940075
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "Power",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_03.prefab",
+          "InputTriangles": 552
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        },
+        {
+          "Part": "Fuel",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+          "InputTriangles": 94
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        },
+        {
+          "Part": "Motor",
+          "Source": "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+          "InputTriangles": 348
+        },
+        {
+          "Part": "IndustrialUnit",
+          "Source": "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+          "InputTriangles": 11540
+        },
+        {
+          "Part": "Pipes",
+          "Source": "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+          "InputTriangles": 112
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "StationWallPlus5Cell0",
+        "StationWallPlus5Cell1",
+        "StationWallPlus5Cell2",
+        "StationWallPlus5Cell3",
+        "StationWallPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "DesertGroundDomino",
+      "Category": "Connected ground",
+      "Triangles": 132,
+      "Materials": [
+        "Sand"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        3.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "DesertGroundDominoCell0",
+        "DesertGroundDominoCell1"
+      ]
+    },
+    {
+      "Name": "DesertCoverDomino",
+      "Category": "Connected terrain",
+      "Triangles": 1214,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        6.0988709926605225,
+        3.091839075088501,
+        1.2902531623840332
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "DesertCoverDominoCell0",
+        "DesertCoverDominoCell1"
+      ]
+    },
+    {
+      "Name": "DesertWallDomino",
+      "Category": "Connected terrain",
+      "Triangles": 1214,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        6.0988709926605225,
+        3.091839075088501,
+        3.290253162384033
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "DesertWallDominoCell0",
+        "DesertWallDominoCell1"
+      ]
+    },
+    {
+      "Name": "DesertGroundL3",
+      "Category": "Connected ground",
+      "Triangles": 188,
+      "Materials": [
+        "Sand"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        6.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "DesertGroundL3Cell0",
+        "DesertGroundL3Cell1",
+        "DesertGroundL3Cell2"
+      ]
+    },
+    {
+      "Name": "DesertCoverL3",
+      "Category": "Connected terrain",
+      "Triangles": 1574,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        6.103074908256531,
+        6.069793343544006,
+        1.2902531623840332
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "DesertCoverL3Cell0",
+        "DesertCoverL3Cell1",
+        "DesertCoverL3Cell2"
+      ]
+    },
+    {
+      "Name": "DesertWallL3",
+      "Category": "Connected terrain",
+      "Triangles": 1574,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        6.103074908256531,
+        6.069793343544006,
+        3.290253162384033
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "DesertWallL3Cell0",
+        "DesertWallL3Cell1",
+        "DesertWallL3Cell2"
+      ]
+    },
+    {
+      "Name": "DesertGroundPlus5",
+      "Category": "Connected ground",
+      "Triangles": 332,
+      "Materials": [
+        "Sand"
+      ],
+      "BlenderDimensions": [
+        9.0,
+        9.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "DesertGroundPlus5Cell0",
+        "DesertGroundPlus5Cell1",
+        "DesertGroundPlus5Cell2",
+        "DesertGroundPlus5Cell3",
+        "DesertGroundPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "DesertCoverPlus5",
+      "Category": "Connected terrain",
+      "Triangles": 2294,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        9.093042850494385,
+        9.044134616851807,
+        1.2982984986156225
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "DesertCoverPlus5Cell0",
+        "DesertCoverPlus5Cell1",
+        "DesertCoverPlus5Cell2",
+        "DesertCoverPlus5Cell3",
+        "DesertCoverPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "DesertWallPlus5",
+      "Category": "Connected terrain",
+      "Triangles": 2294,
+      "Materials": [
+        "Rock",
+        "SalvagedLight"
+      ],
+      "BlenderDimensions": [
+        9.093042850494385,
+        9.044134616851807,
+        3.290253162384033
+      ],
+      "OwnedParts": [
+        {
+          "Part": "Shield",
+          "Source": "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+          "InputTriangles": 334
+        }
+      ],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "DesertWallPlus5Cell0",
+        "DesertWallPlus5Cell1",
+        "DesertWallPlus5Cell2",
+        "DesertWallPlus5Cell3",
+        "DesertWallPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "JungleGroundDomino",
+      "Category": "Connected ground",
+      "Triangles": 132,
+      "Materials": [
+        "Mud"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        3.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "JungleGroundDominoCell0",
+        "JungleGroundDominoCell1"
+      ]
+    },
+    {
+      "Name": "JungleCoverDomino",
+      "Category": "Connected terrain",
+      "Triangles": 3520,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        6.0988709926605225,
+        3.091839075088501,
+        1.2902531623840332
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "JungleCoverDominoCell0",
+        "JungleCoverDominoCell1"
+      ]
+    },
+    {
+      "Name": "JungleWallDomino",
+      "Category": "Connected terrain",
+      "Triangles": 3520,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        6.0988709926605225,
+        3.091839075088501,
+        3.290253162384033
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "Fragments": [
+        "JungleWallDominoCell0",
+        "JungleWallDominoCell1"
+      ]
+    },
+    {
+      "Name": "JungleGroundL3",
+      "Category": "Connected ground",
+      "Triangles": 188,
+      "Materials": [
+        "Mud"
+      ],
+      "BlenderDimensions": [
+        6.0,
+        6.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "JungleGroundL3Cell0",
+        "JungleGroundL3Cell1",
+        "JungleGroundL3Cell2"
+      ]
+    },
+    {
+      "Name": "JungleCoverL3",
+      "Category": "Connected terrain",
+      "Triangles": 5200,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        6.103074908256531,
+        6.069793343544006,
+        1.2902531623840332
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "JungleCoverL3Cell0",
+        "JungleCoverL3Cell1",
+        "JungleCoverL3Cell2"
+      ]
+    },
+    {
+      "Name": "JungleWallL3",
+      "Category": "Connected terrain",
+      "Triangles": 5200,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        6.103074908256531,
+        6.069793343544006,
+        3.290253162384033
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "Fragments": [
+        "JungleWallL3Cell0",
+        "JungleWallL3Cell1",
+        "JungleWallL3Cell2"
+      ]
+    },
+    {
+      "Name": "JungleGroundPlus5",
+      "Category": "Connected ground",
+      "Triangles": 332,
+      "Materials": [
+        "Mud"
+      ],
+      "BlenderDimensions": [
+        9.0,
+        9.0,
+        0.20000000298023224
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "JungleGroundPlus5Cell0",
+        "JungleGroundPlus5Cell1",
+        "JungleGroundPlus5Cell2",
+        "JungleGroundPlus5Cell3",
+        "JungleGroundPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "JungleCoverPlus5",
+      "Category": "Connected terrain",
+      "Triangles": 8560,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        9.093042850494385,
+        9.044134616851807,
+        1.2982984986156225
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "JungleCoverPlus5Cell0",
+        "JungleCoverPlus5Cell1",
+        "JungleCoverPlus5Cell2",
+        "JungleCoverPlus5Cell3",
+        "JungleCoverPlus5Cell4"
+      ]
+    },
+    {
+      "Name": "JungleWallPlus5",
+      "Category": "Connected terrain",
+      "Triangles": 8560,
+      "Materials": [
+        "MossRock",
+        "Bark",
+        "Leaf"
+      ],
+      "BlenderDimensions": [
+        9.093042850494385,
+        9.044134616851807,
+        3.290253162384033
+      ],
+      "OwnedParts": [],
+      "Cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "Fragments": [
+        "JungleWallPlus5Cell0",
+        "JungleWallPlus5Cell1",
+        "JungleWallPlus5Cell2",
+        "JungleWallPlus5Cell3",
+        "JungleWallPlus5Cell4"
+      ]
+    }
+  ],
+  "Reuse": {
+    "SourceParts": [
+      "Antenna",
+      "Cargo",
+      "Cockpit",
+      "Frame",
+      "Fuel",
+      "IndustrialUnit",
+      "Motor",
+      "Pipes",
+      "Power",
+      "Shield",
+      "Vent"
+    ],
+    "Placements": 155,
+    "ReusedInputTriangles": 448182,
+    "SourcePrefabs": [
+      "Assets/External/HIVEMIND/CyberpunkCity/HDRP(Default)/Art/Prefabs/SM_MERGED_Vent_Square_01.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_ballons.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Backpack_container.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Cockpit_tractor.prefab",
+      "Assets/External/Mech_Constructor_LtMed/Prefabs/Shoulders_med_shield_upgrade.prefab",
+      "Assets/External/Mech_Constructor_Spiders/Prefabs/Antenna_Long.prefab",
+      "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Lt_Motor.prefab",
+      "Assets/External/Mech_Constructor_Spiders/Prefabs/Backpack_Med_Frame.prefab",
+      "Assets/External/Synty/PolygonSciFiCity/Prefabs/Buildings/SM_Bld_Power_03.prefab",
+      "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Pipes_03.prefab",
+      "Assets/External/Synty/PolygonSciFiCity/Prefabs/Props/SM_Prop_Vent_04.prefab"
+    ],
+    "Method": "Unity static-pose extraction with retained UVs; Blender reassembly, new hulls, routed pipes, geology, erosion, foliage and exact per-cell mesh clipping"
+  },
+  "IndustrialRevision": {
+    "Source": "Tools/Art/Sources/MechWorld/UrbanIndustrial.blend",
+    "Generator": "blender --background --factory-startup --python-exit-code 1 --python Tools/Art/Create-MechWorld.py -- --urban-industrial",
+    "RebuiltModels": [
+      "CommandFoundry",
+      "ReactorModule",
+      "SalvageCrate",
+      "SensorMast",
+      "TransferPad",
+      "UrbanCover",
+      "UrbanCoverB",
+      "UrbanCoverDomino",
+      "UrbanCoverL3",
+      "UrbanCoverPlus5",
+      "UrbanWall",
+      "UrbanWallB",
+      "UrbanWallDomino",
+      "UrbanWallL3",
+      "UrbanWallPlus5"
+    ],
+    "Method": "Rounded pressure vessels, dished heads, continuous headers, open gantries and existing detailed machinery; original PBR textures reused"
+  }
+}

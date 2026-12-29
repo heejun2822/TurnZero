@@ -1,0 +1,72 @@
+{
+  "Project": "TurnZero",
+  "Unity": "6000.3.5f2",
+  "Blender": "5.3.1",
+  "Target": "PC",
+  "Pipeline": "PC_RPAsset / URP / DX12 Editor",
+  "Revision": "Owned-asset and Blender detail refinement",
+  "SourceModels": 72,
+  "ConnectedSourceModels": 36,
+  "DerivedCellFragments": 120,
+  "FbxFiles": 192,
+  "SourceModelTriangles": 496582,
+  "TriangleCountNote": "Source library total; not a runtime frame cost or a contribution percentage",
+  "SharedMaterialSets": 14,
+  "SourceTextures": 42,
+  "SourceTextureResolution": "512x512",
+  "NewFields": 4,
+  "CellPrefabs": 144,
+  "StampDefinitions": 48,
+  "BrushPresets": 4,
+  "Tests": {
+    "MechWorldContentTests": { "Total": 6, "Passed": 6 },
+    "LocalContentTests": { "Total": 6, "Passed": 6 },
+    "PresentationComponentTests": { "Total": 2, "Passed": 2 },
+    "MechPresentationTests": { "Total": 5, "Passed": 5 },
+    "BattlePresentationTests": { "Total": 19, "Passed": 19 },
+    "Total": 38,
+    "Passed": 38,
+    "FinalReports": "refinement-*-tests*.json",
+    "Coverage": "Connected source reconstruction, bounds, seamless ground deck, stable IDs, atomic brush erase/Undo/bounds and anchors, materials, map connectivity/symmetry, lighting lifetime, existing content and presentation"
+  },
+  "LivePlayChecks": {
+    "Themes": ["Urban", "Station", "Desert", "Jungle"],
+    "PerTheme": "600 cells; 10 deployed mechs; Planning phase; matching environment/reflection; post processing enabled; base geometry picks its own cell",
+    "Report": "refinement-playcheck.json"
+  },
+  "Assets": {
+    "MissingMetadata": 0,
+    "DuplicateGuidsWithinNewKit": 0,
+    "BinaryPathsChecked": 273,
+    "LfsFilterMatches": 273,
+    "LfsAttributeReport": "refinement-lfs.txt",
+    "TextAssetLfsFilter": "unspecified; regular Git",
+    "StagedPointerCheck": "Not run: no staging or commit was performed"
+  },
+  "FinalChecks": {
+    "CompileErrors": 0,
+    "CurrentConsoleErrors": 0,
+    "CurrentConsoleWarnings": 2,
+    "WhitespaceDiffCheck": "passed",
+    "Graphify": "updated; refinement-graph-update.txt",
+    "Scene": "LocalLobby, clean",
+    "PlayMode": "stopped",
+    "RunInBackground": false,
+    "ExistingUserChanges": "preserved; all three font assets match the fresh pre-refinement QA snapshot without restoration"
+  },
+  "NotMeasured": ["Standalone player build", "Target PC GPU frame time", "Target PC memory and long-session performance"],
+  "OwnedAssetReuse": {
+    "BlenderSourcePrefabTypes": 13,
+    "BlenderSourceLibraryPlacements": 178,
+    "DirectUnityBackdropPrefabTypes": 4,
+    "DirectUnityBackdropPlacements": 18,
+    "OriginalMechPbrMaterialSets": 2,
+    "AdditionalSharedTileableNormalMaps": 2,
+    "PlacementNote": "Counts describe the authored library and backdrop prefabs, not placements in one match",
+    "Sources": ["Mech Constructor LtMed", "Mech Constructor Spiders", "Polygon Sci-Fi City", "HIVEMIND Cyberpunk City"]
+  },
+  "ScopeLimits": [
+    "Player field editor UI and user save-file loader are not implemented. AssetId, Anchor, QuarterTurns and CompleteModel provide authoring groundwork.",
+    "ReactorModule is an asset and prefab; equipment-upgrade gameplay was not added."
+  ]
+}

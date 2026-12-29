@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41ac8be75fd1a96418cd74b836fd60f9, type: 3}
+  m_Name: Urban
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.FieldEnvironmentProfile
+  AmbientSky: {r: 0.36, g: 0.39, b: 0.43, a: 1}
+  AmbientEquator: {r: 0.23, g: 0.26, b: 0.3, a: 1}
+  AmbientGround: {r: 0.12, g: 0.14, b: 0.18, a: 1}
+  KeyColor: {r: 1, g: 0.93, b: 0.84, a: 1}
+  KeyDirection: {x: 53, y: -38, z: 0}
+  KeyIntensity: 3.4
+  FillColor: {r: 0.7, g: 0.82, b: 1, a: 1}
+  FillDirection: {x: 30, y: 145, z: 0}
+  FillIntensity: 0.65
+  FogColor: {r: 0.09, g: 0.14, b: 0.22, a: 1}
+  FogDensity: 0.002
+  Skybox: {fileID: 2100000, guid: 1f0d4572aebebae4ba3af0ec1abd32e2, type: 2}
+  Reflection: {fileID: 8900000, guid: a69c03db820febd46ad09e9a59f716ff, type: 2}
+  ReflectionIntensity: 1.2
+  Grade: {fileID: 11400000, guid: 6bacebc7dddcb524290c03615773d3a7, type: 2}

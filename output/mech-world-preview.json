@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "command": "command",
+  "data": {
+    "command": "script run",
+    "parameters": {
+      "file": "../Tools/Checks/MechWorldPreview.cs",
+      "entry": "TurnZero.Editor.MechWorldPreview.CaptureAll"
+    },
+    "result": {
+      "diagnostics": [],
+      "compileMs": 95,
+      "executeMs": 8759,
+      "assemblyName": "PipelineRunScript_MechWorldPreview_06226b210afb4990adf8e7c55954cc8f",
+      "success": true,
+      "result": {
+        "Directory": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world",
+        "Images": [
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Desert-detail.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Desert-game.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Desert-overview.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Jungle-detail.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Jungle-game.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Jungle-overview.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Props.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Station-detail.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Station-game.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Station-overview.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Urban-detail.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Urban-game.png",
+          "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\output\\mech-world\\Urban-overview.png"
+        ]
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "C:\\Users\\ASUS\\Documents\\EvenI\\TurnZero\\TurnZero"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

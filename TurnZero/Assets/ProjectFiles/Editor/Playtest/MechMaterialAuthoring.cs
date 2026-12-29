@@ -40,7 +40,7 @@ namespace TurnZero.Editor
                 material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(source + texture + textureColor + ".png"));
             }
 
-            material.SetFloat("_Smoothness", 0.35f);
+            material.SetFloat("_Smoothness", 0.72f);
             material.SetColor("_EmissionColor", new Color(0.3f, 0.75f, 1) * 0.8f);
             material.EnableKeyword("_EMISSION");
             EditorUtility.SetDirty(material);

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TurnZero · Mech World</title>
+<meta name="description" content="메카 환경 키트 제작 기록. 최신 도시 형상과 시야 비교는 organic-urban 갤러리에 보관합니다.">
+<style>
+:root{color-scheme:dark;font-family:system-ui,'Malgun Gothic',sans-serif;background:#101519;color:#e8edf0;line-height:1.6}*{box-sizing:border-box}body{margin:0}main{max-width:1440px;margin:auto;padding:48px 28px}small,.muted{color:#a9b9c3}.eyebrow{font-size:12px;letter-spacing:.2em;color:#80d9df}h1{font-size:clamp(32px,5vw,64px);line-height:1.1;margin:14px 0 24px}h2{margin-top:40px;font-size:24px}p{max-width:850px}.facts{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.facts span{padding:10px 18px;border:1px solid #34434d;border-radius:6px}nav{display:flex;gap:8px;margin:30px 0 18px;flex-wrap:wrap}button{cursor:pointer;background:#1c2830;border:1px solid #42515d;border-radius:5px;color:#e8edf0;padding:10px 18px;font:inherit}button[aria-pressed=true]{background:#80d9df;color:#101519;border-color:#80d9df}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}article{border:1px solid #34434d;border-radius:8px;overflow:hidden;background:#172027}article a{display:block}img{width:100%;display:block;background:#090e11}article div{padding:18px 22px}h3{margin:0 0 6px}a{color:#91dfe6}figure{margin:16px 0;border:1px solid #34434d;border-radius:8px;overflow:hidden}figcaption{padding:16px 22px;background:#172027}.note{border-left:3px solid #80d9df;padding:12px 20px;background:#172027}.shapes{display:flex;gap:40px;flex-wrap:wrap}.shape{white-space:pre;font-family:monospace;color:#80d9df}footer{border-top:1px solid #34434d;margin-top:40px;padding-top:24px;font-size:13px;color:#a9b9c3}@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:28px 16px}}
+</style>
+<main>
+<div class="eyebrow">TURNZERO / OWNED ASSETS + BLENDER / PC</div>
+<h1>Mech World</h1>
+<p class="note"><a href="../organic-urban/index.html">최신 도시 개선 전후 비교 — 자유로운 형상·연속 바닥·부드러운 시야</a> · <a href="../urban-readability/index.html">1차 조명·재질·월드 UI 개선 기록</a></p>
+<p>메카의 장갑과 기계 부품에 맞춰 제작한 시가지·우주정거장·사막·정글 환경 키트입니다. Blender 원본에서 Unity 프리팹, 타일 브러시, 테마별 조명까지 연결했습니다.</p>
+<div class="facts"><span>보유 파츠 13종 + 외곽 모듈 4종</span><span>Blender 원본 72종</span><span>연결형 대형 모델 36종</span><span>4개 전장 · 48개 스탬프</span><span>추가 유료 서비스 없음</span></div>
+<p class="muted">아래 이미지는 실제 Unity 렌더입니다. 상세·전체 이미지는 외형 비교용 메카와 소품을 배치한 검수 구성입니다. 게임 카메라는 실제 자동 배치와 전장의 안개가 적용된 화면이며, 플레이어 HUD는 별도 캡처에서 확인할 수 있습니다. 이미지를 누르면 원본을 엽니다.</p>
+<nav aria-label="버전 비교"><button data-era="after" aria-pressed="true">개선 후</button><button data-era="before" aria-pressed="false">개선 전</button></nav>
+<nav aria-label="검수 화면 종류"><button data-view="detail" aria-pressed="true">상세 보기</button><button data-view="stamps" aria-pressed="false">연결형 대형 구조물</button><button data-view="overview" aria-pressed="false">맵 전체</button><button data-view="game" aria-pressed="false">게임 카메라</button></nav>
+<p id="version-note" class="muted">개선 후: 큰 구조물은 하나의 연결 모델에서 제작한 조각이며, 원본 UV·메카 PBR 맵과 보유 금속·콘크리트 노멀을 재사용합니다.</p>
+<section class="grid">
+<article data-theme="Urban"><a href="Urban-detail.png"><img src="Urban-detail.png" alt="시가지 Unity 렌더"></a><div><h3>철공 지구 · Ironworks District</h3><small>아스팔트 · 콘크리트 방호물 · 장갑 벽체 · 주거 블록과 정비 갠트리</small></div></article>
+<article data-theme="Station"><a href="Station-detail.png"><img src="Station-detail.png" alt="우주정거장 Unity 렌더"></a><div><h3>궤도 주조소 · Orbital Foundry</h3><small>강철 데크 · 설비 엄폐물 · 격벽 · 외곽 도크와 컨테이너</small></div></article>
+<article data-theme="Desert"><a href="Desert-detail.png"><img src="Desert-detail.png" alt="사막 Unity 렌더"></a><div><h3>녹바람 분지 · Rustwind Basin</h3><small>모래 · 암석과 잔해 · 큰 암반 · 층상 절벽과 보급 시설</small></div></article>
+<article data-theme="Jungle"><a href="Jungle-detail.png"><img src="Jungle-detail.png" alt="정글 Unity 렌더"></a><div><h3>초록 중계지 · Verdant Relay</h3><small>흙 · 쓰러진 나무 · 뿌리와 암벽 · 야자수와 외곽 절벽</small></div></article>
+</section>
+<h2>공통 시설과 소품</h2>
+<figure id="props-figure"><a href="Props.png"><img src="Props.png" alt="메카와 생산 기지, 전송문, 레이더, 보급 상자, 엔진 모듈"></a><figcaption>왼쪽부터 생산·통제 기지, 바닥 전송문, 시야 레이더, 보급 상자, 동력 모듈. 기존 메카를 크기와 재질 비교에 사용했습니다. 위의 개선 전·후 버튼으로 소품도 함께 비교합니다.</figcaption></figure>
+<h2>여러 칸을 한 번에 배치</h2>
+<div class="shapes"><pre class="shape">1칸
+■</pre><pre class="shape">2칸
+■ ■</pre><pre class="shape">ㄴ자 3칸
+■
+■ ■</pre><pre class="shape">십자 5칸
+  ■
+■ ■ ■
+  ■</pre></div>
+<p class="note">배치 단위는 여러 칸, 이동·설치·시야 판정은 1칸입니다. 묶음 회전·전체 지우기·실행 취소를 지원합니다. 벽 일부만 관측되는 경우에도 칸별 전장의 안개를 유지합니다.</p>
+<p>큰 몸체·지형을 먼저 연결해서 제작하고, 칸 경계는 시야 처리에만 사용합니다. 배치 데이터에는 안정적인 에셋 ID·기준 칸·회전을 남겨 향후 플레이어 필드 커스텀의 저장 단위로 사용할 수 있게 했습니다.</p>
+<h2>직접 열어보기</h2>
+<p><a href="Lobby.png">로비 UI 전체 화면</a> · <a href="Jungle-hud.png">실제 게임 HUD 화면</a></p>
+<p>Unity에서 <b>LocalLobby</b> 씬을 재생하고 새 전장 4개 중 하나를 선택합니다. 필드 편집은 <b>Assets/ProjectFiles/Data/MechWorld/Fields</b>의 전장 Inspector에서 <b>Edit Terrain Tilemap</b>을 사용합니다.</p>
+<p><a href="../../Project/MechWorld.md">제작·저장 경로·타일 편집 가이드</a> · <a href="../../Tools/Art/Sources/MechWorld/MechWorld.blend">Blender 편집 원본</a> · <a href="RefinementReport.md">보유 에셋·Blender 활용 내역</a> · <a href="refinement-playcheck.json">실제 플레이 검수 결과</a></p>
+<footer>에디터 검수를 마친 디테일 보강판입니다. 대상 PC 플레이어 빌드의 GPU 시간·메모리·장시간 전투 성능은 별도 측정이 필요합니다. 플레이어용 필드 편집 UI·저장 파일 로더와 장비 강화 게임 규칙은 구현 범위에 포함하지 않았습니다.</footer>
+</main>
+<script>
+let view='detail',era='after';
+function update(){
+  if(era==='before'&&view==='stamps')view='detail';
+  for(const button of document.querySelectorAll('[data-view]'))button.setAttribute('aria-pressed',String(button.dataset.view===view));
+  for(const button of document.querySelectorAll('[data-era]'))button.setAttribute('aria-pressed',String(button.dataset.era===era));
+  const prefix=era==='before'?'before/':'';
+  for(const card of document.querySelectorAll('article[data-theme]')){
+    const path=prefix+card.dataset.theme+'-'+view+'.png';
+    card.querySelector('a').href=path;card.querySelector('img').src=path;
+  }
+  document.querySelector('#props-figure a').href=prefix+'Props.png';
+  document.querySelector('#props-figure img').src=prefix+'Props.png';
+  document.querySelector('#version-note').textContent=era==='before'?'개선 전: 기본 도형 중심의 초기 모델이며 큰 타일도 한 칸 모델을 반복 배치했습니다.':'개선 후: 연결형 몸체·원본 메카 파츠와 UV·보유 PBR 맵·불규칙한 외곽 배치를 사용합니다. 대형 구조물 화면은 위쪽이 벽, 아래쪽이 낮은 장애물이며 왼쪽부터 2칸·ㄴ자 3칸·십자 5칸입니다.';
+}
+for(const button of document.querySelectorAll('button[data-view]'))button.addEventListener('click',()=>{view=button.dataset.view;if(view==='stamps')era='after';update();});
+for(const button of document.querySelectorAll('button[data-era]'))button.addEventListener('click',()=>{era=button.dataset.era;update();});
+</script>
+</html>

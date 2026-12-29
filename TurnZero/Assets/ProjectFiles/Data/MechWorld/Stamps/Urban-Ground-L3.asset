@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Urban-Ground-L3
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Urban Ground L3
+  AssetId: urban.ground.l3
+  CompleteModel: {fileID: 1911013230498644402, guid: 3aa193010810b6641b12964108c6882a, type: 3}
+  Kind: 0
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: 0, y: 1}
+  CellPrefabs:
+  - {fileID: 5718267854144014488, guid: 1cbd21bdf2d645640813ede8333cd644, type: 3}
+  - {fileID: 8754078364813537627, guid: 3e097304e7f265f489c7bca24a50ddc8, type: 3}
+  - {fileID: 4162201978676488893, guid: 5179b17edcb1d4f4d8a8df6069664a8d, type: 3}

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Desert-Ground-Domino
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Desert Ground Domino
+  AssetId: desert.ground.domino
+  CompleteModel: {fileID: 8345410429834177347, guid: d9f1013ca48abb347adb4312531818da, type: 3}
+  Kind: 0
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  CellPrefabs:
+  - {fileID: 1175186329761538977, guid: 63811004a732f7040aeb5090175bf420, type: 3}
+  - {fileID: 1280058087705424914, guid: d8d4ec3ee9ac39541bebc56eec7b9ed3, type: 3}

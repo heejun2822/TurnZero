@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Desert-Ground-Plus5
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Desert Ground Plus5
+  AssetId: desert.ground.plus5
+  CompleteModel: {fileID: 4037259252853186968, guid: cb13a92abe41a2943af1aeafa7f809b6, type: 3}
+  Kind: 0
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  CellPrefabs:
+  - {fileID: 2176511667560048351, guid: faafcd3a2d1b7364abad5b3e9873aea5, type: 3}
+  - {fileID: 1779734010029628609, guid: 7b121996e27144e479e63e9530828610, type: 3}
+  - {fileID: 2692728802471828264, guid: 7c32eaff7c9f24b4e8660946da67cd75, type: 3}
+  - {fileID: 1421071188819564805, guid: d171f29df01a0444194d2d14d726bc7e, type: 3}
+  - {fileID: 3216129156765892130, guid: b472f7350e812c44bbb487aa632630e3, type: 3}

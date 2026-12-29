@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 223cdff462ed98f468cd1bc5643804b0, type: 3}
+  m_Name: Station-Wall-Plus5
+  m_EditorClassIdentifier: TurnZero.Runtime::TurnZero.TerrainStampDefinition
+  DisplayName: Station Wall Plus5
+  AssetId: station.wall.plus5
+  CompleteModel: {fileID: 1545534918992199242, guid: 392dbdc3c23464b4b82cfa5643de4737, type: 3}
+  Kind: 2
+  Cells:
+  - {x: 0, y: 0}
+  - {x: 1, y: 0}
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  CellPrefabs:
+  - {fileID: 1607808525852837747, guid: b6ee4b2a7ab32494392a69b774f78baf, type: 3}
+  - {fileID: 7272701472575093296, guid: 7231ad9d65dcae3468c96534a2f76847, type: 3}
+  - {fileID: 7730189788985947786, guid: a7fc4f5becc53b0429ba0cfcee46b63b, type: 3}
+  - {fileID: 4892169184685372761, guid: 0d50c82252f385643b493c702de169fe, type: 3}
+  - {fileID: 3890351063802047443, guid: 9191d505999e0dd4fb7808963b100360, type: 3}
